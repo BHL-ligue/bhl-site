@@ -101,9 +101,17 @@ function renderConfirm(){const el=root.querySelector('#wjc-confirm-area');if(!pe
   finally{busy=false;if(state)render();}
  };
 }
-function renderRoster(){const el=root.querySelector('#wjc-roster');const s=summary(state.config,state.selections).find(t=>t.id===rosterId);if(!s){el.textContent='Aucune équipe préparée.';return;}
- const picks=s.drafted.map(x=>({...player(x.playerId),pick:x.pick}));
- el.innerHTML=`<h3 class="wjc-team-identity">${teamIdentity(s)}</h3><p><b>${s.capacity-s.remaining} / ${s.capacity}</b> joueurs · ${s.keepers.length} conservés · ${picks.length} repêchés · ${s.remaining} place(s) à combler</p><h4>Joueurs conservés de 2026</h4><ul class="wjc-roster-list">${s.keepers.map(p=>`<li>${profileName(p)} · ${esc(p.position||'—')} · ${esc(p.country||'—')} · ${esc(birthYear(p))}</li>`).join('')||'<li>Aucun joueur conservé.</li>'}</ul><h4>Sélections 2027</h4><ul class="wjc-roster-list">${picks.map(p=>`<li>${profileName(p)} · ${esc(p.position||'—')} · ${esc(birthYear(p))} · choix ${p.pick}</li>`).join('')||'<li>Aucune sélection pour le moment.</li>'}</ul>`;
+function renderRoster(){
+ const el=root.querySelector('#wjc-roster');
+ const teamSummary=summary(state.config,state.selections).find(t=>t.id===rosterId);
+ if(!teamSummary){el.textContent='Aucune équipe préparée.';return;}
+ const picks=teamSummary.drafted.map(x=>({...player(x.playerId),pick:x.pick})).filter(p=>p.id);
+ const keeperList=teamSummary.keepers||[];
+ const group=p=>{const pos=String(p.position||'').toUpperCase().split(/[\\/ ,]+/);return pos.some(x=>['G','GK','GOALIE'].includes(x))?'G':pos.some(x=>['D','LD','RD'].includes(x))?'D':'F';};
+ const link=p=>{const direct=epLink(p);const url=direct||'https://www.eliteprospects.com/search/player?q='+encodeURIComponent(p.name);return '<a class="wjc-roster-player-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" title="'+(direct?'Ouvrir la fiche Elite Prospects':'Rechercher ce joueur sur Elite Prospects')+'">'+esc(p.name)+' <span aria-hidden="true">↗</span></a>';};
+ const groups=[['F','Attaquants'],['D','Défenseurs'],['G','Gardiens']];
+ const sections=(list,empty)=>groups.map(([key,label])=>{const players=list.filter(p=>group(p)===key);return '<section class="wjc-position-section"><div class="wjc-position-heading"><h5>'+label+'</h5><span>'+players.length+'</span></div>'+(players.length?'<div class="wjc-position-players">'+players.map(p=>'<div class="wjc-position-player"><div>'+link(p)+'<small>'+esc(p.position||'—')+' · '+esc(birthYear(p))+(p.pick?' · Choix '+p.pick:'')+'</small></div><span class="wjc-position-ep">'+(epLink(p)?'Elite Prospects':'Recherche EP')+'</span></div>').join('')+'</div>':'<p class="wjc-position-empty">Aucun joueur</p>')+'</section>';}).join('');
+ el.innerHTML='<div class="wjc-roster-overview"><h3 class="wjc-team-identity">'+teamIdentity(teamSummary)+'</h3><div class="wjc-roster-totals"><strong>'+ (teamSummary.capacity-teamSummary.remaining)+' / '+teamSummary.capacity+'</strong><span>'+keeperList.length+' conservés</span><span>'+picks.length+' repêchés</span><span>'+teamSummary.remaining+' places libres</span></div></div><h4 class="wjc-roster-section-title">Joueurs conservés de 2026</h4><div class="wjc-position-grid">'+sections(keeperList)+'</div><h4 class="wjc-roster-section-title">Sélections 2027</h4>'+(picks.length?'<div class="wjc-position-grid">'+sections(picks)+'</div>':'<p class="wjc-empty">Aucune sélection pour le moment.</p>')+'<p class="muted wjc-roster-note">Clique sur le nom pour ouvrir Elite Prospects. Lorsque le lien direct n’est pas renseigné, une recherche du joueur s’ouvre.</p>';
 }
 const timer=setInterval(()=>{if(!document.hidden&&user)refresh();},5000);
 const visibility=()=>{if(!document.hidden&&user)refresh();};document.addEventListener('visibilitychange',visibility);
