@@ -33,3 +33,15 @@ html{scroll-behavior:smooth}.skip{position:absolute;left:16px;top:-70px;backgrou
 .wjc-nation-team .roster thead th{background:var(--nation-dark)}
 .wjc-nation-team .roster .player-link:hover,.wjc-nation-team .roster .player-link:focus-visible{color:var(--nation)}
 .wjc-nation-team .back{color:var(--nation-dark)}
+
+/* Tableaux d'effectifs : couleurs de la nation sur toute la surface, pas seulement l'en-tête */
+.wjc-nation-team .panel:has(> table.roster){border:1px solid color-mix(in srgb,var(--nation) 35%,#dce4eb);border-left:4px solid var(--nation);box-shadow:0 3px 14px color-mix(in srgb,var(--nation) 8%,transparent)}
+.wjc-nation-team table.roster thead th{background:var(--nation-dark)!important;color:#fff}
+.wjc-nation-team table.roster tbody tr:nth-child(odd){background:#fff}
+.wjc-nation-team table.roster tbody tr:nth-child(even){background:var(--nation-tint)}
+.wjc-nation-team table.roster tbody td{border-bottom-color:color-mix(in srgb,var(--nation) 13%,#e9edf2)}
+.wjc-nation-team table.roster tbody td:first-child{border-left:3px solid transparent}
+.wjc-nation-team table.roster tbody tr:hover{background:color-mix(in srgb,var(--nation) 11%,#fff)}
+.wjc-nation-team table.roster tbody tr:hover td:first-child{border-left-color:var(--nation)}
+.wjc-nation-team table.roster .player-link{color:var(--nation-dark);font-weight:700}
+.wjc-nation-team table.roster .presence-badge{background:color-mix(in srgb,var(--nation) 12%,#fff);color:var(--nation-dark);border:1px solid color-mix(in srgb,var(--nation) 22%,#fff)}
