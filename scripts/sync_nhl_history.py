@@ -152,7 +152,7 @@ def advanced_report(task):
         return task, [], str(error)
 
 tasks = [(year, game_type, report) for year in batch for game_type in (2, 3)
-         for report in ("realtime", "faceoffwins", "timeonice")]
+         for report in ("realtime", "faceoffs", "timeonice")]
 outcomes = {}
 with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
     for task, rows, error in executor.map(advanced_report, tasks):
@@ -179,8 +179,8 @@ for year in batch:
                                      ("blockedShots", "blockedShots"), ("takeaways", "takeaways")):
                         if row.get(src) is not None:
                             target[dst] = row[src]
-                elif report == "faceoffwins":
-                    for src in ("faceoffsWon", "faceoffWins"):
+                elif report == "faceoffs":
+                    for src in ("faceoffsWon", "faceoffWins", "faceoffWin"):
                         if row.get(src) is not None:
                             target["faceoffsWon"] = row[src]
                             break
