@@ -14,3 +14,22 @@ html{scroll-behavior:smooth}.skip{position:absolute;left:16px;top:-70px;backgrou
 .draft-live-card{display:flex;justify-content:space-between;align-items:center;gap:20px;background:white;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:12px;padding:22px;margin-bottom:18px}.draft-live-card h3{font-size:24px;margin:10px 0 4px}.draft-live-card p{color:var(--muted);margin:0;font-size:13px}.draft-room-link{padding:10px 16px;background:var(--red);color:#fff;border-radius:8px;text-decoration:none;font-weight:700;white-space:nowrap}.draft-progress{display:flex;align-items:center;gap:20px;font-size:13px}.draft-progress progress{accent-color:var(--red);flex:1;max-width:400px}.draft-current td{background:#fff1e7!important}.draft-current td:first-child{box-shadow:inset 4px 0 var(--red);color:var(--red)}@media(max-width:650px){.draft-live-card{align-items:flex-start;flex-direction:column}.draft-progress{align-items:flex-start;flex-direction:column;gap:8px}.draft-progress progress{width:100%}}
 
 .draft-candidates{margin-top:30px}.draft-candidates .section-head{margin-top:28px}.potential-badge{display:inline-block;padding:5px 8px;background:#fff4d9;color:#81550a;border:1px solid #f2ddb0;border-radius:6px;font-size:11px;font-weight:700}
+
+/* Identité visuelle propre aux neuf nations BHL — fiches équipes 2027 uniquement */
+.wjc-nation-team{--nation:#cc0000;--nation-dark:#172638;--nation-tint:#fff5f5}
+.wjc-nation-team[data-nation="toedrago"]{--nation:#00a6bf;--nation-dark:#00778c;--nation-tint:#effbfc}
+.wjc-nation-team[data-nation="saucer-kingdom"]{--nation:#c62828;--nation-dark:#1e3b72;--nation-tint:#f3f6fc}
+.wjc-nation-team[data-nation="slapzerland"]{--nation:#e11b22;--nation-dark:#a91119;--nation-tint:#fff4f4}
+.wjc-nation-team[data-nation="republihp-check"]{--nation:#d32132;--nation-dark:#174b89;--nation-tint:#f3f7fd}
+.wjc-nation-team[data-nation="united-skates"]{--nation:#1465b8;--nation-dark:#134b86;--nation-tint:#f0f7ff}
+.wjc-nation-team[data-nation="goalivie"]{--nation:#279c4d;--nation-dark:#16713c;--nation-tint:#f1fbf4}
+.wjc-nation-team[data-nation="dekearagua"]{--nation:#177bc2;--nation-dark:#125c98;--nation-tint:#f0f8fe}
+.wjc-nation-team[data-nation="scoreway"]{--nation:#e63a35;--nation-dark:#a9252d;--nation-tint:#fff4f4}
+.wjc-nation-team[data-nation="south-hatricka"]{--nation:#1d914c;--nation-dark:#145b3a;--nation-tint:#f1faf4}
+.wjc-nation-team .team-hero{background:var(--nation-tint);border-color:var(--nation);border-left:5px solid var(--nation)}
+.wjc-nation-team .team-hero .eyebrow{color:var(--nation-dark)}
+.wjc-nation-team .team-hero .chip{background:#fff;border:1px solid color-mix(in srgb,var(--nation) 25%,#e0e4e9)}
+.wjc-nation-team .subhead{border-left:4px solid var(--nation);padding-left:12px}
+.wjc-nation-team .roster thead th{background:var(--nation-dark)}
+.wjc-nation-team .roster .player-link:hover,.wjc-nation-team .roster .player-link:focus-visible{color:var(--nation)}
+.wjc-nation-team .back{color:var(--nation-dark)}
