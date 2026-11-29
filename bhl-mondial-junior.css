@@ -45,3 +45,8 @@ html{scroll-behavior:smooth}.skip{position:absolute;left:16px;top:-70px;backgrou
 .wjc-nation-team table.roster tbody tr:hover td:first-child{border-left-color:var(--nation)}
 .wjc-nation-team table.roster .player-link{color:var(--nation-dark);font-weight:700}
 .wjc-nation-team table.roster .presence-badge{background:color-mix(in srgb,var(--nation) 12%,#fff);color:var(--nation-dark);border:1px solid color-mix(in srgb,var(--nation) 22%,#fff)}
+
+/* Correctif : les en-têtes des tableaux doivent hériter de la nation, pas du rouge BHL. */
+.wjc-nation-team{--red:var(--nation-dark)}
+.wjc-nation-team .panel.table-scroll > table.roster > thead > tr > th,
+.wjc-nation-team .table-scroll th.name-col{background-color:var(--nation-dark)!important;background-image:none!important;color:#fff!important}
