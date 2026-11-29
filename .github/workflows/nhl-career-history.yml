@@ -13,6 +13,9 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    concurrency:
+      group: nhl-career-history-writer
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,5 +30,16 @@ jobs:
           git add data/nhl-career-history.json
           if ! git diff --cached --quiet; then
             git commit -m "Update cached NHL career history"
-            git push
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                echo "NHL history successfully published"
+                exit 0
+              fi
+              echo "Repository changed during sync; retrying ($attempt/5)"
+              sleep 3
+            done
+            echo "Could not publish NHL history after 5 attempts" >&2
+            exit 1
           fi
