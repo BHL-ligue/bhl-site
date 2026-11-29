@@ -25,3 +25,18 @@ export function validateConfig(c,selections=[],opening=false){
  for(const t of summary(c,selections)){if(t.missingOrder<0)throw Error(t.name+' : trop de choix ou de joueurs conservés.');if(opening&&t.missingOrder!==0)throw Error(t.name+' : il manque '+t.missingOrder+' choix dans l’ordre.');}
  if(opening&&(!c.teams.length||!c.order.length||available(c,selections).length<c.order.length-selections.length))throw Error('Ajoute assez de joueurs disponibles et un ordre complet.');return c;
 }
+
+/** Complete the draft in round-robin order, retaining the first round and completed selections. */
+export function completeOrder(config,selections=[]){
+ const teams=config.teams||[], first=teams.length;
+ const base=(config.order||[]).slice(0,first);
+ if(base.length!==first||new Set(base).size!==first||base.some(id=>!teams.some(t=>t.id===id)))throw Error('La première ronde doit contenir chaque équipe une fois.');
+ const counts=new Map(teams.map(t=>[t.id,Math.max(0,t.capacity-(config.players||[]).filter(p=>p.keeperTeamId===t.id).length)]));
+ const completed=selections.length,locked=(config.order||[]).slice(0,completed);
+ for(const id of locked){if(!counts.has(id)||counts.get(id)<1)throw Error('Choix déjà effectué incompatible avec les joueurs conservés.');counts.set(id,counts.get(id)-1);}
+ const order=[...locked];
+ // Preserve unplayed first-round positions when all nine teams still have space.
+ for(const id of base.slice(completed)){if((counts.get(id)||0)>0){order.push(id);counts.set(id,counts.get(id)-1);}}
+ while([...counts.values()].some(n=>n>0)){for(const id of base){if((counts.get(id)||0)>0){order.push(id);counts.set(id,counts.get(id)-1);}}}
+ return order;
+}
