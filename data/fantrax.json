@@ -2,7 +2,7 @@
   "leagueId": "32q8rjpomo2tig1z",
   "leagueName": "BHL Béliveau Hockey League",
   "season": 2026,
-  "updatedAt": "2026-11-29T10:47:55.459385+00:00",
+  "updatedAt": "2026-11-29T15:15:20.854098+00:00",
   "rosterPeriod": 9,
   "scoringPeriod": 9,
   "periodDates": {
@@ -7701,6 +7701,7 @@
   "playerStats": {},
   "playerStatsSync": {
     "status": "unavailable",
+    "sessionConfigured": false,
     "playerCount": 0,
     "teamsAttempted": 1,
     "teamsWithData": 0,
