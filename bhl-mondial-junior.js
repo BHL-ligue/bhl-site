@@ -169,8 +169,9 @@ function renderPublicDraft(){
  $('#content').insertAdjacentHTML('beforeend',publicDraftCandidates(board));
 }
 
+function epUrl(p){try{const u=new URL(p?.epUrl||'');return u.protocol==='https:'&&['eliteprospects.com','www.eliteprospects.com'].includes(u.hostname)&&/^\/player\/\d+(?:\/|$)/.test(u.pathname)?u.href:'';}catch{return '';}}
 function publicDraftCandidates(board){
  if(!board)return '';
- const block=(title,note,rows,pending)=>head(title,note)+(rows.length?table([['Joueur','name-col'],['Position'],['Naissance'],['Pays'],['Statut']],rows.map(p=>'<tr><td class="name-col"><strong>'+esc(p.name)+'</strong></td><td>'+esc(p.position||'—')+'</td><td>'+esc(p.birthYear||'—')+'</td><td>'+esc(p.country||'—')+'</td><td><span class="'+(pending?'potential-badge':'presence-badge')+'">'+(pending?'Présence à confirmer':'Disponible au repêchage')+'</span></td></tr>')):'<p class="empty">'+(pending?'Les cibles seront affichées dès leur ajout par l’administration.':'La liste des joueurs disponibles sera ajoutée par l’administration.')+'</p>');
+ const block=(title,note,rows,pending)=>head(title,note)+(rows.length?table([['Joueur','name-col'],['Position'],['Naissance'],['Pays'],['Lien EP'],['Statut']],rows.map(p=>'<tr><td class="name-col"><strong>'+esc(p.name)+'</strong></td><td>'+esc(p.position||'—')+'</td><td>'+esc(p.birthYear||'—')+'</td><td>'+esc(p.country||'—')+'</td><td>'+(epUrl(p)?'<a href="'+esc(epUrl(p))+'" target="_blank" rel="noopener noreferrer">Profil EP ↗</a>':'—')+'</td><td><span class="'+(pending?'potential-badge':'presence-badge')+'">'+(pending?'Présence à confirmer':'Disponible au repêchage')+'</span></td></tr>')):'<p class="empty">'+(pending?'Les cibles seront affichées dès leur ajout par l’administration.':'La liste des joueurs disponibles sera ajoutée par l’administration.')+'</p>');
  return '<section class="draft-candidates">'+block('Cibles potentielles','Liste préliminaire · Ces présences restent à confirmer.',board.targets||[],true)+block('Joueurs disponibles','Banque de joueurs rendus disponibles par l’administration.',board.available||[],false)+'</section>';
 }
