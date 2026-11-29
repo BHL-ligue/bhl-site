@@ -106,7 +106,7 @@ async function refreshPublicRosters(){
 }
 function upcomingRoster(players){
  if(!players.length)return '<p class="empty">Aucun joueur prévu pour le moment.</p>';
- return table([['Joueur','name-col'],['Position'],['Naissance'],['Pays'],['Statut']],players.map(p=>'<tr><td class="name-col">'+playerLink(p)+'</td><td>'+esc(p.position)+'</td><td>'+esc(p.birthYear||'—')+'</td><td>'+(p.country?esc(p.country):icon(p,'countryImage'))+'</td><td><span class="presence-badge">'+(p.source==='draft'?'Repêché en 2027':'Retour probable')+'</span></td></tr>'),'roster');
+ return table([['Joueur','name-col'],['Position'],['Naissance'],['Pays'],['Statut']],players.map(p=>'<tr><td class="name-col">'+(epUrl(p)?'<a class="player-link wjc-ep-player" href="'+esc(epUrl(p))+'" target="_blank" rel="noopener noreferrer" title="Ouvrir la fiche Elite Prospects">'+esc(p.name)+' ↗</a>':'<strong>'+esc(p.name)+'</strong>')+'</td><td>'+esc(p.position)+'</td><td>'+esc(p.birthYear||'—')+'</td><td>'+(p.country?esc(p.country):icon(p,'countryImage'))+'</td><td><span class="presence-badge">'+(p.source==='draft'?'Repêché en 2027':'Retour probable')+'</span></td></tr>'),'roster');
 }
 function renderUpcoming(){
  const teams=liveEdition.teams,players=teams.flatMap(t=>t.players),capacity=teams.reduce((n,t)=>n+t.capacity,0);
