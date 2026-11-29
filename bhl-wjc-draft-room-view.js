@@ -103,15 +103,16 @@ function renderConfirm(){const el=root.querySelector('#wjc-confirm-area');if(!pe
 }
 function renderRoster(){
  const el=root.querySelector('#wjc-roster');
- const teamSummary=summary(state.config,state.selections).find(t=>t.id===rosterId);
- if(!teamSummary){el.textContent='Aucune équipe préparée.';return;}
- const picks=teamSummary.drafted.map(x=>({...player(x.playerId),pick:x.pick})).filter(p=>p.id);
- const keeperList=teamSummary.keepers||[];
+ const t=summary(state.config,state.selections).find(x=>x.id===rosterId);
+ if(!t){el.textContent='Aucune équipe préparée.';return;}
+ const keepers=t.keepers||[];
+ const picks=t.drafted.map(x=>({...player(x.playerId),pick:x.pick})).filter(p=>p.id);
+ const all=[...keepers,...picks];
  const group=p=>{const pos=String(p.position||'').toUpperCase().split(/[\\/ ,]+/);return pos.some(x=>['G','GK','GOALIE'].includes(x))?'G':pos.some(x=>['D','LD','RD'].includes(x))?'D':'F';};
- const link=p=>{const direct=epLink(p);const url=direct||'https://www.eliteprospects.com/search/player?q='+encodeURIComponent(p.name);return '<a class="wjc-roster-player-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" title="'+(direct?'Ouvrir la fiche Elite Prospects':'Rechercher ce joueur sur Elite Prospects')+'">'+esc(p.name)+' <span aria-hidden="true">↗</span></a>';};
+ const playerLabel=p=>{const direct=epLink(p);return direct?'<a class="wjc-roster-player-link" href="'+esc(direct)+'" target="_blank" rel="noopener noreferrer">'+esc(p.name)+' <span aria-hidden="true">↗</span></a>':'<strong class="wjc-roster-player-unlinked">'+esc(p.name)+'</strong>';};
  const groups=[['F','Attaquants'],['D','Défenseurs'],['G','Gardiens']];
- const sections=(list,empty)=>groups.map(([key,label])=>{const players=list.filter(p=>group(p)===key);return '<section class="wjc-position-section"><div class="wjc-position-heading"><h5>'+label+'</h5><span>'+players.length+'</span></div>'+(players.length?'<div class="wjc-position-players">'+players.map(p=>'<div class="wjc-position-player"><div>'+link(p)+'<small>'+esc(p.position||'—')+' · '+esc(birthYear(p))+(p.pick?' · Choix '+p.pick:'')+'</small></div><span class="wjc-position-ep">'+(epLink(p)?'Elite Prospects':'Recherche EP')+'</span></div>').join('')+'</div>':'<p class="wjc-position-empty">Aucun joueur</p>')+'</section>';}).join('');
- el.innerHTML='<div class="wjc-roster-overview"><h3 class="wjc-team-identity">'+teamIdentity(teamSummary)+'</h3><div class="wjc-roster-totals"><strong>'+ (teamSummary.capacity-teamSummary.remaining)+' / '+teamSummary.capacity+'</strong><span>'+keeperList.length+' conservés</span><span>'+picks.length+' repêchés</span><span>'+teamSummary.remaining+' places libres</span></div></div><h4 class="wjc-roster-section-title">Joueurs conservés de 2026</h4><div class="wjc-position-grid">'+sections(keeperList)+'</div><h4 class="wjc-roster-section-title">Sélections 2027</h4>'+(picks.length?'<div class="wjc-position-grid">'+sections(picks)+'</div>':'<p class="wjc-empty">Aucune sélection pour le moment.</p>')+'<p class="muted wjc-roster-note">Clique sur le nom pour ouvrir Elite Prospects. Lorsque le lien direct n’est pas renseigné, une recherche du joueur s’ouvre.</p>';
+ const sections=groups.map(([key,label])=>{const members=all.filter(p=>group(p)===key);return '<section class="wjc-position-section"><div class="wjc-position-heading"><h5>'+label+'</h5><span>'+members.length+'</span></div>'+(members.length?'<div class="wjc-position-players">'+members.map(p=>'<div class="wjc-position-player"><div>'+playerLabel(p)+'<small>'+esc(p.position||'—')+' · '+esc(birthYear(p))+'</small></div>'+(p.pick?'<span class="wjc-position-ep">Choix '+p.pick+'</span>':'')+'</div>').join('')+'</div>':'<p class="wjc-position-empty">Aucun joueur</p>')+'</section>';}).join('');
+ el.innerHTML='<div class="wjc-roster-overview"><h3 class="wjc-team-identity">'+teamIdentity(t)+'</h3><div class="wjc-roster-totals"><strong>'+(t.capacity-t.remaining)+' / '+t.capacity+'</strong><span>'+keepers.length+' conservés</span><span>'+picks.length+' repêchés</span><span>'+t.remaining+' places libres</span></div></div><div class="wjc-position-grid">'+sections+'</div><p class="muted wjc-roster-note">Les noms avec une flèche ouvrent directement la fiche Elite Prospects. Les autres liens restent à renseigner.</p>';
 }
 const timer=setInterval(()=>{if(!document.hidden&&user)refresh();},5000);
 const visibility=()=>{if(!document.hidden&&user)refresh();};document.addEventListener('visibilitychange',visibility);
