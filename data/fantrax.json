@@ -2,7 +2,7 @@
   "leagueId": "32q8rjpomo2tig1z",
   "leagueName": "BHL Béliveau Hockey League",
   "season": 2026,
-  "updatedAt": "2026-11-28T23:25:51.615987+00:00",
+  "updatedAt": "2026-11-29T00:10:25.419126+00:00",
   "rosterPeriod": 9,
   "scoringPeriod": 9,
   "periodDates": {
@@ -13018,14 +13018,14 @@
           "away": {
             "teamId": "1bn2dvarmo2tig2f",
             "teamName": "Minnesota North Stars",
-            "score": 114.85,
+            "score": 115.45,
             "gamesPlayed": 44
           },
           "home": {
             "teamId": "mmvzhj4amo2tig2e",
             "teamName": "Chicago Blackhawks",
             "score": 102.8,
-            "gamesPlayed": 44
+            "gamesPlayed": 49
           }
         },
         {
@@ -13038,8 +13038,8 @@
           "home": {
             "teamId": "b2lquor7mo2tig2e",
             "teamName": "Colorado Avalanche",
-            "score": 129.75,
-            "gamesPlayed": 39
+            "score": 129.8,
+            "gamesPlayed": 42
           }
         },
         {
@@ -13047,27 +13047,27 @@
             "teamId": "gqpb7szpmo2tig2e",
             "teamName": "California Golden Seals",
             "score": 97.65,
-            "gamesPlayed": 41
+            "gamesPlayed": 43
           },
           "home": {
             "teamId": "kplo9zwcmo2tig2f",
             "teamName": "Hartford Whalers",
-            "score": 146.75,
-            "gamesPlayed": 46
+            "score": 146.85,
+            "gamesPlayed": 50
           }
         },
         {
           "away": {
             "teamId": "3fyp69fcmo2tig2f",
             "teamName": "Florida Panthers",
-            "score": 69.7,
-            "gamesPlayed": 42
+            "score": 70.0,
+            "gamesPlayed": 44
           },
           "home": {
             "teamId": "p7f42l5emo2tig2e",
             "teamName": "Atlanta Thrashers",
-            "score": 109.2,
-            "gamesPlayed": 44
+            "score": 116.8,
+            "gamesPlayed": 48
           }
         },
         {
@@ -13075,27 +13075,27 @@
             "teamId": "l9ssazuemo2tig2e",
             "teamName": "New York Rangers",
             "score": 97.25,
-            "gamesPlayed": 43
+            "gamesPlayed": 46
           },
           "home": {
             "teamId": "4fmu58uhmo2tig2f",
             "teamName": "Toronto Maple Leafs",
-            "score": 128.6,
-            "gamesPlayed": 46
+            "score": 129.35,
+            "gamesPlayed": 47
           }
         },
         {
           "away": {
             "teamId": "69yb2d10mo2tig2e",
             "teamName": "Québec Nordiques",
-            "score": 118.75,
-            "gamesPlayed": 40
+            "score": 118.95,
+            "gamesPlayed": 44
           },
           "home": {
             "teamId": "pelw39b7mo2tig2f",
             "teamName": "Ottawa Senators",
-            "score": 153.8,
-            "gamesPlayed": 50
+            "score": 157.35,
+            "gamesPlayed": 52
           }
         },
         {
@@ -13108,7 +13108,7 @@
           "home": {
             "teamId": "bvm8qt4omo2tig2f",
             "teamName": "Anaheim Mighty Ducks",
-            "score": 105.4,
+            "score": 112.55,
             "gamesPlayed": 49
           }
         },
@@ -13116,14 +13116,14 @@
           "away": {
             "teamId": "fdy3gp6lmo2tig2e",
             "teamName": "Detroit Red Wings",
-            "score": 103.15,
-            "gamesPlayed": 42
+            "score": 104.05,
+            "gamesPlayed": 43
           },
           "home": {
             "teamId": "jbmeb32tmo2tig2e",
             "teamName": "Montréal Canadiens",
             "score": 151.35,
-            "gamesPlayed": 48
+            "gamesPlayed": 51
           }
         },
         {
@@ -13137,104 +13137,6 @@
             "teamId": "mmvzhj4amo2tig2e",
             "teamName": "Chicago Blackhawks",
             "score": 102.8,
-            "gamesPlayed": 44
-          }
-        },
-        {
-          "away": {
-            "teamId": "gqpb7szpmo2tig2e",
-            "teamName": "California Golden Seals",
-            "score": 97.65,
-            "gamesPlayed": 41
-          },
-          "home": {
-            "teamId": "1bn2dvarmo2tig2f",
-            "teamName": "Minnesota North Stars",
-            "score": 114.85,
-            "gamesPlayed": 44
-          }
-        },
-        {
-          "away": {
-            "teamId": "3fyp69fcmo2tig2f",
-            "teamName": "Florida Panthers",
-            "score": 69.7,
-            "gamesPlayed": 42
-          },
-          "home": {
-            "teamId": "b2lquor7mo2tig2e",
-            "teamName": "Colorado Avalanche",
-            "score": 129.75,
-            "gamesPlayed": 39
-          }
-        },
-        {
-          "away": {
-            "teamId": "l9ssazuemo2tig2e",
-            "teamName": "New York Rangers",
-            "score": 97.25,
-            "gamesPlayed": 43
-          },
-          "home": {
-            "teamId": "kplo9zwcmo2tig2f",
-            "teamName": "Hartford Whalers",
-            "score": 146.75,
-            "gamesPlayed": 46
-          }
-        },
-        {
-          "away": {
-            "teamId": "69yb2d10mo2tig2e",
-            "teamName": "Québec Nordiques",
-            "score": 118.75,
-            "gamesPlayed": 40
-          },
-          "home": {
-            "teamId": "p7f42l5emo2tig2e",
-            "teamName": "Atlanta Thrashers",
-            "score": 109.2,
-            "gamesPlayed": 44
-          }
-        },
-        {
-          "away": {
-            "teamId": "adfljh3wmo2tig2e",
-            "teamName": "Nashville Predators",
-            "score": 133.5,
-            "gamesPlayed": 45
-          },
-          "home": {
-            "teamId": "4fmu58uhmo2tig2f",
-            "teamName": "Toronto Maple Leafs",
-            "score": 128.6,
-            "gamesPlayed": 46
-          }
-        },
-        {
-          "away": {
-            "teamId": "fdy3gp6lmo2tig2e",
-            "teamName": "Detroit Red Wings",
-            "score": 103.15,
-            "gamesPlayed": 42
-          },
-          "home": {
-            "teamId": "pelw39b7mo2tig2f",
-            "teamName": "Ottawa Senators",
-            "score": 153.8,
-            "gamesPlayed": 50
-          }
-        },
-        {
-          "away": {
-            "teamId": "jbmeb32tmo2tig2e",
-            "teamName": "Montréal Canadiens",
-            "score": 151.35,
-            "gamesPlayed": 48
-          },
-          "home": {
-            "teamId": "bvm8qt4omo2tig2f",
-            "teamName": "Anaheim Mighty Ducks",
-            "score": 105.4,
             "gamesPlayed": 49
           }
         },
@@ -13243,40 +13145,138 @@
             "teamId": "gqpb7szpmo2tig2e",
             "teamName": "California Golden Seals",
             "score": 97.65,
-            "gamesPlayed": 41
-          },
-          "home": {
-            "teamId": "mmvzhj4amo2tig2e",
-            "teamName": "Chicago Blackhawks",
-            "score": 102.8,
-            "gamesPlayed": 44
-          }
-        },
-        {
-          "away": {
-            "teamId": "3fyp69fcmo2tig2f",
-            "teamName": "Florida Panthers",
-            "score": 69.7,
-            "gamesPlayed": 42
-          },
-          "home": {
-            "teamId": "uzhvniysmo2tig2e",
-            "teamName": "Boston Bruins",
-            "score": 83.05,
-            "gamesPlayed": 41
-          }
-        },
-        {
-          "away": {
-            "teamId": "l9ssazuemo2tig2e",
-            "teamName": "New York Rangers",
-            "score": 97.25,
             "gamesPlayed": 43
           },
           "home": {
             "teamId": "1bn2dvarmo2tig2f",
             "teamName": "Minnesota North Stars",
-            "score": 114.85,
+            "score": 115.45,
+            "gamesPlayed": 44
+          }
+        },
+        {
+          "away": {
+            "teamId": "3fyp69fcmo2tig2f",
+            "teamName": "Florida Panthers",
+            "score": 70.0,
+            "gamesPlayed": 44
+          },
+          "home": {
+            "teamId": "b2lquor7mo2tig2e",
+            "teamName": "Colorado Avalanche",
+            "score": 129.8,
+            "gamesPlayed": 42
+          }
+        },
+        {
+          "away": {
+            "teamId": "l9ssazuemo2tig2e",
+            "teamName": "New York Rangers",
+            "score": 97.25,
+            "gamesPlayed": 46
+          },
+          "home": {
+            "teamId": "kplo9zwcmo2tig2f",
+            "teamName": "Hartford Whalers",
+            "score": 146.85,
+            "gamesPlayed": 50
+          }
+        },
+        {
+          "away": {
+            "teamId": "69yb2d10mo2tig2e",
+            "teamName": "Québec Nordiques",
+            "score": 118.95,
+            "gamesPlayed": 44
+          },
+          "home": {
+            "teamId": "p7f42l5emo2tig2e",
+            "teamName": "Atlanta Thrashers",
+            "score": 116.8,
+            "gamesPlayed": 48
+          }
+        },
+        {
+          "away": {
+            "teamId": "adfljh3wmo2tig2e",
+            "teamName": "Nashville Predators",
+            "score": 133.5,
+            "gamesPlayed": 45
+          },
+          "home": {
+            "teamId": "4fmu58uhmo2tig2f",
+            "teamName": "Toronto Maple Leafs",
+            "score": 129.35,
+            "gamesPlayed": 47
+          }
+        },
+        {
+          "away": {
+            "teamId": "fdy3gp6lmo2tig2e",
+            "teamName": "Detroit Red Wings",
+            "score": 104.05,
+            "gamesPlayed": 43
+          },
+          "home": {
+            "teamId": "pelw39b7mo2tig2f",
+            "teamName": "Ottawa Senators",
+            "score": 157.35,
+            "gamesPlayed": 52
+          }
+        },
+        {
+          "away": {
+            "teamId": "jbmeb32tmo2tig2e",
+            "teamName": "Montréal Canadiens",
+            "score": 151.35,
+            "gamesPlayed": 51
+          },
+          "home": {
+            "teamId": "bvm8qt4omo2tig2f",
+            "teamName": "Anaheim Mighty Ducks",
+            "score": 112.55,
+            "gamesPlayed": 49
+          }
+        },
+        {
+          "away": {
+            "teamId": "gqpb7szpmo2tig2e",
+            "teamName": "California Golden Seals",
+            "score": 97.65,
+            "gamesPlayed": 43
+          },
+          "home": {
+            "teamId": "mmvzhj4amo2tig2e",
+            "teamName": "Chicago Blackhawks",
+            "score": 102.8,
+            "gamesPlayed": 49
+          }
+        },
+        {
+          "away": {
+            "teamId": "3fyp69fcmo2tig2f",
+            "teamName": "Florida Panthers",
+            "score": 70.0,
+            "gamesPlayed": 44
+          },
+          "home": {
+            "teamId": "uzhvniysmo2tig2e",
+            "teamName": "Boston Bruins",
+            "score": 83.05,
+            "gamesPlayed": 41
+          }
+        },
+        {
+          "away": {
+            "teamId": "l9ssazuemo2tig2e",
+            "teamName": "New York Rangers",
+            "score": 97.25,
+            "gamesPlayed": 46
+          },
+          "home": {
+            "teamId": "1bn2dvarmo2tig2f",
+            "teamName": "Minnesota North Stars",
+            "score": 115.45,
             "gamesPlayed": 44
           }
         },
@@ -13284,14 +13284,14 @@
           "away": {
             "teamId": "69yb2d10mo2tig2e",
             "teamName": "Québec Nordiques",
-            "score": 118.75,
-            "gamesPlayed": 40
+            "score": 118.95,
+            "gamesPlayed": 44
           },
           "home": {
             "teamId": "b2lquor7mo2tig2e",
             "teamName": "Colorado Avalanche",
-            "score": 129.75,
-            "gamesPlayed": 39
+            "score": 129.8,
+            "gamesPlayed": 42
           }
         },
         {
@@ -13304,22 +13304,22 @@
           "home": {
             "teamId": "kplo9zwcmo2tig2f",
             "teamName": "Hartford Whalers",
-            "score": 146.75,
-            "gamesPlayed": 46
+            "score": 146.85,
+            "gamesPlayed": 50
           }
         },
         {
           "away": {
             "teamId": "fdy3gp6lmo2tig2e",
             "teamName": "Detroit Red Wings",
-            "score": 103.15,
-            "gamesPlayed": 42
+            "score": 104.05,
+            "gamesPlayed": 43
           },
           "home": {
             "teamId": "p7f42l5emo2tig2e",
             "teamName": "Atlanta Thrashers",
-            "score": 109.2,
-            "gamesPlayed": 44
+            "score": 116.8,
+            "gamesPlayed": 48
           }
         },
         {
@@ -13327,27 +13327,27 @@
             "teamId": "jbmeb32tmo2tig2e",
             "teamName": "Montréal Canadiens",
             "score": 151.35,
-            "gamesPlayed": 48
+            "gamesPlayed": 51
           },
           "home": {
             "teamId": "4fmu58uhmo2tig2f",
             "teamName": "Toronto Maple Leafs",
-            "score": 128.6,
-            "gamesPlayed": 46
+            "score": 129.35,
+            "gamesPlayed": 47
           }
         },
         {
           "away": {
             "teamId": "bvm8qt4omo2tig2f",
             "teamName": "Anaheim Mighty Ducks",
-            "score": 105.4,
+            "score": 112.55,
             "gamesPlayed": 49
           },
           "home": {
             "teamId": "pelw39b7mo2tig2f",
             "teamName": "Ottawa Senators",
-            "score": 153.8,
-            "gamesPlayed": 50
+            "score": 157.35,
+            "gamesPlayed": 52
           }
         }
       ]
@@ -18182,7 +18182,7 @@
       "totalPointsFor": 4758.45,
       "winPercentage": 0.958,
       "gamesBack": 0.0,
-      "totalPointsAgainst": 3778.3
+      "totalPointsAgainst": 3778.8
     },
     {
       "teamId": "pelw39b7mo2tig2f",
@@ -18192,7 +18192,7 @@
       "totalPointsFor": 4746.45,
       "winPercentage": 0.75,
       "gamesBack": 5.0,
-      "totalPointsAgainst": 3922.2
+      "totalPointsAgainst": 3930.45
     },
     {
       "teamId": "kplo9zwcmo2tig2f",
@@ -18212,7 +18212,7 @@
       "totalPointsFor": 4357.35,
       "winPercentage": 0.708,
       "gamesBack": 6.0,
-      "totalPointsAgainst": 4008.75
+      "totalPointsAgainst": 4017.55
     },
     {
       "teamId": "fdy3gp6lmo2tig2e",
@@ -18222,7 +18222,7 @@
       "totalPointsFor": 4265.85,
       "winPercentage": 0.708,
       "gamesBack": 6.0,
-      "totalPointsAgainst": 3941.85
+      "totalPointsAgainst": 3953.0
     },
     {
       "teamId": "69yb2d10mo2tig2e",
@@ -18232,7 +18232,7 @@
       "totalPointsFor": 4285.2,
       "winPercentage": 0.667,
       "gamesBack": 7.0,
-      "totalPointsAgainst": 3937.4
+      "totalPointsAgainst": 3948.6
     },
     {
       "teamId": "l9ssazuemo2tig2e",
@@ -18242,7 +18242,7 @@
       "totalPointsFor": 4045.05,
       "winPercentage": 0.583,
       "gamesBack": 9.0,
-      "totalPointsAgainst": 4004.6
+      "totalPointsAgainst": 4006.05
     },
     {
       "teamId": "4fmu58uhmo2tig2f",
@@ -18272,7 +18272,7 @@
       "totalPointsFor": 3965.25,
       "winPercentage": 0.417,
       "gamesBack": 13.0,
-      "totalPointsAgainst": 4030.9
+      "totalPointsAgainst": 4038.9
     },
     {
       "teamId": "3fyp69fcmo2tig2f",
@@ -18282,7 +18282,7 @@
       "totalPointsFor": 3356.55,
       "winPercentage": 0.333,
       "gamesBack": 15.0,
-      "totalPointsAgainst": 3873.15
+      "totalPointsAgainst": 3880.8
     },
     {
       "teamId": "bvm8qt4omo2tig2f",
@@ -18292,7 +18292,7 @@
       "totalPointsFor": 3830.4,
       "winPercentage": 0.292,
       "gamesBack": 16.0,
-      "totalPointsAgainst": 4075.7
+      "totalPointsAgainst": 4079.25
     },
     {
       "teamId": "mmvzhj4amo2tig2e",
@@ -18302,7 +18302,7 @@
       "totalPointsFor": 3753.15,
       "winPercentage": 0.25,
       "gamesBack": 17.0,
-      "totalPointsAgainst": 4186.4
+      "totalPointsAgainst": 4187.0
     },
     {
       "teamId": "p7f42l5emo2tig2e",
@@ -18312,7 +18312,7 @@
       "totalPointsFor": 3343.35,
       "winPercentage": 0.25,
       "gamesBack": 17.0,
-      "totalPointsAgainst": 3993.9
+      "totalPointsAgainst": 3995.3
     },
     {
       "teamId": "gqpb7szpmo2tig2e",
@@ -18322,7 +18322,7 @@
       "totalPointsFor": 3206.85,
       "winPercentage": 0.208,
       "gamesBack": 18.0,
-      "totalPointsAgainst": 3954.25
+      "totalPointsAgainst": 3954.95
     },
     {
       "teamId": "uzhvniysmo2tig2e",
@@ -18332,7 +18332,7 @@
       "totalPointsFor": 3353.4,
       "winPercentage": 0.167,
       "gamesBack": 19.0,
-      "totalPointsAgainst": 3884.0
+      "totalPointsAgainst": 3884.35
     }
   ],
   "matchups": [
@@ -18340,14 +18340,14 @@
       "away": {
         "teamId": "1bn2dvarmo2tig2f",
         "teamName": "Minnesota North Stars",
-        "score": 114.85,
+        "score": 115.45,
         "gamesPlayed": 44
       },
       "home": {
         "teamId": "mmvzhj4amo2tig2e",
         "teamName": "Chicago Blackhawks",
         "score": 102.8,
-        "gamesPlayed": 44
+        "gamesPlayed": 49
       }
     },
     {
@@ -18360,8 +18360,8 @@
       "home": {
         "teamId": "b2lquor7mo2tig2e",
         "teamName": "Colorado Avalanche",
-        "score": 129.75,
-        "gamesPlayed": 39
+        "score": 129.8,
+        "gamesPlayed": 42
       }
     },
     {
@@ -18369,27 +18369,27 @@
         "teamId": "gqpb7szpmo2tig2e",
         "teamName": "California Golden Seals",
         "score": 97.65,
-        "gamesPlayed": 41
+        "gamesPlayed": 43
       },
       "home": {
         "teamId": "kplo9zwcmo2tig2f",
         "teamName": "Hartford Whalers",
-        "score": 146.75,
-        "gamesPlayed": 46
+        "score": 146.85,
+        "gamesPlayed": 50
       }
     },
     {
       "away": {
         "teamId": "3fyp69fcmo2tig2f",
         "teamName": "Florida Panthers",
-        "score": 69.7,
-        "gamesPlayed": 42
+        "score": 70.0,
+        "gamesPlayed": 44
       },
       "home": {
         "teamId": "p7f42l5emo2tig2e",
         "teamName": "Atlanta Thrashers",
-        "score": 109.2,
-        "gamesPlayed": 44
+        "score": 116.8,
+        "gamesPlayed": 48
       }
     },
     {
@@ -18397,27 +18397,27 @@
         "teamId": "l9ssazuemo2tig2e",
         "teamName": "New York Rangers",
         "score": 97.25,
-        "gamesPlayed": 43
+        "gamesPlayed": 46
       },
       "home": {
         "teamId": "4fmu58uhmo2tig2f",
         "teamName": "Toronto Maple Leafs",
-        "score": 128.6,
-        "gamesPlayed": 46
+        "score": 129.35,
+        "gamesPlayed": 47
       }
     },
     {
       "away": {
         "teamId": "69yb2d10mo2tig2e",
         "teamName": "Québec Nordiques",
-        "score": 118.75,
-        "gamesPlayed": 40
+        "score": 118.95,
+        "gamesPlayed": 44
       },
       "home": {
         "teamId": "pelw39b7mo2tig2f",
         "teamName": "Ottawa Senators",
-        "score": 153.8,
-        "gamesPlayed": 50
+        "score": 157.35,
+        "gamesPlayed": 52
       }
     },
     {
@@ -18430,7 +18430,7 @@
       "home": {
         "teamId": "bvm8qt4omo2tig2f",
         "teamName": "Anaheim Mighty Ducks",
-        "score": 105.4,
+        "score": 112.55,
         "gamesPlayed": 49
       }
     },
@@ -18438,14 +18438,14 @@
       "away": {
         "teamId": "fdy3gp6lmo2tig2e",
         "teamName": "Detroit Red Wings",
-        "score": 103.15,
-        "gamesPlayed": 42
+        "score": 104.05,
+        "gamesPlayed": 43
       },
       "home": {
         "teamId": "jbmeb32tmo2tig2e",
         "teamName": "Montréal Canadiens",
         "score": 151.35,
-        "gamesPlayed": 48
+        "gamesPlayed": 51
       }
     },
     {
@@ -18459,104 +18459,6 @@
         "teamId": "mmvzhj4amo2tig2e",
         "teamName": "Chicago Blackhawks",
         "score": 102.8,
-        "gamesPlayed": 44
-      }
-    },
-    {
-      "away": {
-        "teamId": "gqpb7szpmo2tig2e",
-        "teamName": "California Golden Seals",
-        "score": 97.65,
-        "gamesPlayed": 41
-      },
-      "home": {
-        "teamId": "1bn2dvarmo2tig2f",
-        "teamName": "Minnesota North Stars",
-        "score": 114.85,
-        "gamesPlayed": 44
-      }
-    },
-    {
-      "away": {
-        "teamId": "3fyp69fcmo2tig2f",
-        "teamName": "Florida Panthers",
-        "score": 69.7,
-        "gamesPlayed": 42
-      },
-      "home": {
-        "teamId": "b2lquor7mo2tig2e",
-        "teamName": "Colorado Avalanche",
-        "score": 129.75,
-        "gamesPlayed": 39
-      }
-    },
-    {
-      "away": {
-        "teamId": "l9ssazuemo2tig2e",
-        "teamName": "New York Rangers",
-        "score": 97.25,
-        "gamesPlayed": 43
-      },
-      "home": {
-        "teamId": "kplo9zwcmo2tig2f",
-        "teamName": "Hartford Whalers",
-        "score": 146.75,
-        "gamesPlayed": 46
-      }
-    },
-    {
-      "away": {
-        "teamId": "69yb2d10mo2tig2e",
-        "teamName": "Québec Nordiques",
-        "score": 118.75,
-        "gamesPlayed": 40
-      },
-      "home": {
-        "teamId": "p7f42l5emo2tig2e",
-        "teamName": "Atlanta Thrashers",
-        "score": 109.2,
-        "gamesPlayed": 44
-      }
-    },
-    {
-      "away": {
-        "teamId": "adfljh3wmo2tig2e",
-        "teamName": "Nashville Predators",
-        "score": 133.5,
-        "gamesPlayed": 45
-      },
-      "home": {
-        "teamId": "4fmu58uhmo2tig2f",
-        "teamName": "Toronto Maple Leafs",
-        "score": 128.6,
-        "gamesPlayed": 46
-      }
-    },
-    {
-      "away": {
-        "teamId": "fdy3gp6lmo2tig2e",
-        "teamName": "Detroit Red Wings",
-        "score": 103.15,
-        "gamesPlayed": 42
-      },
-      "home": {
-        "teamId": "pelw39b7mo2tig2f",
-        "teamName": "Ottawa Senators",
-        "score": 153.8,
-        "gamesPlayed": 50
-      }
-    },
-    {
-      "away": {
-        "teamId": "jbmeb32tmo2tig2e",
-        "teamName": "Montréal Canadiens",
-        "score": 151.35,
-        "gamesPlayed": 48
-      },
-      "home": {
-        "teamId": "bvm8qt4omo2tig2f",
-        "teamName": "Anaheim Mighty Ducks",
-        "score": 105.4,
         "gamesPlayed": 49
       }
     },
@@ -18565,40 +18467,138 @@
         "teamId": "gqpb7szpmo2tig2e",
         "teamName": "California Golden Seals",
         "score": 97.65,
-        "gamesPlayed": 41
-      },
-      "home": {
-        "teamId": "mmvzhj4amo2tig2e",
-        "teamName": "Chicago Blackhawks",
-        "score": 102.8,
-        "gamesPlayed": 44
-      }
-    },
-    {
-      "away": {
-        "teamId": "3fyp69fcmo2tig2f",
-        "teamName": "Florida Panthers",
-        "score": 69.7,
-        "gamesPlayed": 42
-      },
-      "home": {
-        "teamId": "uzhvniysmo2tig2e",
-        "teamName": "Boston Bruins",
-        "score": 83.05,
-        "gamesPlayed": 41
-      }
-    },
-    {
-      "away": {
-        "teamId": "l9ssazuemo2tig2e",
-        "teamName": "New York Rangers",
-        "score": 97.25,
         "gamesPlayed": 43
       },
       "home": {
         "teamId": "1bn2dvarmo2tig2f",
         "teamName": "Minnesota North Stars",
-        "score": 114.85,
+        "score": 115.45,
+        "gamesPlayed": 44
+      }
+    },
+    {
+      "away": {
+        "teamId": "3fyp69fcmo2tig2f",
+        "teamName": "Florida Panthers",
+        "score": 70.0,
+        "gamesPlayed": 44
+      },
+      "home": {
+        "teamId": "b2lquor7mo2tig2e",
+        "teamName": "Colorado Avalanche",
+        "score": 129.8,
+        "gamesPlayed": 42
+      }
+    },
+    {
+      "away": {
+        "teamId": "l9ssazuemo2tig2e",
+        "teamName": "New York Rangers",
+        "score": 97.25,
+        "gamesPlayed": 46
+      },
+      "home": {
+        "teamId": "kplo9zwcmo2tig2f",
+        "teamName": "Hartford Whalers",
+        "score": 146.85,
+        "gamesPlayed": 50
+      }
+    },
+    {
+      "away": {
+        "teamId": "69yb2d10mo2tig2e",
+        "teamName": "Québec Nordiques",
+        "score": 118.95,
+        "gamesPlayed": 44
+      },
+      "home": {
+        "teamId": "p7f42l5emo2tig2e",
+        "teamName": "Atlanta Thrashers",
+        "score": 116.8,
+        "gamesPlayed": 48
+      }
+    },
+    {
+      "away": {
+        "teamId": "adfljh3wmo2tig2e",
+        "teamName": "Nashville Predators",
+        "score": 133.5,
+        "gamesPlayed": 45
+      },
+      "home": {
+        "teamId": "4fmu58uhmo2tig2f",
+        "teamName": "Toronto Maple Leafs",
+        "score": 129.35,
+        "gamesPlayed": 47
+      }
+    },
+    {
+      "away": {
+        "teamId": "fdy3gp6lmo2tig2e",
+        "teamName": "Detroit Red Wings",
+        "score": 104.05,
+        "gamesPlayed": 43
+      },
+      "home": {
+        "teamId": "pelw39b7mo2tig2f",
+        "teamName": "Ottawa Senators",
+        "score": 157.35,
+        "gamesPlayed": 52
+      }
+    },
+    {
+      "away": {
+        "teamId": "jbmeb32tmo2tig2e",
+        "teamName": "Montréal Canadiens",
+        "score": 151.35,
+        "gamesPlayed": 51
+      },
+      "home": {
+        "teamId": "bvm8qt4omo2tig2f",
+        "teamName": "Anaheim Mighty Ducks",
+        "score": 112.55,
+        "gamesPlayed": 49
+      }
+    },
+    {
+      "away": {
+        "teamId": "gqpb7szpmo2tig2e",
+        "teamName": "California Golden Seals",
+        "score": 97.65,
+        "gamesPlayed": 43
+      },
+      "home": {
+        "teamId": "mmvzhj4amo2tig2e",
+        "teamName": "Chicago Blackhawks",
+        "score": 102.8,
+        "gamesPlayed": 49
+      }
+    },
+    {
+      "away": {
+        "teamId": "3fyp69fcmo2tig2f",
+        "teamName": "Florida Panthers",
+        "score": 70.0,
+        "gamesPlayed": 44
+      },
+      "home": {
+        "teamId": "uzhvniysmo2tig2e",
+        "teamName": "Boston Bruins",
+        "score": 83.05,
+        "gamesPlayed": 41
+      }
+    },
+    {
+      "away": {
+        "teamId": "l9ssazuemo2tig2e",
+        "teamName": "New York Rangers",
+        "score": 97.25,
+        "gamesPlayed": 46
+      },
+      "home": {
+        "teamId": "1bn2dvarmo2tig2f",
+        "teamName": "Minnesota North Stars",
+        "score": 115.45,
         "gamesPlayed": 44
       }
     },
@@ -18606,14 +18606,14 @@
       "away": {
         "teamId": "69yb2d10mo2tig2e",
         "teamName": "Québec Nordiques",
-        "score": 118.75,
-        "gamesPlayed": 40
+        "score": 118.95,
+        "gamesPlayed": 44
       },
       "home": {
         "teamId": "b2lquor7mo2tig2e",
         "teamName": "Colorado Avalanche",
-        "score": 129.75,
-        "gamesPlayed": 39
+        "score": 129.8,
+        "gamesPlayed": 42
       }
     },
     {
@@ -18626,22 +18626,22 @@
       "home": {
         "teamId": "kplo9zwcmo2tig2f",
         "teamName": "Hartford Whalers",
-        "score": 146.75,
-        "gamesPlayed": 46
+        "score": 146.85,
+        "gamesPlayed": 50
       }
     },
     {
       "away": {
         "teamId": "fdy3gp6lmo2tig2e",
         "teamName": "Detroit Red Wings",
-        "score": 103.15,
-        "gamesPlayed": 42
+        "score": 104.05,
+        "gamesPlayed": 43
       },
       "home": {
         "teamId": "p7f42l5emo2tig2e",
         "teamName": "Atlanta Thrashers",
-        "score": 109.2,
-        "gamesPlayed": 44
+        "score": 116.8,
+        "gamesPlayed": 48
       }
     },
     {
@@ -18649,27 +18649,27 @@
         "teamId": "jbmeb32tmo2tig2e",
         "teamName": "Montréal Canadiens",
         "score": 151.35,
-        "gamesPlayed": 48
+        "gamesPlayed": 51
       },
       "home": {
         "teamId": "4fmu58uhmo2tig2f",
         "teamName": "Toronto Maple Leafs",
-        "score": 128.6,
-        "gamesPlayed": 46
+        "score": 129.35,
+        "gamesPlayed": 47
       }
     },
     {
       "away": {
         "teamId": "bvm8qt4omo2tig2f",
         "teamName": "Anaheim Mighty Ducks",
-        "score": 105.4,
+        "score": 112.55,
         "gamesPlayed": 49
       },
       "home": {
         "teamId": "pelw39b7mo2tig2f",
         "teamName": "Ottawa Senators",
-        "score": 153.8,
-        "gamesPlayed": 50
+        "score": 157.35,
+        "gamesPlayed": 52
       }
     }
   ]
