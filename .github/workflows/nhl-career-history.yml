@@ -1,0 +1,31 @@
+name: BHL NHL career history
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/sync_nhl_history.py'
+      - '.github/workflows/nhl-career-history.yml'
+  schedule:
+    - cron: '20 9 * * *'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Update NHL career history
+        run: python scripts/sync_nhl_history.py
+      - name: Commit refreshed historical data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nhl-career-history.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update cached NHL career history"
+            git push
+          fi
