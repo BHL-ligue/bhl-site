@@ -137,3 +137,13 @@
 .wjc-roster-themed .wjc-position-section{border-color:color-mix(in srgb,var(--nation) 17%,#e1e7ee)}
 .wjc-roster-themed .wjc-roster-player-link:hover,.wjc-roster-themed .wjc-roster-player-link:focus-visible{color:var(--nation)}
 .wjc-country-flag{font-size:15px;vertical-align:-1px;white-space:nowrap}
+
+/* Liste des cibles : liens EP directs et ordre de préférence */
+.wjc-direct-ep{font-weight:700;color:#172638;text-decoration:underline;text-decoration-color:#bdcbd8;text-underline-offset:3px;white-space:nowrap}
+.wjc-direct-ep:hover,.wjc-direct-ep:focus-visible{color:#cc0000;text-decoration-color:#cc0000}
+.wjc-watch-order{display:flex;align-items:center;gap:5px}
+.wjc-watch-order button{min-width:32px;padding:5px 9px;border-radius:7px;background:#f0f4f8;color:#172638;border:1px solid #dbe3ec;font-weight:800}
+.wjc-watch-order button:hover:not(:disabled){background:#dce8f4}
+.wjc-watch-order button:disabled{opacity:.3;cursor:not-allowed}
+.wjc-watch-picked{color:#9a4819;font-weight:700}
+.wjc-watch-btn{white-space:nowrap}
