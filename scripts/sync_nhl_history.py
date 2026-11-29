@@ -94,7 +94,7 @@ def fetch(pair):
             if not rows:
                 return pid, None, None
             full = " ".join(str(profile.get(k, {}).get("default", "")) for k in ("firstName", "lastName")).strip()
-            return pid, {"name": full or name, "position": profile.get("position", ""), "seasonTotals": rows}, None
+            return pid, {"name": full or name, "position": profile.get("position", ""), "seasonTotals": rows, "headshot": profile.get("headshot") or ""}, None
         except Exception as error:
             if attempt == 2:
                 return pid, None, str(error)
@@ -102,8 +102,8 @@ def fetch(pair):
 
 # Initial run collects ALL known profiles. Subsequent runs refresh a rotating
 # fraction daily, and always fetch newly identified players.
-missing = [(pid, name) for pid, name in ids.items() if pid not in cache]
-existing = sorted((pid, name) for pid, name in ids.items() if pid in cache)
+missing = [(pid, name) for pid, name in ids.items() if pid not in cache or not cache[pid].get("headshot")]
+existing = sorted((pid, name) for pid, name in ids.items() if pid in cache and cache[pid].get("headshot"))
 day = int(time.time() // 86400)
 rotation = existing[(day % 14) * 80:((day % 14) + 1) * 80]
 work = missing + rotation
