@@ -28,7 +28,7 @@ async function syncWatch(){
    result=await db.from('bhl_wjc_watchlists').insert({user_id:uid,year:YEAR,player_ids:JSON.parse(snapshot)}).select('updated_at').single();
   }
   if(result.error)throw result.error;
-  watchVersion=result.data.updated_at;watchNotice='';
+  watchVersion=result.data.updated_at;if(JSON.stringify(watchIds)!==snapshot)watchDirty=true;watchNotice='';
  }catch(error){watchDirty=true;watchNotice='Synchronisation impossible : modifications conservées dans ce navigateur. Réessaie en actualisant la page.';}
  finally{watchSaving=false;if(watchDirty&&watchNotice==='')void syncWatch();if(user?.id===uid&&state)renderContent();}
 }
