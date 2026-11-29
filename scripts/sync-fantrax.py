@@ -1,6 +1,7 @@
 """Fetch a complete public Fantrax snapshot; retain previous data on failure."""
 import datetime as dt
 import json
+import math
 import os
 from pathlib import Path
 import urllib.parse
@@ -54,6 +55,11 @@ def fetch_roster_stats(team_id, period):
     return (responses[0].get("data") or {}).get("tables") or []
 
 
+def valid_player_stats(row):
+    return all(isinstance(row.get(k), (int, float)) and math.isfinite(row[k])
+               for k in ("fpts", "fpg"))
+
+
 def parse_roster_stats(tables):
     """Only trust identifiable Fantrax player IDs and explicitly labeled columns."""
     import re
@@ -80,6 +86,8 @@ def parse_roster_stats(tables):
                 try:
                     value = float(str(raw).replace(",", "").strip())
                 except (TypeError, ValueError):
+                    continue
+                if not math.isfinite(value):
                     continue
                 if key in ("FPTS", "FP", "FANTASY POINTS", "FANTASY POINTS TOTAL"):
                     values["fpts"] = value
@@ -347,12 +355,12 @@ def build_snapshot(now=None):
     stats_diagnostics = {"teamsAttempted": 0, "teamsWithData": 0, "errors": {}}
     for team in teams:
         # Without a session, probe one team first to avoid 16 rejected requests.
-        if not os.environ.get("FANTRAX_COOKIE", "").strip() and stats_diagnostics["teamsAttempted"] >= 1 and not stats_diagnostics["teamsWithData"]:
+        if any("WARNING_NOT_LOGGED_IN" in key for key in stats_diagnostics["errors"]):
             break
         stats_diagnostics["teamsAttempted"] += 1
         try:
             extracted = parse_roster_stats(fetch_roster_stats(team["id"], roster_period))
-            if extracted:
+            if any(valid_player_stats(row) for row in extracted.values()):
                 stats_diagnostics["teamsWithData"] += 1
             live_stats.update(extracted)
             for player in team["players"]:
@@ -365,7 +373,7 @@ def build_snapshot(now=None):
             stats_diagnostics["errors"][category] = stats_diagnostics["errors"].get(category, 0) + 1
             print(f"Roster stats unavailable for {team['name']}: {category}")
     live_stats = {pid: row for pid, row in live_stats.items()
-                  if any(k in row for k in ("gp", "fpg", "fpts"))}
+                  if valid_player_stats(row)}
     # Whitelist published fields: never publish owner/contact/profile data.
     return {
         "leagueId": LEAGUE, "leagueName": info["leagueName"],
@@ -375,7 +383,8 @@ def build_snapshot(now=None):
         "teams": teams,
         "draft": draft_data,
         "playerStats": live_stats,
-        "playerStatsSync": {"status": "ok" if live_stats else "unavailable",
+        "playerStatsSync": {"status": ("ok" if live_stats and stats_diagnostics["teamsWithData"] == len(teams) else "partial" if live_stats else "unavailable"),
+                            "sessionConfigured": bool(os.environ.get("FANTRAX_COOKIE", "").strip()),
                             "playerCount": len(live_stats), **stats_diagnostics},
         "upcoming": upcoming,
         "recentResults": previous_results,
