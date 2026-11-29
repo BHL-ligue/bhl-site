@@ -2,7 +2,7 @@
   "leagueId": "32q8rjpomo2tig1z",
   "leagueName": "BHL Béliveau Hockey League",
   "season": 2026,
-  "updatedAt": "2026-11-29T15:15:20.854098+00:00",
+  "updatedAt": "2026-11-29T18:54:28.163613+00:00",
   "rosterPeriod": 9,
   "scoringPeriod": 9,
   "periodDates": {
@@ -13033,13 +13033,13 @@
           "away": {
             "teamId": "uzhvniysmo2tig2e",
             "teamName": "Boston Bruins",
-            "score": 108.65,
+            "score": 108.85,
             "gamesPlayed": 55
           },
           "home": {
             "teamId": "b2lquor7mo2tig2e",
             "teamName": "Colorado Avalanche",
-            "score": 181.45,
+            "score": 183.95,
             "gamesPlayed": 52
           }
         },
@@ -13081,7 +13081,7 @@
           "home": {
             "teamId": "4fmu58uhmo2tig2f",
             "teamName": "Toronto Maple Leafs",
-            "score": 150.75,
+            "score": 151.05,
             "gamesPlayed": 57
           }
         },
@@ -13103,7 +13103,7 @@
           "away": {
             "teamId": "adfljh3wmo2tig2e",
             "teamName": "Nashville Predators",
-            "score": 170.25,
+            "score": 170.55,
             "gamesPlayed": 58
           },
           "home": {
@@ -13131,7 +13131,7 @@
           "away": {
             "teamId": "uzhvniysmo2tig2e",
             "teamName": "Boston Bruins",
-            "score": 108.65,
+            "score": 108.85,
             "gamesPlayed": 55
           },
           "home": {
@@ -13165,7 +13165,7 @@
           "home": {
             "teamId": "b2lquor7mo2tig2e",
             "teamName": "Colorado Avalanche",
-            "score": 181.45,
+            "score": 183.95,
             "gamesPlayed": 52
           }
         },
@@ -13201,13 +13201,13 @@
           "away": {
             "teamId": "adfljh3wmo2tig2e",
             "teamName": "Nashville Predators",
-            "score": 170.25,
+            "score": 170.55,
             "gamesPlayed": 58
           },
           "home": {
             "teamId": "4fmu58uhmo2tig2f",
             "teamName": "Toronto Maple Leafs",
-            "score": 150.75,
+            "score": 151.05,
             "gamesPlayed": 57
           }
         },
@@ -13263,7 +13263,7 @@
           "home": {
             "teamId": "uzhvniysmo2tig2e",
             "teamName": "Boston Bruins",
-            "score": 108.65,
+            "score": 108.85,
             "gamesPlayed": 55
           }
         },
@@ -13291,7 +13291,7 @@
           "home": {
             "teamId": "b2lquor7mo2tig2e",
             "teamName": "Colorado Avalanche",
-            "score": 181.45,
+            "score": 183.95,
             "gamesPlayed": 52
           }
         },
@@ -13299,7 +13299,7 @@
           "away": {
             "teamId": "adfljh3wmo2tig2e",
             "teamName": "Nashville Predators",
-            "score": 170.25,
+            "score": 170.55,
             "gamesPlayed": 58
           },
           "home": {
@@ -13333,7 +13333,7 @@
           "home": {
             "teamId": "4fmu58uhmo2tig2f",
             "teamName": "Toronto Maple Leafs",
-            "score": 150.75,
+            "score": 151.05,
             "gamesPlayed": 57
           }
         },
@@ -18183,7 +18183,7 @@
       "totalPointsFor": 4913.55,
       "winPercentage": 0.958,
       "gamesBack": 0.0,
-      "totalPointsAgainst": 3883.05
+      "totalPointsAgainst": 3883.25
     },
     {
       "teamId": "pelw39b7mo2tig2f",
@@ -18203,7 +18203,7 @@
       "totalPointsFor": 4430.55,
       "winPercentage": 0.75,
       "gamesBack": 5.0,
-      "totalPointsAgainst": 3939.3
+      "totalPointsAgainst": 3939.6
     },
     {
       "teamId": "jbmeb32tmo2tig2e",
@@ -18213,7 +18213,7 @@
       "totalPointsFor": 4423.2,
       "winPercentage": 0.708,
       "gamesBack": 6.0,
-      "totalPointsAgainst": 4093.55
+      "totalPointsAgainst": 4093.85
     },
     {
       "teamId": "fdy3gp6lmo2tig2e",
@@ -18233,7 +18233,7 @@
       "totalPointsFor": 4440.75,
       "winPercentage": 0.667,
       "gamesBack": 7.0,
-      "totalPointsAgainst": 4062.0
+      "totalPointsAgainst": 4064.5
     },
     {
       "teamId": "l9ssazuemo2tig2e",
@@ -18243,17 +18243,17 @@
       "totalPointsFor": 4158.3,
       "winPercentage": 0.583,
       "gamesBack": 9.0,
-      "totalPointsAgainst": 4081.25
+      "totalPointsAgainst": 4081.55
     },
     {
       "teamId": "4fmu58uhmo2tig2f",
       "teamName": "Toronto Maple Leafs",
       "rank": 8,
       "points": "12-12-0",
-      "totalPointsFor": 4086.15,
+      "totalPointsFor": 4087.05,
       "winPercentage": 0.5,
       "gamesBack": 11.0,
-      "totalPointsAgainst": 4102.7
+      "totalPointsAgainst": 4103.0
     },
     {
       "teamId": "1bn2dvarmo2tig2f",
@@ -18273,7 +18273,7 @@
       "totalPointsFor": 4075.5,
       "winPercentage": 0.417,
       "gamesBack": 13.0,
-      "totalPointsAgainst": 4118.75
+      "totalPointsAgainst": 4119.05
     },
     {
       "teamId": "3fyp69fcmo2tig2f",
@@ -18283,7 +18283,7 @@
       "totalPointsFor": 3442.35,
       "winPercentage": 0.333,
       "gamesBack": 15.0,
-      "totalPointsAgainst": 3979.1
+      "totalPointsAgainst": 3981.8
     },
     {
       "teamId": "bvm8qt4omo2tig2f",
@@ -18293,7 +18293,7 @@
       "totalPointsFor": 3921.0,
       "winPercentage": 0.292,
       "gamesBack": 16.0,
-      "totalPointsAgainst": 4173.55
+      "totalPointsAgainst": 4173.85
     },
     {
       "teamId": "mmvzhj4amo2tig2e",
@@ -18303,7 +18303,7 @@
       "totalPointsFor": 3839.1,
       "winPercentage": 0.25,
       "gamesBack": 17.0,
-      "totalPointsAgainst": 4274.75
+      "totalPointsAgainst": 4274.95
     },
     {
       "teamId": "p7f42l5emo2tig2e",
@@ -18330,10 +18330,10 @@
       "teamName": "Boston Bruins",
       "rank": 16,
       "points": "4-20-0",
-      "totalPointsFor": 3439.2,
+      "totalPointsFor": 3439.8,
       "winPercentage": 0.167,
       "gamesBack": 19.0,
-      "totalPointsAgainst": 3992.85
+      "totalPointsAgainst": 3995.35
     }
   ],
   "matchups": [
@@ -18355,13 +18355,13 @@
       "away": {
         "teamId": "uzhvniysmo2tig2e",
         "teamName": "Boston Bruins",
-        "score": 108.65,
+        "score": 108.85,
         "gamesPlayed": 55
       },
       "home": {
         "teamId": "b2lquor7mo2tig2e",
         "teamName": "Colorado Avalanche",
-        "score": 181.45,
+        "score": 183.95,
         "gamesPlayed": 52
       }
     },
@@ -18403,7 +18403,7 @@
       "home": {
         "teamId": "4fmu58uhmo2tig2f",
         "teamName": "Toronto Maple Leafs",
-        "score": 150.75,
+        "score": 151.05,
         "gamesPlayed": 57
       }
     },
@@ -18425,7 +18425,7 @@
       "away": {
         "teamId": "adfljh3wmo2tig2e",
         "teamName": "Nashville Predators",
-        "score": 170.25,
+        "score": 170.55,
         "gamesPlayed": 58
       },
       "home": {
@@ -18453,7 +18453,7 @@
       "away": {
         "teamId": "uzhvniysmo2tig2e",
         "teamName": "Boston Bruins",
-        "score": 108.65,
+        "score": 108.85,
         "gamesPlayed": 55
       },
       "home": {
@@ -18487,7 +18487,7 @@
       "home": {
         "teamId": "b2lquor7mo2tig2e",
         "teamName": "Colorado Avalanche",
-        "score": 181.45,
+        "score": 183.95,
         "gamesPlayed": 52
       }
     },
@@ -18523,13 +18523,13 @@
       "away": {
         "teamId": "adfljh3wmo2tig2e",
         "teamName": "Nashville Predators",
-        "score": 170.25,
+        "score": 170.55,
         "gamesPlayed": 58
       },
       "home": {
         "teamId": "4fmu58uhmo2tig2f",
         "teamName": "Toronto Maple Leafs",
-        "score": 150.75,
+        "score": 151.05,
         "gamesPlayed": 57
       }
     },
@@ -18585,7 +18585,7 @@
       "home": {
         "teamId": "uzhvniysmo2tig2e",
         "teamName": "Boston Bruins",
-        "score": 108.65,
+        "score": 108.85,
         "gamesPlayed": 55
       }
     },
@@ -18613,7 +18613,7 @@
       "home": {
         "teamId": "b2lquor7mo2tig2e",
         "teamName": "Colorado Avalanche",
-        "score": 181.45,
+        "score": 183.95,
         "gamesPlayed": 52
       }
     },
@@ -18621,7 +18621,7 @@
       "away": {
         "teamId": "adfljh3wmo2tig2e",
         "teamName": "Nashville Predators",
-        "score": 170.25,
+        "score": 170.55,
         "gamesPlayed": 58
       },
       "home": {
@@ -18655,7 +18655,7 @@
       "home": {
         "teamId": "4fmu58uhmo2tig2f",
         "teamName": "Toronto Maple Leafs",
-        "score": 150.75,
+        "score": 151.05,
         "gamesPlayed": 57
       }
     },
