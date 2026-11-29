@@ -7,7 +7,7 @@ const archiveRequest=fetch('data/wjc.json').then(response=>response.ok?response.
 const fields='year,status,config,selections,revision,updated_at';
 const team=id=>state.config.teams.find(t=>t.id===id),player=id=>state.config.players.find(p=>p.id===id);
 const current=()=>team(state.config.order[state.selections.length]);
-const epLink=p=>{try{const u=new URL(p?.epUrl||'');return u.protocol==='https:'&&['eliteprospects.com','www.eliteprospects.com'].includes(u.hostname)&&/^\/player\/\d+\//.test(u.pathname)?u.href:'';}catch{return '';}};
+const epLink=p=>{try{const u=new URL(p?.epUrl||'');return u.protocol==='https:'&&['eliteprospects.com','www.eliteprospects.com'].includes(u.hostname)&&/^\/player\/\d+(?:\/|$)/.test(u.pathname)?u.href:'';}catch{return '';}};
 const profileName=p=>'<button type="button" class="wjc-profile-name" data-profile-id="'+esc(p.id)+'">'+esc(p.name)+'</button>';
 function openProfile(id){const p=[...(state.config.players||[]),...(state.config.targets||[])].find(x=>x.id===id);if(!p)return;
  const old=root.querySelector('#wjc-player-profile');if(old)old.remove();
