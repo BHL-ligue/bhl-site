@@ -106,3 +106,17 @@
 
 /* Fiche joueur du repêchage junior */
 .wjc-profile-name{border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-decoration-color:#b8c4d2;text-underline-offset:3px;cursor:pointer;padding:0;text-align:left}.wjc-profile-name:hover,.wjc-profile-name:focus-visible{color:#cc0000;text-decoration-color:#cc0000}.wjc-player-profile{border:0;border-radius:16px;padding:0;width:min(440px,calc(100% - 28px));max-width:440px;box-shadow:0 20px 70px #0005}.wjc-player-profile::backdrop{background:#0c1729a8}.wjc-profile-body{padding:24px}.wjc-profile-body h2{margin:12px 0}.wjc-profile-close{float:right}.wjc-profile-body .wjc-link{display:inline-block;margin-top:8px;font-weight:700}
+
+/* Effectifs du Mondial junior : sections par position */
+.wjc-roster-overview{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:16px 18px;background:#f5f7fa;border:1px solid #e3e9ef;border-radius:12px;margin:14px 0 22px}
+.wjc-roster-overview h3{margin:0}.wjc-roster-totals{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:#4b596a;font-size:13px}.wjc-roster-totals strong{color:#15253a;font-size:18px}.wjc-roster-totals span{background:#fff;border:1px solid #e2e8f0;padding:6px 9px;border-radius:8px}
+.wjc-roster-section-title{margin:22px 0 12px;font-size:17px;color:#172638}
+.wjc-position-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wjc-position-section{background:#fff;border:1px solid #e1e7ee;border-radius:12px;overflow:hidden;min-width:0}
+.wjc-position-heading{display:flex;align-items:center;justify-content:space-between;background:#172638;color:#fff;padding:11px 14px}
+.wjc-position-heading h5{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:inherit}.wjc-position-heading span{border-radius:20px;background:#ffffff25;padding:2px 8px;font-size:12px}
+.wjc-position-players{padding:0 12px}.wjc-position-player{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid #e9edf2}.wjc-position-player:last-child{border-bottom:0}
+.wjc-roster-player-link{color:#172638;font-weight:700;text-decoration:none;line-height:1.4}.wjc-roster-player-link:hover,.wjc-roster-player-link:focus-visible{color:#cc0000;text-decoration:underline}
+.wjc-position-player small{display:block;margin-top:4px;color:#687789;font-size:12px}.wjc-position-ep{font-size:10px;color:#8a96a6;text-align:right;white-space:nowrap}
+.wjc-position-empty{padding:14px;color:#8893a1;font-size:13px;margin:0}.wjc-roster-note{margin-top:14px}
+@media(max-width:800px){.wjc-position-grid{grid-template-columns:1fr}.wjc-position-ep{font-size:11px}}
