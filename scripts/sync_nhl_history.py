@@ -116,6 +116,85 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
         elif error:
             failed.append((pid, error))
 
+# Enrich historical season totals with NHL Stats REST reports. This is batched
+# by season so every player can eventually receive hits, blocks, takeaways,
+# faceoff wins and ice time without 1000s of individual API requests.
+ADVANCED = DATA / "nhl-advanced-history.json"
+advanced = read(ADVANCED, {"schemaVersion": 1, "seasons": {}, "players": {}})
+advanced.setdefault("seasons", {})
+advanced.setdefault("players", {})
+season_ids = sorted({
+    str(row.get("season")) for profile in cache.values()
+    for row in profile.get("seasonTotals", [])
+    if row.get("season") and len(str(row.get("season"))) == 8
+}, reverse=True)
+pending = [year for year in season_ids if year not in advanced["seasons"]]
+# First run prioritizes current/recent years, then fills the entire historical catalog.
+batch = pending[:4]
+if not batch and season_ids:
+    batch = season_ids[(day % len(season_ids)):(day % len(season_ids)) + 1]
+print("Advanced NHL seasons:", batch, flush=True)
+
+def advanced_report(task):
+    year, game_type, report = task
+    query = urllib.parse.urlencode({
+        "cayenneExp": "seasonId={} and gameTypeId={}".format(year, game_type),
+        "limit": -1, "start": 0,
+    })
+    url = "https://api.nhle.com/stats/rest/en/skater/{}?{}".format(report, query)
+    try:
+        payload = request(url)
+        rows = payload.get("data", [])
+        if not isinstance(rows, list):
+            raise ValueError("Invalid report data")
+        return task, rows, None
+    except Exception as error:
+        return task, [], str(error)
+
+tasks = [(year, game_type, report) for year in batch for game_type in (2, 3)
+         for report in ("realtime", "faceoffwins", "timeonice")]
+outcomes = {}
+with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
+    for task, rows, error in executor.map(advanced_report, tasks):
+        outcomes[task] = (rows, error)
+        if error:
+            print("Advanced report failed", task, error, flush=True)
+
+for year in batch:
+    ok = True
+    for game_type in (2, 3):
+        for report in ("realtime", "faceoffwins", "timeonice"):
+            rows, error = outcomes[(year, game_type, report)]
+            if error:
+                ok = False
+                continue
+            for row in rows:
+                pid = str(row.get("playerId") or "")
+                if pid not in cache:
+                    continue
+                key = "{}:{}".format(year, game_type)
+                target = advanced["players"].setdefault(pid, {}).setdefault(key, {})
+                if report == "realtime":
+                    for src, dst in (("hits", "hits"), ("blockedShotAttempts", "blockedShots"),
+                                     ("blockedShots", "blockedShots"), ("takeaways", "takeaways")):
+                        if row.get(src) is not None:
+                            target[dst] = row[src]
+                elif report == "faceoffwins":
+                    for src in ("faceoffsWon", "faceoffWins"):
+                        if row.get(src) is not None:
+                            target["faceoffsWon"] = row[src]
+                            break
+                elif report == "timeonice":
+                    for src, dst in (("timeOnIcePerGame", "avgToi"), ("evTimeOnIcePerGame", "evToi"),
+                                     ("ppTimeOnIcePerGame", "ppToi"), ("shTimeOnIcePerGame", "pkToi")):
+                        if row.get(src) is not None:
+                            target[dst] = row[src]
+    if ok:
+        advanced["seasons"][year] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+if batch:
+    ADVANCED.write_text(json.dumps(advanced, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print("Advanced cache: {} seasons, {} players".format(len(advanced["seasons"]), len(advanced["players"])), flush=True)
+
 # Save even if a subset failed, preserving all previously fetched histories.
 if not cache:
     raise RuntimeError("No NHL career profiles downloaded; refusing empty publication")
