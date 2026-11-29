@@ -147,3 +147,9 @@
 .wjc-watch-order button:disabled{opacity:.3;cursor:not-allowed}
 .wjc-watch-picked{color:#9a4819;font-weight:700}
 .wjc-watch-btn{white-space:nowrap}
+
+.wjc-group-filter{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
+.wjc-group-filter button{border:1px solid #d7e0e9;background:#f5f7fa;color:#24364c;padding:9px 14px;border-radius:9px;font-weight:700;cursor:pointer}
+.wjc-group-filter button.is-active,.wjc-group-filter button[aria-pressed="true"]{background:#cc0000;color:#fff;border-color:#cc0000}
+.wjc-group-filter button:not(.is-active):hover{background:#e7edf4}
+@media(max-width:640px){.wjc-group-filter{gap:5px}.wjc-group-filter button{padding:8px 10px;font-size:12px}}
