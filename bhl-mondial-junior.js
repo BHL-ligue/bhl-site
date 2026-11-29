@@ -159,7 +159,7 @@ function renderPublicDraft(){
  $('#content').innerHTML=head('Repêchage · 2027','Ordre officiel et sélections du pool du Championnat mondial junior.')+
  '<section class="draft-live-card"><div><span class="presence-badge">'+esc(label)+'</span><h3>'+esc(headline)+'</h3><p>'+
  (board?.status==='complete'?'Toutes les sélections ont été effectuées.':current?'Prochain choix : nº '+current.number:'L’ordre sera affiché après son enregistrement par l’administration.')+
- '</p></div><a class="draft-room-link" href="bhl-mondial-repechage.html">Accès des DG →</a></section>'+
+ '</p></div><a class="draft-room-link" href="bhl-mondial-repechage.html?v=access-repair4">Accès des DG →</a></section>'+
  '<div class="draft-progress"><strong>'+done+' / '+picks.length+' choix effectués</strong><progress value="'+done+'" max="'+(picks.length||1)+'" aria-label="Progression du repêchage"></progress></div>'+
  (liveLoadError?'<p class="note" role="status">Actualisation interrompue. Les dernières données reçues restent affichées; nouvelle tentative automatique.</p>':'<p class="note">Actualisation automatique toutes les 5 secondes'+(lastLiveCheck?' · Vérifié à '+lastLiveCheck.toLocaleTimeString('fr-CA'):'')+'</p>')+
  (picks.length?table([['Choix'],['Équipe','team-col'],['Joueur','name-col'],['Position'],['Naissance'],['Pays'],['Statut']],picks.map((pick,i)=>{
