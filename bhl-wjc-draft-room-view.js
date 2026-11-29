@@ -2,10 +2,37 @@ import {YEAR,available,summary,slug} from './bhl-wjc-draft-model.mjs?v=1';
 export function initWjcDraftRoom(db,root){
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state=null,user=null,admin=false,channel=null,loading=false,busy=false,pending=null,view='available',query='',position='',rosterId='',message='',messageError=false,bootId=0;
-let archive=null,watchIds=[];
+let archive=null,watchIds=[],watchVersion=null,watchSaving=false,watchDirty=false,watchNotice='';
 const watchKey=()=>user?'bhl-wjc-watchlist-'+YEAR+'-'+user.id:'';
-function loadWatch(){try{const ids=JSON.parse(localStorage.getItem(watchKey())||'[]');watchIds=Array.isArray(ids)?ids.filter(x=>typeof x==='string').slice(0,250):[];}catch{watchIds=[];}}
-function saveWatch(){try{localStorage.setItem(watchKey(),JSON.stringify(watchIds));return true;}catch{tell('Impossible de sauvegarder la liste dans ce navigateur.',true);return false;}}
+function loadWatchLocal(){try{const ids=JSON.parse(localStorage.getItem(watchKey())||'[]');return Array.isArray(ids)?[...new Set(ids.filter(x=>typeof x==='string'))].slice(0,250):[];}catch{return [];}}
+function saveWatchLocal(){try{localStorage.setItem(watchKey(),JSON.stringify(watchIds));}catch{}}
+async function loadWatch(){
+ const local=loadWatchLocal();watchIds=local;watchNotice='';
+ const uid=user?.id;if(!uid)return;
+ const {data,error}=await db.from('bhl_wjc_watchlists').select('player_ids,updated_at').eq('user_id',uid).eq('year',YEAR).maybeSingle();
+ if(user?.id!==uid)return;
+ if(error){watchNotice='Synchronisation indisponible. Les modifications restent dans ce navigateur.';return;}
+ if(data){watchIds=Array.isArray(data.player_ids)?data.player_ids.filter(x=>typeof x==='string').slice(0,250):[];watchVersion=data.updated_at;saveWatchLocal();}
+ else if(local.length){watchIds=local;watchDirty=true;watchVersion=null;await syncWatch();}
+ else {watchIds=[];watchVersion=null;}
+}
+async function syncWatch(){
+ if(watchSaving||!user||!watchDirty)return;
+ watchSaving=true;const uid=user.id;const snapshot=JSON.stringify(watchIds);watchDirty=false;
+ try{
+  let result;
+  if(watchVersion){
+   result=await db.from('bhl_wjc_watchlists').update({player_ids:JSON.parse(snapshot),updated_at:new Date().toISOString()}).eq('user_id',uid).eq('year',YEAR).eq('updated_at',watchVersion).select('updated_at').maybeSingle();
+   if(!result.error&&!result.data){watchDirty=true;watchNotice='Ta liste a été modifiée sur un autre appareil. Recharge la page avant de continuer.';return;}
+  }else{
+   result=await db.from('bhl_wjc_watchlists').insert({user_id:uid,year:YEAR,player_ids:JSON.parse(snapshot)}).select('updated_at').single();
+  }
+  if(result.error)throw result.error;
+  watchVersion=result.data.updated_at;watchNotice='';
+ }catch(error){watchDirty=true;watchNotice='Synchronisation impossible : modifications conservées dans ce navigateur. Réessaie en actualisant la page.';}
+ finally{watchSaving=false;if(watchDirty&&watchNotice==='')void syncWatch();if(user?.id===uid&&state)renderContent();}
+}
+function saveWatch(){saveWatchLocal();watchDirty=true;watchNotice='Enregistrement…';void syncWatch();return true;}
 function watchButton(p){const selected=watchIds.includes(p.id);return '<button type="button" class="wjc-watch-btn '+(selected?'is-watched':'')+'" data-watch-id="'+esc(p.id)+'" aria-pressed="'+selected+'" title="'+(selected?'Retirer de ma liste':'Ajouter à ma liste des cibles')+'">'+(selected?'★ Retirer':'☆ Ajouter')+'</button>';}
 const directEpName=p=>{const url=epLink(p);return url?'<a class="wjc-direct-ep" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" title="Ouvrir le profil Elite Prospects">'+esc(p.name)+' <span aria-hidden="true">↗</span></a>':'<strong>'+esc(p.name)+'</strong>';};
 root.addEventListener('click',e=>{const b=e.target.closest('[data-watch-move]');if(!b||!root.contains(b)||!user)return;const index=watchIds.indexOf(b.dataset.watchMove);const delta=b.dataset.direction==='up'?-1:1;const next=index+delta;if(index<0||next<0||next>=watchIds.length)return;[watchIds[index],watchIds[next]]=[watchIds[next],watchIds[index]];saveWatch();renderContent();});
@@ -33,7 +60,7 @@ async function boot(){const id=++bootId;stopChannel();state=null;user=null;pendi
  if(!me){root.innerHTML='<section class="wjc-card wjc-login"><h2>Connexion au portail DG</h2><p>Utilise ton compte BHL habituel.</p><form id="wjc-login"><label>Courriel<input name="email" type="email" autocomplete="email" required></label><label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label><button>Se connecter</button></form><p id="wjc-room-status" class="wjc-status" role="status"></p><a href="bhl-espace-dg.html">Compte ou mot de passe oublié →</a></section>';root.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=e.currentTarget.querySelector('button');b.disabled=true;const f=new FormData(e.currentTarget);const {error}=await db.auth.signInWithPassword({email:String(f.get('email')).trim(),password:f.get('password')});if(error){tell(error.message,true);b.disabled=false;}else await boot();};return;}
  const {data:p,error}=await db.from('bhl_profiles').select('role').eq('user_id',me.id).maybeSingle();if(id!==bootId)return;
  if(error||!['dg','admin'].includes(p?.role)){root.innerHTML='<div class="wjc-card">Accès réservé aux DG approuvés. <a href="bhl-espace-dg.html">Retour au portail</a></div>';return;}
- user=me;loadWatch();admin=p.role==='admin';archive=await archiveRequest;await refresh(true);if(id!==bootId||!state)return;
+ user=me;await loadWatch();if(id!==bootId)return;admin=p.role==='admin';archive=await archiveRequest;await refresh(true);if(id!==bootId||!state)return;
  channel=db.channel('wjc-room-'+YEAR).on('postgres_changes',{event:'UPDATE',schema:'public',table:'bhl_wjc_drafts',filter:'year=eq.'+YEAR},()=>refresh()).subscribe();
 }
 async function refresh(force=false){if(!user||loading)return;loading=true;const activeUser=user.id;
@@ -89,7 +116,7 @@ function renderContent(){const el=root.querySelector('#wjc-room-content'),c=stat
   el.querySelector('#wjc-search').oninput=e=>{query=e.target.value;renderAvailable();};el.querySelector('#wjc-position').onchange=e=>{position=e.target.value;renderAvailable();};renderAvailable();
  }else if(view==='watch'){
   const all=[...(c.targets||[]),...(c.players||[])];const chosen=watchIds.map(id=>all.find(p=>p.id===id)).filter(Boolean);const picked=new Set(state.selections.map(p=>p.playerId));
-  el.innerHTML='<h3>★ Ma liste des cibles</h3><p class="muted">Ta sélection personnelle est conservée dans ce navigateur. Les joueurs repêchés restent visibles avec leur statut pour suivre tes cibles.</p>'+(chosen.length?'<div class="wjc-scroll"><table><thead><tr><th>Rang</th><th>Joueur</th><th>Position</th><th>Naissance</th><th>Pays</th><th>Statut</th><th>Ordre</th><th>Ma liste</th></tr></thead><tbody>'+chosen.map((p,i)=>'<tr><td><strong>'+(i+1)+'</strong></td><td>'+directEpName(p)+'</td><td>'+esc(p.position||'—')+'</td><td>'+esc(birthYear(p))+'</td><td>'+esc(p.country||'—')+'</td><td>'+(picked.has(p.id)?'<span class="wjc-watch-picked">Déjà repêché</span>':p.keeperTeamId?'<span class="wjc-watch-picked">Conservé</span>':(c.targets||[]).some(t=>t.id===p.id)?'<span class="wjc-probable-badge">Présence à confirmer</span>':'Disponible')+'</td><td><div class="wjc-watch-order"><button type="button" data-watch-move="'+esc(p.id)+'" data-direction="up" aria-label="Monter '+esc(p.name)+'" '+(i===0?'disabled':'')+'>↑</button><button type="button" data-watch-move="'+esc(p.id)+'" data-direction="down" aria-label="Descendre '+esc(p.name)+'" '+(i===chosen.length-1?'disabled':'')+'>↓</button></div></td><td>'+watchButton(p)+'</td></tr>').join('')+'</tbody></table></div>':'<p class="wjc-empty">Ta liste est vide. Utilise ☆ Ajouter dans « Cibles potentielles » ou « Joueurs disponibles » pour suivre un joueur.</p>');
+  el.innerHTML='<h3>★ Ma liste des cibles</h3><p class="muted">Ta liste et son ordre sont liés à ton compte DG et synchronisés entre tes appareils. Les joueurs repêchés restent visibles avec leur statut.</p>'+(chosen.length?'<div class="wjc-scroll"><table><thead><tr><th>Rang</th><th>Joueur</th><th>Position</th><th>Naissance</th><th>Pays</th><th>Statut</th><th>Ordre</th><th>Ma liste</th></tr></thead><tbody>'+chosen.map((p,i)=>'<tr><td><strong>'+(i+1)+'</strong></td><td>'+directEpName(p)+'</td><td>'+esc(p.position||'—')+'</td><td>'+esc(birthYear(p))+'</td><td>'+esc(p.country||'—')+'</td><td>'+(picked.has(p.id)?'<span class="wjc-watch-picked">Déjà repêché</span>':p.keeperTeamId?'<span class="wjc-watch-picked">Conservé</span>':(c.targets||[]).some(t=>t.id===p.id)?'<span class="wjc-probable-badge">Présence à confirmer</span>':'Disponible')+'</td><td><div class="wjc-watch-order"><button type="button" data-watch-move="'+esc(p.id)+'" data-direction="up" aria-label="Monter '+esc(p.name)+'" '+(i===0?'disabled':'')+'>↑</button><button type="button" data-watch-move="'+esc(p.id)+'" data-direction="down" aria-label="Descendre '+esc(p.name)+'" '+(i===chosen.length-1?'disabled':'')+'>↓</button></div></td><td>'+watchButton(p)+'</td></tr>').join('')+'</tbody></table></div>':'<p class="wjc-empty">Ta liste est vide. Utilise ☆ Ajouter dans « Cibles potentielles » ou « Joueurs disponibles » pour suivre un joueur.</p>');
  }else if(view==='targets'){
   const targets=c.targets||[];
   el.innerHTML='<h3>Cibles potentielles</h3><p class="muted">Liste préliminaire fournie par l’administration. Ces joueurs ne sont pas encore disponibles pour une sélection.</p>'+(targets.length?'<div class="wjc-scroll"><table><thead><tr><th>Joueur</th><th>Position</th><th>Naissance</th><th>Pays</th><th>Statut</th><th>Ma liste</th></tr></thead><tbody>'+targets.map(p=>'<tr><td>'+directEpName(p)+'</td><td>'+esc(p.position||'—')+'</td><td>'+esc(p.birthYear||'—')+'</td><td>'+esc(p.country||'—')+'</td><td><span class="wjc-probable-badge">Présence à confirmer</span></td><td>'+watchButton(p)+'</td></tr>').join('')+'</tbody></table></div>':'<p class="wjc-empty">Les cibles seront affichées dès leur ajout par l’administration.</p>');
