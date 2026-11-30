@@ -2,13 +2,13 @@
   "leagueId": "32q8rjpomo2tig1z",
   "leagueName": "BHL Béliveau Hockey League",
   "season": 2026,
-  "updatedAt": "2026-11-30T01:00:38.634283+00:00",
-  "rosterPeriod": 9,
-  "scoringPeriod": 9,
+  "updatedAt": "2026-11-30T09:44:14.368373+00:00",
+  "rosterPeriod": 10,
+  "scoringPeriod": 10,
   "periodDates": {
-    "number": 9,
-    "endDate": "2026-11-30T12:59:59.0-0500",
-    "startDate": "2026-11-23T19:00:00.0-0500"
+    "number": 10,
+    "endDate": "2026-12-07T12:59:59.0-0500",
+    "startDate": "2026-11-30T13:00:00.0-0500"
   },
   "teams": [
     {
@@ -375,7 +375,7 @@
           "eligiblePositions": [
             "C"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "0457i",
@@ -458,7 +458,7 @@
           "eligiblePositions": [
             "D"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "067xz",
@@ -495,7 +495,7 @@
           "eligiblePositions": [
             "D"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "0457b",
@@ -524,7 +524,7 @@
           "eligiblePositions": [
             "RW"
           ],
-          "status": "INJURED_RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "05gtp",
@@ -534,7 +534,7 @@
             "RW",
             "C"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "05gd8",
@@ -600,7 +600,7 @@
           "eligiblePositions": [
             "LW"
           ],
-          "status": "RESERVE"
+          "status": "INJURED_RESERVE"
         },
         {
           "id": "05ui4",
@@ -609,7 +609,7 @@
           "eligiblePositions": [
             "C"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         }
       ]
     },
@@ -923,22 +923,13 @@
       "name": "Minnesota North Stars",
       "players": [
         {
-          "id": "05riz",
-          "name": "David Jiricek",
-          "position": "D",
-          "eligiblePositions": [
-            "D"
-          ],
-          "status": "RESERVE"
-        },
-        {
           "id": "06axr",
           "name": "Tom Willander",
           "position": "D",
           "eligiblePositions": [
             "D"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "04lo0",
@@ -1013,7 +1004,7 @@
           "eligiblePositions": [
             "RW"
           ],
-          "status": "RESERVE"
+          "status": "MINORS"
         },
         {
           "id": "06jhd",
@@ -1022,7 +1013,7 @@
           "eligiblePositions": [
             "C"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "02nq2",
@@ -1030,6 +1021,15 @@
           "position": "C",
           "eligiblePositions": [
             "C"
+          ],
+          "status": "RESERVE"
+        },
+        {
+          "id": "06lv6",
+          "name": "Stian Solberg",
+          "position": "D",
+          "eligiblePositions": [
+            "D"
           ],
           "status": "ACTIVE"
         },
@@ -1067,7 +1067,7 @@
           "eligiblePositions": [
             "LW"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "042ye",
@@ -1142,7 +1142,7 @@
           "eligiblePositions": [
             "D"
           ],
-          "status": "MINORS"
+          "status": "RESERVE"
         },
         {
           "id": "03wpm",
@@ -1161,7 +1161,7 @@
             "LW",
             "RW"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "070fr",
@@ -1400,17 +1400,6 @@
           "status": "ACTIVE"
         },
         {
-          "id": "04r0e",
-          "name": "Pontus Holmberg",
-          "position": "LW",
-          "eligiblePositions": [
-            "LW",
-            "RW",
-            "C"
-          ],
-          "status": "RESERVE"
-        },
-        {
           "id": "04qyw",
           "name": "Linus Karlsson",
           "position": "RW",
@@ -1426,7 +1415,7 @@
           "eligiblePositions": [
             "RW"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "01c32",
@@ -1485,13 +1474,24 @@
           "status": "ACTIVE"
         },
         {
+          "id": "04mkd",
+          "name": "Yegor Sharangovich",
+          "position": "RW",
+          "eligiblePositions": [
+            "LW",
+            "RW",
+            "C"
+          ],
+          "status": "ACTIVE"
+        },
+        {
           "id": "03161",
           "name": "Darnell Nurse",
           "position": "D",
           "eligiblePositions": [
             "D"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "0322w",
@@ -1518,7 +1518,7 @@
           "eligiblePositions": [
             "D"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         }
       ]
     },
@@ -1552,7 +1552,7 @@
           "eligiblePositions": [
             "D"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "01f3e",
@@ -1567,27 +1567,36 @@
         {
           "id": "03yh8",
           "name": "Owen Tippett",
-          "position": "RW",
+          "position": "LW",
           "eligiblePositions": [
             "LW",
+            "RW"
+          ],
+          "status": "RESERVE"
+        },
+        {
+          "id": "01sif",
+          "name": "Tyler Seguin",
+          "position": "RW",
+          "eligiblePositions": [
+            "RW",
+            "C"
+          ],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "05r2y",
+          "name": "Ivan Miroshnichenko",
+          "position": "RW",
+          "eligiblePositions": [
             "RW"
           ],
           "status": "ACTIVE"
         },
         {
-          "id": "01sif",
-          "name": "Tyler Seguin",
-          "position": "C",
-          "eligiblePositions": [
-            "RW",
-            "C"
-          ],
-          "status": "RESERVE"
-        },
-        {
           "id": "04f2d",
           "name": "Drake Batherson",
-          "position": "RW",
+          "position": "LW",
           "eligiblePositions": [
             "LW",
             "RW"
@@ -1657,7 +1666,7 @@
             "LW",
             "C"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "06jhc",
@@ -1686,7 +1695,7 @@
             "LW",
             "RW"
           ],
-          "status": "RESERVE"
+          "status": "INJURED_RESERVE"
         },
         {
           "id": "04qzh",
@@ -1732,7 +1741,7 @@
           "eligiblePositions": [
             "C"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "03rgk",
@@ -1744,23 +1753,13 @@
           "status": "ACTIVE"
         },
         {
-          "id": "03bxl",
-          "name": "Trevor Moore",
-          "position": "RW",
-          "eligiblePositions": [
-            "LW",
-            "RW"
-          ],
-          "status": "RESERVE"
-        },
-        {
           "id": "04gek",
           "name": "Sean Durzi",
           "position": "D",
           "eligiblePositions": [
             "D"
           ],
-          "status": "INJURED_RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "04f75",
@@ -1769,7 +1768,7 @@
           "eligiblePositions": [
             "C"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "059e5",
@@ -1848,7 +1847,7 @@
           "eligiblePositions": [
             "C"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "031og",
@@ -1895,7 +1894,7 @@
             "LW",
             "C"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "05ymn",
@@ -1933,7 +1932,7 @@
             "LW",
             "RW"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "04o0h",
@@ -1961,7 +1960,7 @@
           "eligiblePositions": [
             "RW"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "051lz",
@@ -1994,12 +1993,12 @@
         {
           "id": "01n84",
           "name": "Alex Killorn",
-          "position": "LW",
+          "position": "RW",
           "eligiblePositions": [
             "LW",
             "RW"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "02ni5",
@@ -2120,7 +2119,7 @@
             "RW",
             "C"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "05lu8",
@@ -2140,12 +2139,12 @@
         {
           "id": "04mq0",
           "name": "Matt Savoie",
-          "position": "C",
+          "position": "RW",
           "eligiblePositions": [
             "RW",
             "C"
           ],
-          "status": "INJURED_RESERVE"
+          "status": "RESERVE"
         },
         {
           "id": "03d09",
@@ -2316,7 +2315,7 @@
           "eligiblePositions": [
             "D"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "06axz",
@@ -2334,7 +2333,7 @@
           "eligiblePositions": [
             "D"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "03rf8",
@@ -2380,7 +2379,7 @@
             "LW",
             "RW"
           ],
-          "status": "RESERVE"
+          "status": "INJURED_RESERVE"
         },
         {
           "id": "06bap",
@@ -2546,6 +2545,15 @@
             "RW"
           ],
           "status": "ACTIVE"
+        },
+        {
+          "id": "06jha",
+          "name": "Max Plante",
+          "position": "C",
+          "eligiblePositions": [
+            "C"
+          ],
+          "status": "MINORS"
         },
         {
           "id": "0579x",
@@ -2789,15 +2797,6 @@
           "status": "ACTIVE"
         },
         {
-          "id": "03mn5",
-          "name": "Patrik Laine",
-          "position": "LW",
-          "eligiblePositions": [
-            "LW"
-          ],
-          "status": "RESERVE"
-        },
-        {
           "id": "02f9l",
           "name": "Nathan MacKinnon",
           "position": "C",
@@ -2883,12 +2882,12 @@
         {
           "id": "02ytx",
           "name": "Ryan Hartman",
-          "position": "RW",
+          "position": "C",
           "eligiblePositions": [
             "RW",
             "C"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "06hco",
@@ -2916,7 +2915,16 @@
             "RW",
             "C"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
+        },
+        {
+          "id": "03rjq",
+          "name": "Matt Roy",
+          "position": "D",
+          "eligiblePositions": [
+            "D"
+          ],
+          "status": "RESERVE"
         },
         {
           "id": "03j8l",
@@ -2971,7 +2979,7 @@
           "eligiblePositions": [
             "C"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "02dq6",
@@ -2981,7 +2989,7 @@
             "RW",
             "C"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "06hj9",
@@ -3347,7 +3355,7 @@
           "eligiblePositions": [
             "D"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "05ubx",
@@ -3356,7 +3364,7 @@
           "eligiblePositions": [
             "D"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "042t2",
@@ -3405,11 +3413,12 @@
           "status": "ACTIVE"
         },
         {
-          "id": "05r2z",
-          "name": "Theo Lindstein",
-          "position": "D",
+          "id": "05r1b",
+          "name": "Rutger McGroarty",
+          "position": "LW",
           "eligiblePositions": [
-            "D"
+            "LW",
+            "RW"
           ],
           "status": "MINORS"
         },
@@ -3514,7 +3523,7 @@
           "eligiblePositions": [
             "C"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "05lud",
@@ -3615,7 +3624,7 @@
           "eligiblePositions": [
             "C"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         }
       ]
     },
@@ -3630,7 +3639,7 @@
           "eligiblePositions": [
             "C"
           ],
-          "status": "RESERVE"
+          "status": "INJURED_RESERVE"
         },
         {
           "id": "031p3",
@@ -3695,7 +3704,7 @@
             "LW",
             "RW"
           ],
-          "status": "INJURED_RESERVE"
+          "status": "RESERVE"
         },
         {
           "id": "02un7",
@@ -3704,7 +3713,7 @@
           "eligiblePositions": [
             "C"
           ],
-          "status": "INJURED_RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "04yeb",
@@ -3751,7 +3760,7 @@
             "RW",
             "C"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "0243f",
@@ -3826,7 +3835,7 @@
           "eligiblePositions": [
             "RW"
           ],
-          "status": "ACTIVE"
+          "status": "INJURED_RESERVE"
         },
         {
           "id": "04ezy",
@@ -3845,7 +3854,7 @@
             "LW",
             "RW"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "003tz",
@@ -3877,7 +3886,7 @@
         {
           "id": "004cq",
           "name": "Alex Ovechkin",
-          "position": "LW",
+          "position": "RW",
           "eligiblePositions": [
             "LW",
             "RW"
@@ -4123,6 +4132,15 @@
           "status": "ACTIVE"
         },
         {
+          "id": "04f0u",
+          "name": "Dylan Samberg",
+          "position": "D",
+          "eligiblePositions": [
+            "D"
+          ],
+          "status": "RESERVE"
+        },
+        {
           "id": "04apb",
           "name": "Robert Thomas",
           "position": "C",
@@ -4165,7 +4183,7 @@
           "eligiblePositions": [
             "D"
           ],
-          "status": "RESERVE"
+          "status": "INJURED_RESERVE"
         },
         {
           "id": "02nou",
@@ -4282,7 +4300,7 @@
           "eligiblePositions": [
             "RW"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "03rmx",
@@ -4356,7 +4374,7 @@
           "eligiblePositions": [
             "RW"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "03rih",
@@ -4629,13 +4647,13 @@
         {
           "id": "06ag2",
           "name": "James Hagens",
-          "position": "RW",
+          "position": "C",
           "eligiblePositions": [
             "LW",
             "RW",
             "C"
           ],
-          "status": "INJURED_RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "02ybl",
@@ -4777,7 +4795,7 @@
           "eligiblePositions": [
             "C"
           ],
-          "status": "ACTIVE"
+          "status": "INJURED_RESERVE"
         },
         {
           "id": "051z0",
@@ -7181,8 +7199,7 @@
         "round": 10,
         "pick": 147,
         "playerId": "03bxl",
-        "teamId": "mmvzhj4amo2tig2e",
-        "playerName": "Trevor Moore"
+        "teamId": "mmvzhj4amo2tig2e"
       },
       {
         "round": 10,
@@ -7251,7 +7268,8 @@
         "round": 10,
         "pick": 158,
         "playerId": "04mkd",
-        "teamId": "mmvzhj4amo2tig2e"
+        "teamId": "mmvzhj4amo2tig2e",
+        "playerName": "Yegor Sharangovich"
       },
       {
         "round": 10,
@@ -7277,8 +7295,7 @@
         "round": 11,
         "pick": 162,
         "playerId": "05r2z",
-        "teamId": "p7f42l5emo2tig2e",
-        "playerName": "Theo Lindstein"
+        "teamId": "p7f42l5emo2tig2e"
       },
       {
         "round": 11,
@@ -7387,8 +7404,7 @@
         "round": 12,
         "pick": 178,
         "playerId": "05riz",
-        "teamId": "1bn2dvarmo2tig2f",
-        "playerName": "David Jiricek"
+        "teamId": "1bn2dvarmo2tig2f"
       },
       {
         "round": 12,
@@ -7433,7 +7449,8 @@
         "round": 12,
         "pick": 185,
         "playerId": "03rjq",
-        "teamId": "fdy3gp6lmo2tig2e"
+        "teamId": "fdy3gp6lmo2tig2e",
+        "playerName": "Matt Roy"
       },
       {
         "round": 12,
@@ -7557,8 +7574,7 @@
         "round": 13,
         "pick": 204,
         "playerId": "03mn5",
-        "teamId": "69yb2d10mo2tig2e",
-        "playerName": "Patrik Laine"
+        "teamId": "69yb2d10mo2tig2e"
       },
       {
         "round": 13,
@@ -7710,205 +7726,112 @@
     }
   },
   "upcoming": {
-    "period": 10,
+    "period": 11,
     "periodDates": {
-      "number": 10,
-      "endDate": "2026-12-07T12:59:59.0-0500",
-      "startDate": "2026-11-30T13:00:00.0-0500"
+      "number": 11,
+      "endDate": "2026-12-14T13:59:59.0-0500",
+      "startDate": "2026-12-07T13:00:00.0-0500"
     },
     "matchups": [
       {
         "away": {
+          "teamName": "Nashville Predators",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "adfljh3wmo2tig2e"
+        },
+        "categories": [
+          {
+            "away": {},
+            "name": "Goals",
+            "shortName": "G",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Assists",
+            "shortName": "A",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shots on Goal",
+            "shortName": "SOG",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Hits",
+            "shortName": "Hit",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Takeaways",
+            "shortName": "Tk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Blocks",
+            "shortName": "Blk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Faceoffs Won",
+            "shortName": "FOW",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Wins (Goalies only)",
+            "shortName": "W",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shutouts",
+            "shortName": "SHO",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Goals Against",
+            "shortName": "GA",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Saves",
+            "shortName": "SV",
+            "group": "Goalies",
+            "home": {}
+          }
+        ],
+        "home": {
           "teamName": "Chicago Blackhawks",
           "score": 0.0,
           "gamesPlayed": 0,
           "teamId": "mmvzhj4amo2tig2e"
-        },
-        "categories": [
-          {
-            "away": {},
-            "name": "Goals",
-            "shortName": "G",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Assists",
-            "shortName": "A",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shots on Goal",
-            "shortName": "SOG",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Hits",
-            "shortName": "Hit",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Takeaways",
-            "shortName": "Tk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Blocks",
-            "shortName": "Blk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Faceoffs Won",
-            "shortName": "FOW",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Wins (Goalies only)",
-            "shortName": "W",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shutouts",
-            "shortName": "SHO",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Goals Against",
-            "shortName": "GA",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Saves",
-            "shortName": "SV",
-            "group": "Goalies",
-            "home": {}
-          }
-        ],
-        "home": {
-          "teamName": "Florida Panthers",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "3fyp69fcmo2tig2f"
         }
       },
       {
         "away": {
-          "teamName": "California Golden Seals",
+          "teamName": "Detroit Red Wings",
           "score": 0.0,
           "gamesPlayed": 0,
-          "teamId": "gqpb7szpmo2tig2e"
-        },
-        "categories": [
-          {
-            "away": {},
-            "name": "Goals",
-            "shortName": "G",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Assists",
-            "shortName": "A",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shots on Goal",
-            "shortName": "SOG",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Hits",
-            "shortName": "Hit",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Takeaways",
-            "shortName": "Tk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Blocks",
-            "shortName": "Blk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Faceoffs Won",
-            "shortName": "FOW",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Wins (Goalies only)",
-            "shortName": "W",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shutouts",
-            "shortName": "SHO",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Goals Against",
-            "shortName": "GA",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Saves",
-            "shortName": "SV",
-            "group": "Goalies",
-            "home": {}
-          }
-        ],
-        "home": {
-          "teamName": "New York Rangers",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "l9ssazuemo2tig2e"
-        }
-      },
-      {
-        "away": {
-          "teamName": "Boston Bruins",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "uzhvniysmo2tig2e"
+          "teamId": "fdy3gp6lmo2tig2e"
         },
         "categories": [
           {
@@ -7998,475 +7921,10 @@
       },
       {
         "away": {
-          "teamName": "Minnesota North Stars",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "1bn2dvarmo2tig2f"
-        },
-        "categories": [
-          {
-            "away": {},
-            "name": "Goals",
-            "shortName": "G",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Assists",
-            "shortName": "A",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shots on Goal",
-            "shortName": "SOG",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Hits",
-            "shortName": "Hit",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Takeaways",
-            "shortName": "Tk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Blocks",
-            "shortName": "Blk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Faceoffs Won",
-            "shortName": "FOW",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Wins (Goalies only)",
-            "shortName": "W",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shutouts",
-            "shortName": "SHO",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Goals Against",
-            "shortName": "GA",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Saves",
-            "shortName": "SV",
-            "group": "Goalies",
-            "home": {}
-          }
-        ],
-        "home": {
-          "teamName": "Nashville Predators",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "adfljh3wmo2tig2e"
-        }
-      },
-      {
-        "away": {
-          "teamName": "Colorado Avalanche",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "b2lquor7mo2tig2e"
-        },
-        "categories": [
-          {
-            "away": {},
-            "name": "Goals",
-            "shortName": "G",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Assists",
-            "shortName": "A",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shots on Goal",
-            "shortName": "SOG",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Hits",
-            "shortName": "Hit",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Takeaways",
-            "shortName": "Tk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Blocks",
-            "shortName": "Blk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Faceoffs Won",
-            "shortName": "FOW",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Wins (Goalies only)",
-            "shortName": "W",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shutouts",
-            "shortName": "SHO",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Goals Against",
-            "shortName": "GA",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Saves",
-            "shortName": "SV",
-            "group": "Goalies",
-            "home": {}
-          }
-        ],
-        "home": {
-          "teamName": "Detroit Red Wings",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "fdy3gp6lmo2tig2e"
-        }
-      },
-      {
-        "away": {
-          "teamName": "Hartford Whalers",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "kplo9zwcmo2tig2f"
-        },
-        "categories": [
-          {
-            "away": {},
-            "name": "Goals",
-            "shortName": "G",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Assists",
-            "shortName": "A",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shots on Goal",
-            "shortName": "SOG",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Hits",
-            "shortName": "Hit",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Takeaways",
-            "shortName": "Tk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Blocks",
-            "shortName": "Blk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Faceoffs Won",
-            "shortName": "FOW",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Wins (Goalies only)",
-            "shortName": "W",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shutouts",
-            "shortName": "SHO",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Goals Against",
-            "shortName": "GA",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Saves",
-            "shortName": "SV",
-            "group": "Goalies",
-            "home": {}
-          }
-        ],
-        "home": {
           "teamName": "Montréal Canadiens",
           "score": 0.0,
           "gamesPlayed": 0,
           "teamId": "jbmeb32tmo2tig2e"
-        }
-      },
-      {
-        "away": {
-          "teamName": "Atlanta Thrashers",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "p7f42l5emo2tig2e"
-        },
-        "categories": [
-          {
-            "away": {},
-            "name": "Goals",
-            "shortName": "G",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Assists",
-            "shortName": "A",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shots on Goal",
-            "shortName": "SOG",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Hits",
-            "shortName": "Hit",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Takeaways",
-            "shortName": "Tk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Blocks",
-            "shortName": "Blk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Faceoffs Won",
-            "shortName": "FOW",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Wins (Goalies only)",
-            "shortName": "W",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shutouts",
-            "shortName": "SHO",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Goals Against",
-            "shortName": "GA",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Saves",
-            "shortName": "SV",
-            "group": "Goalies",
-            "home": {}
-          }
-        ],
-        "home": {
-          "teamName": "Anaheim Mighty Ducks",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "bvm8qt4omo2tig2f"
-        }
-      },
-      {
-        "away": {
-          "teamName": "Toronto Maple Leafs",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "4fmu58uhmo2tig2f"
-        },
-        "categories": [
-          {
-            "away": {},
-            "name": "Goals",
-            "shortName": "G",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Assists",
-            "shortName": "A",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shots on Goal",
-            "shortName": "SOG",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Hits",
-            "shortName": "Hit",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Takeaways",
-            "shortName": "Tk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Blocks",
-            "shortName": "Blk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Faceoffs Won",
-            "shortName": "FOW",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Wins (Goalies only)",
-            "shortName": "W",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shutouts",
-            "shortName": "SHO",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Goals Against",
-            "shortName": "GA",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Saves",
-            "shortName": "SV",
-            "group": "Goalies",
-            "home": {}
-          }
-        ],
-        "home": {
-          "teamName": "Ottawa Senators",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "pelw39b7mo2tig2f"
-        }
-      },
-      {
-        "away": {
-          "teamName": "Chicago Blackhawks",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "mmvzhj4amo2tig2e"
         },
         "categories": [
           {
@@ -8556,475 +8014,10 @@
       },
       {
         "away": {
-          "teamName": "Florida Panthers",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "3fyp69fcmo2tig2f"
-        },
-        "categories": [
-          {
-            "away": {},
-            "name": "Goals",
-            "shortName": "G",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Assists",
-            "shortName": "A",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shots on Goal",
-            "shortName": "SOG",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Hits",
-            "shortName": "Hit",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Takeaways",
-            "shortName": "Tk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Blocks",
-            "shortName": "Blk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Faceoffs Won",
-            "shortName": "FOW",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Wins (Goalies only)",
-            "shortName": "W",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shutouts",
-            "shortName": "SHO",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Goals Against",
-            "shortName": "GA",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Saves",
-            "shortName": "SV",
-            "group": "Goalies",
-            "home": {}
-          }
-        ],
-        "home": {
-          "teamName": "Québec Nordiques",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "69yb2d10mo2tig2e"
-        }
-      },
-      {
-        "away": {
-          "teamName": "California Golden Seals",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "gqpb7szpmo2tig2e"
-        },
-        "categories": [
-          {
-            "away": {},
-            "name": "Goals",
-            "shortName": "G",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Assists",
-            "shortName": "A",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shots on Goal",
-            "shortName": "SOG",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Hits",
-            "shortName": "Hit",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Takeaways",
-            "shortName": "Tk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Blocks",
-            "shortName": "Blk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Faceoffs Won",
-            "shortName": "FOW",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Wins (Goalies only)",
-            "shortName": "W",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shutouts",
-            "shortName": "SHO",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Goals Against",
-            "shortName": "GA",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Saves",
-            "shortName": "SV",
-            "group": "Goalies",
-            "home": {}
-          }
-        ],
-        "home": {
-          "teamName": "Nashville Predators",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "adfljh3wmo2tig2e"
-        }
-      },
-      {
-        "away": {
-          "teamName": "Boston Bruins",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "uzhvniysmo2tig2e"
-        },
-        "categories": [
-          {
-            "away": {},
-            "name": "Goals",
-            "shortName": "G",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Assists",
-            "shortName": "A",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shots on Goal",
-            "shortName": "SOG",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Hits",
-            "shortName": "Hit",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Takeaways",
-            "shortName": "Tk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Blocks",
-            "shortName": "Blk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Faceoffs Won",
-            "shortName": "FOW",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Wins (Goalies only)",
-            "shortName": "W",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shutouts",
-            "shortName": "SHO",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Goals Against",
-            "shortName": "GA",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Saves",
-            "shortName": "SV",
-            "group": "Goalies",
-            "home": {}
-          }
-        ],
-        "home": {
-          "teamName": "Detroit Red Wings",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "fdy3gp6lmo2tig2e"
-        }
-      },
-      {
-        "away": {
-          "teamName": "Minnesota North Stars",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "1bn2dvarmo2tig2f"
-        },
-        "categories": [
-          {
-            "away": {},
-            "name": "Goals",
-            "shortName": "G",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Assists",
-            "shortName": "A",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shots on Goal",
-            "shortName": "SOG",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Hits",
-            "shortName": "Hit",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Takeaways",
-            "shortName": "Tk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Blocks",
-            "shortName": "Blk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Faceoffs Won",
-            "shortName": "FOW",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Wins (Goalies only)",
-            "shortName": "W",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shutouts",
-            "shortName": "SHO",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Goals Against",
-            "shortName": "GA",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Saves",
-            "shortName": "SV",
-            "group": "Goalies",
-            "home": {}
-          }
-        ],
-        "home": {
-          "teamName": "Montréal Canadiens",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "jbmeb32tmo2tig2e"
-        }
-      },
-      {
-        "away": {
-          "teamName": "Colorado Avalanche",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "b2lquor7mo2tig2e"
-        },
-        "categories": [
-          {
-            "away": {},
-            "name": "Goals",
-            "shortName": "G",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Assists",
-            "shortName": "A",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shots on Goal",
-            "shortName": "SOG",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Hits",
-            "shortName": "Hit",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Takeaways",
-            "shortName": "Tk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Blocks",
-            "shortName": "Blk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Faceoffs Won",
-            "shortName": "FOW",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Wins (Goalies only)",
-            "shortName": "W",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shutouts",
-            "shortName": "SHO",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Goals Against",
-            "shortName": "GA",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Saves",
-            "shortName": "SV",
-            "group": "Goalies",
-            "home": {}
-          }
-        ],
-        "home": {
           "teamName": "Anaheim Mighty Ducks",
           "score": 0.0,
           "gamesPlayed": 0,
           "teamId": "bvm8qt4omo2tig2f"
-        }
-      },
-      {
-        "away": {
-          "teamName": "Hartford Whalers",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "kplo9zwcmo2tig2f"
         },
         "categories": [
           {
@@ -9106,10 +8099,196 @@
           }
         ],
         "home": {
+          "teamName": "Florida Panthers",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "3fyp69fcmo2tig2f"
+        }
+      },
+      {
+        "away": {
           "teamName": "Ottawa Senators",
           "score": 0.0,
           "gamesPlayed": 0,
           "teamId": "pelw39b7mo2tig2f"
+        },
+        "categories": [
+          {
+            "away": {},
+            "name": "Goals",
+            "shortName": "G",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Assists",
+            "shortName": "A",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shots on Goal",
+            "shortName": "SOG",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Hits",
+            "shortName": "Hit",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Takeaways",
+            "shortName": "Tk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Blocks",
+            "shortName": "Blk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Faceoffs Won",
+            "shortName": "FOW",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Wins (Goalies only)",
+            "shortName": "W",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shutouts",
+            "shortName": "SHO",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Goals Against",
+            "shortName": "GA",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Saves",
+            "shortName": "SV",
+            "group": "Goalies",
+            "home": {}
+          }
+        ],
+        "home": {
+          "teamName": "California Golden Seals",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "gqpb7szpmo2tig2e"
+        }
+      },
+      {
+        "away": {
+          "teamName": "Toronto Maple Leafs",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "4fmu58uhmo2tig2f"
+        },
+        "categories": [
+          {
+            "away": {},
+            "name": "Goals",
+            "shortName": "G",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Assists",
+            "shortName": "A",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shots on Goal",
+            "shortName": "SOG",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Hits",
+            "shortName": "Hit",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Takeaways",
+            "shortName": "Tk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Blocks",
+            "shortName": "Blk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Faceoffs Won",
+            "shortName": "FOW",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Wins (Goalies only)",
+            "shortName": "W",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shutouts",
+            "shortName": "SHO",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Goals Against",
+            "shortName": "GA",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Saves",
+            "shortName": "SV",
+            "group": "Goalies",
+            "home": {}
+          }
+        ],
+        "home": {
+          "teamName": "Boston Bruins",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "uzhvniysmo2tig2e"
         }
       },
       {
@@ -9199,111 +8378,204 @@
           }
         ],
         "home": {
-          "teamName": "Toronto Maple Leafs",
+          "teamName": "Minnesota North Stars",
           "score": 0.0,
           "gamesPlayed": 0,
-          "teamId": "4fmu58uhmo2tig2f"
+          "teamId": "1bn2dvarmo2tig2f"
         }
       },
       {
         "away": {
+          "teamName": "Hartford Whalers",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "kplo9zwcmo2tig2f"
+        },
+        "categories": [
+          {
+            "away": {},
+            "name": "Goals",
+            "shortName": "G",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Assists",
+            "shortName": "A",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shots on Goal",
+            "shortName": "SOG",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Hits",
+            "shortName": "Hit",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Takeaways",
+            "shortName": "Tk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Blocks",
+            "shortName": "Blk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Faceoffs Won",
+            "shortName": "FOW",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Wins (Goalies only)",
+            "shortName": "W",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shutouts",
+            "shortName": "SHO",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Goals Against",
+            "shortName": "GA",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Saves",
+            "shortName": "SV",
+            "group": "Goalies",
+            "home": {}
+          }
+        ],
+        "home": {
+          "teamName": "Colorado Avalanche",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "b2lquor7mo2tig2e"
+        }
+      },
+      {
+        "away": {
+          "teamName": "Detroit Red Wings",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "fdy3gp6lmo2tig2e"
+        },
+        "categories": [
+          {
+            "away": {},
+            "name": "Goals",
+            "shortName": "G",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Assists",
+            "shortName": "A",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shots on Goal",
+            "shortName": "SOG",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Hits",
+            "shortName": "Hit",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Takeaways",
+            "shortName": "Tk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Blocks",
+            "shortName": "Blk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Faceoffs Won",
+            "shortName": "FOW",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Wins (Goalies only)",
+            "shortName": "W",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shutouts",
+            "shortName": "SHO",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Goals Against",
+            "shortName": "GA",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Saves",
+            "shortName": "SV",
+            "group": "Goalies",
+            "home": {}
+          }
+        ],
+        "home": {
           "teamName": "Chicago Blackhawks",
           "score": 0.0,
           "gamesPlayed": 0,
           "teamId": "mmvzhj4amo2tig2e"
-        },
-        "categories": [
-          {
-            "away": {},
-            "name": "Goals",
-            "shortName": "G",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Assists",
-            "shortName": "A",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shots on Goal",
-            "shortName": "SOG",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Hits",
-            "shortName": "Hit",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Takeaways",
-            "shortName": "Tk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Blocks",
-            "shortName": "Blk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Faceoffs Won",
-            "shortName": "FOW",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Wins (Goalies only)",
-            "shortName": "W",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shutouts",
-            "shortName": "SHO",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Goals Against",
-            "shortName": "GA",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Saves",
-            "shortName": "SV",
-            "group": "Goalies",
-            "home": {}
-          }
-        ],
-        "home": {
-          "teamName": "Québec Nordiques",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "69yb2d10mo2tig2e"
         }
       },
       {
         "away": {
-          "teamName": "New York Rangers",
+          "teamName": "Montréal Canadiens",
           "score": 0.0,
           "gamesPlayed": 0,
-          "teamId": "l9ssazuemo2tig2e"
+          "teamId": "jbmeb32tmo2tig2e"
         },
         "categories": [
           {
@@ -9393,289 +8665,10 @@
       },
       {
         "away": {
-          "teamName": "Florida Panthers",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "3fyp69fcmo2tig2f"
-        },
-        "categories": [
-          {
-            "away": {},
-            "name": "Goals",
-            "shortName": "G",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Assists",
-            "shortName": "A",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shots on Goal",
-            "shortName": "SOG",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Hits",
-            "shortName": "Hit",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Takeaways",
-            "shortName": "Tk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Blocks",
-            "shortName": "Blk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Faceoffs Won",
-            "shortName": "FOW",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Wins (Goalies only)",
-            "shortName": "W",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shutouts",
-            "shortName": "SHO",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Goals Against",
-            "shortName": "GA",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Saves",
-            "shortName": "SV",
-            "group": "Goalies",
-            "home": {}
-          }
-        ],
-        "home": {
-          "teamName": "Detroit Red Wings",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "fdy3gp6lmo2tig2e"
-        }
-      },
-      {
-        "away": {
-          "teamName": "California Golden Seals",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "gqpb7szpmo2tig2e"
-        },
-        "categories": [
-          {
-            "away": {},
-            "name": "Goals",
-            "shortName": "G",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Assists",
-            "shortName": "A",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shots on Goal",
-            "shortName": "SOG",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Hits",
-            "shortName": "Hit",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Takeaways",
-            "shortName": "Tk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Blocks",
-            "shortName": "Blk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Faceoffs Won",
-            "shortName": "FOW",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Wins (Goalies only)",
-            "shortName": "W",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shutouts",
-            "shortName": "SHO",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Goals Against",
-            "shortName": "GA",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Saves",
-            "shortName": "SV",
-            "group": "Goalies",
-            "home": {}
-          }
-        ],
-        "home": {
-          "teamName": "Montréal Canadiens",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "jbmeb32tmo2tig2e"
-        }
-      },
-      {
-        "away": {
-          "teamName": "Boston Bruins",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "uzhvniysmo2tig2e"
-        },
-        "categories": [
-          {
-            "away": {},
-            "name": "Goals",
-            "shortName": "G",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Assists",
-            "shortName": "A",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shots on Goal",
-            "shortName": "SOG",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Hits",
-            "shortName": "Hit",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Takeaways",
-            "shortName": "Tk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Blocks",
-            "shortName": "Blk",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Faceoffs Won",
-            "shortName": "FOW",
-            "group": "Skaters",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Wins (Goalies only)",
-            "shortName": "W",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Shutouts",
-            "shortName": "SHO",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Goals Against",
-            "shortName": "GA",
-            "group": "Goalies",
-            "home": {}
-          },
-          {
-            "away": {},
-            "name": "Saves",
-            "shortName": "SV",
-            "group": "Goalies",
-            "home": {}
-          }
-        ],
-        "home": {
           "teamName": "Anaheim Mighty Ducks",
           "score": 0.0,
           "gamesPlayed": 0,
           "teamId": "bvm8qt4omo2tig2f"
-        }
-      },
-      {
-        "away": {
-          "teamName": "Minnesota North Stars",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "1bn2dvarmo2tig2f"
         },
         "categories": [
           {
@@ -9757,18 +8750,18 @@
           }
         ],
         "home": {
+          "teamName": "Québec Nordiques",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "69yb2d10mo2tig2e"
+        }
+      },
+      {
+        "away": {
           "teamName": "Ottawa Senators",
           "score": 0.0,
           "gamesPlayed": 0,
           "teamId": "pelw39b7mo2tig2f"
-        }
-      },
-      {
-        "away": {
-          "teamName": "Colorado Avalanche",
-          "score": 0.0,
-          "gamesPlayed": 0,
-          "teamId": "b2lquor7mo2tig2e"
         },
         "categories": [
           {
@@ -9850,10 +8843,196 @@
           }
         ],
         "home": {
+          "teamName": "New York Rangers",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "l9ssazuemo2tig2e"
+        }
+      },
+      {
+        "away": {
           "teamName": "Toronto Maple Leafs",
           "score": 0.0,
           "gamesPlayed": 0,
           "teamId": "4fmu58uhmo2tig2f"
+        },
+        "categories": [
+          {
+            "away": {},
+            "name": "Goals",
+            "shortName": "G",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Assists",
+            "shortName": "A",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shots on Goal",
+            "shortName": "SOG",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Hits",
+            "shortName": "Hit",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Takeaways",
+            "shortName": "Tk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Blocks",
+            "shortName": "Blk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Faceoffs Won",
+            "shortName": "FOW",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Wins (Goalies only)",
+            "shortName": "W",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shutouts",
+            "shortName": "SHO",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Goals Against",
+            "shortName": "GA",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Saves",
+            "shortName": "SV",
+            "group": "Goalies",
+            "home": {}
+          }
+        ],
+        "home": {
+          "teamName": "Florida Panthers",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "3fyp69fcmo2tig2f"
+        }
+      },
+      {
+        "away": {
+          "teamName": "Atlanta Thrashers",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "p7f42l5emo2tig2e"
+        },
+        "categories": [
+          {
+            "away": {},
+            "name": "Goals",
+            "shortName": "G",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Assists",
+            "shortName": "A",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shots on Goal",
+            "shortName": "SOG",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Hits",
+            "shortName": "Hit",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Takeaways",
+            "shortName": "Tk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Blocks",
+            "shortName": "Blk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Faceoffs Won",
+            "shortName": "FOW",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Wins (Goalies only)",
+            "shortName": "W",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shutouts",
+            "shortName": "SHO",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Goals Against",
+            "shortName": "GA",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Saves",
+            "shortName": "SV",
+            "group": "Goalies",
+            "home": {}
+          }
+        ],
+        "home": {
+          "teamName": "California Golden Seals",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "gqpb7szpmo2tig2e"
         }
       },
       {
@@ -9943,325 +9122,1162 @@
           }
         ],
         "home": {
+          "teamName": "Boston Bruins",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "uzhvniysmo2tig2e"
+        }
+      },
+      {
+        "away": {
+          "teamName": "Colorado Avalanche",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "b2lquor7mo2tig2e"
+        },
+        "categories": [
+          {
+            "away": {},
+            "name": "Goals",
+            "shortName": "G",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Assists",
+            "shortName": "A",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shots on Goal",
+            "shortName": "SOG",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Hits",
+            "shortName": "Hit",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Takeaways",
+            "shortName": "Tk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Blocks",
+            "shortName": "Blk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Faceoffs Won",
+            "shortName": "FOW",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Wins (Goalies only)",
+            "shortName": "W",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shutouts",
+            "shortName": "SHO",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Goals Against",
+            "shortName": "GA",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Saves",
+            "shortName": "SV",
+            "group": "Goalies",
+            "home": {}
+          }
+        ],
+        "home": {
+          "teamName": "Minnesota North Stars",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "1bn2dvarmo2tig2f"
+        }
+      },
+      {
+        "away": {
+          "teamName": "Montréal Canadiens",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "jbmeb32tmo2tig2e"
+        },
+        "categories": [
+          {
+            "away": {},
+            "name": "Goals",
+            "shortName": "G",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Assists",
+            "shortName": "A",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shots on Goal",
+            "shortName": "SOG",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Hits",
+            "shortName": "Hit",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Takeaways",
+            "shortName": "Tk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Blocks",
+            "shortName": "Blk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Faceoffs Won",
+            "shortName": "FOW",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Wins (Goalies only)",
+            "shortName": "W",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shutouts",
+            "shortName": "SHO",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Goals Against",
+            "shortName": "GA",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Saves",
+            "shortName": "SV",
+            "group": "Goalies",
+            "home": {}
+          }
+        ],
+        "home": {
+          "teamName": "Chicago Blackhawks",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "mmvzhj4amo2tig2e"
+        }
+      },
+      {
+        "away": {
+          "teamName": "Anaheim Mighty Ducks",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "bvm8qt4omo2tig2f"
+        },
+        "categories": [
+          {
+            "away": {},
+            "name": "Goals",
+            "shortName": "G",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Assists",
+            "shortName": "A",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shots on Goal",
+            "shortName": "SOG",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Hits",
+            "shortName": "Hit",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Takeaways",
+            "shortName": "Tk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Blocks",
+            "shortName": "Blk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Faceoffs Won",
+            "shortName": "FOW",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Wins (Goalies only)",
+            "shortName": "W",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shutouts",
+            "shortName": "SHO",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Goals Against",
+            "shortName": "GA",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Saves",
+            "shortName": "SV",
+            "group": "Goalies",
+            "home": {}
+          }
+        ],
+        "home": {
+          "teamName": "Detroit Red Wings",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "fdy3gp6lmo2tig2e"
+        }
+      },
+      {
+        "away": {
+          "teamName": "Ottawa Senators",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "pelw39b7mo2tig2f"
+        },
+        "categories": [
+          {
+            "away": {},
+            "name": "Goals",
+            "shortName": "G",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Assists",
+            "shortName": "A",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shots on Goal",
+            "shortName": "SOG",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Hits",
+            "shortName": "Hit",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Takeaways",
+            "shortName": "Tk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Blocks",
+            "shortName": "Blk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Faceoffs Won",
+            "shortName": "FOW",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Wins (Goalies only)",
+            "shortName": "W",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shutouts",
+            "shortName": "SHO",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Goals Against",
+            "shortName": "GA",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Saves",
+            "shortName": "SV",
+            "group": "Goalies",
+            "home": {}
+          }
+        ],
+        "home": {
+          "teamName": "Nashville Predators",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "adfljh3wmo2tig2e"
+        }
+      },
+      {
+        "away": {
+          "teamName": "Toronto Maple Leafs",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "4fmu58uhmo2tig2f"
+        },
+        "categories": [
+          {
+            "away": {},
+            "name": "Goals",
+            "shortName": "G",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Assists",
+            "shortName": "A",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shots on Goal",
+            "shortName": "SOG",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Hits",
+            "shortName": "Hit",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Takeaways",
+            "shortName": "Tk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Blocks",
+            "shortName": "Blk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Faceoffs Won",
+            "shortName": "FOW",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Wins (Goalies only)",
+            "shortName": "W",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shutouts",
+            "shortName": "SHO",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Goals Against",
+            "shortName": "GA",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Saves",
+            "shortName": "SV",
+            "group": "Goalies",
+            "home": {}
+          }
+        ],
+        "home": {
+          "teamName": "Québec Nordiques",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "69yb2d10mo2tig2e"
+        }
+      },
+      {
+        "away": {
           "teamName": "Atlanta Thrashers",
           "score": 0.0,
           "gamesPlayed": 0,
           "teamId": "p7f42l5emo2tig2e"
+        },
+        "categories": [
+          {
+            "away": {},
+            "name": "Goals",
+            "shortName": "G",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Assists",
+            "shortName": "A",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shots on Goal",
+            "shortName": "SOG",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Hits",
+            "shortName": "Hit",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Takeaways",
+            "shortName": "Tk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Blocks",
+            "shortName": "Blk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Faceoffs Won",
+            "shortName": "FOW",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Wins (Goalies only)",
+            "shortName": "W",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shutouts",
+            "shortName": "SHO",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Goals Against",
+            "shortName": "GA",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Saves",
+            "shortName": "SV",
+            "group": "Goalies",
+            "home": {}
+          }
+        ],
+        "home": {
+          "teamName": "New York Rangers",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "l9ssazuemo2tig2e"
+        }
+      },
+      {
+        "away": {
+          "teamName": "Hartford Whalers",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "kplo9zwcmo2tig2f"
+        },
+        "categories": [
+          {
+            "away": {},
+            "name": "Goals",
+            "shortName": "G",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Assists",
+            "shortName": "A",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shots on Goal",
+            "shortName": "SOG",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Hits",
+            "shortName": "Hit",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Takeaways",
+            "shortName": "Tk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Blocks",
+            "shortName": "Blk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Faceoffs Won",
+            "shortName": "FOW",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Wins (Goalies only)",
+            "shortName": "W",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shutouts",
+            "shortName": "SHO",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Goals Against",
+            "shortName": "GA",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Saves",
+            "shortName": "SV",
+            "group": "Goalies",
+            "home": {}
+          }
+        ],
+        "home": {
+          "teamName": "Florida Panthers",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "3fyp69fcmo2tig2f"
+        }
+      },
+      {
+        "away": {
+          "teamName": "Colorado Avalanche",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "b2lquor7mo2tig2e"
+        },
+        "categories": [
+          {
+            "away": {},
+            "name": "Goals",
+            "shortName": "G",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Assists",
+            "shortName": "A",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shots on Goal",
+            "shortName": "SOG",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Hits",
+            "shortName": "Hit",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Takeaways",
+            "shortName": "Tk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Blocks",
+            "shortName": "Blk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Faceoffs Won",
+            "shortName": "FOW",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Wins (Goalies only)",
+            "shortName": "W",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shutouts",
+            "shortName": "SHO",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Goals Against",
+            "shortName": "GA",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Saves",
+            "shortName": "SV",
+            "group": "Goalies",
+            "home": {}
+          }
+        ],
+        "home": {
+          "teamName": "California Golden Seals",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "gqpb7szpmo2tig2e"
+        }
+      },
+      {
+        "away": {
+          "teamName": "Minnesota North Stars",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "1bn2dvarmo2tig2f"
+        },
+        "categories": [
+          {
+            "away": {},
+            "name": "Goals",
+            "shortName": "G",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Assists",
+            "shortName": "A",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shots on Goal",
+            "shortName": "SOG",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Hits",
+            "shortName": "Hit",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Takeaways",
+            "shortName": "Tk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Blocks",
+            "shortName": "Blk",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Faceoffs Won",
+            "shortName": "FOW",
+            "group": "Skaters",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Wins (Goalies only)",
+            "shortName": "W",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Shutouts",
+            "shortName": "SHO",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Goals Against",
+            "shortName": "GA",
+            "group": "Goalies",
+            "home": {}
+          },
+          {
+            "away": {},
+            "name": "Saves",
+            "shortName": "SV",
+            "group": "Goalies",
+            "home": {}
+          }
+        ],
+        "home": {
+          "teamName": "Boston Bruins",
+          "score": 0.0,
+          "gamesPlayed": 0,
+          "teamId": "uzhvniysmo2tig2e"
         }
       }
     ]
   },
   "recentResults": [
     {
-      "period": 8,
-      "away": {
-        "teamId": "fdy3gp6lmo2tig2e",
-        "teamName": "Detroit Red Wings",
-        "score": 144.15
-      },
-      "home": {
-        "teamId": "adfljh3wmo2tig2e",
-        "teamName": "Nashville Predators",
-        "score": 119.8
-      }
-    },
-    {
-      "period": 8,
-      "away": {
-        "teamId": "jbmeb32tmo2tig2e",
-        "teamName": "Montréal Canadiens",
-        "score": 159.35
-      },
-      "home": {
-        "teamId": "69yb2d10mo2tig2e",
-        "teamName": "Québec Nordiques",
-        "score": 144.9
-      }
-    },
-    {
-      "period": 8,
+      "period": 9,
       "away": {
         "teamId": "bvm8qt4omo2tig2f",
         "teamName": "Anaheim Mighty Ducks",
-        "score": 147.5
+        "score": 137.65
       },
       "home": {
-        "teamId": "l9ssazuemo2tig2e",
-        "teamName": "New York Rangers",
-        "score": 163.8
-      }
-    },
-    {
-      "period": 8,
-      "away": {
         "teamId": "pelw39b7mo2tig2f",
         "teamName": "Ottawa Senators",
-        "score": 166.85
-      },
-      "home": {
-        "teamId": "3fyp69fcmo2tig2f",
-        "teamName": "Florida Panthers",
-        "score": 132.75
+        "score": 198.35
       }
     },
     {
-      "period": 8,
-      "away": {
-        "teamId": "4fmu58uhmo2tig2f",
-        "teamName": "Toronto Maple Leafs",
-        "score": 153.4
-      },
-      "home": {
-        "teamId": "gqpb7szpmo2tig2e",
-        "teamName": "California Golden Seals",
-        "score": 165.4
-      }
-    },
-    {
-      "period": 8,
-      "away": {
-        "teamId": "p7f42l5emo2tig2e",
-        "teamName": "Atlanta Thrashers",
-        "score": 158.85
-      },
-      "home": {
-        "teamId": "uzhvniysmo2tig2e",
-        "teamName": "Boston Bruins",
-        "score": 139.05
-      }
-    },
-    {
-      "period": 8,
-      "away": {
-        "teamId": "kplo9zwcmo2tig2f",
-        "teamName": "Hartford Whalers",
-        "score": 182.65
-      },
-      "home": {
-        "teamId": "1bn2dvarmo2tig2f",
-        "teamName": "Minnesota North Stars",
-        "score": 174.6
-      }
-    },
-    {
-      "period": 8,
-      "away": {
-        "teamId": "mmvzhj4amo2tig2e",
-        "teamName": "Chicago Blackhawks",
-        "score": 178.5
-      },
-      "home": {
-        "teamId": "b2lquor7mo2tig2e",
-        "teamName": "Colorado Avalanche",
-        "score": 199.7
-      }
-    },
-    {
-      "period": 8,
-      "away": {
-        "teamId": "adfljh3wmo2tig2e",
-        "teamName": "Nashville Predators",
-        "score": 119.8
-      },
-      "home": {
-        "teamId": "69yb2d10mo2tig2e",
-        "teamName": "Québec Nordiques",
-        "score": 144.9
-      }
-    },
-    {
-      "period": 8,
-      "away": {
-        "teamId": "fdy3gp6lmo2tig2e",
-        "teamName": "Detroit Red Wings",
-        "score": 144.15
-      },
-      "home": {
-        "teamId": "l9ssazuemo2tig2e",
-        "teamName": "New York Rangers",
-        "score": 163.8
-      }
-    },
-    {
-      "period": 8,
+      "period": 9,
       "away": {
         "teamId": "jbmeb32tmo2tig2e",
         "teamName": "Montréal Canadiens",
-        "score": 159.35
+        "score": 172.4
       },
       "home": {
-        "teamId": "3fyp69fcmo2tig2f",
-        "teamName": "Florida Panthers",
-        "score": 132.75
-      }
-    },
-    {
-      "period": 8,
-      "away": {
-        "teamId": "bvm8qt4omo2tig2f",
-        "teamName": "Anaheim Mighty Ducks",
-        "score": 147.5
-      },
-      "home": {
-        "teamId": "gqpb7szpmo2tig2e",
-        "teamName": "California Golden Seals",
-        "score": 165.4
-      }
-    },
-    {
-      "period": 8,
-      "away": {
-        "teamId": "pelw39b7mo2tig2f",
-        "teamName": "Ottawa Senators",
-        "score": 166.85
-      },
-      "home": {
-        "teamId": "uzhvniysmo2tig2e",
-        "teamName": "Boston Bruins",
-        "score": 139.05
-      }
-    },
-    {
-      "period": 8,
-      "away": {
         "teamId": "4fmu58uhmo2tig2f",
         "teamName": "Toronto Maple Leafs",
-        "score": 153.4
-      },
-      "home": {
-        "teamId": "1bn2dvarmo2tig2f",
-        "teamName": "Minnesota North Stars",
-        "score": 174.6
+        "score": 165.3
       }
     },
     {
-      "period": 8,
-      "away": {
-        "teamId": "p7f42l5emo2tig2e",
-        "teamName": "Atlanta Thrashers",
-        "score": 158.85
-      },
-      "home": {
-        "teamId": "b2lquor7mo2tig2e",
-        "teamName": "Colorado Avalanche",
-        "score": 199.7
-      }
-    },
-    {
-      "period": 8,
-      "away": {
-        "teamId": "mmvzhj4amo2tig2e",
-        "teamName": "Chicago Blackhawks",
-        "score": 178.5
-      },
-      "home": {
-        "teamId": "kplo9zwcmo2tig2f",
-        "teamName": "Hartford Whalers",
-        "score": 182.65
-      }
-    },
-    {
-      "period": 8,
-      "away": {
-        "teamId": "69yb2d10mo2tig2e",
-        "teamName": "Québec Nordiques",
-        "score": 144.9
-      },
-      "home": {
-        "teamId": "l9ssazuemo2tig2e",
-        "teamName": "New York Rangers",
-        "score": 163.8
-      }
-    },
-    {
-      "period": 8,
-      "away": {
-        "teamId": "adfljh3wmo2tig2e",
-        "teamName": "Nashville Predators",
-        "score": 119.8
-      },
-      "home": {
-        "teamId": "3fyp69fcmo2tig2f",
-        "teamName": "Florida Panthers",
-        "score": 132.75
-      }
-    },
-    {
-      "period": 8,
+      "period": 9,
       "away": {
         "teamId": "fdy3gp6lmo2tig2e",
         "teamName": "Detroit Red Wings",
-        "score": 144.15
-      },
-      "home": {
-        "teamId": "gqpb7szpmo2tig2e",
-        "teamName": "California Golden Seals",
-        "score": 165.4
-      }
-    },
-    {
-      "period": 8,
-      "away": {
-        "teamId": "jbmeb32tmo2tig2e",
-        "teamName": "Montréal Canadiens",
-        "score": 159.35
-      },
-      "home": {
-        "teamId": "uzhvniysmo2tig2e",
-        "teamName": "Boston Bruins",
-        "score": 139.05
-      }
-    },
-    {
-      "period": 8,
-      "away": {
-        "teamId": "bvm8qt4omo2tig2f",
-        "teamName": "Anaheim Mighty Ducks",
-        "score": 147.5
-      },
-      "home": {
-        "teamId": "1bn2dvarmo2tig2f",
-        "teamName": "Minnesota North Stars",
-        "score": 174.6
-      }
-    },
-    {
-      "period": 8,
-      "away": {
-        "teamId": "pelw39b7mo2tig2f",
-        "teamName": "Ottawa Senators",
-        "score": 166.85
-      },
-      "home": {
-        "teamId": "b2lquor7mo2tig2e",
-        "teamName": "Colorado Avalanche",
-        "score": 199.7
-      }
-    },
-    {
-      "period": 8,
-      "away": {
-        "teamId": "4fmu58uhmo2tig2f",
-        "teamName": "Toronto Maple Leafs",
-        "score": 153.4
-      },
-      "home": {
-        "teamId": "kplo9zwcmo2tig2f",
-        "teamName": "Hartford Whalers",
-        "score": 182.65
-      }
-    },
-    {
-      "period": 8,
-      "away": {
-        "teamId": "mmvzhj4amo2tig2e",
-        "teamName": "Chicago Blackhawks",
-        "score": 178.5
+        "score": 142.85
       },
       "home": {
         "teamId": "p7f42l5emo2tig2e",
         "teamName": "Atlanta Thrashers",
-        "score": 158.85
+        "score": 144.05
+      }
+    },
+    {
+      "period": 9,
+      "away": {
+        "teamId": "adfljh3wmo2tig2e",
+        "teamName": "Nashville Predators",
+        "score": 170.95
+      },
+      "home": {
+        "teamId": "kplo9zwcmo2tig2f",
+        "teamName": "Hartford Whalers",
+        "score": 190.0
+      }
+    },
+    {
+      "period": 9,
+      "away": {
+        "teamId": "69yb2d10mo2tig2e",
+        "teamName": "Québec Nordiques",
+        "score": 175.7
+      },
+      "home": {
+        "teamId": "b2lquor7mo2tig2e",
+        "teamName": "Colorado Avalanche",
+        "score": 190.5
+      }
+    },
+    {
+      "period": 9,
+      "away": {
+        "teamId": "l9ssazuemo2tig2e",
+        "teamName": "New York Rangers",
+        "score": 154.1
+      },
+      "home": {
+        "teamId": "1bn2dvarmo2tig2f",
+        "teamName": "Minnesota North Stars",
+        "score": 137.7
+      }
+    },
+    {
+      "period": 9,
+      "away": {
+        "teamId": "3fyp69fcmo2tig2f",
+        "teamName": "Florida Panthers",
+        "score": 101.1
+      },
+      "home": {
+        "teamId": "uzhvniysmo2tig2e",
+        "teamName": "Boston Bruins",
+        "score": 109.45
+      }
+    },
+    {
+      "period": 9,
+      "away": {
+        "teamId": "gqpb7szpmo2tig2e",
+        "teamName": "California Golden Seals",
+        "score": 150.15
+      },
+      "home": {
+        "teamId": "mmvzhj4amo2tig2e",
+        "teamName": "Chicago Blackhawks",
+        "score": 131.45
+      }
+    },
+    {
+      "period": 9,
+      "away": {
+        "teamId": "jbmeb32tmo2tig2e",
+        "teamName": "Montréal Canadiens",
+        "score": 172.4
+      },
+      "home": {
+        "teamId": "bvm8qt4omo2tig2f",
+        "teamName": "Anaheim Mighty Ducks",
+        "score": 137.65
+      }
+    },
+    {
+      "period": 9,
+      "away": {
+        "teamId": "fdy3gp6lmo2tig2e",
+        "teamName": "Detroit Red Wings",
+        "score": 142.85
+      },
+      "home": {
+        "teamId": "pelw39b7mo2tig2f",
+        "teamName": "Ottawa Senators",
+        "score": 198.35
+      }
+    },
+    {
+      "period": 9,
+      "away": {
+        "teamId": "adfljh3wmo2tig2e",
+        "teamName": "Nashville Predators",
+        "score": 170.95
+      },
+      "home": {
+        "teamId": "4fmu58uhmo2tig2f",
+        "teamName": "Toronto Maple Leafs",
+        "score": 165.3
+      }
+    },
+    {
+      "period": 9,
+      "away": {
+        "teamId": "69yb2d10mo2tig2e",
+        "teamName": "Québec Nordiques",
+        "score": 175.7
+      },
+      "home": {
+        "teamId": "p7f42l5emo2tig2e",
+        "teamName": "Atlanta Thrashers",
+        "score": 144.05
+      }
+    },
+    {
+      "period": 9,
+      "away": {
+        "teamId": "l9ssazuemo2tig2e",
+        "teamName": "New York Rangers",
+        "score": 154.1
+      },
+      "home": {
+        "teamId": "kplo9zwcmo2tig2f",
+        "teamName": "Hartford Whalers",
+        "score": 190.0
+      }
+    },
+    {
+      "period": 9,
+      "away": {
+        "teamId": "3fyp69fcmo2tig2f",
+        "teamName": "Florida Panthers",
+        "score": 101.1
+      },
+      "home": {
+        "teamId": "b2lquor7mo2tig2e",
+        "teamName": "Colorado Avalanche",
+        "score": 190.5
+      }
+    },
+    {
+      "period": 9,
+      "away": {
+        "teamId": "gqpb7szpmo2tig2e",
+        "teamName": "California Golden Seals",
+        "score": 150.15
+      },
+      "home": {
+        "teamId": "1bn2dvarmo2tig2f",
+        "teamName": "Minnesota North Stars",
+        "score": 137.7
+      }
+    },
+    {
+      "period": 9,
+      "away": {
+        "teamId": "uzhvniysmo2tig2e",
+        "teamName": "Boston Bruins",
+        "score": 109.45
+      },
+      "home": {
+        "teamId": "mmvzhj4amo2tig2e",
+        "teamName": "Chicago Blackhawks",
+        "score": 131.45
+      }
+    },
+    {
+      "period": 9,
+      "away": {
+        "teamId": "fdy3gp6lmo2tig2e",
+        "teamName": "Detroit Red Wings",
+        "score": 142.85
+      },
+      "home": {
+        "teamId": "jbmeb32tmo2tig2e",
+        "teamName": "Montréal Canadiens",
+        "score": 172.4
+      }
+    },
+    {
+      "period": 9,
+      "away": {
+        "teamId": "adfljh3wmo2tig2e",
+        "teamName": "Nashville Predators",
+        "score": 170.95
+      },
+      "home": {
+        "teamId": "bvm8qt4omo2tig2f",
+        "teamName": "Anaheim Mighty Ducks",
+        "score": 137.65
+      }
+    },
+    {
+      "period": 9,
+      "away": {
+        "teamId": "69yb2d10mo2tig2e",
+        "teamName": "Québec Nordiques",
+        "score": 175.7
+      },
+      "home": {
+        "teamId": "pelw39b7mo2tig2f",
+        "teamName": "Ottawa Senators",
+        "score": 198.35
+      }
+    },
+    {
+      "period": 9,
+      "away": {
+        "teamId": "l9ssazuemo2tig2e",
+        "teamName": "New York Rangers",
+        "score": 154.1
+      },
+      "home": {
+        "teamId": "4fmu58uhmo2tig2f",
+        "teamName": "Toronto Maple Leafs",
+        "score": 165.3
+      }
+    },
+    {
+      "period": 9,
+      "away": {
+        "teamId": "3fyp69fcmo2tig2f",
+        "teamName": "Florida Panthers",
+        "score": 101.1
+      },
+      "home": {
+        "teamId": "p7f42l5emo2tig2e",
+        "teamName": "Atlanta Thrashers",
+        "score": 144.05
+      }
+    },
+    {
+      "period": 9,
+      "away": {
+        "teamId": "gqpb7szpmo2tig2e",
+        "teamName": "California Golden Seals",
+        "score": 150.15
+      },
+      "home": {
+        "teamId": "kplo9zwcmo2tig2f",
+        "teamName": "Hartford Whalers",
+        "score": 190.0
+      }
+    },
+    {
+      "period": 9,
+      "away": {
+        "teamId": "uzhvniysmo2tig2e",
+        "teamName": "Boston Bruins",
+        "score": 109.45
+      },
+      "home": {
+        "teamId": "b2lquor7mo2tig2e",
+        "teamName": "Colorado Avalanche",
+        "score": 190.5
+      }
+    },
+    {
+      "period": 9,
+      "away": {
+        "teamId": "1bn2dvarmo2tig2f",
+        "teamName": "Minnesota North Stars",
+        "score": 137.7
+      },
+      "home": {
+        "teamId": "mmvzhj4amo2tig2e",
+        "teamName": "Chicago Blackhawks",
+        "score": 131.45
       }
     }
   ],
@@ -18179,9 +18195,9 @@
       "teamId": "b2lquor7mo2tig2e",
       "teamName": "Colorado Avalanche",
       "rank": 1,
-      "points": "23-1-0",
+      "points": "26-1-0",
       "totalPointsFor": 4940.7,
-      "winPercentage": 0.958,
+      "winPercentage": 0.963,
       "gamesBack": 0.0,
       "totalPointsAgainst": 3893.05
     },
@@ -18189,9 +18205,9 @@
       "teamId": "pelw39b7mo2tig2f",
       "teamName": "Ottawa Senators",
       "rank": 2,
-      "points": "18-6-0",
+      "points": "21-6-0",
       "totalPointsFor": 4889.1,
-      "winPercentage": 0.75,
+      "winPercentage": 0.778,
       "gamesBack": 5.0,
       "totalPointsAgainst": 4051.1
     },
@@ -18199,9 +18215,9 @@
       "teamId": "kplo9zwcmo2tig2f",
       "teamName": "Hartford Whalers",
       "rank": 3,
-      "points": "18-6-0",
+      "points": "21-6-0",
       "totalPointsFor": 4441.35,
-      "winPercentage": 0.75,
+      "winPercentage": 0.778,
       "gamesBack": 5.0,
       "totalPointsAgainst": 3963.7
     },
@@ -18209,468 +18225,468 @@
       "teamId": "jbmeb32tmo2tig2e",
       "teamName": "Montréal Canadiens",
       "rank": 4,
-      "points": "17-7-0",
+      "points": "20-7-0",
       "totalPointsFor": 4435.8,
-      "winPercentage": 0.708,
+      "winPercentage": 0.741,
       "gamesBack": 6.0,
       "totalPointsAgainst": 4117.4
     },
     {
-      "teamId": "fdy3gp6lmo2tig2e",
-      "teamName": "Detroit Red Wings",
-      "rank": 5,
-      "points": "17-7-0",
-      "totalPointsFor": 4385.1,
-      "winPercentage": 0.708,
-      "gamesBack": 6.0,
-      "totalPointsAgainst": 4042.3
-    },
-    {
       "teamId": "69yb2d10mo2tig2e",
       "teamName": "Québec Nordiques",
-      "rank": 6,
-      "points": "16-8-0",
+      "rank": 5,
+      "points": "17-10-0",
       "totalPointsFor": 4459.65,
-      "winPercentage": 0.667,
-      "gamesBack": 7.0,
+      "winPercentage": 0.63,
+      "gamesBack": 9.0,
       "totalPointsAgainst": 4077.55
+    },
+    {
+      "teamId": "fdy3gp6lmo2tig2e",
+      "teamName": "Detroit Red Wings",
+      "rank": 6,
+      "points": "17-10-0",
+      "totalPointsFor": 4385.1,
+      "winPercentage": 0.63,
+      "gamesBack": 9.0,
+      "totalPointsAgainst": 4042.3
     },
     {
       "teamId": "l9ssazuemo2tig2e",
       "teamName": "New York Rangers",
       "rank": 7,
-      "points": "14-10-0",
-      "totalPointsFor": 4194.6,
-      "winPercentage": 0.583,
-      "gamesBack": 9.0,
+      "points": "15-12-0",
+      "totalPointsFor": 4215.6,
+      "winPercentage": 0.556,
+      "gamesBack": 11.0,
       "totalPointsAgainst": 4107.4
     },
     {
       "teamId": "4fmu58uhmo2tig2f",
       "teamName": "Toronto Maple Leafs",
       "rank": 8,
-      "points": "12-12-0",
-      "totalPointsFor": 4127.1,
-      "winPercentage": 0.5,
-      "gamesBack": 11.0,
+      "points": "13-14-0",
+      "totalPointsFor": 4129.8,
+      "winPercentage": 0.481,
+      "gamesBack": 13.0,
       "totalPointsAgainst": 4126.7
-    },
-    {
-      "teamId": "1bn2dvarmo2tig2f",
-      "teamName": "Minnesota North Stars",
-      "rank": 9,
-      "points": "11-13-0",
-      "totalPointsFor": 3713.85,
-      "winPercentage": 0.458,
-      "gamesBack": 12.0,
-      "totalPointsAgainst": 4038.15
     },
     {
       "teamId": "adfljh3wmo2tig2e",
       "teamName": "Nashville Predators",
-      "rank": 10,
-      "points": "10-14-0",
+      "rank": 9,
+      "points": "12-15-0",
       "totalPointsFor": 4077.6,
-      "winPercentage": 0.417,
-      "gamesBack": 13.0,
+      "winPercentage": 0.444,
+      "gamesBack": 14.0,
       "totalPointsAgainst": 4143.1
+    },
+    {
+      "teamId": "1bn2dvarmo2tig2f",
+      "teamName": "Minnesota North Stars",
+      "rank": 10,
+      "points": "12-15-0",
+      "totalPointsFor": 3730.05,
+      "winPercentage": 0.444,
+      "gamesBack": 14.0,
+      "totalPointsAgainst": 4038.15
+    },
+    {
+      "teamId": "p7f42l5emo2tig2e",
+      "teamName": "Atlanta Thrashers",
+      "rank": 11,
+      "points": "8-19-0",
+      "totalPointsFor": 3457.8,
+      "winPercentage": 0.296,
+      "gamesBack": 18.0,
+      "totalPointsAgainst": 4121.95
     },
     {
       "teamId": "3fyp69fcmo2tig2f",
       "teamName": "Florida Panthers",
-      "rank": 11,
-      "points": "8-16-0",
+      "rank": 12,
+      "points": "8-19-0",
       "totalPointsFor": 3451.05,
-      "winPercentage": 0.333,
-      "gamesBack": 15.0,
+      "winPercentage": 0.296,
+      "gamesBack": 18.0,
       "totalPointsAgainst": 3995.15
     },
     {
       "teamId": "bvm8qt4omo2tig2f",
       "teamName": "Anaheim Mighty Ducks",
-      "rank": 12,
-      "points": "7-17-0",
+      "rank": 13,
+      "points": "7-20-0",
       "totalPointsFor": 3939.6,
-      "winPercentage": 0.292,
-      "gamesBack": 16.0,
+      "winPercentage": 0.259,
+      "gamesBack": 19.0,
       "totalPointsAgainst": 4178.75
     },
     {
       "teamId": "mmvzhj4amo2tig2e",
       "teamName": "Chicago Blackhawks",
-      "rank": 13,
-      "points": "6-18-0",
-      "totalPointsFor": 3839.1,
-      "winPercentage": 0.25,
-      "gamesBack": 17.0,
-      "totalPointsAgainst": 4288.15
-    },
-    {
-      "teamId": "p7f42l5emo2tig2e",
-      "teamName": "Atlanta Thrashers",
       "rank": 14,
-      "points": "6-18-0",
-      "totalPointsFor": 3449.1,
-      "winPercentage": 0.25,
-      "gamesBack": 17.0,
-      "totalPointsAgainst": 4121.95
+      "points": "7-20-0",
+      "totalPointsFor": 3839.1,
+      "winPercentage": 0.259,
+      "gamesBack": 19.0,
+      "totalPointsAgainst": 4288.15
     },
     {
       "teamId": "gqpb7szpmo2tig2e",
       "teamName": "California Golden Seals",
       "rank": 15,
-      "points": "5-19-0",
-      "totalPointsFor": 3363.45,
-      "winPercentage": 0.208,
-      "gamesBack": 18.0,
+      "points": "7-20-0",
+      "totalPointsFor": 3364.35,
+      "winPercentage": 0.259,
+      "gamesBack": 19.0,
       "totalPointsAgainst": 4049.0
     },
     {
       "teamId": "uzhvniysmo2tig2e",
       "teamName": "Boston Bruins",
       "rank": 16,
-      "points": "4-20-0",
+      "points": "5-22-0",
       "totalPointsFor": 3441.6,
-      "winPercentage": 0.167,
-      "gamesBack": 19.0,
+      "winPercentage": 0.185,
+      "gamesBack": 21.0,
       "totalPointsAgainst": 4004.8
     }
   ],
   "matchups": [
     {
       "away": {
-        "teamId": "1bn2dvarmo2tig2f",
-        "teamName": "Minnesota North Stars",
-        "score": 137.7,
-        "gamesPlayed": 58
-      },
-      "home": {
         "teamId": "mmvzhj4amo2tig2e",
         "teamName": "Chicago Blackhawks",
-        "score": 131.45,
-        "gamesPlayed": 57
-      }
-    },
-    {
-      "away": {
-        "teamId": "uzhvniysmo2tig2e",
-        "teamName": "Boston Bruins",
-        "score": 109.45,
-        "gamesPlayed": 56
+        "score": 0.0,
+        "gamesPlayed": 0
       },
       "home": {
-        "teamId": "b2lquor7mo2tig2e",
-        "teamName": "Colorado Avalanche",
-        "score": 190.5,
-        "gamesPlayed": 55
+        "teamId": "3fyp69fcmo2tig2f",
+        "teamName": "Florida Panthers",
+        "score": 0.0,
+        "gamesPlayed": 0
       }
     },
     {
       "away": {
         "teamId": "gqpb7szpmo2tig2e",
         "teamName": "California Golden Seals",
-        "score": 150.15,
-        "gamesPlayed": 56
+        "score": 0.0,
+        "gamesPlayed": 0
       },
       "home": {
-        "teamId": "kplo9zwcmo2tig2f",
-        "teamName": "Hartford Whalers",
-        "score": 190.0,
-        "gamesPlayed": 59
-      }
-    },
-    {
-      "away": {
-        "teamId": "3fyp69fcmo2tig2f",
-        "teamName": "Florida Panthers",
-        "score": 101.1,
-        "gamesPlayed": 55
-      },
-      "home": {
-        "teamId": "p7f42l5emo2tig2e",
-        "teamName": "Atlanta Thrashers",
-        "score": 144.05,
-        "gamesPlayed": 57
-      }
-    },
-    {
-      "away": {
         "teamId": "l9ssazuemo2tig2e",
         "teamName": "New York Rangers",
-        "score": 154.1,
-        "gamesPlayed": 58
-      },
-      "home": {
-        "teamId": "4fmu58uhmo2tig2f",
-        "teamName": "Toronto Maple Leafs",
-        "score": 165.3,
-        "gamesPlayed": 62
-      }
-    },
-    {
-      "away": {
-        "teamId": "69yb2d10mo2tig2e",
-        "teamName": "Québec Nordiques",
-        "score": 175.7,
-        "gamesPlayed": 56
-      },
-      "home": {
-        "teamId": "pelw39b7mo2tig2f",
-        "teamName": "Ottawa Senators",
-        "score": 198.35,
-        "gamesPlayed": 63
-      }
-    },
-    {
-      "away": {
-        "teamId": "adfljh3wmo2tig2e",
-        "teamName": "Nashville Predators",
-        "score": 170.95,
-        "gamesPlayed": 59
-      },
-      "home": {
-        "teamId": "bvm8qt4omo2tig2f",
-        "teamName": "Anaheim Mighty Ducks",
-        "score": 137.65,
-        "gamesPlayed": 58
-      }
-    },
-    {
-      "away": {
-        "teamId": "fdy3gp6lmo2tig2e",
-        "teamName": "Detroit Red Wings",
-        "score": 142.85,
-        "gamesPlayed": 56
-      },
-      "home": {
-        "teamId": "jbmeb32tmo2tig2e",
-        "teamName": "Montréal Canadiens",
-        "score": 172.4,
-        "gamesPlayed": 62
+        "score": 0.0,
+        "gamesPlayed": 0
       }
     },
     {
       "away": {
         "teamId": "uzhvniysmo2tig2e",
         "teamName": "Boston Bruins",
-        "score": 109.45,
-        "gamesPlayed": 56
+        "score": 0.0,
+        "gamesPlayed": 0
       },
       "home": {
-        "teamId": "mmvzhj4amo2tig2e",
-        "teamName": "Chicago Blackhawks",
-        "score": 131.45,
-        "gamesPlayed": 57
-      }
-    },
-    {
-      "away": {
-        "teamId": "gqpb7szpmo2tig2e",
-        "teamName": "California Golden Seals",
-        "score": 150.15,
-        "gamesPlayed": 56
-      },
-      "home": {
-        "teamId": "1bn2dvarmo2tig2f",
-        "teamName": "Minnesota North Stars",
-        "score": 137.7,
-        "gamesPlayed": 58
-      }
-    },
-    {
-      "away": {
-        "teamId": "3fyp69fcmo2tig2f",
-        "teamName": "Florida Panthers",
-        "score": 101.1,
-        "gamesPlayed": 55
-      },
-      "home": {
-        "teamId": "b2lquor7mo2tig2e",
-        "teamName": "Colorado Avalanche",
-        "score": 190.5,
-        "gamesPlayed": 55
-      }
-    },
-    {
-      "away": {
-        "teamId": "l9ssazuemo2tig2e",
-        "teamName": "New York Rangers",
-        "score": 154.1,
-        "gamesPlayed": 58
-      },
-      "home": {
-        "teamId": "kplo9zwcmo2tig2f",
-        "teamName": "Hartford Whalers",
-        "score": 190.0,
-        "gamesPlayed": 59
-      }
-    },
-    {
-      "away": {
         "teamId": "69yb2d10mo2tig2e",
         "teamName": "Québec Nordiques",
-        "score": 175.7,
-        "gamesPlayed": 56
-      },
-      "home": {
-        "teamId": "p7f42l5emo2tig2e",
-        "teamName": "Atlanta Thrashers",
-        "score": 144.05,
-        "gamesPlayed": 57
+        "score": 0.0,
+        "gamesPlayed": 0
       }
     },
     {
       "away": {
+        "teamId": "1bn2dvarmo2tig2f",
+        "teamName": "Minnesota North Stars",
+        "score": 0.0,
+        "gamesPlayed": 0
+      },
+      "home": {
         "teamId": "adfljh3wmo2tig2e",
         "teamName": "Nashville Predators",
-        "score": 170.95,
-        "gamesPlayed": 59
-      },
-      "home": {
-        "teamId": "4fmu58uhmo2tig2f",
-        "teamName": "Toronto Maple Leafs",
-        "score": 165.3,
-        "gamesPlayed": 62
+        "score": 0.0,
+        "gamesPlayed": 0
       }
     },
     {
       "away": {
+        "teamId": "b2lquor7mo2tig2e",
+        "teamName": "Colorado Avalanche",
+        "score": 0.0,
+        "gamesPlayed": 0
+      },
+      "home": {
         "teamId": "fdy3gp6lmo2tig2e",
         "teamName": "Detroit Red Wings",
-        "score": 142.85,
-        "gamesPlayed": 56
-      },
-      "home": {
-        "teamId": "pelw39b7mo2tig2f",
-        "teamName": "Ottawa Senators",
-        "score": 198.35,
-        "gamesPlayed": 63
+        "score": 0.0,
+        "gamesPlayed": 0
       }
     },
     {
       "away": {
+        "teamId": "kplo9zwcmo2tig2f",
+        "teamName": "Hartford Whalers",
+        "score": 0.0,
+        "gamesPlayed": 0
+      },
+      "home": {
         "teamId": "jbmeb32tmo2tig2e",
         "teamName": "Montréal Canadiens",
-        "score": 172.4,
-        "gamesPlayed": 62
+        "score": 0.0,
+        "gamesPlayed": 0
+      }
+    },
+    {
+      "away": {
+        "teamId": "p7f42l5emo2tig2e",
+        "teamName": "Atlanta Thrashers",
+        "score": 0.0,
+        "gamesPlayed": 0
       },
       "home": {
         "teamId": "bvm8qt4omo2tig2f",
         "teamName": "Anaheim Mighty Ducks",
-        "score": 137.65,
-        "gamesPlayed": 58
+        "score": 0.0,
+        "gamesPlayed": 0
       }
     },
     {
       "away": {
-        "teamId": "gqpb7szpmo2tig2e",
-        "teamName": "California Golden Seals",
-        "score": 150.15,
-        "gamesPlayed": 56
+        "teamId": "4fmu58uhmo2tig2f",
+        "teamName": "Toronto Maple Leafs",
+        "score": 0.0,
+        "gamesPlayed": 0
       },
       "home": {
+        "teamId": "pelw39b7mo2tig2f",
+        "teamName": "Ottawa Senators",
+        "score": 0.0,
+        "gamesPlayed": 0
+      }
+    },
+    {
+      "away": {
         "teamId": "mmvzhj4amo2tig2e",
         "teamName": "Chicago Blackhawks",
-        "score": 131.45,
-        "gamesPlayed": 57
+        "score": 0.0,
+        "gamesPlayed": 0
+      },
+      "home": {
+        "teamId": "l9ssazuemo2tig2e",
+        "teamName": "New York Rangers",
+        "score": 0.0,
+        "gamesPlayed": 0
       }
     },
     {
       "away": {
         "teamId": "3fyp69fcmo2tig2f",
         "teamName": "Florida Panthers",
-        "score": 101.1,
-        "gamesPlayed": 55
+        "score": 0.0,
+        "gamesPlayed": 0
       },
       "home": {
+        "teamId": "69yb2d10mo2tig2e",
+        "teamName": "Québec Nordiques",
+        "score": 0.0,
+        "gamesPlayed": 0
+      }
+    },
+    {
+      "away": {
+        "teamId": "gqpb7szpmo2tig2e",
+        "teamName": "California Golden Seals",
+        "score": 0.0,
+        "gamesPlayed": 0
+      },
+      "home": {
+        "teamId": "adfljh3wmo2tig2e",
+        "teamName": "Nashville Predators",
+        "score": 0.0,
+        "gamesPlayed": 0
+      }
+    },
+    {
+      "away": {
         "teamId": "uzhvniysmo2tig2e",
         "teamName": "Boston Bruins",
-        "score": 109.45,
-        "gamesPlayed": 56
+        "score": 0.0,
+        "gamesPlayed": 0
+      },
+      "home": {
+        "teamId": "fdy3gp6lmo2tig2e",
+        "teamName": "Detroit Red Wings",
+        "score": 0.0,
+        "gamesPlayed": 0
+      }
+    },
+    {
+      "away": {
+        "teamId": "1bn2dvarmo2tig2f",
+        "teamName": "Minnesota North Stars",
+        "score": 0.0,
+        "gamesPlayed": 0
+      },
+      "home": {
+        "teamId": "jbmeb32tmo2tig2e",
+        "teamName": "Montréal Canadiens",
+        "score": 0.0,
+        "gamesPlayed": 0
+      }
+    },
+    {
+      "away": {
+        "teamId": "b2lquor7mo2tig2e",
+        "teamName": "Colorado Avalanche",
+        "score": 0.0,
+        "gamesPlayed": 0
+      },
+      "home": {
+        "teamId": "bvm8qt4omo2tig2f",
+        "teamName": "Anaheim Mighty Ducks",
+        "score": 0.0,
+        "gamesPlayed": 0
+      }
+    },
+    {
+      "away": {
+        "teamId": "kplo9zwcmo2tig2f",
+        "teamName": "Hartford Whalers",
+        "score": 0.0,
+        "gamesPlayed": 0
+      },
+      "home": {
+        "teamId": "pelw39b7mo2tig2f",
+        "teamName": "Ottawa Senators",
+        "score": 0.0,
+        "gamesPlayed": 0
+      }
+    },
+    {
+      "away": {
+        "teamId": "p7f42l5emo2tig2e",
+        "teamName": "Atlanta Thrashers",
+        "score": 0.0,
+        "gamesPlayed": 0
+      },
+      "home": {
+        "teamId": "4fmu58uhmo2tig2f",
+        "teamName": "Toronto Maple Leafs",
+        "score": 0.0,
+        "gamesPlayed": 0
+      }
+    },
+    {
+      "away": {
+        "teamId": "mmvzhj4amo2tig2e",
+        "teamName": "Chicago Blackhawks",
+        "score": 0.0,
+        "gamesPlayed": 0
+      },
+      "home": {
+        "teamId": "69yb2d10mo2tig2e",
+        "teamName": "Québec Nordiques",
+        "score": 0.0,
+        "gamesPlayed": 0
       }
     },
     {
       "away": {
         "teamId": "l9ssazuemo2tig2e",
         "teamName": "New York Rangers",
-        "score": 154.1,
-        "gamesPlayed": 58
+        "score": 0.0,
+        "gamesPlayed": 0
       },
       "home": {
-        "teamId": "1bn2dvarmo2tig2f",
-        "teamName": "Minnesota North Stars",
-        "score": 137.7,
-        "gamesPlayed": 58
-      }
-    },
-    {
-      "away": {
-        "teamId": "69yb2d10mo2tig2e",
-        "teamName": "Québec Nordiques",
-        "score": 175.7,
-        "gamesPlayed": 56
-      },
-      "home": {
-        "teamId": "b2lquor7mo2tig2e",
-        "teamName": "Colorado Avalanche",
-        "score": 190.5,
-        "gamesPlayed": 55
-      }
-    },
-    {
-      "away": {
         "teamId": "adfljh3wmo2tig2e",
         "teamName": "Nashville Predators",
-        "score": 170.95,
-        "gamesPlayed": 59
-      },
-      "home": {
-        "teamId": "kplo9zwcmo2tig2f",
-        "teamName": "Hartford Whalers",
-        "score": 190.0,
-        "gamesPlayed": 59
+        "score": 0.0,
+        "gamesPlayed": 0
       }
     },
     {
       "away": {
+        "teamId": "3fyp69fcmo2tig2f",
+        "teamName": "Florida Panthers",
+        "score": 0.0,
+        "gamesPlayed": 0
+      },
+      "home": {
         "teamId": "fdy3gp6lmo2tig2e",
         "teamName": "Detroit Red Wings",
-        "score": 142.85,
-        "gamesPlayed": 56
-      },
-      "home": {
-        "teamId": "p7f42l5emo2tig2e",
-        "teamName": "Atlanta Thrashers",
-        "score": 144.05,
-        "gamesPlayed": 57
+        "score": 0.0,
+        "gamesPlayed": 0
       }
     },
     {
       "away": {
+        "teamId": "gqpb7szpmo2tig2e",
+        "teamName": "California Golden Seals",
+        "score": 0.0,
+        "gamesPlayed": 0
+      },
+      "home": {
         "teamId": "jbmeb32tmo2tig2e",
         "teamName": "Montréal Canadiens",
-        "score": 172.4,
-        "gamesPlayed": 62
-      },
-      "home": {
-        "teamId": "4fmu58uhmo2tig2f",
-        "teamName": "Toronto Maple Leafs",
-        "score": 165.3,
-        "gamesPlayed": 62
+        "score": 0.0,
+        "gamesPlayed": 0
       }
     },
     {
       "away": {
+        "teamId": "uzhvniysmo2tig2e",
+        "teamName": "Boston Bruins",
+        "score": 0.0,
+        "gamesPlayed": 0
+      },
+      "home": {
         "teamId": "bvm8qt4omo2tig2f",
         "teamName": "Anaheim Mighty Ducks",
-        "score": 137.65,
-        "gamesPlayed": 58
+        "score": 0.0,
+        "gamesPlayed": 0
+      }
+    },
+    {
+      "away": {
+        "teamId": "1bn2dvarmo2tig2f",
+        "teamName": "Minnesota North Stars",
+        "score": 0.0,
+        "gamesPlayed": 0
       },
       "home": {
         "teamId": "pelw39b7mo2tig2f",
         "teamName": "Ottawa Senators",
-        "score": 198.35,
-        "gamesPlayed": 63
+        "score": 0.0,
+        "gamesPlayed": 0
+      }
+    },
+    {
+      "away": {
+        "teamId": "b2lquor7mo2tig2e",
+        "teamName": "Colorado Avalanche",
+        "score": 0.0,
+        "gamesPlayed": 0
+      },
+      "home": {
+        "teamId": "4fmu58uhmo2tig2f",
+        "teamName": "Toronto Maple Leafs",
+        "score": 0.0,
+        "gamesPlayed": 0
+      }
+    },
+    {
+      "away": {
+        "teamId": "kplo9zwcmo2tig2f",
+        "teamName": "Hartford Whalers",
+        "score": 0.0,
+        "gamesPlayed": 0
+      },
+      "home": {
+        "teamId": "p7f42l5emo2tig2e",
+        "teamName": "Atlanta Thrashers",
+        "score": 0.0,
+        "gamesPlayed": 0
       }
     }
   ]
