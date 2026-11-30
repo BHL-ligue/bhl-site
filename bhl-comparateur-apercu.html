@@ -82,20 +82,20 @@ function advancedTotals(id){
   for(const field of ['hits','blockedShots','takeaways','faceoffsWon']){
    if(a[field]!==undefined&&a[field]!==null&&Number.isFinite(Number(a[field]))){totals[field]=(totals[field]||0)+Number(a[field]);count[field]=(count[field]||0)+1}
   }
-  if(a.avgToi!==undefined&&a.avgToi!==null){const gp=Number(r.gamesPlayed)||0;const v=Number(a.avgToi);if(Number.isFinite(v)&&gp){totals.toiWeighted=(totals.toiWeighted||0)+v*gp;totals.toiGames=(totals.toiGames||0)+gp}}
+  for(const field of ['avgToi','ppToi','pkToi'])if(a[field]!==undefined&&a[field]!==null){const gp=Number(r.gamesPlayed)||0;const v=Number(a[field]);if(Number.isFinite(v)&&gp){totals[field+'Weighted']=(totals[field+'Weighted']||0)+v*gp;totals[field+'Games']=(totals[field+'Games']||0)+gp}}
  }
  const result={};for(const field of ['hits','blockedShots','takeaways','faceoffsWon'])if(count[field])result[field]=totals[field];
- if(totals.toiGames)result.avgToi=totals.toiWeighted/totals.toiGames;
+ for(const field of ['avgToi','ppToi','pkToi'])if(totals[field+'Games'])result[field]=totals[field+'Weighted']/totals[field+'Games'];
  return result;
 }
 function renderNhlHistory(idA,idB){
  const a=nhlProfiles.get(String(profileId(idA))),b=nhlProfiles.get(String(profileId(idB)));
  if(!a&&!b){renderNhlFallback(idA,idB);return}
  const goalie=a?.position==='G'||b?.position==='G',ma={...totals(a),...advancedTotals(idA)},mb={...totals(b),...advancedTotals(idB)};
- const fields=goalie?[['Parties jouées','gamesPlayed'],['Victoires','wins'],['Défaites','losses'],['Arrêts','saves'],['Blanchissages','shutouts'],['Temps de jeu moyen','avgToi']]:[['Parties jouées','gamesPlayed'],['Buts','goals'],['Passes','assists'],['Points LNH','points'],['Tirs','shots'],['Mises en échec','hits'],['Tirs bloqués','blockedShots'],['Revirements provoqués','takeaways'],['Mises en jeu gagnées','faceoffsWon'],['Temps de jeu moyen','avgToi']];
- const val=(p,k)=>p&&Object.prototype.hasOwnProperty.call(p,k)?(k==='avgToi'?String(Math.floor(Number(p[k])/60)).padStart(2,'0')+':'+String(Math.round(Number(p[k])%60)).padStart(2,'0'):format(p[k])):'—';
+ const fields=goalie?[['Parties jouées','gamesPlayed'],['Victoires','wins'],['Défaites','losses'],['Arrêts','saves'],['Blanchissages','shutouts'],['Temps de jeu moyen','avgToi']]:[['Parties jouées','gamesPlayed'],['Buts','goals'],['Passes','assists'],['Points LNH','points'],['Tirs','shots'],['Mises en échec','hits'],['Tirs bloqués','blockedShots'],['Revirements provoqués','takeaways'],['Mises en jeu gagnées','faceoffsWon'],['Temps de jeu moyen','avgToi'],['Temps en avantage numérique / match','ppToi'],['Temps en désavantage numérique / match','pkToi']];
+ const val=(p,k)=>p&&Object.prototype.hasOwnProperty.call(p,k)?(['avgToi','ppToi','pkToi'].includes(k)?String(Math.floor(Math.round(Number(p[k]))/60)).padStart(2,'0')+':'+String(Math.round(Number(p[k]))%60).padStart(2,'0'):format(p[k])):'—';
  const el=$('results');
- el.innerHTML='<div class="compare-head">'+playerCard(idA,a?'Historique officiel LNH':'Identité LNH non confirmée')+playerCard(idB,b?'Historique officiel LNH':'Identité LNH non confirmée')+'</div>'+fields.map(([label,k])=>'<div class="stat"><div class="stat-label">'+esc(label)+'</div><div class="numbers"><span class="value '+(ma[k]!==undefined&&mb[k]!==undefined&&ma[k]>mb[k]?'winner':'')+'">'+val(a?ma:null,k)+'</span><span class="value right '+(ma[k]!==undefined&&mb[k]!==undefined&&mb[k]>ma[k]?'winner':'')+'">'+val(b?mb:null,k)+'</span></div></div>').join('')+'<p class="mode-hint">Source : statistiques officielles LNH et rapports avancés synchronisés par saison. « — » indique une statistique non disponible; aucune valeur n’est inventée. Le temps de jeu est une moyenne par match.</p>';
+ el.innerHTML='<div class="compare-head">'+playerCard(idA,a?'Historique officiel LNH':'Identité LNH non confirmée')+playerCard(idB,b?'Historique officiel LNH':'Identité LNH non confirmée')+'</div>'+fields.map(([label,k])=>'<div class="stat"><div class="stat-label">'+esc(label)+'</div><div class="numbers"><span class="value '+(ma[k]!==undefined&&mb[k]!==undefined&&ma[k]>mb[k]?'winner':'')+'">'+val(a?ma:null,k)+'</span><span class="value right '+(ma[k]!==undefined&&mb[k]!==undefined&&mb[k]>ma[k]?'winner':'')+'">'+val(b?mb:null,k)+'</span></div></div>').join('')+'<p class="mode-hint">Source : statistiques officielles LNH et rapports avancés synchronisés par saison. « — » indique une statistique non disponible; aucune valeur n’est inventée. Les moyennes de temps de jeu sont par match. Les données avancées ne couvrent actuellement qu’une partie des saisons historiques; les totaux affichés dans ces catégories sont partiels lorsqu’on choisit la carrière complète.</p>';
  const seasonSet=[...new Set([...(a?.seasonTotals||[]),...(b?.seasonTotals||[])].filter(r=>r.leagueAbbrev==='NHL').map(r=>String(r.season)))].sort().reverse();
  const yearsFilter=selectedNhlYears();$('evolution').hidden=false;
  const years=seasonSet.filter(y=>!yearsFilter||yearsFilter.has(y)).sort().reverse();
