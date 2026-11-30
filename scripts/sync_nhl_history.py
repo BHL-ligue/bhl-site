@@ -128,11 +128,13 @@ season_ids = sorted({
     for row in profile.get("seasonTotals", [])
     if row.get("season") and len(str(row.get("season"))) == 8
 }, reverse=True)
-pending = [year for year in season_ids if year not in advanced["seasons"]]
+pending = [year for year in season_ids if year >= "20182019" and year not in advanced["seasons"]]
 # First run prioritizes current/recent years, then fills the entire historical catalog.
-batch = pending[:4]
+batch = sorted(pending)[:4]
 if not batch and season_ids:
-    batch = season_ids[(day % len(season_ids)):(day % len(season_ids)) + 1]
+    recent = [year for year in season_ids if year >= "20182019"]
+    if recent:
+        batch = [recent[day % len(recent)]]
 print("Advanced NHL seasons:", batch, flush=True)
 
 def advanced_report(task):
@@ -152,7 +154,7 @@ def advanced_report(task):
         return task, [], str(error)
 
 tasks = [(year, game_type, report) for year in batch for game_type in (2, 3)
-         for report in ("realtime", "faceoffs", "timeonice")]
+         for report in ("realtime", "faceoffwins", "timeonice")]
 outcomes = {}
 with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
     for task, rows, error in executor.map(advanced_report, tasks):
@@ -179,8 +181,8 @@ for year in batch:
                                      ("blockedShots", "blockedShots"), ("takeaways", "takeaways")):
                         if row.get(src) is not None:
                             target[dst] = row[src]
-                elif report == "faceoffs":
-                    for src in ("faceoffsWon", "faceoffWins", "faceoffWin"):
+                elif report == "faceoffwins":
+                    for src in ("faceoffWins", "faceoffsWon", "totalFaceoffWins", "faceoffsWonTotal"):
                         if row.get(src) is not None:
                             target["faceoffsWon"] = row[src]
                             break
