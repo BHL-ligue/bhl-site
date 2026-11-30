@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "source": "Fantrax getTeamRosters / getLeagueInfo",
-  "updatedAt": "2026-11-29T09:03:47.752662+00:00",
+  "updatedAt": "2026-11-30T21:27:03.756462+00:00",
   "seasons": [
     {
       "season": "2026-27",
       "leagueId": "32q8rjpomo2tig1z",
       "file": "2026-27.json",
-      "periods": 9,
-      "availablePeriods": 9,
-      "players": 563,
+      "periods": 10,
+      "availablePeriods": 10,
+      "players": 571,
       "missingPeriods": []
     },
     {
