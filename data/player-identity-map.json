@@ -4,7 +4,7 @@
   "source": {
     "roster": "data/fantrax.json",
     "details": "data/fantrax-player-details.json",
-    "rosterUpdatedAt": "2026-11-30T22:55:51.731397+00:00"
+    "rosterUpdatedAt": "2026-12-01T11:28:52.840268+00:00"
   },
   "players": {
     "02un4": {
@@ -3082,7 +3082,7 @@
       "nhlName": "Jimmy Snuggerud",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "05rj3": {
@@ -3238,7 +3238,7 @@
       "nhlName": "Jaden Schwartz",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "04ymu": {
@@ -3292,7 +3292,7 @@
     "03nfr": {
       "fantraxName": "Evan Rodrigues",
       "bhlTeam": "New York Rangers",
-      "position": "LW",
+      "position": "RW",
       "nhlTeam": "NJD",
       "nhlId": 8478542,
       "nhlName": "Evan Rodrigues",
