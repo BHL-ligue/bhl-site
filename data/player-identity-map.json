@@ -4,7 +4,7 @@
   "source": {
     "roster": "data/fantrax.json",
     "details": "data/fantrax-player-details.json",
-    "rosterUpdatedAt": "2026-12-01T11:28:52.840268+00:00"
+    "rosterUpdatedAt": "2026-12-02T09:20:11.261878+00:00"
   },
   "players": {
     "02un4": {
@@ -1528,7 +1528,7 @@
       "nhlName": "Jamie Benn",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "06fzw": {
@@ -1594,7 +1594,7 @@
     "05tqt": {
       "fantraxName": "Wyatt Johnston",
       "bhlTeam": "Detroit Red Wings",
-      "position": "C",
+      "position": "RW",
       "nhlTeam": "DAL",
       "nhlId": 8482740,
       "nhlName": "Wyatt Johnston",
@@ -1612,7 +1612,7 @@
       "nhlName": "Martin Necas",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "0045u": {
@@ -1798,7 +1798,7 @@
     "01c32": {
       "fantraxName": "Brayden Schenn",
       "bhlTeam": "Detroit Red Wings",
-      "position": "LW",
+      "position": "C",
       "nhlTeam": "NYI",
       "nhlId": 8475170,
       "nhlName": "Brayden Schenn",
@@ -2161,13 +2161,13 @@
     "03bxl": {
       "fantraxName": "Trevor Moore",
       "bhlTeam": "Hartford Whalers",
-      "position": "LW",
+      "position": "RW",
       "nhlTeam": "LAK",
       "nhlId": 8479675,
       "nhlName": "Trevor Moore",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "02o78": {
@@ -3478,7 +3478,7 @@
       "nhlName": "Zeev Buium",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "03mn5": {
@@ -5135,7 +5135,7 @@
       "nhlName": "Nikita Kucherov",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "INJURED_RESERVE",
       "onCurrentRoster": true
     },
     "01zvf": {
@@ -5231,7 +5231,7 @@
       "nhlName": "Jacob Trouba",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "INJURED_RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "02nou": {
@@ -6119,7 +6119,7 @@
       "fantraxName": "Brett Pesce",
       "bhlTeam": "Hartford Whalers",
       "position": "D",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "042xa": {
@@ -6395,7 +6395,7 @@
       "fantraxName": "Matt Roy",
       "bhlTeam": "Québec Nordiques",
       "position": "D",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "05r1b": {
