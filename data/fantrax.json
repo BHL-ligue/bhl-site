@@ -2,7 +2,7 @@
   "leagueId": "32q8rjpomo2tig1z",
   "leagueName": "BHL Béliveau Hockey League",
   "season": 2026,
-  "updatedAt": "2026-12-04T07:25:44.518470+00:00",
+  "updatedAt": "2026-12-04T16:14:56.852379+00:00",
   "rosterPeriod": 10,
   "scoringPeriod": 10,
   "periodDates": {
@@ -2873,7 +2873,7 @@
         },
         {
           "id": "06hcp",
-          "name": "Anton Silayev",
+          "name": "Anton Silaev",
           "position": "D",
           "eligiblePositions": [
             "D"
@@ -13413,7 +13413,7 @@
           "away": {
             "teamId": "gqpb7szpmo2tig2e",
             "teamName": "California Golden Seals",
-            "score": 112.9,
+            "score": 112.6,
             "gamesPlayed": 37
           },
           "home": {
@@ -13441,7 +13441,7 @@
           "away": {
             "teamId": "1bn2dvarmo2tig2f",
             "teamName": "Minnesota North Stars",
-            "score": 81.5,
+            "score": 81.55,
             "gamesPlayed": 32
           },
           "home": {
@@ -13489,7 +13489,7 @@
           "home": {
             "teamId": "bvm8qt4omo2tig2f",
             "teamName": "Anaheim Mighty Ducks",
-            "score": 72.25,
+            "score": 72.45,
             "gamesPlayed": 29
           }
         },
@@ -13539,7 +13539,7 @@
           "away": {
             "teamId": "gqpb7szpmo2tig2e",
             "teamName": "California Golden Seals",
-            "score": 112.9,
+            "score": 112.6,
             "gamesPlayed": 37
           },
           "home": {
@@ -13567,7 +13567,7 @@
           "away": {
             "teamId": "1bn2dvarmo2tig2f",
             "teamName": "Minnesota North Stars",
-            "score": 81.5,
+            "score": 81.55,
             "gamesPlayed": 32
           },
           "home": {
@@ -13587,7 +13587,7 @@
           "home": {
             "teamId": "bvm8qt4omo2tig2f",
             "teamName": "Anaheim Mighty Ducks",
-            "score": 72.25,
+            "score": 72.45,
             "gamesPlayed": 29
           }
         },
@@ -13665,7 +13665,7 @@
           "away": {
             "teamId": "gqpb7szpmo2tig2e",
             "teamName": "California Golden Seals",
-            "score": 112.9,
+            "score": 112.6,
             "gamesPlayed": 37
           },
           "home": {
@@ -13685,7 +13685,7 @@
           "home": {
             "teamId": "bvm8qt4omo2tig2f",
             "teamName": "Anaheim Mighty Ducks",
-            "score": 72.25,
+            "score": 72.45,
             "gamesPlayed": 29
           }
         },
@@ -13693,7 +13693,7 @@
           "away": {
             "teamId": "1bn2dvarmo2tig2f",
             "teamName": "Minnesota North Stars",
-            "score": 81.5,
+            "score": 81.55,
             "gamesPlayed": 32
           },
           "home": {
@@ -18220,7 +18220,7 @@
       "totalPointsFor": 5300.55,
       "winPercentage": 0.963,
       "gamesBack": 0.0,
-      "totalPointsAgainst": 4134.45
+      "totalPointsAgainst": 4134.65
     },
     {
       "teamId": "pelw39b7mo2tig2f",
@@ -18230,7 +18230,7 @@
       "totalPointsFor": 5199.0,
       "winPercentage": 0.778,
       "gamesBack": 5.0,
-      "totalPointsAgainst": 4309.6
+      "totalPointsAgainst": 4309.65
     },
     {
       "teamId": "kplo9zwcmo2tig2f",
@@ -18250,7 +18250,7 @@
       "totalPointsFor": 4770.45,
       "winPercentage": 0.741,
       "gamesBack": 6.0,
-      "totalPointsAgainst": 4427.2
+      "totalPointsAgainst": 4426.95
     },
     {
       "teamId": "69yb2d10mo2tig2e",
@@ -18280,7 +18280,7 @@
       "totalPointsFor": 4429.65,
       "winPercentage": 0.556,
       "gamesBack": 11.0,
-      "totalPointsAgainst": 4413.65
+      "totalPointsAgainst": 4413.35
     },
     {
       "teamId": "4fmu58uhmo2tig2f",
@@ -18300,7 +18300,7 @@
       "totalPointsFor": 4376.1,
       "winPercentage": 0.444,
       "gamesBack": 14.0,
-      "totalPointsAgainst": 4408.65
+      "totalPointsAgainst": 4408.4
     },
     {
       "teamId": "1bn2dvarmo2tig2f",
@@ -18330,7 +18330,7 @@
       "totalPointsFor": 3630.9,
       "winPercentage": 0.296,
       "gamesBack": 18.0,
-      "totalPointsAgainst": 4371.6
+      "totalPointsAgainst": 4371.8
     },
     {
       "teamId": "bvm8qt4omo2tig2f",
@@ -18370,7 +18370,7 @@
       "totalPointsFor": 3792.15,
       "winPercentage": 0.185,
       "gamesBack": 21.0,
-      "totalPointsAgainst": 4271.45
+      "totalPointsAgainst": 4271.65
     }
   ],
   "matchups": [
@@ -18392,7 +18392,7 @@
       "away": {
         "teamId": "gqpb7szpmo2tig2e",
         "teamName": "California Golden Seals",
-        "score": 112.9,
+        "score": 112.6,
         "gamesPlayed": 37
       },
       "home": {
@@ -18420,7 +18420,7 @@
       "away": {
         "teamId": "1bn2dvarmo2tig2f",
         "teamName": "Minnesota North Stars",
-        "score": 81.5,
+        "score": 81.55,
         "gamesPlayed": 32
       },
       "home": {
@@ -18468,7 +18468,7 @@
       "home": {
         "teamId": "bvm8qt4omo2tig2f",
         "teamName": "Anaheim Mighty Ducks",
-        "score": 72.25,
+        "score": 72.45,
         "gamesPlayed": 29
       }
     },
@@ -18518,7 +18518,7 @@
       "away": {
         "teamId": "gqpb7szpmo2tig2e",
         "teamName": "California Golden Seals",
-        "score": 112.9,
+        "score": 112.6,
         "gamesPlayed": 37
       },
       "home": {
@@ -18546,7 +18546,7 @@
       "away": {
         "teamId": "1bn2dvarmo2tig2f",
         "teamName": "Minnesota North Stars",
-        "score": 81.5,
+        "score": 81.55,
         "gamesPlayed": 32
       },
       "home": {
@@ -18566,7 +18566,7 @@
       "home": {
         "teamId": "bvm8qt4omo2tig2f",
         "teamName": "Anaheim Mighty Ducks",
-        "score": 72.25,
+        "score": 72.45,
         "gamesPlayed": 29
       }
     },
@@ -18644,7 +18644,7 @@
       "away": {
         "teamId": "gqpb7szpmo2tig2e",
         "teamName": "California Golden Seals",
-        "score": 112.9,
+        "score": 112.6,
         "gamesPlayed": 37
       },
       "home": {
@@ -18664,7 +18664,7 @@
       "home": {
         "teamId": "bvm8qt4omo2tig2f",
         "teamName": "Anaheim Mighty Ducks",
-        "score": 72.25,
+        "score": 72.45,
         "gamesPlayed": 29
       }
     },
@@ -18672,7 +18672,7 @@
       "away": {
         "teamId": "1bn2dvarmo2tig2f",
         "teamName": "Minnesota North Stars",
-        "score": 81.5,
+        "score": 81.55,
         "gamesPlayed": 32
       },
       "home": {
