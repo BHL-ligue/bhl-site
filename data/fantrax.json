@@ -2,7 +2,7 @@
   "leagueId": "32q8rjpomo2tig1z",
   "leagueName": "BHL Béliveau Hockey League",
   "season": 2026,
-  "updatedAt": "2026-12-04T16:14:56.852379+00:00",
+  "updatedAt": "2026-12-04T23:18:15.036828+00:00",
   "rosterPeriod": 10,
   "scoringPeriod": 10,
   "periodDates": {
@@ -13399,7 +13399,7 @@
           "away": {
             "teamId": "mmvzhj4amo2tig2e",
             "teamName": "Chicago Blackhawks",
-            "score": 93.85,
+            "score": 94.1,
             "gamesPlayed": 37
           },
           "home": {
@@ -13483,7 +13483,7 @@
           "away": {
             "teamId": "p7f42l5emo2tig2e",
             "teamName": "Atlanta Thrashers",
-            "score": 57.7,
+            "score": 57.4,
             "gamesPlayed": 31
           },
           "home": {
@@ -13511,7 +13511,7 @@
           "away": {
             "teamId": "mmvzhj4amo2tig2e",
             "teamName": "Chicago Blackhawks",
-            "score": 93.85,
+            "score": 94.1,
             "gamesPlayed": 37
           },
           "home": {
@@ -13609,7 +13609,7 @@
           "away": {
             "teamId": "p7f42l5emo2tig2e",
             "teamName": "Atlanta Thrashers",
-            "score": 57.7,
+            "score": 57.4,
             "gamesPlayed": 31
           },
           "home": {
@@ -13623,7 +13623,7 @@
           "away": {
             "teamId": "mmvzhj4amo2tig2e",
             "teamName": "Chicago Blackhawks",
-            "score": 93.85,
+            "score": 94.1,
             "gamesPlayed": 37
           },
           "home": {
@@ -13727,7 +13727,7 @@
           "home": {
             "teamId": "p7f42l5emo2tig2e",
             "teamName": "Atlanta Thrashers",
-            "score": 57.7,
+            "score": 57.4,
             "gamesPlayed": 31
           }
         }
@@ -18240,7 +18240,7 @@
       "totalPointsFor": 4787.55,
       "winPercentage": 0.778,
       "gamesBack": 5.0,
-      "totalPointsAgainst": 4236.75
+      "totalPointsAgainst": 4236.45
     },
     {
       "teamId": "jbmeb32tmo2tig2e",
@@ -18260,7 +18260,7 @@
       "totalPointsFor": 4721.1,
       "winPercentage": 0.63,
       "gamesBack": 9.0,
-      "totalPointsAgainst": 4389.15
+      "totalPointsAgainst": 4389.4
     },
     {
       "teamId": "fdy3gp6lmo2tig2e",
@@ -18280,7 +18280,7 @@
       "totalPointsFor": 4429.65,
       "winPercentage": 0.556,
       "gamesBack": 11.0,
-      "totalPointsAgainst": 4413.35
+      "totalPointsAgainst": 4413.6
     },
     {
       "teamId": "4fmu58uhmo2tig2f",
@@ -18290,7 +18290,7 @@
       "totalPointsFor": 4313.7,
       "winPercentage": 0.481,
       "gamesBack": 13.0,
-      "totalPointsAgainst": 4407.35
+      "totalPointsAgainst": 4407.05
     },
     {
       "teamId": "adfljh3wmo2tig2e",
@@ -18307,7 +18307,7 @@
       "teamName": "Minnesota North Stars",
       "rank": 10,
       "points": "12-15-0",
-      "totalPointsFor": 3975.45,
+      "totalPointsFor": 3975.6,
       "winPercentage": 0.444,
       "gamesBack": 14.0,
       "totalPointsAgainst": 4352.4
@@ -18320,14 +18320,14 @@
       "totalPointsFor": 3753.45,
       "winPercentage": 0.296,
       "gamesBack": 18.0,
-      "totalPointsAgainst": 4283.0
+      "totalPointsAgainst": 4283.25
     },
     {
       "teamId": "p7f42l5emo2tig2e",
       "teamName": "Atlanta Thrashers",
       "rank": 12,
       "points": "8-19-0",
-      "totalPointsFor": 3630.9,
+      "totalPointsFor": 3630.0,
       "winPercentage": 0.296,
       "gamesBack": 18.0,
       "totalPointsAgainst": 4371.8
@@ -18337,17 +18337,17 @@
       "teamName": "Anaheim Mighty Ducks",
       "rank": 13,
       "points": "7-20-0",
-      "totalPointsFor": 4156.35,
+      "totalPointsFor": 4156.95,
       "winPercentage": 0.259,
       "gamesBack": 19.0,
-      "totalPointsAgainst": 4473.75
+      "totalPointsAgainst": 4473.45
     },
     {
       "teamId": "mmvzhj4amo2tig2e",
       "teamName": "Chicago Blackhawks",
       "rank": 14,
       "points": "7-20-0",
-      "totalPointsFor": 4120.65,
+      "totalPointsFor": 4121.4,
       "winPercentage": 0.259,
       "gamesBack": 19.0,
       "totalPointsAgainst": 4547.05
@@ -18357,7 +18357,7 @@
       "teamName": "California Golden Seals",
       "rank": 15,
       "points": "7-20-0",
-      "totalPointsFor": 3703.65,
+      "totalPointsFor": 3702.75,
       "winPercentage": 0.259,
       "gamesBack": 19.0,
       "totalPointsAgainst": 4331.5
@@ -18378,7 +18378,7 @@
       "away": {
         "teamId": "mmvzhj4amo2tig2e",
         "teamName": "Chicago Blackhawks",
-        "score": 93.85,
+        "score": 94.1,
         "gamesPlayed": 37
       },
       "home": {
@@ -18462,7 +18462,7 @@
       "away": {
         "teamId": "p7f42l5emo2tig2e",
         "teamName": "Atlanta Thrashers",
-        "score": 57.7,
+        "score": 57.4,
         "gamesPlayed": 31
       },
       "home": {
@@ -18490,7 +18490,7 @@
       "away": {
         "teamId": "mmvzhj4amo2tig2e",
         "teamName": "Chicago Blackhawks",
-        "score": 93.85,
+        "score": 94.1,
         "gamesPlayed": 37
       },
       "home": {
@@ -18588,7 +18588,7 @@
       "away": {
         "teamId": "p7f42l5emo2tig2e",
         "teamName": "Atlanta Thrashers",
-        "score": 57.7,
+        "score": 57.4,
         "gamesPlayed": 31
       },
       "home": {
@@ -18602,7 +18602,7 @@
       "away": {
         "teamId": "mmvzhj4amo2tig2e",
         "teamName": "Chicago Blackhawks",
-        "score": 93.85,
+        "score": 94.1,
         "gamesPlayed": 37
       },
       "home": {
@@ -18706,7 +18706,7 @@
       "home": {
         "teamId": "p7f42l5emo2tig2e",
         "teamName": "Atlanta Thrashers",
-        "score": 57.7,
+        "score": 57.4,
         "gamesPlayed": 31
       }
     }
