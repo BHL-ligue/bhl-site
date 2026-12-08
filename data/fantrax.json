@@ -2,7 +2,7 @@
   "leagueId": "32q8rjpomo2tig1z",
   "leagueName": "BHL Béliveau Hockey League",
   "season": 2026,
-  "updatedAt": "2026-12-08T08:21:01.974390+00:00",
+  "updatedAt": "2026-12-08T20:37:40.504598+00:00",
   "rosterPeriod": 11,
   "scoringPeriod": 11,
   "periodDates": {
@@ -4149,7 +4149,7 @@
           "eligiblePositions": [
             "RW"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "03bxl",
@@ -4159,7 +4159,7 @@
             "LW",
             "RW"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "06sqp",
@@ -10027,7 +10027,7 @@
       "home": {
         "teamId": "p7f42l5emo2tig2e",
         "teamName": "Atlanta Thrashers",
-        "score": 132.25
+        "score": 131.95
       }
     },
     {
@@ -10035,7 +10035,7 @@
       "away": {
         "teamId": "b2lquor7mo2tig2e",
         "teamName": "Colorado Avalanche",
-        "score": 170.85
+        "score": 171.55
       },
       "home": {
         "teamId": "4fmu58uhmo2tig2f",
@@ -10074,7 +10074,7 @@
       "away": {
         "teamId": "gqpb7szpmo2tig2e",
         "teamName": "California Golden Seals",
-        "score": 174.5
+        "score": 174.7
       },
       "home": {
         "teamId": "jbmeb32tmo2tig2e",
@@ -10100,7 +10100,7 @@
       "away": {
         "teamId": "l9ssazuemo2tig2e",
         "teamName": "New York Rangers",
-        "score": 155.55
+        "score": 155.25
       },
       "home": {
         "teamId": "adfljh3wmo2tig2e",
@@ -10126,7 +10126,7 @@
       "away": {
         "teamId": "p7f42l5emo2tig2e",
         "teamName": "Atlanta Thrashers",
-        "score": 132.25
+        "score": 131.95
       },
       "home": {
         "teamId": "4fmu58uhmo2tig2f",
@@ -10152,7 +10152,7 @@
       "away": {
         "teamId": "b2lquor7mo2tig2e",
         "teamName": "Colorado Avalanche",
-        "score": 170.85
+        "score": 171.55
       },
       "home": {
         "teamId": "bvm8qt4omo2tig2f",
@@ -10191,7 +10191,7 @@
       "away": {
         "teamId": "gqpb7szpmo2tig2e",
         "teamName": "California Golden Seals",
-        "score": 174.5
+        "score": 174.7
       },
       "home": {
         "teamId": "adfljh3wmo2tig2e",
@@ -10222,7 +10222,7 @@
       "home": {
         "teamId": "l9ssazuemo2tig2e",
         "teamName": "New York Rangers",
-        "score": 155.55
+        "score": 155.25
       }
     },
     {
@@ -10243,7 +10243,7 @@
       "away": {
         "teamId": "p7f42l5emo2tig2e",
         "teamName": "Atlanta Thrashers",
-        "score": 132.25
+        "score": 131.95
       },
       "home": {
         "teamId": "bvm8qt4omo2tig2f",
@@ -10269,7 +10269,7 @@
       "away": {
         "teamId": "b2lquor7mo2tig2e",
         "teamName": "Colorado Avalanche",
-        "score": 170.85
+        "score": 171.55
       },
       "home": {
         "teamId": "fdy3gp6lmo2tig2e",
@@ -10308,12 +10308,12 @@
       "away": {
         "teamId": "gqpb7szpmo2tig2e",
         "teamName": "California Golden Seals",
-        "score": 174.5
+        "score": 174.7
       },
       "home": {
         "teamId": "l9ssazuemo2tig2e",
         "teamName": "New York Rangers",
-        "score": 155.55
+        "score": 155.25
       }
     },
     {
@@ -13441,13 +13441,13 @@
           "away": {
             "teamId": "gqpb7szpmo2tig2e",
             "teamName": "California Golden Seals",
-            "score": 174.5,
+            "score": 174.7,
             "gamesPlayed": 64
           },
           "home": {
             "teamId": "l9ssazuemo2tig2e",
             "teamName": "New York Rangers",
-            "score": 155.55,
+            "score": 155.25,
             "gamesPlayed": 60
           }
         },
@@ -13483,7 +13483,7 @@
           "away": {
             "teamId": "b2lquor7mo2tig2e",
             "teamName": "Colorado Avalanche",
-            "score": 170.85,
+            "score": 171.55,
             "gamesPlayed": 58
           },
           "home": {
@@ -13511,7 +13511,7 @@
           "away": {
             "teamId": "p7f42l5emo2tig2e",
             "teamName": "Atlanta Thrashers",
-            "score": 132.25,
+            "score": 131.95,
             "gamesPlayed": 55
           },
           "home": {
@@ -13545,7 +13545,7 @@
           "home": {
             "teamId": "l9ssazuemo2tig2e",
             "teamName": "New York Rangers",
-            "score": 155.55,
+            "score": 155.25,
             "gamesPlayed": 60
           }
         },
@@ -13567,7 +13567,7 @@
           "away": {
             "teamId": "gqpb7szpmo2tig2e",
             "teamName": "California Golden Seals",
-            "score": 174.5,
+            "score": 174.7,
             "gamesPlayed": 64
           },
           "home": {
@@ -13609,7 +13609,7 @@
           "away": {
             "teamId": "b2lquor7mo2tig2e",
             "teamName": "Colorado Avalanche",
-            "score": 170.85,
+            "score": 171.55,
             "gamesPlayed": 58
           },
           "home": {
@@ -13637,7 +13637,7 @@
           "away": {
             "teamId": "p7f42l5emo2tig2e",
             "teamName": "Atlanta Thrashers",
-            "score": 132.25,
+            "score": 131.95,
             "gamesPlayed": 55
           },
           "home": {
@@ -13665,7 +13665,7 @@
           "away": {
             "teamId": "l9ssazuemo2tig2e",
             "teamName": "New York Rangers",
-            "score": 155.55,
+            "score": 155.25,
             "gamesPlayed": 60
           },
           "home": {
@@ -13693,7 +13693,7 @@
           "away": {
             "teamId": "gqpb7szpmo2tig2e",
             "teamName": "California Golden Seals",
-            "score": 174.5,
+            "score": 174.7,
             "gamesPlayed": 64
           },
           "home": {
@@ -13735,7 +13735,7 @@
           "away": {
             "teamId": "b2lquor7mo2tig2e",
             "teamName": "Colorado Avalanche",
-            "score": 170.85,
+            "score": 171.55,
             "gamesPlayed": 58
           },
           "home": {
@@ -13755,7 +13755,7 @@
           "home": {
             "teamId": "p7f42l5emo2tig2e",
             "teamName": "Atlanta Thrashers",
-            "score": 132.25,
+            "score": 131.95,
             "gamesPlayed": 55
           }
         }
@@ -13790,7 +13790,7 @@
           "home": {
             "teamId": "69yb2d10mo2tig2e",
             "teamName": "Québec Nordiques",
-            "score": 8.7,
+            "score": 8.8,
             "gamesPlayed": 3
           }
         },
@@ -13874,7 +13874,7 @@
           "home": {
             "teamId": "b2lquor7mo2tig2e",
             "teamName": "Colorado Avalanche",
-            "score": 12.85,
+            "score": 12.55,
             "gamesPlayed": 6
           }
         },
@@ -13916,7 +13916,7 @@
           "home": {
             "teamId": "69yb2d10mo2tig2e",
             "teamName": "Québec Nordiques",
-            "score": 8.7,
+            "score": 8.8,
             "gamesPlayed": 3
           }
         },
@@ -13980,7 +13980,7 @@
           "away": {
             "teamId": "b2lquor7mo2tig2e",
             "teamName": "Colorado Avalanche",
-            "score": 12.85,
+            "score": 12.55,
             "gamesPlayed": 6
           },
           "home": {
@@ -14042,7 +14042,7 @@
           "home": {
             "teamId": "69yb2d10mo2tig2e",
             "teamName": "Québec Nordiques",
-            "score": 8.7,
+            "score": 8.8,
             "gamesPlayed": 3
           }
         },
@@ -14078,7 +14078,7 @@
           "away": {
             "teamId": "b2lquor7mo2tig2e",
             "teamName": "Colorado Avalanche",
-            "score": 12.85,
+            "score": 12.55,
             "gamesPlayed": 6
           },
           "home": {
@@ -18245,7 +18245,7 @@
       "teamName": "Colorado Avalanche",
       "rank": 1,
       "points": "28-2-0",
-      "totalPointsFor": 5491.8,
+      "totalPointsFor": 5493.0,
       "winPercentage": 0.933,
       "gamesBack": 0.0,
       "totalPointsAgainst": 4387.7
@@ -18258,7 +18258,7 @@
       "totalPointsFor": 5123.7,
       "winPercentage": 0.8,
       "gamesBack": 4.0,
-      "totalPointsAgainst": 4502.45
+      "totalPointsAgainst": 4501.85
     },
     {
       "teamId": "pelw39b7mo2tig2f",
@@ -18278,7 +18278,7 @@
       "totalPointsFor": 5015.25,
       "winPercentage": 0.733,
       "gamesBack": 6.0,
-      "totalPointsAgainst": 4695.55
+      "totalPointsAgainst": 4695.75
     },
     {
       "teamId": "fdy3gp6lmo2tig2e",
@@ -18288,14 +18288,14 @@
       "totalPointsFor": 5000.55,
       "winPercentage": 0.633,
       "gamesBack": 9.0,
-      "totalPointsAgainst": 4580.9
+      "totalPointsAgainst": 4581.7
     },
     {
       "teamId": "69yb2d10mo2tig2e",
       "teamName": "Québec Nordiques",
       "rank": 6,
       "points": "18-12-0",
-      "totalPointsFor": 4923.9,
+      "totalPointsFor": 4924.2,
       "winPercentage": 0.6,
       "gamesBack": 10.0,
       "totalPointsAgainst": 4599.8
@@ -18305,10 +18305,10 @@
       "teamName": "New York Rangers",
       "rank": 7,
       "points": "15-15-0",
-      "totalPointsFor": 4687.05,
+      "totalPointsFor": 4686.15,
       "winPercentage": 0.5,
       "gamesBack": 13.0,
-      "totalPointsAgainst": 4648.0
+      "totalPointsAgainst": 4648.2
     },
     {
       "teamId": "adfljh3wmo2tig2e",
@@ -18318,7 +18318,7 @@
       "totalPointsFor": 4588.2,
       "winPercentage": 0.433,
       "gamesBack": 15.0,
-      "totalPointsAgainst": 4703.25
+      "totalPointsAgainst": 4703.15
     },
     {
       "teamId": "4fmu58uhmo2tig2f",
@@ -18328,7 +18328,7 @@
       "totalPointsFor": 4471.2,
       "winPercentage": 0.433,
       "gamesBack": 15.0,
-      "totalPointsAgainst": 4656.0
+      "totalPointsAgainst": 4656.5
     },
     {
       "teamId": "1bn2dvarmo2tig2f",
@@ -18338,7 +18338,7 @@
       "totalPointsFor": 4260.0,
       "winPercentage": 0.433,
       "gamesBack": 15.0,
-      "totalPointsAgainst": 4606.2
+      "totalPointsAgainst": 4605.9
     },
     {
       "teamId": "mmvzhj4amo2tig2e",
@@ -18348,24 +18348,24 @@
       "totalPointsFor": 4386.9,
       "winPercentage": 0.333,
       "gamesBack": 18.0,
-      "totalPointsAgainst": 4788.2
+      "totalPointsAgainst": 4787.9
     },
     {
       "teamId": "gqpb7szpmo2tig2e",
       "teamName": "California Golden Seals",
       "rank": 12,
       "points": "9-21-0",
-      "totalPointsFor": 3922.65,
+      "totalPointsFor": 3923.25,
       "winPercentage": 0.3,
       "gamesBack": 19.0,
-      "totalPointsAgainst": 4583.15
+      "totalPointsAgainst": 4582.55
     },
     {
       "teamId": "p7f42l5emo2tig2e",
       "teamName": "Atlanta Thrashers",
       "rank": 13,
       "points": "9-21-0",
-      "totalPointsFor": 3879.75,
+      "totalPointsFor": 3878.85,
       "winPercentage": 0.3,
       "gamesBack": 19.0,
       "totalPointsAgainst": 4616.8
@@ -18378,7 +18378,7 @@
       "totalPointsFor": 4449.15,
       "winPercentage": 0.267,
       "gamesBack": 20.0,
-      "totalPointsAgainst": 4708.0
+      "totalPointsAgainst": 4708.5
     },
     {
       "teamId": "uzhvniysmo2tig2e",
@@ -18426,7 +18426,7 @@
       "home": {
         "teamId": "69yb2d10mo2tig2e",
         "teamName": "Québec Nordiques",
-        "score": 8.7,
+        "score": 8.8,
         "gamesPlayed": 3
       }
     },
@@ -18510,7 +18510,7 @@
       "home": {
         "teamId": "b2lquor7mo2tig2e",
         "teamName": "Colorado Avalanche",
-        "score": 12.85,
+        "score": 12.55,
         "gamesPlayed": 6
       }
     },
@@ -18552,7 +18552,7 @@
       "home": {
         "teamId": "69yb2d10mo2tig2e",
         "teamName": "Québec Nordiques",
-        "score": 8.7,
+        "score": 8.8,
         "gamesPlayed": 3
       }
     },
@@ -18616,7 +18616,7 @@
       "away": {
         "teamId": "b2lquor7mo2tig2e",
         "teamName": "Colorado Avalanche",
-        "score": 12.85,
+        "score": 12.55,
         "gamesPlayed": 6
       },
       "home": {
@@ -18678,7 +18678,7 @@
       "home": {
         "teamId": "69yb2d10mo2tig2e",
         "teamName": "Québec Nordiques",
-        "score": 8.7,
+        "score": 8.8,
         "gamesPlayed": 3
       }
     },
@@ -18714,7 +18714,7 @@
       "away": {
         "teamId": "b2lquor7mo2tig2e",
         "teamName": "Colorado Avalanche",
-        "score": 12.85,
+        "score": 12.55,
         "gamesPlayed": 6
       },
       "home": {

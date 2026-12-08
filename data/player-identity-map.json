@@ -4,7 +4,7 @@
   "source": {
     "roster": "data/fantrax.json",
     "details": "data/fantrax-player-details.json",
-    "rosterUpdatedAt": "2026-12-08T08:21:01.974390+00:00"
+    "rosterUpdatedAt": "2026-12-08T20:37:40.504598+00:00"
   },
   "players": {
     "02un4": {
@@ -2167,7 +2167,7 @@
       "nhlName": "Trevor Moore",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "02o78": {
@@ -5147,7 +5147,7 @@
       "nhlName": "Mark Stone",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "06sqp": {
