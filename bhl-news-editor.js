@@ -1,3 +1,4 @@
+import {attachRanking,registerRanking} from './bhl-news-ranking.js?v=1';
 import {attachGrid,registerGrid} from './bhl-news-grid.js?v=long-articles1';
 import {attachBanners,registerBanners} from './bhl-news-banners.js?v=1';
 import {registerArticleImages,attachInlineImages} from './bhl-news-inline-images.js?v=article-grid1';
@@ -9,9 +10,10 @@ export async function attachEditor(textarea,onChange,options={}){
  const Color=Quill.import('attributors/style/color');Color.whitelist=ARTICLE_COLORS;Quill.register(Color,true);
  registerArticleImages(Quill);
  registerGrid(Quill);
+ registerRanking(Quill);
  const bannerMatcher=registerBanners(Quill);
  const container=document.createElement('div');container.id='bodyRich';textarea.after(container);
- const editor=new Quill(container,{theme:'snow',placeholder:'Raconte ta nouvelle…',formats:['header','bold','italic','underline','strike','blockquote','list','align','color','link','articleImage','articleBanner','articleGrid'],modules:{toolbar:{container:[[{header:[2,3,false]}],['bold','italic','underline','strike'],[{list:'bullet'},{list:'ordered'}],['blockquote','link'],['image','cropImage'],[{align:[]},{color:ARTICLE_COLORS}],['clean']],handlers:{image(){},cropImage(){}}},history:{userOnly:true}}});
+ const editor=new Quill(container,{theme:'snow',placeholder:'Raconte ta nouvelle…',formats:['header','bold','italic','underline','strike','blockquote','list','align','color','link','articleImage','articleBanner','articleGrid','articleRanking'],modules:{toolbar:{container:[[{header:[2,3,false]}],['bold','italic','underline','strike'],[{list:'bullet'},{list:'ordered'}],['blockquote','link'],['image','cropImage'],[{align:[]},{color:ARTICLE_COLORS}],['clean']],handlers:{image(){},cropImage(){}}},history:{userOnly:true}}});
  const toolbar=editor.getModule('toolbar').container;toolbar.classList.add('bhl-rich-toolbar');toolbar.setAttribute('role','group');toolbar.setAttribute('aria-label','Mise en forme de l’article');
  const names={bold:'Gras',italic:'Italique',underline:'Souligner',strike:'Barrer',blockquote:'Citation',link:'Insérer un lien',image:'Insérer une photo',cropImage:'Recadrer la photo sélectionnée',clean:'Retirer la mise en forme',header:'Style du paragraphe',align:'Alignement',color:'Couleur du texte'};
  for(const button of toolbar.querySelectorAll('button')){const key=[...button.classList].find(c=>c.startsWith('ql-'))?.slice(3);const name=key==='list'?(button.value==='bullet'?'Liste à puces':'Liste numérotée'):names[key]||key;button.type='button';button.title=name;button.setAttribute('aria-label',name);}
@@ -22,11 +24,12 @@ export async function attachEditor(textarea,onChange,options={}){
  editor.clipboard.addMatcher('IMG',(image,delta)=>bannerMatcher(image)||delta);
  attachBanners(editor,toolbar);
  attachGrid(editor,Quill,toolbar);
+ attachRanking(editor,Quill,toolbar);
  editor.root.setAttribute('role','textbox');editor.root.setAttribute('aria-label','Article complet');editor.root.setAttribute('aria-multiline','true');
  const caption=document.createElement('div');caption.className='bhl-editor-caption';const hint=document.createElement('span');hint.textContent='Sélectionne du texte pour le mettre en forme. Ctrl+B : gras · Ctrl+I : italique.';const counter=document.createElement('span');caption.append(hint,counter);container.after(caption);
  textarea.hidden=true;textarea.required=false;
  function value(){return {body:cleanHTML(editor.getSemanticHTML()).trim(),body_format:'html'};}
  function sync(){textarea.value=value().body;const length=textarea.value.length;const gridLength=[...editor.root.querySelectorAll('.bhl-article-grid')].reduce((n,grid)=>n+grid.textContent.length,0);counter.textContent=(editor.getText().trim().length+gridLength)+' caractères';if(length>200000){counter.textContent+=' · article trop long';counter.classList.add('over-limit');}else counter.classList.remove('over-limit');}
  editor.on('text-change',(delta,old,source)=>{sync();if(source==='user')onChange();});sync();
- return {set(body,format='plain'){if(format==='html')editor.setContents(editor.clipboard.convert({html:cleanHTML(body||'')}),'silent');else editor.setText(body||'','silent');editor.history.clear();sync();},value,enable(v){editor.enable(v);for(const b of toolbar.querySelectorAll('button'))b.disabled=!v;toolbar.hidden=!v;},valid(){const hasContent=editor.getText().trim().length>0||!!editor.root.querySelector('.bhl-article-grid');const good=hasContent&&value().body.length<=200000;if(!good){counter.textContent=hasContent?'Article trop long : raccourcis le texte ou simplifie la mise en forme.':'Écris le texte de ton article.';counter.classList.add('over-limit');editor.focus();}return good;}};
+ return {set(body,format='plain'){if(format==='html')editor.setContents(editor.clipboard.convert({html:cleanHTML(body||'')}),'silent');else editor.setText(body||'','silent');editor.history.clear();sync();},value,enable(v){editor.enable(v);for(const b of toolbar.querySelectorAll('button'))b.disabled=!v;toolbar.hidden=!v;},valid(){const hasContent=editor.getText().trim().length>0||!!editor.root.querySelector('.bhl-article-grid,.bhl-article-ranking');const good=hasContent&&value().body.length<=200000;if(!good){counter.textContent=hasContent?'Article trop long : raccourcis le texte ou simplifie la mise en forme.':'Écris le texte de ton article.';counter.classList.add('over-limit');editor.focus();}return good;}};
 }
