@@ -18,7 +18,7 @@ export function richFragment(html){const parsed=new DOMParser().parseFromString(
  const el=document.createElement(child.tagName.toLowerCase());
  if(child.tagName==='A'){const href=safeLink(child.getAttribute('href'));if(href){el.href=href;el.rel='noopener noreferrer';el.target='_blank';}}
  // The CSSOM parses values before this allowlist, rejecting invalid CSS syntax.
- const color=articleColor(child.style.color);if(color)el.style.color=color;
+ const rawColor=child.style.color||child.getAttribute('data-bhl-color')||child.getAttribute('color')||'';const color=articleColor(rawColor);if(color){el.style.color=color;el.setAttribute('data-bhl-color',color);}
  const align=child.style.textAlign||[...child.classList].find(c=>/^ql-align-(center|right|justify)$/.test(c))?.slice(9);if(['left','center','right','justify'].includes(align))el.style.textAlign=align;
  copy(child,el);parent.append(el);
  }}copy(parsed.body,out);return out;}
