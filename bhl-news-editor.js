@@ -1,4 +1,4 @@
-import {attachRanking,registerRanking} from './bhl-news-ranking.js?v=2';
+import {attachRanking,registerRanking} from './bhl-news-ranking.js?v=3';
 import {attachGrid,registerGrid} from './bhl-news-grid.js?v=long-articles1';
 import {attachBanners,registerBanners} from './bhl-news-banners.js?v=1';
 import {registerArticleImages,attachInlineImages} from './bhl-news-inline-images.js?v=article-grid1';
