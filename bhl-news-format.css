@@ -48,3 +48,22 @@
 
 /* Numeric 0–10 scouting grades: 6 is average */
 .bhl-ranking-skill{display:block;padding:9px 0;border-bottom:0}.bhl-ranking-skill-label{display:flex;justify-content:space-between;gap:14px;align-items:baseline}.bhl-ranking-skill-label b{font-variant-numeric:tabular-nums;text-align:right}.bhl-ranking-skill-track{height:3px;margin-top:6px;background:#eceff2;overflow:hidden}.bhl-ranking-skill-track i{display:block;height:100%;min-width:0}.bhl-ranking-skill.is-below .bhl-ranking-skill-track i{background:#b9bec4}.bhl-ranking-skill.is-below .bhl-ranking-skill-label b{color:#9aa0a6}.bhl-ranking-skill.is-average .bhl-ranking-skill-track i{background:#555}.bhl-ranking-skill.is-average .bhl-ranking-skill-label b{color:#444}.bhl-ranking-skill.is-above .bhl-ranking-skill-track i{background:#cc0000}.bhl-ranking-skill.is-above .bhl-ranking-skill-label b{color:#cc0000}
+
+
+/* Prospect ranking — compact editorial layout */
+.bhl-ranking-body{grid-template-columns:minmax(230px,.8fr) minmax(0,1.8fr)}
+.bhl-ranking-side{order:1;border-right:1px solid #d9dde2}
+.bhl-ranking-profile{order:2;border-right:0}
+.bhl-ranking-skill{padding:5px 0}
+.bhl-ranking-skill-track{margin-top:4px}
+.bhl-ranking-side h4{margin-bottom:8px!important}
+@media(max-width:700px){
+ .bhl-ranking-card{margin-bottom:18px}
+ .bhl-ranking-body{grid-template-columns:1fr}
+ .bhl-ranking-side{order:1;border-right:0;border-bottom:1px solid #d9dde2;padding:16px 18px 14px}
+ .bhl-ranking-profile{order:2;border-bottom:0;padding:16px 18px 18px}
+ .bhl-ranking-skill{padding:4px 0 5px}
+ .bhl-ranking-skill-label{line-height:1.2}
+ .bhl-ranking-skill-track{margin-top:3px}
+ .bhl-ranking-card h4{margin-bottom:9px!important}
+}
