@@ -174,3 +174,6 @@
 
 /* WJC-only player links: uniform EP treatment, never BHL profile buttons */
 .wjc-draft-player-copy .wjc-draft-ep-name{display:block!important;width:auto!important;max-width:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#172638!important;font-size:14px!important;font-weight:700!important;line-height:1.25!important;text-align:left!important;text-decoration:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wjc-draft-player-copy a.wjc-draft-ep-name:hover,.wjc-draft-player-copy a.wjc-draft-ep-name:focus-visible{color:#cc0000!important;text-decoration:underline!important;text-underline-offset:3px}.wjc-draft-name-static{cursor:default}@media(max-width:760px){.wjc-draft-player-copy .wjc-draft-ep-name{font-size:13px!important}}
+
+/* Country identity belongs in the country column, not a separate avatar */
+.wjc-draft-country{display:flex;align-items:center;gap:6px}.wjc-draft-country>span{overflow:hidden;text-overflow:ellipsis}.wjc-draft-player-main{gap:0}
