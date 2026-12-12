@@ -50,15 +50,47 @@ async function loadPortal(){
  showEditor(true);
  await loadPlayersAndLeadership();
 }
+async function loadFantraxPlayers(teamId){
+ const response=await fetch('data/fantrax.json?ts='+Date.now(),{cache:'no-store'});
+ if(!response.ok)throw new Error('Instantané Fantrax inaccessible ('+response.status+').');
+ const snapshot=await response.json();
+ const aliases={
+  ANAHEIM:['Anaheim Mighty Ducks'],ATLANTA:['Atlanta Thrashers'],
+  CALIFORNIE:['California Golden Seals'],CHICAGO:['Chicago Blackhawks'],
+  CLEVELAND:['Boston Bruins'],COLORADO:['Colorado Avalanche'],
+  DETROIT:['Detroit Red Wings'],FLORIDA:['Florida Panthers'],
+  HARTFORD:['Hartford Whalers'],MINNESOTA:['Minnesota North Stars'],
+  MONTREAL:['Montréal Canadiens','Montreal Canadiens'],
+  NASHVILLE:['Nashville Predators'],NEWYORK:['New York Rangers'],
+  OTTAWA:['Ottawa Senators'],['QUÉBEC']:['Québec Nordiques','Quebec Nordiques'],
+  TORONTO:['Toronto Maple Leafs']
+ };
+ const names=aliases[teamId]||[];
+ const team=(snapshot.teams||[]).find(t=>names.includes(t.name));
+ if(!team)throw new Error('Organisation introuvable dans la synchronisation Fantrax.');
+ const roster=(team.players||[]).map(p=>({
+  player_id:String(p.id||''),player_name:String(p.name||'').trim(),
+  position:(Array.isArray(p.eligiblePositions)&&p.eligiblePositions.length?p.eligiblePositions.join('/'):(p.position||'')),
+  roster_status:p.status||''
+ })).filter(p=>p.player_name);
+ if(!roster.length)throw new Error('Fantrax a retourné un effectif vide; la liste précédente est conservée.');
+ roster.sort((a,b)=>a.player_name.localeCompare(b.player_name,'fr'));
+ return {players:roster,updatedAt:snapshot.updatedAt||null};
+}
 async function loadPlayersAndLeadership(){
  if(!currentTeam)return;
- status('Chargement des joueurs et du leadership…');
- const [{data:rows,error:playersError},{data:lead,error:leadError}]=await Promise.all([
-  db.from('bhl_players').select('player_id,player_name,position,roster_status').eq('team_id',currentTeam).order('player_name').limit(1000),
-  db.from('bhl_team_leadership').select('captain,assistant_1,assistant_2,assistant_3,updated_at').eq('team_id',currentTeam).maybeSingle()
- ]);
- check(playersError);check(leadError);
- players=rows||[];
+ status('Chargement des joueurs Fantrax et du leadership…');
+ let fantrax;
+ try{fantrax=await loadFantraxPlayers(currentTeam);}
+ catch(fantraxError){
+  console.warn('Fantrax roster unavailable, using Supabase fallback:',fantraxError);
+  const {data:rows,error}=await db.from('bhl_players').select('player_id,player_name,position,roster_status').eq('team_id',currentTeam).order('player_name').limit(1000);
+  check(error);
+  fantrax={players:rows||[],updatedAt:null,fallback:true};
+ }
+ const {data:lead,error:leadError}=await db.from('bhl_team_leadership').select('captain,assistant_1,assistant_2,assistant_3,updated_at').eq('team_id',currentTeam).maybeSingle();
+ check(leadError);
+ players=fantrax.players||[];
  if(!players.length){slots.forEach(s=>{$(s).replaceChildren(new Option('Aucun joueur disponible',''));});status('Aucun joueur accessible. Vérifie les politiques RLS de bhl_players et l’organisation du DG.','error');return;}
  for(const slot of slots){
   const sel=$(slot);sel.replaceChildren(new Option('— Choisir un joueur —',''));
@@ -67,8 +99,10 @@ async function loadPlayersAndLeadership(){
   if(saved&&!Array.from(sel.options).some(o=>o.value===saved))sel.add(new Option(saved+' (hors effectif actuel)',saved));
   sel.value=saved;
  }
- $('updatedLabel').textContent=lead&&lead.updated_at?'Dernière modification : '+new Date(lead.updated_at).toLocaleString('fr-CA'):'';
- status(players.length+' joueurs disponibles pour '+teamName(currentTeam)+'.','ok');
+ const leadershipUpdated=lead&&lead.updated_at?'Leadership : '+new Date(lead.updated_at).toLocaleString('fr-CA'):'';
+ const rosterUpdated=fantrax.updatedAt?'Effectif Fantrax : '+new Date(fantrax.updatedAt).toLocaleString('fr-CA'):'';
+ $('updatedLabel').textContent=[rosterUpdated,leadershipUpdated].filter(Boolean).join(' • ');
+ status(players.length+' joueurs disponibles pour '+teamName(currentTeam)+(fantrax.fallback?' (liste de secours Supabase).':' • synchronisés avec Fantrax.'),'ok');
 }
 $('adminTeam').addEventListener('change',async e=>{
  if(!isAdmin)return;
