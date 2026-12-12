@@ -177,3 +177,7 @@
 
 /* Country identity belongs in the country column, not a separate avatar */
 .wjc-draft-country{display:flex;align-items:center;gap:6px}.wjc-draft-country>span{overflow:hidden;text-overflow:ellipsis}.wjc-draft-player-main{gap:0}
+
+/* Cross-platform WJC country flags */
+.wjc-country-flag{display:inline-block;width:20px;height:15px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px #00000018;vertical-align:-2px;flex:0 0 auto}.wjc-country-flag-fallback{display:inline-block;width:20px;text-align:center}
+@media(max-width:760px){.wjc-draft-country{display:none!important}.wjc-draft-meta .wjc-country-flag{width:18px;height:13px}.wjc-draft-meta span:first-child{display:inline-flex;align-items:center;gap:4px}}
