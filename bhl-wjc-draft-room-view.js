@@ -47,6 +47,9 @@ const team=id=>state.config.teams.find(t=>t.id===id),player=id=>state.config.pla
 const current=()=>team(state.config.order[state.selections.length]);
 const epLink=p=>{try{const u=new URL(p?.epUrl||'');return u.protocol==='https:'&&['eliteprospects.com','www.eliteprospects.com'].includes(u.hostname)&&/^\/player\/\d+(?:\/|$)/.test(u.pathname)?u.href:'';}catch{return '';}};
 const profileName=p=>{const ep=epLink(p);return ep?'<a class="wjc-draft-ep-name" href="'+esc(ep)+'" target="_blank" rel="noopener noreferrer">'+esc(p.name)+'</a>':'<span class="wjc-draft-ep-name wjc-draft-name-static">'+esc(p.name)+'</span>';};
+// WJC-only: EP links must win over any global BHL player-profile click handler, including mobile taps.
+root.addEventListener('click',e=>{const a=e.target.closest('a.wjc-draft-ep-name,a.wjc-direct-ep');if(!a||!root.contains(a))return;const href=a.href;if(!href)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();window.open(href,'_blank','noopener,noreferrer');},true);
+root.addEventListener('touchend',e=>{const a=e.target.closest('a.wjc-draft-ep-name,a.wjc-direct-ep');if(!a||!root.contains(a))return;e.stopPropagation();},true);
 
 const mine=t=>t?.dgIds.includes(user.id);
 const myTurn=()=>state?.status==='open'&&current()&&(admin||mine(current()));
