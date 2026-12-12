@@ -1,4 +1,4 @@
-import {attachRanking,registerRanking} from './bhl-news-ranking.js?v=6';
+import {attachRanking,registerRanking} from './bhl-news-ranking.js?v=7';
 import {attachGrid,registerGrid} from './bhl-news-grid.js?v=long-articles1';
 import {attachBanners,registerBanners} from './bhl-news-banners.js?v=1';
 import {registerArticleImages,attachInlineImages} from './bhl-news-inline-images.js?v=article-grid1';
@@ -32,5 +32,5 @@ export async function attachEditor(textarea,onChange,options={}){
  function value(){return {body:cleanHTML(editor.getSemanticHTML()).trim(),body_format:'html'};}
  function sync(){textarea.value=value().body;const length=textarea.value.length;const gridLength=[...editor.root.querySelectorAll('.bhl-article-grid')].reduce((n,grid)=>n+grid.textContent.length,0);counter.textContent=(editor.getText().trim().length+gridLength)+' caractères';if(length>200000){counter.textContent+=' · article trop long';counter.classList.add('over-limit');}else counter.classList.remove('over-limit');}
  editor.on('text-change',(delta,old,source)=>{sync();if(source==='user')onChange();});sync();
- return {set(body,format='plain'){if(format==='html')editor.setContents(editor.clipboard.convert({html:cleanHTML(body||'')}),'silent');else editor.setText(body||'','silent');editor.history.clear();sync();},value,enable(v){editor.enable(v);for(const b of toolbar.querySelectorAll('button'))b.disabled=!v;toolbar.hidden=!v;},valid(){const hasContent=editor.getText().trim().length>0||!!editor.root.querySelector('.bhl-article-grid,.bhl-article-ranking');const good=hasContent&&value().body.length<=200000;if(!good){counter.textContent=hasContent?'Article trop long : raccourcis le texte ou simplifie la mise en forme.':'Écris le texte de ton article.';counter.classList.add('over-limit');editor.focus();}return good;}};
+ return {set(body,format='plain'){if(format==='html'){const html=cleanHTML(body||'');editor.setContents(editor.clipboard.convert({html}),'silent');}else editor.setText(body||'','silent');editor.history.clear();sync();},value,enable(v){editor.enable(v);for(const b of toolbar.querySelectorAll('button'))b.disabled=!v;toolbar.hidden=!v;},valid(){const hasContent=editor.getText().trim().length>0||!!editor.root.querySelector('.bhl-article-grid,.bhl-article-ranking');const good=hasContent&&value().body.length<=200000;if(!good){counter.textContent=hasContent?'Article trop long : raccourcis le texte ou simplifie la mise en forme.':'Écris le texte de ton article.';counter.classList.add('over-limit');editor.focus();}return good;}};
 }
