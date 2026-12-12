@@ -1,3 +1,4 @@
+import {readRanking,createRankingElement} from './bhl-news-ranking-model.mjs?v=4';
 import {readGrid,createGridElement} from './bhl-news-grid-model.mjs?v=1';
 import {validBannerPath} from './bhl-news-banners.js?v=1';
 export const ARTICLE_COLORS=['#191919','#626b75','#cc0000'];
@@ -11,6 +12,7 @@ const blocked=new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','SVG','MATH','
 export function safeLink(value){try{const u=new URL(String(value).trim());return ['https:','http:','mailto:'].includes(u.protocol)?u.href:null;}catch{return null;}}
 export function richFragment(html){const parsed=new DOMParser().parseFromString(String(html),'text/html');const out=document.createDocumentFragment();
  function copy(source,parent){for(const child of source.childNodes){if(child.nodeType===3){parent.append(document.createTextNode(child.textContent.replace(/\u00a0/g,' ')));continue;}if(child.nodeType!==1||blocked.has(child.tagName))continue;
+ if(child.tagName==='DIV'&&child.hasAttribute('data-bhl-ranking')){const value=readRanking(child.getAttribute('data-bhl-ranking'));if(value)parent.append(createRankingElement(value));continue;}
  if(child.tagName==='DIV'&&child.hasAttribute('data-bhl-grid')){const value=readGrid(child.getAttribute('data-bhl-grid'));if(value)parent.append(createGridElement(value));continue;}
  if(!allowed.has(child.tagName)){copy(child,parent);continue;}
  if(child.tagName==='IMG'&&validBannerPath(child.getAttribute('data-bhl-banner'))){const img=document.createElement('img');img.dataset.bhlBanner=child.getAttribute('data-bhl-banner');img.src=img.dataset.bhlBanner;img.alt=(child.getAttribute('alt')||'Bannière d’équipe').slice(0,200);img.className='bhl-team-banner';parent.append(img);continue;}
