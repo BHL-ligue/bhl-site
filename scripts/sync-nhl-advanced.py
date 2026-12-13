@@ -9,6 +9,7 @@ from pathlib import Path
 DEST=Path(__file__).resolve().parents[1]/"data/nhl-advanced-stats.json"
 SEASONS=["20242025","20252026","20262027"]
 METRICS={"FPTS":"FPTS","PTS":"PTS","G":"B","A":"A","SOG":"TIRS","HIT":"HITS","BLK":"BLOCS","TK":"TK","FOW":"MÀJ"}
+GOALIE_METRICS={"FPTS":"FPTS","FPG":"FP/GP","W":"V","GA":"BA","SV":"ARR","SHO":"BL","SVPCT":"%ARR","GAA":"MBA"}
 WEIGHTS={"G":3,"A":2.5,"SOG":.3,"HIT":.1,"BLK":.2,"TK":.1,"FOW":.05}
 
 def get(url):
@@ -105,6 +106,63 @@ def one_season(season):
     print(f"{season}: {len(players)} eligible skaters, {len(missing_realtime)} realtime retries, {unresolved} unresolved")
     return players
 
+def goalie_report(season):
+    out=[];start=0
+    while True:
+        params=urllib.parse.urlencode({"cayenneExp":f"seasonId={season} and gameTypeId=2","isAggregate":"true","isGame":"false","start":start,"limit":100})
+        data=get(f"https://api.nhle.com/stats/rest/en/goalie/summary?{params}");batch=data.get("data",[])
+        if not batch:break
+        out.extend(batch);start+=len(batch)
+        if start>=int(data.get("total",start)):break
+    return out
+
+def goalie_season(season):
+    players={}
+    for s in goalie_report(season):
+        pid=str(s.get("playerId") or "");gp=number(s,"gamesPlayed") or 0
+        if not pid or gp<1:continue
+        w=number(s,"wins") or 0;ga=number(s,"goalsAgainst") or 0;sv=number(s,"saves") or 0;sho=number(s,"shutouts") or 0
+        goals=number(s,"goals") or 0;assists=number(s,"assists") or 0
+        fpts=w*4-ga+sv*.2+sho*4+goals*3+assists*2.5
+        toi=number(s,"timeOnIce","timeOnIceSeconds")
+        if toi is None:toi=(number(s,"minutes") or 0)*60
+        players[pid]={"gp":int(gp),"toiSeconds":toi or 0,"position":"G","group":"goalie","totals":{"FPTS":round(fpts,3),"FPG":round(fpts/gp,3),"W":w,"GA":ga,"SV":sv,"SHO":sho,"SVPCT":number(s,"savePct","savePctg","savePercentage"),"GAA":number(s,"goalsAgainstAverage")}}
+    return players
+
+def combine_goalies(season_data):
+    merged={}
+    for season_players in season_data:
+        for pid,p in season_players.items():
+            e=merged.setdefault(pid,{"gp":0,"toiSeconds":0,"position":"G","group":"goalie","totals":{"FPTS":0,"W":0,"GA":0,"SV":0,"SHO":0},"weighted":{"SVPCT":0,"GAA":0},"weight":0})
+            e["gp"]+=p["gp"];e["toiSeconds"]+=p["toiSeconds"]
+            for k in ("FPTS","W","GA","SV","SHO"):e["totals"][k]+=p["totals"].get(k) or 0
+            for k in ("SVPCT","GAA"):
+                if p["totals"].get(k) is not None:e["weighted"][k]+=p["totals"][k]*p["gp"]
+            e["weight"]+=p["gp"]
+    for e in merged.values():
+        e["totals"]["FPG"]=e["totals"]["FPTS"]/e["gp"] if e["gp"] else None
+        for k in ("SVPCT","GAA"):e["totals"][k]=e["weighted"][k]/e["weight"] if e["weight"] else None
+        e.pop("weighted");e.pop("weight")
+    return merged
+
+def publish_goalies(players):
+    for p in players.values():
+        p["perGame"]={k:(v/p["gp"] if k not in ("FPG","SVPCT","GAA") and p["gp"] else v) for k,v in p["totals"].items()}
+        p["rates"]={k:(v*3600/p["toiSeconds"] if k not in ("FPG","SVPCT","GAA") and p["toiSeconds"] else v) for k,v in p["totals"].items()}
+        p["percentiles"]={}
+    for mode,field in (("total","totals"),("perGame","perGame"),("per60","rates")):
+        for sample_name,minimum_seconds in (("all",0),("min200",12000)):
+            eligible={pid:p for pid,p in players.items() if p["toiSeconds"]>=minimum_seconds}
+            for key in GOALIE_METRICS:
+                population=sorted(p[field][key] for p in eligible.values() if p[field].get(key) is not None)
+                for pid,p in eligible.items():
+                    value=p[field].get(key)
+                    if value is None or not population:continue
+                    pct=100*(bisect.bisect_left(population,value)+bisect.bisect_right(population,value))/(2*len(population))
+                    if key in ("GA","GAA"):pct=100-pct
+                    p.setdefault("percentiles",{}).setdefault(mode,{}).setdefault(sample_name,{})[key]=round(pct,1)
+    return {"population":len(players),"populations":{"all":{"goalie":len(players)},"min200":{"goalie":sum(p["toiSeconds"]>=12000 for p in players.values())}},"minimumMinutes":{"all":0,"min200":200},"players":players}
+
 def combine(season_data):
     merged={}
     for season_players in season_data:
@@ -159,12 +217,15 @@ def publish_dataset(players):
 
 def main():
     seasons={season:one_season(season) for season in SEASONS}
+    goalies={season:goalie_season(season) for season in SEASONS}
     current=publish_dataset(combine([seasons[SEASONS[-1]]]))
     last3=publish_dataset(combine([seasons[s] for s in SEASONS]))
+    current_goalies=publish_goalies(combine_goalies([goalies[SEASONS[-1]]]))
+    last3_goalies=publish_goalies(combine_goalies([goalies[s] for s in SEASONS]))
     output={"season":SEASONS[-1],"seasons":SEASONS,
             "updatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
-            "minimumGames":1,"minimumMinutesOptions":[0,200],"groups":["forward","defense"],"modes":["total","perGame","per60"],"metrics":METRICS,
-            "datasets":{"current":current,"last3":last3},
+            "minimumGames":1,"minimumMinutesOptions":[0,200],"groups":["forward","defense","goalie"],"modes":["total","perGame","per60"],"metrics":METRICS,"goalieMetrics":GOALIE_METRICS,
+            "datasets":{"current":current,"last3":last3},"goalieDatasets":{"current":current_goalies,"last3":last3_goalies},
             "source":"NHL official skater summary, realtime, faceoffwins and timeonice reports"}
     # Atomic write so an interrupted run does not corrupt the snapshot.
     tmp=DEST.with_suffix(".tmp")
