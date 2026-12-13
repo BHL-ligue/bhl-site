@@ -409,6 +409,14 @@ async function loadBackgroundHistory(){
  ];
  Promise.allSettled(jobs).then(results=>{for(const r of results)if(r.status==='rejected')console.warn('Archive LNH en arrière-plan indisponible',r.reason)});
 }
+async function responseJsonOrNull(result,label){
+ try{
+  if(result?.status!=='fulfilled'||!result.value?.ok)return null;
+  const text=await result.value.text();
+  if(!text.trim()){console.warn(label+' vide');return null}
+  return JSON.parse(text);
+ }catch(e){console.warn(label+' JSON invalide ou incomplet',e);return null}
+}
 async function init(){try{
  const [scorersResult,detailsResult,idsResult,historicalIdsResult,rosterResult,advancedResult,poolResult]=await Promise.allSettled([
   fetch('data/production/scorers.json',{cache:'force-cache'}),
