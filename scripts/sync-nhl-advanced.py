@@ -242,7 +242,7 @@ def percentile_map(players, field):
 def publish_dataset(players):
     if len(players)<200:raise RuntimeError(f"Only {len(players)} eligible skaters")
     for p in players.values():
-        p["rates"]={key:(round(value*3600/p["toiSeconds"],3) if key not in ("TOI","PPTOI","PKTOI") and value is not None else None) for key,value in p["totals"].items()}
+        p["rates"]={key:(round(value*3600/p["toiSeconds"],3) if key not in ("TOI","PPTOI","PKTOI") and value is not None and p["toiSeconds"]>0 else None) for key,value in p["totals"].items()}
         p["perGame"]={key:round(value/p["gp"],3) if value is not None and p["gp"] else None for key,value in p["totals"].items()}
         p["percentiles"]={}
     percentile_sets={"total":percentile_map(players,"totals"),"perGame":percentile_map(players,"perGame"),"per60":percentile_map(players,"rates")}
