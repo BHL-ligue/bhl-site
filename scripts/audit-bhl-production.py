@@ -54,9 +54,14 @@ def aggregate_nhl_games(rows):
     out[field]=(out[field] or 0)+row[field]
  return list(grouped.values())
 
-def nhl_report(kind,name,start=None,end=None,season_id=None,allow_duplicate_players=False):
+def nhl_report(kind,name,start=None,end=None,season_id=None,allow_duplicate_players=False,allowed_game_ids=None):
  expr='gameTypeId=2 and seasonId='+(season_id or NHL_SEASON_ID)
- if start:expr+=f' and gameDate>="{start}" and gameDate<="{end}"'
+ if start:
+  # NHL report gameDate can differ from local game-day at UTC boundaries.
+  # Query a buffer and filter strictly by scheduled game IDs below.
+  first=(dt.date.fromisoformat(start)-dt.timedelta(days=2)).isoformat()
+  last=(dt.date.fromisoformat(end)+dt.timedelta(days=2)).isoformat()
+  expr+=f' and gameDate>="{first}" and gameDate<="{last}"'
  base='https://api.nhle.com/stats/rest/en/'+kind+'/'+name
  # Period reports must use individual game rows: NHL aggregate rows may
  # overlap across teams and are not safe to add for GP or fantasy points.
@@ -73,7 +78,10 @@ def nhl_report(kind,name,start=None,end=None,season_id=None,allow_duplicate_play
     rows.extend(page);start_at+=len(page)
     if not page:break
    if total==len(rows):
-    if game_level:return aggregate_nhl_games(rows)
+    if game_level:
+     if allowed_game_ids is not None:
+      rows=[row for row in rows if str(row.get('gameId')) in allowed_game_ids]
+     return aggregate_nhl_games(rows)
     ids=[str(r['playerId']) for r in rows]
     if len(ids)!=len(set(ids)) and not allow_duplicate_players:
      # Season-wide reports are used for identity resolution only.
@@ -196,7 +204,17 @@ def main(season='2025-26',completed_only=False):
    try:
     if not period['available']:raise ValueError('Roster archive missing')
     start,end=date_window(period,schedules);result['nhlDateStart']=start;result['nhlDateEnd']=end
-    raw={job:nhl_report(*job,start,end) for job in REPORTS}
+    # Select games by their actual scheduled start timestamp, not a
+    # report's date label (which can use a different timezone).
+    begin=dt.datetime.fromisoformat(period['start']).astimezone(dt.timezone.utc)
+    finish=dt.datetime.fromisoformat(period['end']).astimezone(dt.timezone.utc)
+    games={str(game['id']) for date in (period['start'][:10],period['end'][:10])
+           for day in schedules[date].get('gameWeek',[])
+           for game in day.get('games',[])
+           if game.get('gameType')==2 and game.get('id') and game.get('startTimeUTC')
+           and begin<=dt.datetime.fromisoformat(game['startTimeUTC'].replace('Z','+00:00'))<=finish}
+    if not games:raise ValueError('No scheduled NHL games within BHL period')
+    raw={job:nhl_report(*job,start,end,allowed_game_ids=games) for job in REPORTS}
     scores=get('https://www.fantrax.com/fxea/general/getMatchupScores?leagueId='+archive['leagueId']+'&period='+str(n))
     if scores.get('period')!=n:raise ValueError('Wrong Fantrax scoring period')
     official=official_scores(scores,allow_partial=result['phase']=='playoffs');result['competingTeams']=len(official);result['notInMatchups']=[tid for tid in archive['teams'] if tid not in official]
