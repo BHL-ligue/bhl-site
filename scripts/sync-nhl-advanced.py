@@ -67,6 +67,17 @@ def realtime_fallback(season,pid):
         print(f"Realtime fallback unavailable for {season} / {pid}: {exc}")
         return {}
 
+def timeonice_fallback(season,pid):
+    """Fetch one missing official NHL time-on-ice row without dropping the player."""
+    params=urllib.parse.urlencode({"cayenneExp":f"seasonId={season} and gameTypeId=2 and playerId={pid}",
+        "isAggregate":"true","isGame":"false","start":0,"limit":100})
+    try:
+        data=get(f"https://api.nhle.com/stats/rest/en/skater/timeonice?{params}")
+        return by_id(data.get("data",[])).get(str(pid),{})
+    except (OSError,ValueError,KeyError) as exc:
+        print(f"TOI fallback unavailable for {season} / {pid}: {exc}")
+        return {}
+
 def localized(value):
     if isinstance(value,dict):return str(value.get("default") or next(iter(value.values()),""))
     return str(value or "")
@@ -99,12 +110,19 @@ def one_season(season):
     toi=by_id(report("timeonice",season))
     players={}
     missing_realtime=[]
+    missing_toi=[]
     for pid,s in summary.items():
         gp=number(s,"gamesPlayed") or 0
-        seconds=number(toi.get(pid,{}),"timeOnIce","totalTimeOnIce")
         if gp<1:continue
-        # A missing secondary TOI report must never remove a valid NHL skater.
-        # Keep the player and leave TOI-dependent metrics unavailable until that report resolves.
+        toi_row=toi.get(pid,{})
+        seconds=number(toi_row,"timeOnIce","totalTimeOnIce")
+        if seconds is None or seconds<=0:
+            missing_toi.append(pid)
+            alternate_toi=timeonice_fallback(season,pid)
+            if alternate_toi:
+                toi_row=alternate_toi
+                seconds=number(toi_row,"timeOnIce","totalTimeOnIce")
+        # Keep a valid NHL skater even if the official TOI fallback is temporarily unavailable.
         if seconds is None:seconds=0
         r=realtime.get(pid,{})
         f=faceoffs.get(pid,{})
@@ -118,8 +136,8 @@ def one_season(season):
                 "BLK":number(r,"blockedShotAttempts","blockedShots"),
                 "TK":number(r,"takeaways"),
                 "TOI":seconds,
-                "PPTOI":number(toi.get(pid,{}),"ppTimeOnIce","powerPlayTimeOnIce"),
-                "PKTOI":number(toi.get(pid,{}),"shTimeOnIce","shortHandedTimeOnIce","pkTimeOnIce")}
+                "PPTOI":number(toi_row,"ppTimeOnIce","powerPlayTimeOnIce"),
+                "PKTOI":number(toi_row,"shTimeOnIce","shortHandedTimeOnIce","pkTimeOnIce")}
         wins=number(f,"faceoffWins","faceoffsWon","faceoffsWonTotal","totalFaceoffWins","totalFaceoffsWon")
         if wins is None:
             wins=number(s,"faceoffWins","faceoffsWon","faceoffsWonTotal","totalFaceoffsWon")
@@ -129,10 +147,10 @@ def one_season(season):
         values["FOW"]=wins if faceoffs_available else 0
         # Some NHL responses expose special-teams usage only as per-game seconds.
         if values["PPTOI"] is None:
-            pp_pg=number(toi.get(pid,{}),"ppTimeOnIcePerGame")
+            pp_pg=number(toi_row,"ppTimeOnIcePerGame")
             values["PPTOI"]=pp_pg*gp if pp_pg is not None else None
         if values["PKTOI"] is None:
-            pk_pg=number(toi.get(pid,{}),"shTimeOnIcePerGame")
+            pk_pg=number(toi_row,"shTimeOnIcePerGame")
             values["PKTOI"]=pk_pg*gp if pk_pg is not None else None
         if values["G"] is not None and values["A"] is not None:
             values["PTS"]=values["G"]+values["A"]
@@ -145,7 +163,7 @@ def one_season(season):
                       "name":str(s.get("skaterFullName") or s.get("playerName") or s.get("name") or "").strip(),
                       "faceoffWinsAvailable":faceoffs_available}
     unresolved=sum(any(p["totals"][key] is None for key in ("HIT","BLK","TK")) for p in players.values())
-    print(f"{season}: {len(players)} eligible skaters, {len(missing_realtime)} realtime retries, {unresolved} unresolved")
+    print(f"{season}: {len(players)} eligible skaters, {len(missing_realtime)} realtime retries, {len(missing_toi)} TOI retries, {unresolved} unresolved")
     return players
 
 def goalie_report(season):
