@@ -79,18 +79,18 @@
       "compared": 160,
       "matching": 0,
       "mismatches": 160,
-      "unresolvedPlayerPeriods": 61,
-      "scoreDifferencePeriods": 99,
+      "unresolvedPlayerPeriods": 62,
+      "scoreDifferencePeriods": 98,
       "categoryOnlyPeriods": 0
     }
   ],
   "categoryFrequency": {
     "Hit": 446,
     "SOG": 196,
+    "FOW": 179,
     "Blk": 178,
-    "FOW": 178,
-    "Tk": 152,
-    "A": 118,
+    "Tk": 153,
+    "A": 117,
     "G": 83,
     "SV": 42
   },
@@ -5172,13 +5172,13 @@
         "04ye8"
       ],
       "categoryDifferences": {
-        "FOW": -0.15,
         "A": -2.5,
-        "G": -6.0,
         "SOG": -3.0,
-        "Blk": -1.0,
+        "G": -6.0,
+        "Tk": -0.2,
+        "FOW": -0.15,
         "Hit": -0.5,
-        "Tk": -0.2
+        "Blk": -1.0
       },
       "reason": "unresolved_player"
     },
@@ -5194,13 +5194,13 @@
         "06hcr"
       ],
       "categoryDifferences": {
-        "FOW": -0.1,
         "A": -5.0,
-        "G": -9.0,
         "SOG": -2.1,
-        "Blk": -4.4,
+        "G": -9.0,
+        "Tk": -1.1,
+        "FOW": -0.1,
         "Hit": -1.8,
-        "Tk": -1.1
+        "Blk": -4.4
       },
       "reason": "unresolved_player"
     },
@@ -5216,13 +5216,13 @@
         "02fzm"
       ],
       "categoryDifferences": {
-        "FOW": -0.3,
         "A": -7.5,
-        "G": -3.0,
         "SOG": -2.4,
-        "Blk": -2.0,
+        "G": -3.0,
+        "Tk": -0.1,
+        "FOW": -0.3,
         "Hit": -0.8,
-        "Tk": -0.1
+        "Blk": -2.0
       },
       "reason": "unresolved_player"
     },
@@ -5239,11 +5239,11 @@
       ],
       "categoryDifferences": {
         "A": -12.5,
-        "G": -12.0,
         "SOG": -5.1,
-        "Blk": -1.0,
+        "G": -12.0,
+        "Tk": -0.3,
         "Hit": -1.3,
-        "Tk": -0.3
+        "Blk": -1.0
       },
       "reason": "unresolved_player"
     },
@@ -5259,11 +5259,11 @@
         "01zu5"
       ],
       "categoryDifferences": {
-        "FOW": -0.6,
         "A": -2.5,
         "SOG": -2.4,
-        "Blk": -0.6,
-        "Hit": -0.4
+        "FOW": -0.6,
+        "Hit": -0.4,
+        "Blk": -0.6
       },
       "reason": "unresolved_player"
     },
@@ -5279,12 +5279,12 @@
         "03as9"
       ],
       "categoryDifferences": {
-        "FOW": -0.65,
         "A": -5.0,
         "SOG": -3.3,
-        "Blk": -1.6,
+        "Tk": -0.1,
+        "FOW": -0.65,
         "Hit": -0.9,
-        "Tk": -0.1
+        "Blk": -1.6
       },
       "reason": "unresolved_player"
     },
@@ -5300,12 +5300,12 @@
         "02un6"
       ],
       "categoryDifferences": {
-        "FOW": -1.4,
-        "G": -3.0,
         "SOG": -1.5,
-        "Blk": -2.4,
+        "G": -3.0,
+        "Tk": -0.4,
+        "FOW": -1.4,
         "Hit": -1.1,
-        "Tk": -0.4
+        "Blk": -2.4
       },
       "reason": "unresolved_player"
     },
@@ -5322,13 +5322,13 @@
         "02dq3"
       ],
       "categoryDifferences": {
-        "FOW": -0.8,
         "A": -2.5,
-        "G": -3.0,
         "SOG": -4.2,
-        "Blk": -1.4,
+        "G": -3.0,
+        "Tk": -0.1,
         "Hit": -1.1,
-        "Tk": -0.1
+        "FOW": -0.8,
+        "Blk": -1.4
       },
       "reason": "unresolved_player"
     },
@@ -5344,12 +5344,12 @@
         "02wy3"
       ],
       "categoryDifferences": {
-        "FOW": -2.05,
         "A": -10.0,
         "SOG": -3.9,
-        "Blk": -2.6,
+        "Tk": -0.4,
         "Hit": -0.9,
-        "Tk": -0.4
+        "FOW": -2.05,
+        "Blk": -2.6
       },
       "reason": "unresolved_player"
     },
@@ -5365,13 +5365,13 @@
         "04gek"
       ],
       "categoryDifferences": {
-        "FOW": -0.35,
         "A": -7.5,
-        "G": -3.0,
         "SOG": -3.0,
-        "Blk": -2.2,
+        "G": -3.0,
+        "Tk": -0.5,
+        "FOW": -0.35,
         "Hit": -1.1,
-        "Tk": -0.5
+        "Blk": -2.2
       },
       "reason": "unresolved_player"
     },
@@ -5388,12 +5388,12 @@
         "039cg"
       ],
       "categoryDifferences": {
-        "FOW": -0.85,
         "A": -10.0,
-        "G": -3.0,
         "SOG": -4.2,
-        "Blk": -2.4,
-        "Hit": -1.0
+        "G": -3.0,
+        "FOW": -0.85,
+        "Hit": -1.0,
+        "Blk": -2.4
       },
       "reason": "unresolved_player"
     },
@@ -5409,13 +5409,13 @@
         "05yn2"
       ],
       "categoryDifferences": {
-        "FOW": -1.8,
         "A": -10.0,
-        "G": -9.0,
         "SOG": -4.2,
-        "Blk": -0.4,
+        "G": -9.0,
+        "Tk": -0.6,
+        "FOW": -1.8,
         "Hit": -1.2,
-        "Tk": -0.6
+        "Blk": -0.4
       },
       "reason": "unresolved_player"
     },
@@ -5431,11 +5431,11 @@
         "06age"
       ],
       "categoryDifferences": {
-        "FOW": -0.1,
         "SOG": -0.3,
-        "Blk": -2.6,
+        "Tk": -0.4,
+        "FOW": -0.1,
         "Hit": -1.7,
-        "Tk": -0.4
+        "Blk": -2.6
       },
       "reason": "unresolved_player"
     },
@@ -5451,12 +5451,12 @@
         "051xf"
       ],
       "categoryDifferences": {
-        "FOW": -0.15,
         "A": -10.0,
         "SOG": -3.9,
-        "Blk": -1.2,
+        "Tk": -0.6,
+        "FOW": -0.15,
         "Hit": -0.3,
-        "Tk": -0.6
+        "Blk": -1.2
       },
       "reason": "unresolved_player"
     },
@@ -5472,12 +5472,12 @@
         "023wa"
       ],
       "categoryDifferences": {
-        "FOW": -0.4,
         "A": -2.5,
         "SOG": -1.2,
-        "Blk": -3.4,
+        "Tk": -0.4,
+        "FOW": -0.4,
         "Hit": -0.6,
-        "Tk": -0.4
+        "Blk": -3.4
       },
       "reason": "unresolved_player"
     },
@@ -5494,12 +5494,12 @@
         "02nof"
       ],
       "categoryDifferences": {
-        "FOW": -1.05,
-        "G": -6.0,
         "SOG": -2.4,
-        "Blk": -2.4,
+        "G": -6.0,
+        "Tk": -0.2,
+        "FOW": -1.05,
         "Hit": -1.3,
-        "Tk": -0.2
+        "Blk": -2.4
       },
       "reason": "unresolved_player"
     },
@@ -5515,13 +5515,13 @@
         "02azb"
       ],
       "categoryDifferences": {
-        "FOW": -2.4,
         "A": -10.0,
-        "G": -12.0,
         "SOG": -3.6,
-        "Blk": -1.4,
+        "G": -12.0,
+        "Tk": -0.2,
+        "FOW": -2.4,
         "Hit": -0.6,
-        "Tk": -0.2
+        "Blk": -1.4
       },
       "reason": "unresolved_player"
     },
@@ -5537,10 +5537,10 @@
         "03169"
       ],
       "categoryDifferences": {
+        "Tk": -0.2,
         "FOW": -1.7,
-        "Blk": -2.0,
         "Hit": -1.5,
-        "Tk": -0.2
+        "Blk": -2.0
       },
       "reason": "unresolved_player"
     },
@@ -5556,12 +5556,12 @@
         "0644f"
       ],
       "categoryDifferences": {
-        "FOW": -0.3,
-        "G": -3.0,
         "SOG": -1.5,
-        "Blk": -3.4,
+        "G": -3.0,
+        "Tk": -0.4,
+        "FOW": -0.3,
         "Hit": -1.0,
-        "Tk": -0.4
+        "Blk": -3.4
       },
       "reason": "unresolved_player"
     },
@@ -5577,13 +5577,13 @@
         "0579x"
       ],
       "categoryDifferences": {
-        "FOW": -0.95,
         "A": -5.0,
-        "G": -6.0,
         "SOG": -3.6,
-        "Blk": -1.2,
+        "G": -6.0,
+        "Tk": -0.1,
+        "FOW": -0.95,
         "Hit": -1.2,
-        "Tk": -0.1
+        "Blk": -1.2
       },
       "reason": "unresolved_player"
     },
@@ -5599,13 +5599,13 @@
         "06hco"
       ],
       "categoryDifferences": {
-        "FOW": -1.7,
         "A": -2.5,
-        "G": -6.0,
         "SOG": -3.3,
-        "Blk": -1.8,
+        "G": -6.0,
+        "Tk": -0.1,
+        "FOW": -1.7,
         "Hit": -0.9,
-        "Tk": -0.1
+        "Blk": -1.8
       },
       "reason": "unresolved_player"
     },
@@ -5622,13 +5622,13 @@
         "03as9"
       ],
       "categoryDifferences": {
-        "FOW": -1.55,
         "A": -2.5,
-        "G": -12.0,
         "SOG": -5.7,
-        "Blk": -2.4,
+        "G": -12.0,
+        "Tk": -0.2,
+        "FOW": -1.55,
         "Hit": -1.8,
-        "Tk": -0.2
+        "Blk": -2.4
       },
       "reason": "unresolved_player"
     },
@@ -5644,12 +5644,12 @@
         "048xc"
       ],
       "categoryDifferences": {
-        "FOW": -1.4,
         "A": -7.5,
-        "G": -3.0,
         "SOG": -1.8,
-        "Blk": -0.6,
-        "Hit": -0.6
+        "G": -3.0,
+        "Hit": -0.6,
+        "FOW": -1.4,
+        "Blk": -0.6
       },
       "reason": "unresolved_player"
     },
@@ -5665,12 +5665,12 @@
         "03duf"
       ],
       "categoryDifferences": {
-        "FOW": -1.55,
-        "G": -12.0,
         "SOG": -2.7,
-        "Blk": -0.6,
+        "G": -12.0,
+        "Tk": -0.2,
         "Hit": -1.1,
-        "Tk": -0.2
+        "FOW": -1.55,
+        "Blk": -0.6
       },
       "reason": "unresolved_player"
     },
@@ -5687,13 +5687,13 @@
         "01mz5"
       ],
       "categoryDifferences": {
-        "FOW": -2.2,
         "A": -7.5,
-        "G": -6.0,
         "SOG": -2.1,
-        "Blk": -1.8,
+        "G": -6.0,
+        "Tk": -0.2,
+        "FOW": -2.2,
         "Hit": -2.0,
-        "Tk": -0.2
+        "Blk": -1.8
       },
       "reason": "unresolved_player"
     },
@@ -5711,9 +5711,9 @@
       "categoryDifferences": {
         "A": -7.5,
         "SOG": -2.1,
-        "Blk": -2.4,
+        "Tk": -0.4,
         "Hit": -1.4,
-        "Tk": -0.4
+        "Blk": -2.4
       },
       "reason": "unresolved_player"
     },
@@ -5730,13 +5730,13 @@
         "04bw4"
       ],
       "categoryDifferences": {
-        "FOW": -1.4,
         "A": -12.5,
-        "G": -3.0,
         "SOG": -2.7,
-        "Blk": -1.6,
+        "G": -3.0,
+        "Tk": -0.1,
+        "FOW": -1.4,
         "Hit": -0.6,
-        "Tk": -0.1
+        "Blk": -1.6
       },
       "reason": "unresolved_player"
     },
@@ -5755,13 +5755,13 @@
         "031v6"
       ],
       "categoryDifferences": {
-        "FOW": -1.95,
         "A": -15.0,
-        "G": -9.0,
         "SOG": -4.5,
-        "Blk": -3.4,
+        "G": -9.0,
+        "Tk": -0.4,
+        "FOW": -1.95,
         "Hit": -3.0,
-        "Tk": -0.4
+        "Blk": -3.4
       },
       "reason": "unresolved_player"
     },
@@ -5778,13 +5778,13 @@
         "05gvq"
       ],
       "categoryDifferences": {
-        "FOW": -1.05,
         "A": -15.0,
-        "G": -3.0,
         "SOG": -3.9,
-        "Blk": -4.6,
+        "G": -3.0,
+        "Tk": -0.6,
         "Hit": -2.7,
-        "Tk": -0.6
+        "FOW": -1.05,
+        "Blk": -4.6
       },
       "reason": "unresolved_player"
     },
@@ -5800,13 +5800,13 @@
         "03rae"
       ],
       "categoryDifferences": {
-        "FOW": -1.9,
         "A": -5.0,
-        "G": -6.0,
         "SOG": -4.5,
-        "Blk": -0.8,
+        "G": -6.0,
+        "Tk": -0.4,
+        "FOW": -1.9,
         "Hit": -1.5,
-        "Tk": -0.4
+        "Blk": -0.8
       },
       "reason": "unresolved_player"
     },
@@ -5822,13 +5822,13 @@
         "01mzc"
       ],
       "categoryDifferences": {
-        "FOW": -0.3,
         "A": -5.0,
-        "G": -3.0,
         "SOG": -2.4,
-        "Blk": -2.8,
+        "G": -3.0,
+        "Tk": -0.5,
+        "FOW": -0.3,
         "Hit": -1.5,
-        "Tk": -0.5
+        "Blk": -2.8
       },
       "reason": "unresolved_player"
     },
@@ -5844,14 +5844,14 @@
         "05kbn"
       ],
       "categoryDifferences": {
-        "SV": -0.2,
-        "FOW": -0.95,
         "A": -2.5,
-        "G": -3.0,
         "SOG": -2.1,
-        "Blk": -2.2,
+        "G": -3.0,
+        "Tk": -0.3,
+        "FOW": -0.95,
         "Hit": -1.6,
-        "Tk": -0.3
+        "SV": -0.2,
+        "Blk": -2.2
       },
       "reason": "unresolved_player"
     },
@@ -5867,11 +5867,11 @@
         "05tas"
       ],
       "categoryDifferences": {
-        "FOW": -0.85,
         "SOG": -0.9,
-        "Blk": -3.0,
+        "Tk": -1.1,
+        "FOW": -0.85,
         "Hit": -1.9,
-        "Tk": -1.1
+        "Blk": -3.0
       },
       "reason": "unresolved_player"
     },
@@ -5887,12 +5887,12 @@
         "003kg"
       ],
       "categoryDifferences": {
-        "FOW": -1.05,
-        "G": -3.0,
         "SOG": -0.3,
-        "Blk": -0.2,
+        "G": -3.0,
+        "Tk": -0.6,
+        "FOW": -1.05,
         "Hit": -0.4,
-        "Tk": -0.6
+        "Blk": -0.2
       },
       "reason": "unresolved_player"
     },
@@ -5908,13 +5908,13 @@
         "03as9"
       ],
       "categoryDifferences": {
-        "FOW": -2.8,
         "A": -5.0,
-        "G": -6.0,
         "SOG": -2.7,
-        "Blk": -1.0,
+        "G": -6.0,
+        "Tk": -0.6,
+        "FOW": -2.8,
         "Hit": -0.8,
-        "Tk": -0.6
+        "Blk": -1.0
       },
       "reason": "unresolved_player"
     },
@@ -5930,12 +5930,12 @@
         "04ad7"
       ],
       "categoryDifferences": {
-        "FOW": -1.85,
-        "G": -9.0,
         "SOG": -3.9,
-        "Blk": -2.4,
+        "G": -9.0,
+        "Tk": -0.7,
+        "FOW": -1.85,
         "Hit": -1.4,
-        "Tk": -0.7
+        "Blk": -2.4
       },
       "reason": "unresolved_player"
     },
@@ -5951,12 +5951,12 @@
         "01mzc"
       ],
       "categoryDifferences": {
-        "FOW": -0.2,
         "A": -7.5,
         "SOG": -3.3,
-        "Blk": -3.2,
+        "Tk": -0.8,
+        "FOW": -0.2,
         "Hit": -2.1,
-        "Tk": -0.8
+        "Blk": -3.2
       },
       "reason": "unresolved_player"
     },
@@ -5972,13 +5972,13 @@
         "04zj5"
       ],
       "categoryDifferences": {
-        "FOW": -1.05,
         "A": -5.0,
-        "G": -3.0,
         "SOG": -4.8,
-        "Blk": -0.6,
+        "G": -3.0,
+        "Tk": -0.5,
+        "FOW": -1.05,
         "Hit": -1.1,
-        "Tk": -0.5
+        "Blk": -0.6
       },
       "reason": "unresolved_player"
     },
@@ -5994,12 +5994,12 @@
         "02f9l"
       ],
       "categoryDifferences": {
-        "FOW": -1.7,
         "A": -2.5,
         "SOG": -4.2,
-        "Blk": -1.6,
+        "Tk": -0.3,
+        "FOW": -1.7,
         "Hit": -0.4,
-        "Tk": -0.3
+        "Blk": -1.6
       },
       "reason": "unresolved_player"
     },
@@ -6015,12 +6015,12 @@
         "02b76"
       ],
       "categoryDifferences": {
-        "FOW": -2.05,
         "A": -2.5,
         "SOG": -5.7,
-        "Blk": -2.0,
+        "Tk": -0.3,
+        "FOW": -2.05,
         "Hit": -1.2,
-        "Tk": -0.3
+        "Blk": -2.0
       },
       "reason": "unresolved_player"
     },
@@ -6036,13 +6036,13 @@
         "02un6"
       ],
       "categoryDifferences": {
-        "FOW": -1.45,
         "A": -7.5,
-        "G": -3.0,
         "SOG": -3.3,
-        "Blk": -2.2,
+        "G": -3.0,
+        "Tk": -0.4,
+        "FOW": -1.45,
         "Hit": -0.5,
-        "Tk": -0.4
+        "Blk": -2.2
       },
       "reason": "unresolved_player"
     },
@@ -6058,13 +6058,13 @@
         "05gvq"
       ],
       "categoryDifferences": {
-        "FOW": -1.35,
         "A": -2.5,
-        "G": -9.0,
         "SOG": -3.0,
-        "Blk": -0.8,
+        "G": -9.0,
+        "Tk": -0.3,
         "Hit": -0.4,
-        "Tk": -0.3
+        "FOW": -1.35,
+        "Blk": -0.8
       },
       "reason": "unresolved_player"
     },
@@ -6081,13 +6081,13 @@
         "06hcq"
       ],
       "categoryDifferences": {
-        "FOW": -2.45,
         "A": -10.0,
-        "G": -3.0,
         "SOG": -2.4,
-        "Blk": -2.4,
+        "G": -3.0,
+        "Tk": -0.5,
         "Hit": -1.5,
-        "Tk": -0.5
+        "FOW": -2.45,
+        "Blk": -2.4
       },
       "reason": "unresolved_player"
     },
@@ -6103,13 +6103,13 @@
         "03eb0"
       ],
       "categoryDifferences": {
-        "FOW": -0.55,
         "A": -2.5,
-        "G": -3.0,
         "SOG": -2.4,
-        "Blk": -2.0,
+        "G": -3.0,
+        "Tk": -0.1,
+        "FOW": -0.55,
         "Hit": -0.9,
-        "Tk": -0.1
+        "Blk": -2.0
       },
       "reason": "unresolved_player"
     },
@@ -6125,11 +6125,11 @@
         "04amg"
       ],
       "categoryDifferences": {
-        "FOW": -2.05,
         "SOG": -1.8,
-        "Blk": -0.8,
+        "Tk": -0.1,
         "Hit": -1.0,
-        "Tk": -0.1
+        "FOW": -2.05,
+        "Blk": -0.8
       },
       "reason": "unresolved_player"
     },
@@ -6145,11 +6145,11 @@
         "02fzm"
       ],
       "categoryDifferences": {
-        "FOW": -0.55,
-        "G": -6.0,
         "SOG": -2.1,
-        "Blk": -1.0,
-        "Hit": -1.3
+        "G": -6.0,
+        "FOW": -0.55,
+        "Hit": -1.3,
+        "Blk": -1.0
       },
       "reason": "unresolved_player"
     },
@@ -6167,13 +6167,13 @@
         "04qzh"
       ],
       "categoryDifferences": {
-        "FOW": -0.3,
         "A": -10.0,
-        "G": -9.0,
         "SOG": -5.1,
-        "Blk": -1.8,
+        "G": -9.0,
+        "Tk": -0.4,
+        "FOW": -0.3,
         "Hit": -2.3,
-        "Tk": -0.4
+        "Blk": -1.8
       },
       "reason": "unresolved_player"
     },
@@ -6189,13 +6189,13 @@
         "04l8w"
       ],
       "categoryDifferences": {
-        "FOW": -0.15,
         "A": -5.0,
-        "G": -3.0,
         "SOG": -1.5,
-        "Blk": -3.0,
+        "G": -3.0,
+        "Tk": -0.4,
+        "FOW": -0.15,
         "Hit": -1.7,
-        "Tk": -0.4
+        "Blk": -3.0
       },
       "reason": "unresolved_player"
     },
@@ -6214,9 +6214,9 @@
       "categoryDifferences": {
         "A": -15.0,
         "SOG": -3.3,
-        "Blk": -1.2,
+        "Tk": -0.1,
         "Hit": -1.0,
-        "Tk": -0.1
+        "Blk": -1.2
       },
       "reason": "unresolved_player"
     },
@@ -6232,12 +6232,12 @@
         "03ecl"
       ],
       "categoryDifferences": {
-        "FOW": -1.15,
         "A": -5.0,
         "SOG": -3.0,
-        "Blk": -1.8,
+        "Tk": -0.1,
         "Hit": -1.5,
-        "Tk": -0.1
+        "FOW": -1.15,
+        "Blk": -1.8
       },
       "reason": "unresolved_player"
     },
@@ -6253,13 +6253,13 @@
         "051m4"
       ],
       "categoryDifferences": {
-        "FOW": -1.3,
         "A": -10.0,
-        "G": -3.0,
         "SOG": -2.7,
-        "Blk": -2.8,
+        "G": -3.0,
+        "Tk": -0.6,
+        "FOW": -1.3,
         "Hit": -3.2,
-        "Tk": -0.6
+        "Blk": -2.8
       },
       "reason": "unresolved_player"
     },
@@ -6275,12 +6275,12 @@
         "04qzh"
       ],
       "categoryDifferences": {
-        "FOW": -0.1,
         "A": -5.0,
         "SOG": -3.3,
-        "Blk": -1.8,
+        "Tk": -0.2,
+        "FOW": -0.1,
         "Hit": -2.6,
-        "Tk": -0.2
+        "Blk": -1.8
       },
       "reason": "unresolved_player"
     },
@@ -6296,12 +6296,12 @@
         "03raf"
       ],
       "categoryDifferences": {
-        "FOW": -0.4,
         "A": -2.5,
         "SOG": -1.2,
-        "Blk": -1.0,
+        "Tk": -0.2,
+        "FOW": -0.4,
         "Hit": -1.3,
-        "Tk": -0.2
+        "Blk": -1.0
       },
       "reason": "unresolved_player"
     },
@@ -6318,13 +6318,13 @@
         "03rmx"
       ],
       "categoryDifferences": {
-        "FOW": -1.6,
         "A": -10.0,
-        "G": -6.0,
         "SOG": -5.4,
-        "Blk": -1.6,
+        "G": -6.0,
+        "Tk": -0.1,
+        "FOW": -1.6,
         "Hit": -1.4,
-        "Tk": -0.1
+        "Blk": -1.6
       },
       "reason": "unresolved_player"
     },
@@ -6340,13 +6340,13 @@
         "05rjh"
       ],
       "categoryDifferences": {
-        "SV": 0.2,
-        "FOW": -0.95,
         "A": -5.0,
         "SOG": -0.3,
-        "Blk": -2.2,
+        "SV": 0.2,
+        "Tk": -0.2,
         "Hit": -1.6,
-        "Tk": -0.2
+        "FOW": -0.95,
+        "Blk": -2.2
       },
       "reason": "unresolved_player"
     },
@@ -6356,19 +6356,40 @@
       "period": 10,
       "team": "Nashville Predators",
       "official": 162.5,
-      "calculated": 134.4,
+      "calculated": 133.8,
       "difference": null,
       "unresolved": [
         "02un4"
       ],
       "categoryDifferences": {
-        "FOW": -1.1,
         "A": -12.5,
-        "G": -6.0,
         "SOG": -3.3,
-        "Blk": -2.8,
-        "Hit": -1.9,
-        "Tk": -0.5
+        "G": -6.0,
+        "Tk": -0.5,
+        "FOW": -1.6,
+        "Hit": -2.4,
+        "Blk": -2.4
+      },
+      "reason": "unresolved_player"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 10,
+      "team": "Toronto Maple Leafs",
+      "official": 113.2,
+      "calculated": 102.95,
+      "difference": null,
+      "unresolved": [
+        "03ecl"
+      ],
+      "categoryDifferences": {
+        "A": -2.5,
+        "SOG": -3.9,
+        "Tk": -0.3,
+        "Hit": -0.8,
+        "FOW": -0.35,
+        "Blk": -2.4
       },
       "reason": "unresolved_player"
     },
@@ -6378,19 +6399,19 @@
       "period": 10,
       "team": "Detroit Red Wings",
       "official": 176.65,
-      "calculated": 155.2,
+      "calculated": 155.25,
       "difference": null,
       "unresolved": [
         "02nq3"
       ],
       "categoryDifferences": {
-        "FOW": -0.05,
         "A": -5.0,
-        "G": -6.0,
         "SOG": -6.0,
-        "Blk": -3.0,
-        "Hit": -1.3,
-        "Tk": -0.1
+        "G": -6.0,
+        "Tk": -0.2,
+        "FOW": -0.1,
+        "Hit": -1.1,
+        "Blk": -3.0
       },
       "reason": "unresolved_player"
     },
@@ -6400,61 +6421,62 @@
       "period": 10,
       "team": "Chicago Blackhawks",
       "official": 158.2,
-      "calculated": 137.85,
+      "calculated": 138.0,
       "difference": null,
       "unresolved": [
         "04qzh"
       ],
       "categoryDifferences": {
-        "FOW": -0.65,
         "A": -5.0,
-        "G": -6.0,
         "SOG": -5.1,
-        "Blk": -2.0,
-        "Hit": -1.4,
-        "Tk": -0.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 10,
-      "team": "Boston Bruins",
-      "official": 179.4,
-      "calculated": 166.95,
-      "difference": null,
-      "unresolved": [
-        "02422"
-      ],
-      "categoryDifferences": {
-        "FOW": -1.55,
-        "A": -2.5,
-        "SOG": -3.6,
-        "Blk": -2.6,
-        "Hit": -1.4,
-        "Tk": -0.8
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 10,
-      "team": "Atlanta Thrashers",
-      "official": 131.95,
-      "calculated": 123.65,
-      "difference": null,
-      "unresolved": [
-        "04zo0"
-      ],
-      "categoryDifferences": {
+        "G": -6.0,
+        "Tk": -0.1,
         "FOW": -1.0,
+        "Hit": -1.2,
+        "Blk": -1.8
+      },
+      "reason": "unresolved_player"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 10,
+      "team": "Florida Panthers",
+      "official": 144.55,
+      "calculated": 134.0,
+      "difference": null,
+      "unresolved": [
+        "05kub"
+      ],
+      "categoryDifferences": {
         "A": -2.5,
-        "SOG": -0.9,
-        "Blk": -1.8,
+        "SOG": -1.5,
+        "Tk": -0.7,
+        "FOW": -2.15,
+        "Hit": -0.7,
+        "Blk": -3.0
+      },
+      "reason": "unresolved_player"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 10,
+      "team": "Hartford Whalers",
+      "official": 201.45,
+      "calculated": 162.3,
+      "difference": null,
+      "unresolved": [
+        "03bxl"
+      ],
+      "categoryDifferences": {
+        "A": -15.0,
+        "SOG": -5.1,
+        "G": -12.0,
+        "Tk": -0.5,
         "Hit": -1.6,
-        "Tk": -0.5
+        "FOW": -2.15,
+        "Blk": -2.8
       },
       "reason": "unresolved_player"
     },
@@ -6464,19 +6486,19 @@
       "period": 10,
       "team": "Colorado Avalanche",
       "official": 171.55,
-      "calculated": 153.95,
+      "calculated": 156.55,
       "difference": null,
       "unresolved": [
-        "03rmx"
+        "03wpi"
       ],
       "categoryDifferences": {
-        "FOW": -2.2,
         "A": -5.0,
+        "SOG": -1.8,
         "G": -3.0,
-        "SOG": -2.7,
-        "Blk": -2.8,
-        "Hit": -1.7,
-        "Tk": -0.2
+        "Tk": -0.4,
+        "FOW": -1.7,
+        "Hit": -1.5,
+        "Blk": -1.6
       },
       "reason": "unresolved_player"
     },
@@ -6490,33 +6512,13 @@
       "difference": -31.3,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.1,
         "A": -20.0,
-        "G": -3.0,
         "SOG": -2.1,
-        "Blk": -3.6,
+        "G": -3.0,
+        "Tk": -0.4,
+        "FOW": -1.1,
         "Hit": -1.1,
-        "Tk": -0.4
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 10,
-      "team": "Hartford Whalers",
-      "official": 201.45,
-      "calculated": 171.45,
-      "difference": -30.0,
-      "unresolved": [],
-      "categoryDifferences": {
-        "FOW": -0.5,
-        "A": -15.0,
-        "G": -6.0,
-        "SOG": -3.6,
-        "Blk": -2.6,
-        "Hit": -1.7,
-        "Tk": -0.6
+        "Blk": -3.6
       },
       "reason": "score_difference"
     },
@@ -6530,13 +6532,13 @@
       "difference": -25.3,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.1,
         "A": -5.0,
-        "G": -12.0,
         "SOG": -5.4,
-        "Blk": -1.2,
+        "G": -12.0,
+        "Tk": -0.2,
+        "FOW": -0.1,
         "Hit": -1.4,
-        "Tk": -0.2
+        "Blk": -1.2
       },
       "reason": "score_difference"
     },
@@ -6550,13 +6552,13 @@
       "difference": -24.15,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.45,
         "A": -10.0,
-        "G": -6.0,
         "SOG": -4.2,
-        "Blk": -1.4,
+        "G": -6.0,
+        "Tk": -0.1,
+        "FOW": -0.45,
         "Hit": -2.0,
-        "Tk": -0.1
+        "Blk": -1.4
       },
       "reason": "score_difference"
     },
@@ -6570,13 +6572,13 @@
       "difference": -22.85,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -2.05,
         "A": -2.5,
-        "G": -12.0,
         "SOG": -3.9,
-        "Blk": -1.0,
+        "G": -12.0,
+        "Tk": -0.4,
         "Hit": -1.0,
-        "Tk": -0.4
+        "FOW": -2.05,
+        "Blk": -1.0
       },
       "reason": "score_difference"
     },
@@ -6590,12 +6592,12 @@
       "difference": -22.75,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.65,
         "A": -7.5,
-        "G": -9.0,
         "SOG": -1.8,
-        "Blk": -3.0,
-        "Hit": -0.8
+        "G": -9.0,
+        "FOW": -0.65,
+        "Hit": -0.8,
+        "Blk": -3.0
       },
       "reason": "score_difference"
     },
@@ -6609,14 +6611,14 @@
       "difference": -20.95,
       "unresolved": [],
       "categoryDifferences": {
-        "SV": 0.2,
-        "FOW": -0.55,
         "A": -7.5,
-        "G": -6.0,
         "SOG": -3.0,
-        "Blk": -2.2,
+        "G": -6.0,
+        "Tk": -0.4,
+        "FOW": -0.55,
         "Hit": -1.5,
-        "Tk": -0.4
+        "SV": 0.2,
+        "Blk": -2.2
       },
       "reason": "score_difference"
     },
@@ -6630,12 +6632,12 @@
       "difference": -20.1,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -2.5,
         "A": -10.0,
         "SOG": -3.6,
-        "Blk": -2.2,
+        "Tk": -0.4,
+        "FOW": -2.5,
         "Hit": -1.4,
-        "Tk": -0.4
+        "Blk": -2.2
       },
       "reason": "score_difference"
     },
@@ -6649,13 +6651,13 @@
       "difference": -19.65,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.45,
         "A": -10.0,
-        "G": -3.0,
         "SOG": -3.3,
-        "Blk": -1.4,
+        "G": -3.0,
+        "Tk": -0.3,
+        "FOW": -0.45,
         "Hit": -1.2,
-        "Tk": -0.3
+        "Blk": -1.4
       },
       "reason": "score_difference"
     },
@@ -6669,13 +6671,13 @@
       "difference": -19.4,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.9,
         "A": -7.5,
-        "G": -3.0,
         "SOG": -4.5,
-        "Blk": -1.8,
+        "G": -3.0,
+        "Tk": -0.3,
+        "FOW": -0.9,
         "Hit": -1.4,
-        "Tk": -0.3
+        "Blk": -1.8
       },
       "reason": "score_difference"
     },
@@ -6689,13 +6691,13 @@
       "difference": -18.1,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.8,
         "A": -2.5,
-        "G": -9.0,
         "SOG": -2.7,
-        "Blk": -2.0,
+        "G": -9.0,
+        "Tk": -0.5,
+        "FOW": -0.8,
         "Hit": -0.6,
-        "Tk": -0.5
+        "Blk": -2.0
       },
       "reason": "score_difference"
     },
@@ -6709,13 +6711,13 @@
       "difference": -17.5,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -2.3,
         "A": -5.0,
-        "G": -6.0,
         "SOG": -1.5,
-        "Blk": -1.6,
+        "G": -6.0,
+        "Tk": -0.4,
+        "FOW": -2.3,
         "Hit": -0.7,
-        "Tk": -0.4
+        "Blk": -1.6
       },
       "reason": "score_difference"
     },
@@ -6729,13 +6731,13 @@
       "difference": -17.4,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.5,
         "A": -5.0,
-        "G": -6.0,
         "SOG": -2.4,
-        "Blk": -1.6,
+        "G": -6.0,
+        "Tk": -0.1,
+        "FOW": -0.5,
         "Hit": -1.8,
-        "Tk": -0.1
+        "Blk": -1.6
       },
       "reason": "score_difference"
     },
@@ -6749,12 +6751,12 @@
       "difference": -16.75,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.95,
         "A": -5.0,
-        "G": -6.0,
         "SOG": -2.1,
-        "Blk": -1.4,
-        "Hit": -1.3
+        "G": -6.0,
+        "FOW": -0.95,
+        "Hit": -1.3,
+        "Blk": -1.4
       },
       "reason": "score_difference"
     },
@@ -6768,13 +6770,13 @@
       "difference": -16.1,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.5,
         "A": -7.5,
-        "G": -3.0,
         "SOG": -2.1,
-        "Blk": -2.0,
+        "G": -3.0,
+        "Tk": -0.3,
+        "FOW": -0.5,
         "Hit": -0.7,
-        "Tk": -0.3
+        "Blk": -2.0
       },
       "reason": "score_difference"
     },
@@ -6788,13 +6790,13 @@
       "difference": -15.75,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.95,
         "A": -2.5,
-        "G": -6.0,
         "SOG": -3.0,
-        "Blk": -1.8,
+        "G": -6.0,
+        "Tk": -0.4,
+        "FOW": -0.95,
         "Hit": -1.1,
-        "Tk": -0.4
+        "Blk": -1.8
       },
       "reason": "score_difference"
     },
@@ -6808,13 +6810,13 @@
       "difference": -15.6,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.6,
         "A": -5.0,
-        "G": -3.0,
         "SOG": -3.0,
-        "Blk": -2.4,
+        "G": -3.0,
+        "Tk": -0.3,
         "Hit": -1.3,
-        "Tk": -0.3
+        "FOW": -0.6,
+        "Blk": -2.4
       },
       "reason": "score_difference"
     },
@@ -6828,12 +6830,12 @@
       "difference": -15.5,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.6,
-        "G": -9.0,
         "SOG": -3.9,
-        "Blk": -0.6,
+        "G": -9.0,
+        "Tk": -0.3,
+        "FOW": -0.6,
         "Hit": -1.1,
-        "Tk": -0.3
+        "Blk": -0.6
       },
       "reason": "score_difference"
     },
@@ -6847,13 +6849,13 @@
       "difference": -15.4,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.3,
         "A": -5.0,
-        "G": -3.0,
         "SOG": -1.2,
-        "Blk": -2.6,
+        "G": -3.0,
+        "Tk": -0.5,
+        "FOW": -1.3,
         "Hit": -1.8,
-        "Tk": -0.5
+        "Blk": -2.6
       },
       "reason": "score_difference"
     },
@@ -6867,13 +6869,13 @@
       "difference": -15.35,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.25,
         "A": -7.5,
-        "G": -3.0,
         "SOG": -1.5,
-        "Blk": -1.8,
+        "G": -3.0,
+        "Tk": -0.1,
+        "FOW": -1.25,
         "Hit": -0.2,
-        "Tk": -0.1
+        "Blk": -1.8
       },
       "reason": "score_difference"
     },
@@ -6887,12 +6889,12 @@
       "difference": -15.3,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.4,
         "A": -10.0,
         "SOG": -3.0,
-        "Blk": -1.0,
+        "Tk": -0.2,
+        "FOW": -0.4,
         "Hit": -0.7,
-        "Tk": -0.2
+        "Blk": -1.0
       },
       "reason": "score_difference"
     },
@@ -6906,12 +6908,12 @@
       "difference": -15.05,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.35,
         "A": -5.0,
         "SOG": -3.6,
-        "Blk": -2.4,
+        "Tk": -0.3,
+        "FOW": -1.35,
         "Hit": -2.4,
-        "Tk": -0.3
+        "Blk": -2.4
       },
       "reason": "score_difference"
     },
@@ -6925,13 +6927,13 @@
       "difference": -14.45,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.45,
         "A": -5.0,
-        "G": -3.0,
         "SOG": -2.4,
-        "Blk": -2.2,
+        "G": -3.0,
+        "Tk": -0.4,
+        "FOW": -0.45,
         "Hit": -1.0,
-        "Tk": -0.4
+        "Blk": -2.2
       },
       "reason": "score_difference"
     },
@@ -6945,13 +6947,13 @@
       "difference": -14.45,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.55,
         "A": -5.0,
-        "G": -3.0,
         "SOG": -1.8,
-        "Blk": -2.4,
+        "G": -3.0,
+        "Tk": -0.4,
+        "FOW": -0.55,
         "Hit": -1.3,
-        "Tk": -0.4
+        "Blk": -2.4
       },
       "reason": "score_difference"
     },
@@ -6965,12 +6967,12 @@
       "difference": -14.1,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.8,
-        "G": -6.0,
         "SOG": -3.0,
-        "Blk": -2.8,
+        "G": -6.0,
+        "Tk": -0.5,
+        "FOW": -0.8,
         "Hit": -1.0,
-        "Tk": -0.5
+        "Blk": -2.8
       },
       "reason": "score_difference"
     },
@@ -6984,12 +6986,12 @@
       "difference": -13.65,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.65,
         "A": -7.5,
         "SOG": -3.0,
-        "Blk": -0.8,
+        "Tk": -0.2,
+        "FOW": -0.65,
         "Hit": -1.5,
-        "Tk": -0.2
+        "Blk": -0.8
       },
       "reason": "score_difference"
     },
@@ -7005,9 +7007,9 @@
       "categoryDifferences": {
         "A": -7.5,
         "SOG": -2.1,
-        "Blk": -2.6,
+        "Tk": -0.8,
         "Hit": -0.6,
-        "Tk": -0.8
+        "Blk": -2.6
       },
       "reason": "score_difference"
     },
@@ -7021,12 +7023,12 @@
       "difference": -13.5,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.7,
         "A": -10.0,
         "SOG": -1.2,
-        "Blk": -0.8,
+        "Tk": -0.2,
+        "FOW": -0.7,
         "Hit": -0.6,
-        "Tk": -0.2
+        "Blk": -0.8
       },
       "reason": "score_difference"
     },
@@ -7040,13 +7042,13 @@
       "difference": -13.5,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.8,
         "A": -5.0,
-        "G": -3.0,
         "SOG": -0.6,
-        "Blk": -2.2,
+        "G": -3.0,
+        "Tk": -0.3,
+        "FOW": -0.8,
         "Hit": -1.6,
-        "Tk": -0.3
+        "Blk": -2.2
       },
       "reason": "score_difference"
     },
@@ -7060,12 +7062,12 @@
       "difference": -13.4,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.0,
         "A": -5.0,
         "SOG": -1.5,
-        "Blk": -3.8,
+        "Tk": -0.4,
+        "FOW": -1.0,
         "Hit": -1.7,
-        "Tk": -0.4
+        "Blk": -3.8
       },
       "reason": "score_difference"
     },
@@ -7079,12 +7081,12 @@
       "difference": -13.1,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.3,
         "A": -7.5,
         "SOG": -3.6,
-        "Blk": -0.8,
+        "Tk": -0.2,
+        "FOW": -0.3,
         "Hit": -0.7,
-        "Tk": -0.2
+        "Blk": -0.8
       },
       "reason": "score_difference"
     },
@@ -7098,13 +7100,13 @@
       "difference": -13.0,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.1,
         "A": -2.5,
-        "G": -3.0,
         "SOG": -3.9,
-        "Blk": -1.4,
+        "G": -3.0,
+        "Tk": -0.6,
+        "FOW": -1.1,
         "Hit": -0.5,
-        "Tk": -0.6
+        "Blk": -1.4
       },
       "reason": "score_difference"
     },
@@ -7118,12 +7120,12 @@
       "difference": -12.95,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.15,
         "A": -7.5,
         "SOG": -2.4,
-        "Blk": -1.6,
+        "Tk": -0.3,
+        "FOW": -0.15,
         "Hit": -1.0,
-        "Tk": -0.3
+        "Blk": -1.6
       },
       "reason": "score_difference"
     },
@@ -7137,12 +7139,12 @@
       "difference": -12.25,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.35,
         "A": -7.5,
         "SOG": -2.4,
-        "Blk": -1.4,
+        "Tk": -0.2,
+        "FOW": -0.35,
         "Hit": -0.4,
-        "Tk": -0.2
+        "Blk": -1.4
       },
       "reason": "score_difference"
     },
@@ -7156,13 +7158,13 @@
       "difference": -12.15,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.65,
         "A": -5.0,
-        "G": -3.0,
         "SOG": -1.5,
-        "Blk": -1.0,
+        "G": -3.0,
+        "Tk": -0.2,
+        "FOW": -0.65,
         "Hit": -0.8,
-        "Tk": -0.2
+        "Blk": -1.0
       },
       "reason": "score_difference"
     },
@@ -7172,17 +7174,17 @@
       "period": 10,
       "team": "Montréal Canadiens",
       "official": 175.65,
-      "calculated": 163.55,
-      "difference": -12.1,
+      "calculated": 163.7,
+      "difference": -11.95,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.2,
         "A": -5.0,
-        "G": -3.0,
         "SOG": -0.3,
-        "Blk": -1.4,
+        "G": -3.0,
+        "Tk": -0.5,
+        "FOW": -1.25,
         "Hit": -0.7,
-        "Tk": -0.5
+        "Blk": -1.2
       },
       "reason": "score_difference"
     },
@@ -7196,12 +7198,12 @@
       "difference": -11.2,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -2.2,
-        "G": -3.0,
         "SOG": -1.5,
-        "Blk": -2.0,
+        "G": -3.0,
+        "Tk": -0.6,
+        "FOW": -2.2,
         "Hit": -1.9,
-        "Tk": -0.6
+        "Blk": -2.0
       },
       "reason": "score_difference"
     },
@@ -7215,13 +7217,13 @@
       "difference": -11.05,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.15,
         "A": -2.5,
-        "G": -3.0,
         "SOG": -0.9,
-        "Blk": -2.0,
+        "G": -3.0,
+        "Tk": -0.2,
         "Hit": -1.3,
-        "Tk": -0.2
+        "FOW": -1.15,
+        "Blk": -2.0
       },
       "reason": "score_difference"
     },
@@ -7235,12 +7237,12 @@
       "difference": -11.0,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -2.0,
         "A": -5.0,
         "SOG": -1.2,
-        "Blk": -1.2,
+        "Tk": -0.1,
+        "FOW": -2.0,
         "Hit": -1.5,
-        "Tk": -0.1
+        "Blk": -1.2
       },
       "reason": "score_difference"
     },
@@ -7254,12 +7256,12 @@
       "difference": -10.95,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.75,
-        "G": -6.0,
         "SOG": -1.2,
-        "Blk": -1.2,
+        "G": -6.0,
+        "Tk": -0.3,
+        "FOW": -1.75,
         "Hit": -0.5,
-        "Tk": -0.3
+        "Blk": -1.2
       },
       "reason": "score_difference"
     },
@@ -7273,12 +7275,12 @@
       "difference": -10.9,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -2.7,
         "A": -5.0,
         "SOG": -1.8,
-        "Blk": -1.0,
+        "Tk": -0.1,
+        "FOW": -2.7,
         "Hit": -0.3,
-        "Tk": -0.1
+        "Blk": -1.0
       },
       "reason": "score_difference"
     },
@@ -7292,12 +7294,12 @@
       "difference": -10.55,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.35,
         "A": -5.0,
         "SOG": -1.5,
-        "Blk": -1.6,
+        "Tk": -0.3,
+        "FOW": -1.35,
         "Hit": -0.8,
-        "Tk": -0.3
+        "Blk": -1.6
       },
       "reason": "score_difference"
     },
@@ -7311,12 +7313,12 @@
       "difference": -10.45,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.15,
         "A": -5.0,
         "SOG": -0.6,
-        "Blk": -2.4,
+        "Tk": -0.4,
+        "FOW": -1.15,
         "Hit": -0.9,
-        "Tk": -0.4
+        "Blk": -2.4
       },
       "reason": "score_difference"
     },
@@ -7330,31 +7332,12 @@
       "difference": -10.3,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.3,
-        "G": -3.0,
         "SOG": -2.7,
-        "Blk": -1.6,
+        "G": -3.0,
+        "Tk": -0.3,
+        "FOW": -1.3,
         "Hit": -1.4,
-        "Tk": -0.3
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 10,
-      "team": "Florida Panthers",
-      "official": 144.55,
-      "calculated": 134.3,
-      "difference": -10.25,
-      "unresolved": [],
-      "categoryDifferences": {
-        "FOW": -2.85,
-        "A": -2.5,
-        "SOG": -0.9,
-        "Blk": -2.4,
-        "Hit": -0.9,
-        "Tk": -0.7
+        "Blk": -1.6
       },
       "reason": "score_difference"
     },
@@ -7368,11 +7351,11 @@
       "difference": -10.05,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.35,
         "A": -5.0,
         "SOG": -2.4,
-        "Blk": -1.0,
-        "Hit": -1.3
+        "FOW": -0.35,
+        "Hit": -1.3,
+        "Blk": -1.0
       },
       "reason": "score_difference"
     },
@@ -7386,11 +7369,11 @@
       "difference": -9.75,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.45,
         "A": -7.5,
-        "Blk": -1.2,
+        "Tk": -0.3,
+        "FOW": -0.45,
         "Hit": -0.3,
-        "Tk": -0.3
+        "Blk": -1.2
       },
       "reason": "score_difference"
     },
@@ -7404,12 +7387,12 @@
       "difference": -9.35,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.35,
-        "G": -3.0,
         "SOG": -2.7,
-        "Blk": -0.8,
+        "G": -3.0,
+        "Tk": -0.4,
+        "FOW": -1.35,
         "Hit": -1.1,
-        "Tk": -0.4
+        "Blk": -0.8
       },
       "reason": "score_difference"
     },
@@ -7423,13 +7406,13 @@
       "difference": -9.25,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.35,
         "A": -2.5,
-        "G": -3.0,
         "SOG": -2.1,
-        "Blk": -0.2,
+        "G": -3.0,
+        "Tk": -0.1,
+        "FOW": -0.35,
         "Hit": -1.0,
-        "Tk": -0.1
+        "Blk": -0.2
       },
       "reason": "score_difference"
     },
@@ -7443,12 +7426,12 @@
       "difference": -9.2,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.4,
-        "G": -3.0,
         "SOG": -2.1,
-        "Blk": -1.6,
+        "G": -3.0,
+        "Tk": -0.3,
         "Hit": -0.8,
-        "Tk": -0.3
+        "FOW": -1.4,
+        "Blk": -1.6
       },
       "reason": "score_difference"
     },
@@ -7462,12 +7445,12 @@
       "difference": -9.2,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.6,
-        "G": -3.0,
         "SOG": -2.1,
-        "Blk": -1.2,
+        "G": -3.0,
+        "Tk": -0.7,
+        "FOW": -0.6,
         "Hit": -1.6,
-        "Tk": -0.7
+        "Blk": -1.2
       },
       "reason": "score_difference"
     },
@@ -7481,12 +7464,12 @@
       "difference": -9.15,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.15,
         "A": -5.0,
         "SOG": -0.6,
-        "Blk": -1.6,
+        "Tk": -0.3,
+        "FOW": -0.15,
         "Hit": -1.5,
-        "Tk": -0.3
+        "Blk": -1.6
       },
       "reason": "score_difference"
     },
@@ -7500,11 +7483,11 @@
       "difference": -9.15,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.35,
-        "G": -6.0,
         "SOG": -1.5,
-        "Blk": -1.0,
-        "Hit": -0.3
+        "G": -6.0,
+        "Hit": -0.3,
+        "FOW": -0.35,
+        "Blk": -1.0
       },
       "reason": "score_difference"
     },
@@ -7518,12 +7501,12 @@
       "difference": -9.1,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.1,
         "A": -2.5,
         "SOG": -0.3,
-        "Blk": -1.8,
+        "Tk": -0.4,
+        "FOW": -1.1,
         "Hit": -3.0,
-        "Tk": -0.4
+        "Blk": -1.8
       },
       "reason": "score_difference"
     },
@@ -7537,31 +7520,12 @@
       "difference": -9.1,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.8,
         "A": -2.5,
         "SOG": -1.2,
-        "Blk": -1.8,
+        "Tk": -0.3,
+        "FOW": -1.8,
         "Hit": -1.5,
-        "Tk": -0.3
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 10,
-      "team": "Toronto Maple Leafs",
-      "official": 113.2,
-      "calculated": 104.1,
-      "difference": -9.1,
-      "unresolved": [],
-      "categoryDifferences": {
-        "FOW": -1.1,
-        "A": -2.5,
-        "SOG": -2.1,
-        "Blk": -2.2,
-        "Hit": -1.0,
-        "Tk": -0.2
+        "Blk": -1.8
       },
       "reason": "score_difference"
     },
@@ -7575,12 +7539,12 @@
       "difference": -9.05,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.35,
         "A": -2.5,
         "SOG": -0.3,
-        "Blk": -2.2,
+        "Tk": -0.2,
+        "FOW": -1.35,
         "Hit": -2.5,
-        "Tk": -0.2
+        "Blk": -2.2
       },
       "reason": "score_difference"
     },
@@ -7594,11 +7558,11 @@
       "difference": -8.9,
       "unresolved": [],
       "categoryDifferences": {
-        "G": -3.0,
         "SOG": -0.9,
-        "Blk": -2.8,
+        "G": -3.0,
+        "Tk": -0.2,
         "Hit": -2.0,
-        "Tk": -0.2
+        "Blk": -2.8
       },
       "reason": "score_difference"
     },
@@ -7612,12 +7576,12 @@
       "difference": -8.85,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -2.35,
-        "G": -3.0,
         "SOG": -0.9,
-        "Blk": -1.4,
+        "G": -3.0,
+        "Tk": -0.2,
         "Hit": -1.0,
-        "Tk": -0.2
+        "FOW": -2.35,
+        "Blk": -1.4
       },
       "reason": "score_difference"
     },
@@ -7631,12 +7595,12 @@
       "difference": -8.8,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.0,
         "A": -2.5,
         "SOG": -0.9,
-        "Blk": -2.0,
+        "Tk": -0.6,
+        "FOW": -1.0,
         "Hit": -1.8,
-        "Tk": -0.6
+        "Blk": -2.0
       },
       "reason": "score_difference"
     },
@@ -7650,12 +7614,12 @@
       "difference": -8.3,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.4,
         "A": -2.5,
         "SOG": -1.2,
-        "Blk": -2.8,
+        "Tk": -0.5,
+        "FOW": -0.4,
         "Hit": -0.9,
-        "Tk": -0.5
+        "Blk": -2.8
       },
       "reason": "score_difference"
     },
@@ -7669,10 +7633,10 @@
       "difference": -8.25,
       "unresolved": [],
       "categoryDifferences": {
+        "Tk": -0.6,
         "FOW": -2.95,
-        "Blk": -3.2,
         "Hit": -1.5,
-        "Tk": -0.6
+        "Blk": -3.2
       },
       "reason": "score_difference"
     },
@@ -7686,12 +7650,12 @@
       "difference": -8.15,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.35,
         "A": -2.5,
         "SOG": -1.8,
-        "Blk": -1.2,
+        "Tk": -0.3,
+        "FOW": -1.35,
         "Hit": -1.0,
-        "Tk": -0.3
+        "Blk": -1.2
       },
       "reason": "score_difference"
     },
@@ -7701,16 +7665,16 @@
       "period": 10,
       "team": "New York Rangers",
       "official": 155.25,
-      "calculated": 147.15,
-      "difference": -8.1,
+      "calculated": 147.2,
+      "difference": -8.05,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.8,
         "A": -2.5,
         "SOG": -2.7,
-        "Blk": -0.6,
-        "Hit": -1.1,
-        "Tk": -0.4
+        "Tk": -0.4,
+        "FOW": -0.85,
+        "Hit": -1.0,
+        "Blk": -0.6
       },
       "reason": "score_difference"
     },
@@ -7724,12 +7688,12 @@
       "difference": -8.0,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.4,
-        "G": -3.0,
         "SOG": -1.5,
-        "Blk": -2.6,
+        "G": -3.0,
+        "Tk": -0.3,
+        "FOW": -0.4,
         "Hit": -0.2,
-        "Tk": -0.3
+        "Blk": -2.6
       },
       "reason": "score_difference"
     },
@@ -7745,9 +7709,9 @@
       "categoryDifferences": {
         "A": -2.5,
         "SOG": -1.5,
-        "Blk": -2.2,
+        "Tk": -0.1,
         "Hit": -1.6,
-        "Tk": -0.1
+        "Blk": -2.2
       },
       "reason": "score_difference"
     },
@@ -7757,16 +7721,34 @@
       "period": 10,
       "team": "Québec Nordiques",
       "official": 145.75,
-      "calculated": 138.1,
-      "difference": -7.65,
+      "calculated": 137.9,
+      "difference": -7.85,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.95,
         "A": -2.5,
         "SOG": -0.6,
-        "Blk": -1.8,
-        "Hit": -1.5,
-        "Tk": -0.3
+        "Tk": -0.4,
+        "FOW": -1.35,
+        "Hit": -1.4,
+        "Blk": -1.6
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 10,
+      "team": "Boston Bruins",
+      "official": 179.4,
+      "calculated": 171.55,
+      "difference": -7.85,
+      "unresolved": [],
+      "categoryDifferences": {
+        "SOG": -0.3,
+        "Tk": -1.0,
+        "FOW": -1.85,
+        "Hit": -1.3,
+        "Blk": -3.4
       },
       "reason": "score_difference"
     },
@@ -7780,12 +7762,31 @@
       "difference": -7.5,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.3,
         "A": -2.5,
         "SOG": -1.8,
-        "Blk": -1.6,
+        "Tk": -0.1,
         "Hit": -1.2,
-        "Tk": -0.1
+        "FOW": -0.3,
+        "Blk": -1.6
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 10,
+      "team": "Atlanta Thrashers",
+      "official": 131.95,
+      "calculated": 124.45,
+      "difference": -7.5,
+      "unresolved": [],
+      "categoryDifferences": {
+        "A": -2.5,
+        "SOG": -0.3,
+        "Tk": -0.4,
+        "FOW": -1.5,
+        "Hit": -1.2,
+        "Blk": -1.6
       },
       "reason": "score_difference"
     },
@@ -7799,12 +7800,12 @@
       "difference": -7.45,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.95,
         "A": -2.5,
         "SOG": -0.3,
-        "Blk": -1.6,
+        "Tk": -0.3,
+        "FOW": -1.95,
         "Hit": -0.8,
-        "Tk": -0.3
+        "Blk": -1.6
       },
       "reason": "score_difference"
     },
@@ -7818,12 +7819,12 @@
       "difference": -7.4,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.4,
         "A": -5.0,
         "SOG": -0.9,
-        "Blk": -0.6,
+        "Tk": -0.4,
         "Hit": -0.1,
-        "Tk": -0.4
+        "FOW": -0.4,
+        "Blk": -0.6
       },
       "reason": "score_difference"
     },
@@ -7838,11 +7839,11 @@
       "unresolved": [],
       "categoryDifferences": {
         "A": -2.5,
-        "G": -3.0,
         "SOG": -1.2,
-        "Blk": -0.4,
+        "G": -3.0,
+        "Tk": -0.2,
         "Hit": -0.1,
-        "Tk": -0.2
+        "Blk": -0.4
       },
       "reason": "score_difference"
     },
@@ -7856,12 +7857,12 @@
       "difference": -7.1,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -2.1,
         "A": -2.5,
         "SOG": -0.3,
-        "Blk": -1.0,
+        "Tk": -0.5,
+        "FOW": -2.1,
         "Hit": -0.7,
-        "Tk": -0.5
+        "Blk": -1.0
       },
       "reason": "score_difference"
     },
@@ -7875,12 +7876,12 @@
       "difference": -7.05,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.15,
         "A": -2.5,
         "SOG": -2.4,
-        "Blk": -0.8,
+        "Tk": -0.3,
         "Hit": -0.9,
-        "Tk": -0.3
+        "FOW": -0.15,
+        "Blk": -0.8
       },
       "reason": "score_difference"
     },
@@ -7894,12 +7895,12 @@
       "difference": -7.05,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.55,
         "A": -2.5,
         "SOG": -1.5,
-        "Blk": -1.4,
+        "Tk": -0.3,
+        "FOW": -0.55,
         "Hit": -0.8,
-        "Tk": -0.3
+        "Blk": -1.4
       },
       "reason": "score_difference"
     },
@@ -7913,12 +7914,12 @@
       "difference": -7.0,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.9,
         "A": -2.5,
         "SOG": -1.5,
-        "Blk": -1.4,
+        "Tk": -0.1,
+        "FOW": -0.9,
         "Hit": -0.6,
-        "Tk": -0.1
+        "Blk": -1.4
       },
       "reason": "score_difference"
     },
@@ -7932,12 +7933,12 @@
       "difference": -6.95,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.25,
-        "G": -3.0,
         "SOG": -0.6,
-        "Blk": -1.8,
+        "G": -3.0,
+        "Tk": -0.2,
+        "FOW": -0.25,
         "Hit": -1.1,
-        "Tk": -0.2
+        "Blk": -1.8
       },
       "reason": "score_difference"
     },
@@ -7951,10 +7952,10 @@
       "difference": -6.75,
       "unresolved": [],
       "categoryDifferences": {
+        "Tk": -0.3,
         "FOW": -1.55,
-        "Blk": -3.0,
         "Hit": -1.9,
-        "Tk": -0.3
+        "Blk": -3.0
       },
       "reason": "score_difference"
     },
@@ -7968,12 +7969,12 @@
       "difference": -6.65,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.55,
         "A": -2.5,
         "SOG": -1.8,
-        "Blk": -0.6,
+        "Tk": -0.2,
+        "FOW": -0.55,
         "Hit": -1.0,
-        "Tk": -0.2
+        "Blk": -0.6
       },
       "reason": "score_difference"
     },
@@ -7987,11 +7988,11 @@
       "difference": -6.65,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.95,
         "A": -2.5,
         "SOG": -1.5,
-        "Blk": -1.2,
-        "Hit": -0.5
+        "FOW": -0.95,
+        "Hit": -0.5,
+        "Blk": -1.2
       },
       "reason": "score_difference"
     },
@@ -8005,11 +8006,11 @@
       "difference": -6.35,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.15,
-        "G": -3.0,
         "SOG": -0.9,
-        "Blk": -1.4,
-        "Hit": -0.9
+        "G": -3.0,
+        "Hit": -0.9,
+        "FOW": -0.15,
+        "Blk": -1.4
       },
       "reason": "score_difference"
     },
@@ -8023,11 +8024,11 @@
       "difference": -6.2,
       "unresolved": [],
       "categoryDifferences": {
-        "G": -3.0,
         "SOG": -1.2,
-        "Blk": -1.2,
+        "G": -3.0,
+        "Tk": -0.2,
         "Hit": -0.6,
-        "Tk": -0.2
+        "Blk": -1.2
       },
       "reason": "score_difference"
     },
@@ -8041,29 +8042,11 @@
       "difference": -6.1,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.0,
         "SOG": -2.1,
-        "Blk": -1.0,
+        "Tk": -0.7,
+        "FOW": -1.0,
         "Hit": -1.3,
-        "Tk": -0.7
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 10,
-      "team": "Minnesota North Stars",
-      "official": 169.0,
-      "calculated": 163.15,
-      "difference": -5.85,
-      "unresolved": [],
-      "categoryDifferences": {
-        "FOW": -1.15,
-        "SOG": -1.5,
-        "Blk": -1.4,
-        "Hit": -1.6,
-        "Tk": -0.2
+        "Blk": -1.0
       },
       "reason": "score_difference"
     },
@@ -8077,12 +8060,12 @@
       "difference": -5.8,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.2,
         "A": -2.5,
         "SOG": -0.6,
-        "Blk": -0.2,
+        "Tk": -0.1,
+        "FOW": -1.2,
         "Hit": -1.2,
-        "Tk": -0.1
+        "Blk": -0.2
       },
       "reason": "score_difference"
     },
@@ -8096,11 +8079,11 @@
       "difference": -5.6,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.7,
         "SOG": -0.9,
-        "Blk": -1.0,
+        "Tk": -0.4,
+        "FOW": -1.7,
         "Hit": -1.6,
-        "Tk": -0.4
+        "Blk": -1.0
       },
       "reason": "score_difference"
     },
@@ -8114,11 +8097,29 @@
       "difference": -5.55,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.55,
         "SOG": -1.2,
-        "Blk": -2.4,
+        "Tk": -0.3,
+        "FOW": -0.55,
         "Hit": -1.1,
-        "Tk": -0.3
+        "Blk": -2.4
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 10,
+      "team": "Minnesota North Stars",
+      "official": 169.0,
+      "calculated": 163.6,
+      "difference": -5.4,
+      "unresolved": [],
+      "categoryDifferences": {
+        "SOG": -1.5,
+        "Tk": -0.1,
+        "FOW": -1.1,
+        "Hit": -1.3,
+        "Blk": -1.4
       },
       "reason": "score_difference"
     },
@@ -8132,11 +8133,11 @@
       "difference": -5.2,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.9,
         "SOG": -0.6,
-        "Blk": -1.8,
+        "Tk": -0.3,
         "Hit": -0.6,
-        "Tk": -0.3
+        "FOW": -1.9,
+        "Blk": -1.8
       },
       "reason": "score_difference"
     },
@@ -8150,10 +8151,27 @@
       "difference": -5.15,
       "unresolved": [],
       "categoryDifferences": {
+        "Tk": -0.1,
         "FOW": -1.85,
-        "Blk": -1.6,
         "Hit": -1.6,
-        "Tk": -0.1
+        "Blk": -1.6
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 10,
+      "team": "Ottawa Senators",
+      "official": 182.25,
+      "calculated": 177.2,
+      "difference": -5.05,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Tk": -0.2,
+        "FOW": -0.85,
+        "Hit": -1.6,
+        "Blk": -2.4
       },
       "reason": "score_difference"
     },
@@ -8167,44 +8185,11 @@
       "difference": -4.75,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -2.05,
         "SOG": -0.6,
-        "Blk": -1.0,
+        "Tk": -0.4,
         "Hit": -0.7,
-        "Tk": -0.4
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 10,
-      "team": "Anaheim Mighty Ducks",
-      "official": 159.35,
-      "calculated": 154.6,
-      "difference": -4.75,
-      "unresolved": [],
-      "categoryDifferences": {
-        "FOW": -0.55,
-        "Blk": -2.6,
-        "Hit": -1.0,
-        "Tk": -0.6
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 10,
-      "team": "Ottawa Senators",
-      "official": 182.25,
-      "calculated": 177.55,
-      "difference": -4.7,
-      "unresolved": [],
-      "categoryDifferences": {
-        "Blk": -2.6,
-        "Hit": -1.9,
-        "Tk": -0.2
+        "FOW": -2.05,
+        "Blk": -1.0
       },
       "reason": "score_difference"
     },
@@ -8220,9 +8205,9 @@
       "categoryDifferences": {
         "A": -2.5,
         "SOG": -0.6,
-        "Blk": -0.6,
+        "Tk": -0.3,
         "Hit": -0.4,
-        "Tk": -0.3
+        "Blk": -0.6
       },
       "reason": "score_difference"
     },
@@ -8236,10 +8221,10 @@
       "difference": -4.4,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.7,
-        "Blk": -1.0,
+        "Tk": -0.5,
         "Hit": -1.2,
-        "Tk": -0.5
+        "FOW": -1.7,
+        "Blk": -1.0
       },
       "reason": "score_difference"
     },
@@ -8253,10 +8238,10 @@
       "difference": -4.0,
       "unresolved": [],
       "categoryDifferences": {
+        "Tk": -0.3,
         "FOW": -1.2,
-        "Blk": -2.0,
         "Hit": -0.5,
-        "Tk": -0.3
+        "Blk": -2.0
       },
       "reason": "score_difference"
     },
@@ -8270,10 +8255,27 @@
       "difference": -4.0,
       "unresolved": [],
       "categoryDifferences": {
+        "Tk": -0.2,
         "FOW": -1.0,
-        "Blk": -0.8,
         "Hit": -2.0,
-        "Tk": -0.2
+        "Blk": -0.8
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 10,
+      "team": "Anaheim Mighty Ducks",
+      "official": 159.35,
+      "calculated": 155.4,
+      "difference": -3.95,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Tk": -0.8,
+        "Hit": -0.9,
+        "FOW": -0.25,
+        "Blk": -2.0
       },
       "reason": "score_difference"
     },
@@ -8287,10 +8289,10 @@
       "difference": -3.7,
       "unresolved": [],
       "categoryDifferences": {
+        "Tk": -0.2,
         "FOW": -1.6,
-        "Blk": -1.4,
         "Hit": -0.5,
-        "Tk": -0.2
+        "Blk": -1.4
       },
       "reason": "score_difference"
     },
@@ -8304,10 +8306,11 @@
       "difference": -3.7,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.5,
         "SOG": -0.3,
-        "Blk": -1.4,
-        "Hit": -1.5
+        "Tk": -0.1,
+        "FOW": -0.2,
+        "Hit": -1.3,
+        "Blk": -1.8
       },
       "reason": "score_difference"
     },
@@ -8321,10 +8324,10 @@
       "difference": -3.65,
       "unresolved": [],
       "categoryDifferences": {
+        "Tk": -0.6,
         "FOW": -1.15,
-        "Blk": -0.6,
         "Hit": -1.3,
-        "Tk": -0.6
+        "Blk": -0.6
       },
       "reason": "score_difference"
     },
@@ -8338,11 +8341,11 @@
       "difference": -3.35,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.85,
         "SOG": -0.3,
-        "Blk": -1.2,
+        "Tk": -0.3,
+        "FOW": -0.85,
         "Hit": -0.7,
-        "Tk": -0.3
+        "Blk": -1.2
       },
       "reason": "score_difference"
     }
