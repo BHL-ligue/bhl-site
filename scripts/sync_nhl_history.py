@@ -151,19 +151,32 @@ print("Advanced NHL seasons:", batch, flush=True)
 
 def advanced_report(task):
     year, game_type, report = task
-    query = urllib.parse.urlencode({
-        "cayenneExp": "seasonId={} and gameTypeId={}".format(year, game_type),
-        "limit": -1, "start": 0,
-    })
-    url = "https://api.nhle.com/stats/rest/en/skater/{}?{}".format(report, query)
+    # The NHL stats endpoint no longer reliably honours limit=-1 for every
+    # report. Fetch explicit pages so lower-TOI/depth players are not silently
+    # omitted from timeonice/realtime results.
+    rows = []
+    start = 0
+    page_size = 100
     try:
-        payload = request(url)
-        rows = payload.get("data", [])
-        if not isinstance(rows, list):
-            raise ValueError("Invalid report data")
+        while True:
+            query = urllib.parse.urlencode({
+                "cayenneExp": "seasonId={} and gameTypeId={}".format(year, game_type),
+                "limit": page_size, "start": start,
+            })
+            url = "https://api.nhle.com/stats/rest/en/skater/{}?{}".format(report, query)
+            payload = request(url)
+            page = payload.get("data", [])
+            if not isinstance(page, list):
+                raise ValueError("Invalid report data")
+            rows.extend(page)
+            if len(page) < page_size:
+                break
+            start += len(page)
+            if start > 5000:
+                raise ValueError("Unexpected NHL report pagination")
         return task, rows, None
     except Exception as error:
-        return task, [], str(error)
+        return task, rows, str(error)
 
 tasks = [(year, game_type, report) for year in batch for game_type in (2, 3)
          for report in ("realtime", "faceoffwins", "timeonice")]
