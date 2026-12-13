@@ -27,16 +27,37 @@ def main():
         periods = [p for p in archive['periods']
                    if any(s[0] <= p['number'] <= s[1] and s[3] == 'ACTIVE' for s in spans)]
         games = fetch(f'https://api-web.nhle.com/v1/player/{nhl_id}/game-log/20262027/2').get('gameLog', [])
+        # Match games to BHL periods by actual UTC puck-drop time, not by
+        # gameDate. A Monday game can otherwise be counted in two periods.
+        schedule = {}
+        for p in periods:
+            begin = dt.datetime.fromisoformat(p['start']).astimezone(dt.timezone.utc)
+            finish = dt.datetime.fromisoformat(p['end']).astimezone(dt.timezone.utc)
+            for offset in range((finish.date() - begin.date()).days + 2):
+                date = (begin.date() + dt.timedelta(days=offset)).isoformat()
+                if date not in schedule:
+                    schedule[date] = fetch('https://api-web.nhle.com/v1/schedule/' + date)
+        scheduled = {}
+        for response in schedule.values():
+            for day in response.get('gameWeek', []):
+                for game in day.get('games', []):
+                    if game.get('gameType') == 2 and game.get('id') and game.get('startTimeUTC'):
+                        scheduled[str(game['id'])] = dt.datetime.fromisoformat(
+                            game['startTimeUTC'].replace('Z', '+00:00'))
         by_period = collections.defaultdict(list)
         outside = []
         for game in games:
             day = game.get('gameDate')
-            matched = [p['number'] for p in periods if p['start'][:10] <= day <= p['end'][:10]]
+            start_time = scheduled.get(str(game.get('gameId')))
+            matched = [p['number'] for p in periods
+                       if start_time is not None
+                       and dt.datetime.fromisoformat(p['start']).astimezone(dt.timezone.utc)
+                       <= start_time <= dt.datetime.fromisoformat(p['end']).astimezone(dt.timezone.utc)]
             if matched:
                 for n in matched:
                     by_period[n].append({'date': day, 'gameId': game.get('gameId')})
             else:
-                outside.append({'date': day, 'gameId': game.get('gameId')})
+                outside.append({'date': day, 'gameId': game.get('gameId'), 'scheduledStartUTC': start_time.isoformat() if start_time else None})
         historical = [r for r in starts if r.get('season') == '2026-27' and r.get('id') == pid]
         published = {int(r['period']): r.get('gp', 0) for r in historical}
         provisional = [r for r in live.get('players', []) if r.get('id') == pid]
