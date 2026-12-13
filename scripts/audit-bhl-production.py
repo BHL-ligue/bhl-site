@@ -71,7 +71,7 @@ def nhl_report(kind,name,start=None,end=None,season_id=None,allow_duplicate_play
   rows=[];start_at=0;total=None
   try:
    while total is None or start_at<total:
-    url=base+'?'+urllib.parse.urlencode({'isAggregate':'false' if game_level else 'true','isGame':'true','start':start_at,'limit':page_size,'cayenneExp':expr})
+    url=base+'?'+urllib.parse.urlencode({'isAggregate':'false' if game_level else 'true','isGame':'true','start':start_at,'limit':page_size,'sort':json.dumps([{'property':'gameId','direction':'ASC'},{'property':'playerId','direction':'ASC'}]) if game_level else json.dumps([{'property':'playerId','direction':'ASC'}]),'cayenneExp':expr})
     data=get(url);page=data.get('data',[])
     if total is None:total=int(data.get('total',len(page)))
     if not page and start_at<total:raise ValueError('Empty NHL report page')
