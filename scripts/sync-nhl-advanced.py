@@ -8,7 +8,7 @@ from pathlib import Path
 
 DEST=Path(__file__).resolve().parents[1]/"data/nhl-advanced-stats.json"
 SEASONS=["20242025","20252026","20262027"]
-METRICS={"FPTS":"FPTS","PTS":"PTS","G":"B","A":"A","SOG":"TIRS","HIT":"HITS","BLK":"BLOCS","TK":"TK","FOW":"MÀJ"}
+METRICS={"FPTS":"FPTS","PTS":"PTS","G":"B","A":"A","SOG":"TIRS","HIT":"HITS","BLK":"BLOCS","TK":"TK","FOW":"MÀJ","TOI":"TOI","PPTOI":"PPTOI","PKTOI":"PKTOI"}
 GOALIE_METRICS={"FPTS":"FPTS","FPG":"FP/GP","W":"V","GA":"BA","SV":"ARR","SHO":"BL","SVPCT":"%ARR","GAA":"MBA"}
 WEIGHTS={"G":3,"A":2.5,"SOG":.3,"HIT":.1,"BLK":.2,"TK":.1,"FOW":.05}
 
@@ -85,7 +85,10 @@ def one_season(season):
         values={"G":number(s,"goals"),"A":number(s,"assists"),
                 "SOG":number(s,"shots","shotsOnGoal"),"HIT":number(r,"hits"),
                 "BLK":number(r,"blockedShotAttempts","blockedShots"),
-                "TK":number(r,"takeaways")}
+                "TK":number(r,"takeaways"),
+                "TOI":seconds,
+                "PPTOI":number(toi.get(pid,{}),"ppTimeOnIce","powerPlayTimeOnIce"),
+                "PKTOI":number(toi.get(pid,{}),"shTimeOnIce","shortHandedTimeOnIce","pkTimeOnIce")}
         wins=number(f,"faceoffWins","faceoffsWon","faceoffsWonTotal","totalFaceoffWins","totalFaceoffsWon")
         if wins is None:
             wins=number(s,"faceoffWins","faceoffsWon","faceoffsWonTotal","totalFaceoffsWon")
@@ -93,6 +96,13 @@ def one_season(season):
         # NHL report omits some players' faceoff totals. Missing values
         # are provisionally zero, but flagged in output and the UI.
         values["FOW"]=wins if faceoffs_available else 0
+        # Some NHL responses expose special-teams usage only as per-game seconds.
+        if values["PPTOI"] is None:
+            pp_pg=number(toi.get(pid,{}),"ppTimeOnIcePerGame")
+            values["PPTOI"]=pp_pg*gp if pp_pg is not None else None
+        if values["PKTOI"] is None:
+            pk_pg=number(toi.get(pid,{}),"shTimeOnIcePerGame")
+            values["PKTOI"]=pk_pg*gp if pk_pg is not None else None
         if values["G"] is not None and values["A"] is not None:
             values["PTS"]=values["G"]+values["A"]
         else:values["PTS"]=None
@@ -199,7 +209,7 @@ def percentile_map(players, field):
 def publish_dataset(players):
     if len(players)<200:raise RuntimeError(f"Only {len(players)} eligible skaters")
     for p in players.values():
-        p["rates"]={key:round(value*3600/p["toiSeconds"],3) if value is not None else None for key,value in p["totals"].items()}
+        p["rates"]={key:(round(value*3600/p["toiSeconds"],3) if key not in ("TOI","PPTOI","PKTOI") and value is not None else None) for key,value in p["totals"].items()}
         p["perGame"]={key:round(value/p["gp"],3) if value is not None and p["gp"] else None for key,value in p["totals"].items()}
         p["percentiles"]={}
     percentile_sets={"total":percentile_map(players,"totals"),"perGame":percentile_map(players,"perGame"),"per60":percentile_map(players,"rates")}
