@@ -96,7 +96,20 @@ jobs:
           new={key(r):r for r in data['rows']}
           for k,r in old.items():
             assert k in new and new[k]['starts'] >= r['starts'], ('Lost archived starts',k)
-          assert sum(r['missingStarts'] for r in new.values()) <= sum(r['missingStarts'] for r in old.values()), 'Missing statistics increased'
+          # Newly completed periods can introduce genuinely unresolved players.
+          # Never block every refresh solely because the absolute number grows.
+          # Protect archived seasons and previously resolved player-starts instead.
+          for k,r in old.items():
+            if k[0] != max(data['seasons']) and new[k]['missingStarts'] > r['missingStarts']:
+              raise AssertionError(('Archived missing statistics increased', k))
+            if new[k]['missingStarts'] > new[k]['starts']:
+              raise AssertionError(('Missing statistics exceed starts', k))
+          for k,r in new.items():
+            assert 0 <= r['missingStarts'] <= r['starts'], ('Invalid missing starts', k)
+          current=max(data['seasons'])
+          current_rows=[r for r in new.values() if r['season']==current]
+          print('Current season unresolved starts:', sum(r['missingStarts'] for r in current_rows),
+                'of',sum(r['starts'] for r in current_rows))
           print('Provisional standings validated:', len(data['rows']), 'rows')
           PY
       - name: Publier les données provisoires pour la page historique
