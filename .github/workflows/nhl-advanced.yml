@@ -29,10 +29,12 @@ jobs:
           git config user.name "BHL Advanced Stats"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           cp data/nhl-advanced-stats.json /tmp/bhl-advanced-stats.json
+          cp data/nhl-player-pool.json /tmp/nhl-player-pool.json
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
             cp /tmp/bhl-advanced-stats.json data/nhl-advanced-stats.json
+            cp /tmp/nhl-player-pool.json data/nhl-player-pool.json
             git add data/nhl-advanced-stats.json data/nhl-player-pool.json
             if git diff --cached --quiet; then break; fi
             git commit -m "Actualiser les statistiques avancées LNH"
