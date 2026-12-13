@@ -129,12 +129,24 @@ season_ids = sorted({
     if row.get("season") and len(str(row.get("season"))) == 8
 }, reverse=True)
 pending = [year for year in season_ids if year >= "20182019" and year not in advanced["seasons"]]
-# First run prioritizes current/recent years, then fills the entire historical catalog.
-batch = sorted(pending)[:4]
-if not batch and season_ids:
-    recent = [year for year in season_ids if year >= "20182019"]
-    if recent:
-        batch = [recent[day % len(recent)]]
+# Prioritize the current season and the two preceding seasons whenever their
+# cached time-on-ice fields are incomplete. This repairs partial seasons that
+# were previously marked complete after only one report populated data.
+recent = [year for year in season_ids if year >= "20182019"][:3]
+def season_needs_toi_refresh(year):
+    for pid, profile in cache.items():
+        for row in profile.get("seasonTotals", []):
+            if str(row.get("season")) != year or int(row.get("gameTypeId") or 0) != 2 or not row.get("gamesPlayed"):
+                continue
+            record = advanced["players"].get(pid, {}).get("{}:2".format(year), {})
+            if any(record.get(field) is None for field in ("avgToi", "ppToi", "pkToi")):
+                return True
+    return False
+repair = [year for year in recent if season_needs_toi_refresh(year)]
+# First run prioritizes current/recent repairs, then fills the historical catalog.
+batch = list(dict.fromkeys(repair + sorted(pending)[:4]))[:4]
+if not batch and recent:
+    batch = [recent[day % len(recent)]]
 print("Advanced NHL seasons:", batch, flush=True)
 
 def advanced_report(task):
