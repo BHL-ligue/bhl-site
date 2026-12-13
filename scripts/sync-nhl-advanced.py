@@ -111,6 +111,7 @@ def one_season(season):
         position=str(s.get("positionCode") or s.get("position") or "").upper()
         group="defense" if position=="D" else "forward"
         players[pid]={"gp":int(gp),"toiSeconds":seconds,"position":position,"group":group,"totals":values,
+                      "name":str(s.get("skaterFullName") or s.get("playerName") or s.get("name") or "").strip(),
                       "faceoffWinsAvailable":faceoffs_available}
     unresolved=sum(any(p["totals"][key] is None for key in ("HIT","BLK","TK")) for p in players.values())
     print(f"{season}: {len(players)} eligible skaters, {len(missing_realtime)} realtime retries, {unresolved} unresolved")
@@ -232,8 +233,13 @@ def main():
     last3=publish_dataset(combine([seasons[s] for s in SEASONS]))
     current_goalies=publish_goalies(combine_goalies([goalies[SEASONS[-1]]]))
     last3_goalies=publish_goalies(combine_goalies([goalies[s] for s in SEASONS]))
+    name_index={}
+    for dataset in (last3,current):
+        for pid,p in dataset["players"].items():
+            name=p.get("name")
+            if name:name_index[name]=pid
     output={"season":SEASONS[-1],"seasons":SEASONS,
-            "updatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+            "updatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"nameIndex":name_index,
             "minimumGames":1,"minimumMinutesOptions":[0,200],"groups":["forward","defense","goalie"],"modes":["total","perGame","per60"],"metrics":METRICS,"goalieMetrics":GOALIE_METRICS,
             "datasets":{"current":current,"last3":last3},"goalieDatasets":{"current":current_goalies,"last3":last3_goalies},
             "source":"NHL official skater summary, realtime, faceoffwins and timeonice reports"}
