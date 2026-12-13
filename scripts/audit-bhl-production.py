@@ -219,6 +219,18 @@ def main(season='2025-26',completed_only=False):
            and begin<=dt.datetime.fromisoformat(game['startTimeUTC'].replace('Z','+00:00'))<=finish}
     if not games:raise ValueError('No scheduled NHL games within BHL period')
     raw={job:nhl_report(*job,start,end,allowed_game_ids=games) for job in REPORTS}
+    # NHL report responses have occasionally changed across identical rebuilds.
+    # Retry the skater game summary and refuse to publish an unstable snapshot.
+    # A retry must agree on both the included game counts and every scoring stat.
+    summary_job=('skater','summary')
+    first_summary=raw[summary_job]
+    second_summary=nhl_report(*summary_job,start,end,allowed_game_ids=games)
+    def summary_signature(rows):
+     return sorted((str(r['playerId']),int(r.get('gamesPlayed') or 0),
+                    str(r.get('goals')),str(r.get('assists')),
+                    str(r.get('shots')),str(r.get('shotsOnGoal'))) for r in rows)
+    if summary_signature(first_summary)!=summary_signature(second_summary):
+     raise ValueError('Unstable NHL skater summary across identical period requests; refusing to publish fluctuating GP/FPTS')
     scores=get('https://www.fantrax.com/fxea/general/getMatchupScores?leagueId='+archive['leagueId']+'&period='+str(n))
     if scores.get('period')!=n:raise ValueError('Wrong Fantrax scoring period')
     official=official_scores(scores,allow_partial=result['phase']=='playoffs');result['competingTeams']=len(official);result['notInMatchups']=[tid for tid in archive['teams'] if tid not in official]
