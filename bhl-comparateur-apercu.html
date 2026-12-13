@@ -1149,7 +1149,7 @@
 @media(max-width:600px){
  .download-card-btn{width:100%;margin-top:10px;padding:13px 16px}
 }
-</style><script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><style>
+</style><script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js"></script><style>
 /* Download belongs with the Cases / Barres visual controls */
 .tabs .download-card-btn{margin-left:auto}
 @media(max-width:600px){
@@ -1281,58 +1281,30 @@ async function init(){try{
  $('status').textContent=players.length+' joueurs répertoriés · '+rows.length+' lignes statistiques · Source : pointeurs BHL';
  setMode('nhl');
  loadBackgroundHistory();
-}catch(e){$('status').textContent='Données indisponibles : '+e.message;$('results').innerHTML='<div class="empty">La comparaison sera disponible lorsque les archives seront accessibles.</div>'}}for(const id of ['season','phase','position','team','statView','cardStyle'])$(id).addEventListener('change',()=>{if(id==='season'){options('A');options('B');}if(mode==='nhl')renderPlayerCards();else render()});$('tabNhl').addEventListener('click',()=>setMode('nhl'));$('tabBhl').addEventListener('click',()=>setMode('bhl'));$('styleTiles').addEventListener('click',()=>{$('cardStyle').value='tiles';$('styleTiles').classList.add('active');$('styleBars').classList.remove('active');$('styleTiles').setAttribute('aria-pressed','true');$('styleBars').setAttribute('aria-pressed','false');renderPlayerCards()});$('styleBars').addEventListener('click',()=>{$('cardStyle').value='bars';$('styleBars').classList.add('active');$('styleTiles').classList.remove('active');$('styleBars').setAttribute('aria-pressed','true');$('styleTiles').setAttribute('aria-pressed','false');renderPlayerCards()});$('compareMode').addEventListener('change',()=>{const on=$('compareMode').checked;$('playerBLabel').hidden=!on;$('playerFilters').classList.toggle('compare-on',on);render()});for(const side of ['A','B']){$('search'+side).addEventListener('input',()=>{options(side);render()});$('player'+side).addEventListener('change',()=>render())}async function exportImageDataUrl(src){
- if(!src)return null;
- try{
-  const u=new URL(src,location.href);
-  if(u.origin===location.origin){
-   const r=await fetch(u.href,{cache:'force-cache'});
-   if(!r.ok)throw new Error('image '+r.status);
-   const blob=await r.blob();
-   return await new Promise((resolve,reject)=>{const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=reject;fr.readAsDataURL(blob)});
-  }
- }catch(_){}
- return null;
-}
-async function downloadCurrentCard(){
+}catch(e){$('status').textContent='Données indisponibles : '+e.message;$('results').innerHTML='<div class="empty">La comparaison sera disponible lorsque les archives seront accessibles.</div>'}}for(const id of ['season','phase','position','team','statView','cardStyle'])$(id).addEventListener('change',()=>{if(id==='season'){options('A');options('B');}if(mode==='nhl')renderPlayerCards();else render()});$('tabNhl').addEventListener('click',()=>setMode('nhl'));$('tabBhl').addEventListener('click',()=>setMode('bhl'));$('styleTiles').addEventListener('click',()=>{$('cardStyle').value='tiles';$('styleTiles').classList.add('active');$('styleBars').classList.remove('active');$('styleTiles').setAttribute('aria-pressed','true');$('styleBars').setAttribute('aria-pressed','false');renderPlayerCards()});$('styleBars').addEventListener('click',()=>{$('cardStyle').value='bars';$('styleBars').classList.add('active');$('styleTiles').classList.remove('active');$('styleBars').setAttribute('aria-pressed','true');$('styleTiles').setAttribute('aria-pressed','false');renderPlayerCards()});$('compareMode').addEventListener('change',()=>{const on=$('compareMode').checked;$('playerBLabel').hidden=!on;$('playerFilters').classList.toggle('compare-on',on);render()});for(const side of ['A','B']){$('search'+side).addEventListener('input',()=>{options(side);render()});$('player'+side).addEventListener('change',()=>render())}async function downloadCurrentCard(){
  const btn=$('downloadCard'),card=document.querySelector('#results .analytics-card');
  if(!card){alert('Choisis un joueur pour afficher sa carte.');return}
- if(typeof html2canvas!=='function'){alert('Le module de téléchargement n’est pas encore chargé. Réessaie dans un instant.');return}
+ if(!window.htmlToImage?.toPng){alert('Le module de téléchargement n’est pas encore chargé. Réessaie dans un instant.');return}
  const oldLabel=btn.textContent;btn.disabled=true;btn.textContent='Préparation…';
  try{
   if(document.fonts?.ready)await document.fonts.ready;
-  const imageMap=new Map();
-  await Promise.all([...card.querySelectorAll('img')].map(async img=>{
-   const src=img.currentSrc||img.src;
-   const data=await exportImageDataUrl(src);
-   imageMap.set(src,data);
-  }));
-  const canvas=await html2canvas(card,{
-   scale:2,useCORS:false,allowTaint:false,backgroundColor:'#0b1d30',
-   logging:false,scrollX:0,scrollY:0,imageTimeout:0,
-   onclone:doc=>{
-    const original=[...card.querySelectorAll('img')];
-    const cloned=[...doc.querySelectorAll('#results .analytics-card img')];
-    cloned.forEach((img,i)=>{
-     const src=original[i]?.currentSrc||original[i]?.src||'';
-     const data=imageMap.get(src);
-     if(data)img.src=data;
-     else img.remove();
-    });
-    const c=doc.querySelector('#results .analytics-card');
-    if(c){c.style.transform='none';c.style.margin='0'}
-   }
+  const width=Math.ceil(card.getBoundingClientRect().width);
+  const height=Math.ceil(card.getBoundingClientRect().height);
+  const dataUrl=await window.htmlToImage.toPng(card,{
+   cacheBust:true,
+   pixelRatio:2,
+   width,
+   height,
+   backgroundColor:'#0b1d30',
+   skipAutoScale:true,
+   filter:node=>!(node?.tagName==='IMG'&&node?.src&&new URL(node.src,location.href).origin!==location.origin)
   });
-  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png',1));
-  if(!blob)throw new Error('PNG indisponible');
   const player=(names.get($('playerA').value)||'joueur').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
   const style=$('cardStyle').value==='bars'?'barres':'cases';
-  const filename='bhl-'+player+'-'+style+'.png',url=URL.createObjectURL(blob);
-  const a=document.createElement('a');a.href=url;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),15000);
+  const a=document.createElement('a');a.download='bhl-'+player+'-'+style+'.png';a.href=dataUrl;a.style.display='none';document.body.appendChild(a);a.click();a.remove();
  }catch(e){
   console.error('Téléchargement carte BHL:',e);
-  alert('La création de l’image a échoué. Recharge la page puis réessaie.');
+  alert('La création de l’image a échoué ('+(e?.message||'erreur inconnue')+').');
  }finally{btn.disabled=false;btn.textContent=oldLabel}
 }
 $('downloadCard').addEventListener('click',downloadCurrentCard);
