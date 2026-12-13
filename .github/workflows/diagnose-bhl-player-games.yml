@@ -15,4 +15,13 @@ jobs:
         with:
           python-version: '3.12'
       - name: Compare McDavid and Bouchard NHL game IDs with BHL periods
-        run: python scripts/check-bhl-player-games.py
+        run: |
+          set -o pipefail
+          python scripts/check-bhl-player-games.py | tee bhl-game-audit.log
+      - name: Preserve diagnostic output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bhl-game-audit
+          path: bhl-game-audit.log
+          retention-days: 14
