@@ -5,7 +5,6 @@ on:
       - 'scripts/sync-nhl-advanced.py'
       - '.github/workflows/nhl-advanced.yml'
       # Snapshot v3: preserve player names for instant comparator lookup
-      - '.github/workflows/nhl-advanced.yml'
   schedule:
     - cron: '43 8,14,20,2 * * *'
   workflow_dispatch:
