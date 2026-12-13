@@ -5175,15 +5175,15 @@
         "01fx3"
       ],
       "categoryDifferences": {
-        "A": -5.0,
-        "SHO": -4.0,
-        "SV": -3.0,
-        "G": -3.0,
-        "SOG": -3.0,
-        "Tk": -0.3,
-        "W": -4.0,
         "Blk": -1.0,
-        "Hit": -0.7
+        "Hit": -0.7,
+        "G": -3.0,
+        "Tk": -0.3,
+        "SV": -3.0,
+        "SOG": -3.0,
+        "A": -5.0,
+        "W": -4.0,
+        "SHO": -4.0
       },
       "reason": "unresolved_player"
     },
@@ -5199,13 +5199,13 @@
         "0579x"
       ],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -1.55,
-        "G": -3.0,
-        "SOG": -1.2,
-        "Tk": -0.3,
         "Blk": -1.4,
-        "Hit": -1.3
+        "Hit": -1.3,
+        "G": -3.0,
+        "Tk": -0.3,
+        "SOG": -1.2,
+        "A": -2.5,
+        "FOW": -1.55
       },
       "reason": "unresolved_player"
     },
@@ -5221,13 +5221,13 @@
         "05y3a"
       ],
       "categoryDifferences": {
-        "A": -10.0,
-        "FOW": -1.1,
-        "G": -6.0,
-        "SOG": -2.1,
-        "Tk": -0.1,
         "Blk": -1.6,
-        "Hit": -0.1
+        "Hit": -0.1,
+        "G": -6.0,
+        "Tk": -0.1,
+        "SOG": -2.1,
+        "A": -10.0,
+        "FOW": -1.1
       },
       "reason": "unresolved_player"
     },
@@ -5243,11 +5243,11 @@
         "02azb"
       ],
       "categoryDifferences": {
-        "FOW": -0.6,
-        "SOG": -5.1,
-        "Tk": -0.3,
         "Blk": -0.8,
-        "Hit": -0.8
+        "Hit": -0.8,
+        "Tk": -0.3,
+        "SOG": -5.1,
+        "FOW": -0.6
       },
       "reason": "unresolved_player"
     },
@@ -5263,16 +5263,16 @@
         "02un4"
       ],
       "categoryDifferences": {
-        "A": -10.0,
-        "FOW": -1.35,
-        "SV": -6.2,
-        "G": -3.0,
-        "SOG": -3.0,
-        "Tk": -0.4,
-        "W": -4.0,
         "Blk": -2.6,
+        "Hit": -1.8,
+        "G": -3.0,
+        "Tk": -0.4,
         "GA": 2.0,
-        "Hit": -1.8
+        "SV": -6.2,
+        "SOG": -3.0,
+        "A": -10.0,
+        "W": -4.0,
+        "FOW": -1.35
       },
       "reason": "unresolved_player"
     },
@@ -5288,12 +5288,12 @@
         "02azh"
       ],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -0.4,
-        "SOG": -2.4,
-        "Tk": -0.4,
         "Blk": -2.0,
-        "Hit": -1.0
+        "Hit": -1.0,
+        "Tk": -0.4,
+        "SOG": -2.4,
+        "A": -5.0,
+        "FOW": -0.4
       },
       "reason": "unresolved_player"
     },
@@ -5309,12 +5309,12 @@
         "06bde"
       ],
       "categoryDifferences": {
-        "FOW": -0.8,
-        "G": -3.0,
-        "SOG": -0.9,
-        "Tk": -0.6,
         "Blk": -0.8,
-        "Hit": -0.9
+        "Hit": -0.9,
+        "G": -3.0,
+        "Tk": -0.6,
+        "SOG": -0.9,
+        "FOW": -0.8
       },
       "reason": "unresolved_player"
     },
@@ -5331,12 +5331,12 @@
         "02g00"
       ],
       "categoryDifferences": {
-        "FOW": -0.55,
-        "G": -9.0,
-        "SOG": -2.4,
-        "Tk": -0.2,
         "Blk": -2.4,
-        "Hit": -1.7
+        "Hit": -1.7,
+        "G": -9.0,
+        "Tk": -0.2,
+        "SOG": -2.4,
+        "FOW": -0.55
       },
       "reason": "unresolved_player"
     },
@@ -5353,13 +5353,13 @@
         "05r1c"
       ],
       "categoryDifferences": {
-        "A": -15.0,
+        "Blk": -3.6,
+        "Hit": -1.0,
         "FOW": -0.75,
         "G": -6.0,
-        "SOG": -6.6,
         "Tk": -0.3,
-        "Blk": -3.6,
-        "Hit": -1.0
+        "A": -15.0,
+        "SOG": -6.6
       },
       "reason": "unresolved_player"
     },
@@ -5375,12 +5375,12 @@
         "05r50"
       ],
       "categoryDifferences": {
-        "A": -7.5,
-        "FOW": -1.2,
-        "SOG": -1.5,
-        "Tk": -0.4,
         "Blk": -2.2,
-        "Hit": -1.0
+        "Hit": -1.0,
+        "Tk": -0.4,
+        "SOG": -1.5,
+        "A": -7.5,
+        "FOW": -1.2
       },
       "reason": "unresolved_player"
     },
@@ -5396,13 +5396,13 @@
         "00qru"
       ],
       "categoryDifferences": {
-        "A": -7.5,
-        "FOW": -1.2,
-        "G": -3.0,
-        "SOG": -2.1,
-        "Tk": -0.2,
         "Blk": -2.4,
-        "Hit": -1.4
+        "Hit": -1.4,
+        "G": -3.0,
+        "Tk": -0.2,
+        "SOG": -2.1,
+        "A": -7.5,
+        "FOW": -1.2
       },
       "reason": "unresolved_player"
     },
@@ -5418,13 +5418,13 @@
         "04apb"
       ],
       "categoryDifferences": {
-        "A": -5.0,
+        "Blk": -3.0,
+        "Hit": -1.7,
         "FOW": -3.2,
         "G": -3.0,
-        "SOG": -2.7,
         "Tk": -0.3,
-        "Blk": -3.0,
-        "Hit": -1.7
+        "A": -5.0,
+        "SOG": -2.7
       },
       "reason": "unresolved_player"
     },
@@ -5440,13 +5440,13 @@
         "03l0t"
       ],
       "categoryDifferences": {
-        "A": -5.0,
+        "Blk": -2.8,
+        "Hit": -2.3,
         "FOW": -2.9,
         "G": -9.0,
-        "SOG": -3.3,
         "Tk": -0.6,
-        "Blk": -2.8,
-        "Hit": -2.3
+        "A": -5.0,
+        "SOG": -3.3
       },
       "reason": "unresolved_player"
     },
@@ -5462,11 +5462,11 @@
         "05riz"
       ],
       "categoryDifferences": {
-        "A": -2.5,
+        "Blk": -1.4,
+        "Hit": -0.7,
         "G": -3.0,
         "SOG": -3.9,
-        "Blk": -1.4,
-        "Hit": -0.7
+        "A": -2.5
       },
       "reason": "unresolved_player"
     },
@@ -5482,13 +5482,13 @@
         "0644f"
       ],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -0.4,
-        "G": -6.0,
-        "SOG": -3.0,
-        "Tk": -0.4,
         "Blk": -3.6,
-        "Hit": -1.8
+        "Hit": -1.8,
+        "G": -6.0,
+        "Tk": -0.4,
+        "SOG": -3.0,
+        "A": -2.5,
+        "FOW": -0.4
       },
       "reason": "unresolved_player"
     },
@@ -5504,13 +5504,13 @@
         "04zj8"
       ],
       "categoryDifferences": {
-        "A": -15.0,
-        "FOW": -0.15,
-        "G": -6.0,
-        "SOG": -5.4,
-        "Tk": -0.4,
         "Blk": -2.6,
-        "Hit": -1.1
+        "Hit": -1.1,
+        "G": -6.0,
+        "Tk": -0.4,
+        "SOG": -5.4,
+        "A": -15.0,
+        "FOW": -0.15
       },
       "reason": "unresolved_player"
     },
@@ -5526,13 +5526,13 @@
         "01zvp"
       ],
       "categoryDifferences": {
-        "A": -7.5,
-        "FOW": -0.95,
-        "G": -6.0,
-        "SOG": -1.2,
-        "Tk": -0.3,
         "Blk": -1.6,
-        "Hit": -1.8
+        "Hit": -1.8,
+        "G": -6.0,
+        "Tk": -0.3,
+        "SOG": -1.2,
+        "A": -7.5,
+        "FOW": -0.95
       },
       "reason": "unresolved_player"
     },
@@ -5548,13 +5548,13 @@
         "04y4m"
       ],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -0.6,
-        "G": -6.0,
-        "SOG": -3.0,
-        "Tk": -0.5,
         "Blk": -2.2,
-        "Hit": -1.6
+        "Hit": -1.6,
+        "G": -6.0,
+        "Tk": -0.5,
+        "SOG": -3.0,
+        "A": -5.0,
+        "FOW": -0.6
       },
       "reason": "unresolved_player"
     },
@@ -5570,13 +5570,13 @@
         "05rjh"
       ],
       "categoryDifferences": {
-        "A": -5.0,
+        "Blk": -0.6,
+        "Hit": -0.8,
         "FOW": -1.35,
         "G": -6.0,
-        "SOG": -3.3,
         "Tk": -0.3,
-        "Blk": -0.6,
-        "Hit": -0.8
+        "A": -5.0,
+        "SOG": -3.3
       },
       "reason": "unresolved_player"
     },
@@ -5592,13 +5592,13 @@
         "05ww8"
       ],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -0.95,
-        "G": -6.0,
-        "SOG": -2.4,
-        "Tk": -0.3,
         "Blk": -0.6,
-        "Hit": -0.8
+        "Hit": -0.8,
+        "G": -6.0,
+        "Tk": -0.3,
+        "SOG": -2.4,
+        "A": -5.0,
+        "FOW": -0.95
       },
       "reason": "unresolved_player"
     },
@@ -5614,12 +5614,12 @@
         "03duf"
       ],
       "categoryDifferences": {
+        "Blk": -1.4,
+        "Hit": -1.1,
         "FOW": -2.3,
         "G": -3.0,
-        "SOG": -1.2,
         "Tk": -0.6,
-        "Blk": -1.4,
-        "Hit": -1.1
+        "SOG": -1.2
       },
       "reason": "unresolved_player"
     },
@@ -5635,10 +5635,10 @@
         "04qy5"
       ],
       "categoryDifferences": {
-        "FOW": -0.6,
-        "SOG": -0.3,
         "Blk": -1.4,
-        "Hit": -1.3
+        "Hit": -1.3,
+        "SOG": -0.3,
+        "FOW": -0.6
       },
       "reason": "unresolved_player"
     },
@@ -5655,12 +5655,12 @@
         "023wa"
       ],
       "categoryDifferences": {
-        "A": -10.0,
-        "FOW": -0.85,
-        "SOG": -2.7,
-        "Tk": -0.2,
         "Blk": -1.2,
-        "Hit": -0.4
+        "Hit": -0.4,
+        "Tk": -0.2,
+        "SOG": -2.7,
+        "A": -10.0,
+        "FOW": -0.85
       },
       "reason": "unresolved_player"
     },
@@ -5677,13 +5677,13 @@
         "01skr"
       ],
       "categoryDifferences": {
-        "A": -7.5,
-        "FOW": -3.0,
-        "G": -9.0,
-        "SOG": -4.5,
-        "Tk": -0.3,
         "Blk": -0.6,
-        "Hit": -0.4
+        "Hit": -0.4,
+        "G": -9.0,
+        "Tk": -0.3,
+        "SOG": -4.5,
+        "A": -7.5,
+        "FOW": -3.0
       },
       "reason": "unresolved_player"
     },
@@ -5699,12 +5699,12 @@
         "05r1i"
       ],
       "categoryDifferences": {
-        "A": -7.5,
-        "FOW": -1.45,
-        "SOG": -0.6,
-        "Tk": -0.2,
         "Blk": -0.8,
-        "Hit": -0.4
+        "Hit": -0.4,
+        "Tk": -0.2,
+        "SOG": -0.6,
+        "A": -7.5,
+        "FOW": -1.45
       },
       "reason": "unresolved_player"
     },
@@ -5720,10 +5720,10 @@
         "065d1"
       ],
       "categoryDifferences": {
-        "FOW": -0.6,
-        "SOG": -0.6,
         "Blk": -1.6,
-        "Hit": -0.3
+        "Hit": -0.3,
+        "SOG": -0.6,
+        "FOW": -0.6
       },
       "reason": "unresolved_player"
     },
@@ -5739,13 +5739,13 @@
         "03rfl"
       ],
       "categoryDifferences": {
-        "A": -7.5,
-        "FOW": -1.4,
-        "G": -6.0,
-        "SOG": -3.0,
-        "Tk": -0.3,
         "Blk": -0.6,
-        "Hit": -1.4
+        "Hit": -1.4,
+        "G": -6.0,
+        "Tk": -0.3,
+        "SOG": -3.0,
+        "A": -7.5,
+        "FOW": -1.4
       },
       "reason": "unresolved_player"
     },
@@ -5761,10 +5761,10 @@
         "05oxk"
       ],
       "categoryDifferences": {
-        "SOG": -0.9,
-        "Tk": -0.6,
         "Blk": -2.8,
-        "Hit": -1.0
+        "Hit": -1.0,
+        "Tk": -0.6,
+        "SOG": -0.9
       },
       "reason": "unresolved_player"
     },
@@ -5780,13 +5780,13 @@
         "03ra7"
       ],
       "categoryDifferences": {
-        "A": -10.0,
-        "FOW": -1.4,
-        "G": -6.0,
-        "SOG": -3.9,
-        "Tk": -0.6,
         "Blk": -3.6,
-        "Hit": -1.3
+        "Hit": -1.3,
+        "G": -6.0,
+        "Tk": -0.6,
+        "SOG": -3.9,
+        "A": -10.0,
+        "FOW": -1.4
       },
       "reason": "unresolved_player"
     },
@@ -5802,12 +5802,12 @@
         "02nq2"
       ],
       "categoryDifferences": {
-        "A": -7.5,
-        "FOW": -1.35,
-        "SOG": -2.7,
-        "Tk": -0.2,
         "Blk": -0.6,
-        "Hit": -1.2
+        "Hit": -1.2,
+        "Tk": -0.2,
+        "SOG": -2.7,
+        "A": -7.5,
+        "FOW": -1.35
       },
       "reason": "unresolved_player"
     },
@@ -5823,13 +5823,13 @@
         "06imq"
       ],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -0.55,
-        "G": -9.0,
-        "SOG": -6.6,
-        "Tk": -0.1,
         "Blk": -1.8,
-        "Hit": -0.8
+        "Hit": -0.8,
+        "G": -9.0,
+        "Tk": -0.1,
+        "SOG": -6.6,
+        "A": -5.0,
+        "FOW": -0.55
       },
       "reason": "unresolved_player"
     },
@@ -5845,13 +5845,13 @@
         "04o0h"
       ],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -0.25,
-        "G": -6.0,
-        "SOG": -1.5,
-        "Tk": -0.2,
         "Blk": -0.8,
-        "Hit": -0.6
+        "Hit": -0.6,
+        "G": -6.0,
+        "Tk": -0.2,
+        "SOG": -1.5,
+        "A": -5.0,
+        "FOW": -0.25
       },
       "reason": "unresolved_player"
     },
@@ -5867,12 +5867,12 @@
         "04ymu"
       ],
       "categoryDifferences": {
-        "A": -7.5,
-        "FOW": -0.5,
-        "SOG": -3.6,
-        "Tk": -0.1,
         "Blk": -1.0,
-        "Hit": -0.9
+        "Hit": -0.9,
+        "Tk": -0.1,
+        "SOG": -3.6,
+        "A": -7.5,
+        "FOW": -0.5
       },
       "reason": "unresolved_player"
     },
@@ -5888,13 +5888,13 @@
         "01skr"
       ],
       "categoryDifferences": {
-        "A": -20.0,
-        "FOW": -2.25,
-        "G": -6.0,
-        "SOG": -1.8,
-        "Tk": -0.3,
         "Blk": -3.4,
-        "Hit": -1.0
+        "Hit": -1.0,
+        "G": -6.0,
+        "Tk": -0.3,
+        "SOG": -1.8,
+        "A": -20.0,
+        "FOW": -2.25
       },
       "reason": "unresolved_player"
     },
@@ -5910,13 +5910,13 @@
         "02b70"
       ],
       "categoryDifferences": {
-        "A": -10.0,
-        "FOW": -1.4,
-        "G": -3.0,
-        "SOG": -5.4,
-        "Tk": -0.8,
         "Blk": -2.2,
-        "Hit": -1.6
+        "Hit": -1.6,
+        "G": -3.0,
+        "Tk": -0.8,
+        "SOG": -5.4,
+        "A": -10.0,
+        "FOW": -1.4
       },
       "reason": "unresolved_player"
     },
@@ -5932,12 +5932,12 @@
         "03rag"
       ],
       "categoryDifferences": {
-        "FOW": -1.2,
-        "G": -6.0,
-        "SOG": -3.9,
-        "Tk": -0.5,
         "Blk": -1.4,
-        "Hit": -0.6
+        "Hit": -0.6,
+        "G": -6.0,
+        "Tk": -0.5,
+        "SOG": -3.9,
+        "FOW": -1.2
       },
       "reason": "unresolved_player"
     },
@@ -5953,12 +5953,12 @@
         "03rew"
       ],
       "categoryDifferences": {
-        "FOW": -0.4,
-        "G": -6.0,
-        "SOG": -0.9,
-        "Tk": -0.4,
         "Blk": -1.2,
-        "Hit": -1.1
+        "Hit": -1.1,
+        "G": -6.0,
+        "Tk": -0.4,
+        "SOG": -0.9,
+        "FOW": -0.4
       },
       "reason": "unresolved_player"
     },
@@ -5974,9 +5974,9 @@
         "05lu8"
       ],
       "categoryDifferences": {
-        "FOW": -0.35,
         "Blk": -0.8,
-        "Hit": -0.5
+        "Hit": -0.5,
+        "FOW": -0.35
       },
       "reason": "unresolved_player"
     },
@@ -5992,12 +5992,12 @@
         "01lkz"
       ],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -0.65,
-        "SOG": -2.4,
-        "Tk": -0.2,
         "Blk": -1.6,
-        "Hit": -0.5
+        "Hit": -0.5,
+        "Tk": -0.2,
+        "SOG": -2.4,
+        "A": -2.5,
+        "FOW": -0.65
       },
       "reason": "unresolved_player"
     },
@@ -6013,12 +6013,12 @@
         "042ye"
       ],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -1.35,
-        "SOG": -2.1,
-        "Tk": -0.1,
         "Blk": -1.8,
-        "Hit": -1.1
+        "Hit": -1.1,
+        "Tk": -0.1,
+        "SOG": -2.1,
+        "A": -2.5,
+        "FOW": -1.35
       },
       "reason": "unresolved_player"
     },
@@ -6034,13 +6034,13 @@
         "04qzh"
       ],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -1.05,
-        "G": -3.0,
-        "SOG": -2.4,
-        "Tk": -0.2,
         "Blk": -1.8,
-        "Hit": -1.6
+        "Hit": -1.6,
+        "G": -3.0,
+        "Tk": -0.2,
+        "SOG": -2.4,
+        "A": -2.5,
+        "FOW": -1.05
       },
       "reason": "unresolved_player"
     },
@@ -6056,13 +6056,13 @@
         "02zpp"
       ],
       "categoryDifferences": {
-        "A": -10.0,
-        "FOW": -0.85,
-        "G": -6.0,
-        "SOG": -5.1,
-        "Tk": -0.1,
         "Blk": -0.2,
-        "Hit": -0.5
+        "Hit": -0.5,
+        "G": -6.0,
+        "Tk": -0.1,
+        "SOG": -5.1,
+        "A": -10.0,
+        "FOW": -0.85
       },
       "reason": "unresolved_player"
     },
@@ -6079,12 +6079,12 @@
         "048x9"
       ],
       "categoryDifferences": {
-        "A": -12.5,
-        "FOW": -1.3,
-        "SOG": -3.9,
-        "Tk": -0.1,
         "Blk": -2.8,
-        "Hit": -0.3
+        "Hit": -0.3,
+        "Tk": -0.1,
+        "SOG": -3.9,
+        "A": -12.5,
+        "FOW": -1.3
       },
       "reason": "unresolved_player"
     },
@@ -6100,13 +6100,13 @@
         "04bdb"
       ],
       "categoryDifferences": {
-        "A": -12.5,
+        "Blk": -2.2,
+        "Hit": -1.2,
         "FOW": -0.65,
         "G": -6.0,
-        "SOG": -3.0,
         "Tk": -0.4,
-        "Blk": -2.2,
-        "Hit": -1.2
+        "A": -12.5,
+        "SOG": -3.0
       },
       "reason": "unresolved_player"
     },
@@ -6123,13 +6123,13 @@
         "01c12"
       ],
       "categoryDifferences": {
-        "A": -20.0,
-        "FOW": -2.25,
-        "G": -12.0,
-        "SOG": -6.9,
-        "Tk": -0.4,
         "Blk": -2.0,
-        "Hit": -1.7
+        "Hit": -1.7,
+        "G": -12.0,
+        "Tk": -0.4,
+        "SOG": -6.9,
+        "A": -20.0,
+        "FOW": -2.25
       },
       "reason": "unresolved_player"
     },
@@ -6145,13 +6145,13 @@
         "05tas"
       ],
       "categoryDifferences": {
-        "A": -15.0,
-        "FOW": -0.5,
-        "G": -9.0,
-        "SOG": -6.9,
-        "Tk": -0.2,
         "Blk": -1.4,
-        "Hit": -2.0
+        "Hit": -2.0,
+        "G": -9.0,
+        "Tk": -0.2,
+        "SOG": -6.9,
+        "A": -15.0,
+        "FOW": -0.5
       },
       "reason": "unresolved_player"
     },
@@ -6168,13 +6168,13 @@
         "04qzh"
       ],
       "categoryDifferences": {
-        "A": -7.5,
-        "FOW": -1.35,
-        "G": -9.0,
-        "SOG": -8.1,
-        "Tk": -0.1,
         "Blk": -0.6,
-        "Hit": -1.7
+        "Hit": -1.7,
+        "G": -9.0,
+        "Tk": -0.1,
+        "SOG": -8.1,
+        "A": -7.5,
+        "FOW": -1.35
       },
       "reason": "unresolved_player"
     },
@@ -6190,13 +6190,13 @@
         "042t5"
       ],
       "categoryDifferences": {
-        "A": -27.5,
+        "Blk": -2.0,
+        "Hit": -0.6,
         "FOW": -0.75,
         "G": -3.0,
-        "SOG": -6.9,
         "Tk": -0.4,
-        "Blk": -2.0,
-        "Hit": -0.6
+        "A": -27.5,
+        "SOG": -6.9
       },
       "reason": "unresolved_player"
     },
@@ -6212,13 +6212,13 @@
         "048vf"
       ],
       "categoryDifferences": {
-        "A": -5.0,
+        "Blk": -1.4,
+        "Hit": -1.3,
         "FOW": -1.95,
         "G": -3.0,
-        "SOG": -3.0,
         "Tk": -0.2,
-        "Blk": -1.4,
-        "Hit": -1.3
+        "A": -5.0,
+        "SOG": -3.0
       },
       "reason": "unresolved_player"
     },
@@ -6234,13 +6234,13 @@
         "06fzv"
       ],
       "categoryDifferences": {
-        "A": -12.5,
-        "FOW": -0.95,
-        "G": -6.0,
-        "SOG": -2.7,
-        "Tk": -0.5,
         "Blk": -3.6,
-        "Hit": -1.9
+        "Hit": -1.9,
+        "G": -6.0,
+        "Tk": -0.5,
+        "SOG": -2.7,
+        "A": -12.5,
+        "FOW": -0.95
       },
       "reason": "unresolved_player"
     },
@@ -6257,13 +6257,13 @@
         "05r2y"
       ],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -0.55,
-        "G": -3.0,
-        "SOG": -2.4,
-        "Tk": -0.2,
         "Blk": -1.2,
-        "Hit": -1.7
+        "Hit": -1.7,
+        "G": -3.0,
+        "Tk": -0.2,
+        "SOG": -2.4,
+        "A": -5.0,
+        "FOW": -0.55
       },
       "reason": "unresolved_player"
     },
@@ -6279,12 +6279,12 @@
         "03uzr"
       ],
       "categoryDifferences": {
-        "A": -10.0,
-        "FOW": -0.5,
-        "SOG": -2.7,
-        "Tk": -0.9,
         "Blk": -4.8,
-        "Hit": -2.6
+        "Hit": -2.6,
+        "Tk": -0.9,
+        "SOG": -2.7,
+        "A": -10.0,
+        "FOW": -0.5
       },
       "reason": "unresolved_player"
     },
@@ -6300,12 +6300,12 @@
         "04zo0"
       ],
       "categoryDifferences": {
-        "FOW": -0.7,
-        "G": -6.0,
-        "SOG": -2.1,
-        "Tk": -0.4,
         "Blk": -2.0,
-        "Hit": -0.5
+        "Hit": -0.5,
+        "G": -6.0,
+        "Tk": -0.4,
+        "SOG": -2.1,
+        "FOW": -0.7
       },
       "reason": "unresolved_player"
     },
@@ -6319,12 +6319,12 @@
       "difference": -39.15,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -17.5,
-        "FOW": -0.35,
+        "Blk": -2.6,
+        "Hit": -1.0,
         "G": -12.0,
         "SOG": -5.7,
-        "Blk": -2.6,
-        "Hit": -1.0
+        "A": -17.5,
+        "FOW": -0.35
       },
       "reason": "score_difference"
     },
@@ -6338,13 +6338,13 @@
       "difference": -35.75,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -1.05,
-        "G": -18.0,
-        "SOG": -10.8,
-        "Tk": -0.6,
         "Blk": -1.0,
-        "Hit": -1.8
+        "Hit": -1.8,
+        "G": -18.0,
+        "Tk": -0.6,
+        "SOG": -10.8,
+        "A": -2.5,
+        "FOW": -1.05
       },
       "reason": "score_difference"
     },
@@ -6358,12 +6358,12 @@
       "difference": -32.9,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -17.5,
-        "FOW": -0.6,
+        "Blk": -1.0,
+        "Hit": -0.6,
         "G": -6.0,
         "SOG": -7.2,
-        "Blk": -1.0,
-        "Hit": -0.6
+        "A": -17.5,
+        "FOW": -0.6
       },
       "reason": "score_difference"
     },
@@ -6377,14 +6377,14 @@
       "difference": -31.2,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -12.5,
-        "FOW": -0.9,
-        "SV": 0.2,
-        "G": -9.0,
-        "SOG": -5.1,
-        "Tk": -0.4,
         "Blk": -2.0,
-        "Hit": -1.5
+        "Hit": -1.5,
+        "FOW": -0.9,
+        "G": -9.0,
+        "Tk": -0.4,
+        "A": -12.5,
+        "SOG": -5.1,
+        "SV": 0.2
       },
       "reason": "score_difference"
     },
@@ -6398,12 +6398,12 @@
       "difference": -28.5,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -10.0,
-        "FOW": -1.0,
+        "Blk": -0.6,
+        "Hit": -1.3,
         "G": -9.0,
         "SOG": -6.6,
-        "Blk": -0.6,
-        "Hit": -1.3
+        "A": -10.0,
+        "FOW": -1.0
       },
       "reason": "score_difference"
     },
@@ -6417,13 +6417,13 @@
       "difference": -28.3,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -2.5,
-        "G": -12.0,
-        "SOG": -4.2,
-        "Tk": -0.6,
         "Blk": -3.2,
-        "Hit": -0.8
+        "Hit": -0.8,
+        "G": -12.0,
+        "Tk": -0.6,
+        "SOG": -4.2,
+        "A": -5.0,
+        "FOW": -2.5
       },
       "reason": "score_difference"
     },
@@ -6437,15 +6437,15 @@
       "difference": -27.25,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -0.95,
-        "SV": -5.2,
-        "G": -9.0,
-        "SOG": -3.6,
-        "W": -4.0,
         "Blk": -0.2,
+        "Hit": -0.3,
+        "G": -9.0,
         "GA": 1.0,
-        "Hit": -0.3
+        "SV": -5.2,
+        "SOG": -3.6,
+        "A": -5.0,
+        "W": -4.0,
+        "FOW": -0.95
       },
       "reason": "score_difference"
     },
@@ -6459,13 +6459,13 @@
       "difference": -26.8,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -12.5,
-        "FOW": -1.0,
-        "G": -6.0,
-        "SOG": -4.8,
-        "Tk": -0.1,
         "Blk": -1.8,
-        "Hit": -0.6
+        "Hit": -0.6,
+        "G": -6.0,
+        "Tk": -0.1,
+        "SOG": -4.8,
+        "A": -12.5,
+        "FOW": -1.0
       },
       "reason": "score_difference"
     },
@@ -6479,13 +6479,13 @@
       "difference": -25.95,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -10.0,
-        "FOW": -1.15,
-        "G": -6.0,
-        "SOG": -3.6,
-        "Tk": -0.2,
         "Blk": -3.2,
-        "Hit": -1.8
+        "Hit": -1.8,
+        "G": -6.0,
+        "Tk": -0.2,
+        "SOG": -3.6,
+        "A": -10.0,
+        "FOW": -1.15
       },
       "reason": "score_difference"
     },
@@ -6499,12 +6499,12 @@
       "difference": -24.45,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -12.5,
-        "FOW": -0.05,
+        "Blk": -1.0,
+        "Hit": -1.6,
         "G": -3.0,
         "SOG": -6.3,
-        "Blk": -1.0,
-        "Hit": -1.6
+        "A": -12.5,
+        "FOW": -0.05
       },
       "reason": "score_difference"
     },
@@ -6518,13 +6518,13 @@
       "difference": -23.4,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -1.0,
-        "G": -9.0,
-        "SOG": -4.2,
-        "Tk": -0.5,
         "Blk": -2.0,
-        "Hit": -1.7
+        "Hit": -1.7,
+        "G": -9.0,
+        "Tk": -0.5,
+        "SOG": -4.2,
+        "A": -5.0,
+        "FOW": -1.0
       },
       "reason": "score_difference"
     },
@@ -6538,13 +6538,13 @@
       "difference": -23.4,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -12.5,
-        "FOW": -1.5,
-        "G": -3.0,
-        "SOG": -4.8,
-        "Tk": -0.2,
         "Blk": -0.6,
-        "Hit": -0.8
+        "Hit": -0.8,
+        "G": -3.0,
+        "Tk": -0.2,
+        "SOG": -4.8,
+        "A": -12.5,
+        "FOW": -1.5
       },
       "reason": "score_difference"
     },
@@ -6558,13 +6558,13 @@
       "difference": -23.1,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -1.1,
-        "G": -9.0,
-        "SOG": -3.0,
-        "Tk": -0.9,
         "Blk": -4.0,
-        "Hit": -2.6
+        "Hit": -2.6,
+        "G": -9.0,
+        "Tk": -0.9,
+        "SOG": -3.0,
+        "A": -2.5,
+        "FOW": -1.1
       },
       "reason": "score_difference"
     },
@@ -6578,13 +6578,13 @@
       "difference": -22.6,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -7.5,
-        "FOW": -2.8,
-        "G": -6.0,
-        "SOG": -3.3,
-        "Tk": -0.3,
         "Blk": -1.0,
-        "Hit": -1.7
+        "Hit": -1.7,
+        "G": -6.0,
+        "Tk": -0.3,
+        "SOG": -3.3,
+        "A": -7.5,
+        "FOW": -2.8
       },
       "reason": "score_difference"
     },
@@ -6598,13 +6598,13 @@
       "difference": -21.85,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -1.55,
-        "G": -6.0,
-        "SOG": -5.4,
-        "Tk": -0.4,
         "Blk": -2.0,
-        "Hit": -1.5
+        "Hit": -1.5,
+        "G": -6.0,
+        "Tk": -0.4,
+        "SOG": -5.4,
+        "A": -5.0,
+        "FOW": -1.55
       },
       "reason": "score_difference"
     },
@@ -6618,12 +6618,12 @@
       "difference": -21.45,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -12.5,
-        "FOW": -0.65,
-        "SOG": -6.3,
-        "Tk": -0.5,
         "Blk": -0.4,
-        "Hit": -1.1
+        "Hit": -1.1,
+        "Tk": -0.5,
+        "SOG": -6.3,
+        "A": -12.5,
+        "FOW": -0.65
       },
       "reason": "score_difference"
     },
@@ -6637,13 +6637,13 @@
       "difference": -20.6,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
+        "Blk": -1.6,
+        "Hit": -0.5,
         "FOW": -1.2,
         "G": -9.0,
-        "SOG": -5.7,
         "Tk": -0.1,
-        "Blk": -1.6,
-        "Hit": -0.5
+        "A": -2.5,
+        "SOG": -5.7
       },
       "reason": "score_difference"
     },
@@ -6657,13 +6657,13 @@
       "difference": -19.75,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -7.5,
-        "FOW": -0.45,
-        "G": -6.0,
-        "SOG": -5.1,
-        "Tk": -0.2,
         "Blk": -0.2,
-        "Hit": -0.3
+        "Hit": -0.3,
+        "G": -6.0,
+        "Tk": -0.2,
+        "SOG": -5.1,
+        "A": -7.5,
+        "FOW": -0.45
       },
       "reason": "score_difference"
     },
@@ -6677,12 +6677,12 @@
       "difference": -19.35,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -12.5,
-        "FOW": -0.85,
-        "SOG": -2.4,
-        "Tk": -0.4,
         "Blk": -2.4,
-        "Hit": -0.8
+        "Hit": -0.8,
+        "Tk": -0.4,
+        "SOG": -2.4,
+        "A": -12.5,
+        "FOW": -0.85
       },
       "reason": "score_difference"
     },
@@ -6696,13 +6696,13 @@
       "difference": -19.2,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -2.0,
-        "G": -6.0,
-        "SOG": -3.0,
-        "Tk": -0.2,
         "Blk": -2.2,
-        "Hit": -0.8
+        "Hit": -0.8,
+        "G": -6.0,
+        "Tk": -0.2,
+        "SOG": -3.0,
+        "A": -5.0,
+        "FOW": -2.0
       },
       "reason": "score_difference"
     },
@@ -6716,13 +6716,13 @@
       "difference": -18.6,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
+        "Blk": -1.6,
+        "Hit": -0.9,
         "FOW": -0.9,
         "G": -6.0,
-        "SOG": -3.9,
         "Tk": -0.3,
-        "Blk": -1.6,
-        "Hit": -0.9
+        "A": -5.0,
+        "SOG": -3.9
       },
       "reason": "score_difference"
     },
@@ -6736,13 +6736,13 @@
       "difference": -18.15,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -1.55,
-        "G": -9.0,
-        "SOG": -1.5,
-        "Tk": -0.1,
         "Blk": -3.0,
-        "Hit": -0.5
+        "Hit": -0.5,
+        "G": -9.0,
+        "Tk": -0.1,
+        "SOG": -1.5,
+        "A": -2.5,
+        "FOW": -1.55
       },
       "reason": "score_difference"
     },
@@ -6756,13 +6756,13 @@
       "difference": -17.7,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -1.3,
-        "G": -6.0,
-        "SOG": -2.1,
-        "Tk": -0.1,
         "Blk": -2.6,
-        "Hit": -0.6
+        "Hit": -0.6,
+        "G": -6.0,
+        "Tk": -0.1,
+        "SOG": -2.1,
+        "A": -5.0,
+        "FOW": -1.3
       },
       "reason": "score_difference"
     },
@@ -6776,13 +6776,13 @@
       "difference": -17.15,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
+        "Blk": -1.0,
+        "Hit": -0.8,
         "FOW": -1.45,
         "G": -9.0,
-        "SOG": -2.1,
         "Tk": -0.3,
-        "Blk": -1.0,
-        "Hit": -0.8
+        "A": -2.5,
+        "SOG": -2.1
       },
       "reason": "score_difference"
     },
@@ -6796,13 +6796,13 @@
       "difference": -16.75,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -1.05,
-        "G": -6.0,
-        "SOG": -2.4,
-        "Tk": -0.2,
         "Blk": -1.2,
-        "Hit": -0.9
+        "Hit": -0.9,
+        "G": -6.0,
+        "Tk": -0.2,
+        "SOG": -2.4,
+        "A": -5.0,
+        "FOW": -1.05
       },
       "reason": "score_difference"
     },
@@ -6816,12 +6816,12 @@
       "difference": -16.7,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -10.0,
-        "FOW": -0.6,
-        "SOG": -2.7,
-        "Tk": -0.4,
         "Blk": -2.4,
-        "Hit": -0.6
+        "Hit": -0.6,
+        "Tk": -0.4,
+        "SOG": -2.7,
+        "A": -10.0,
+        "FOW": -0.6
       },
       "reason": "score_difference"
     },
@@ -6835,13 +6835,13 @@
       "difference": -16.45,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -1.35,
-        "G": -6.0,
-        "SOG": -3.6,
-        "Tk": -0.2,
         "Blk": -1.6,
-        "Hit": -1.2
+        "Hit": -1.2,
+        "G": -6.0,
+        "Tk": -0.2,
+        "SOG": -3.6,
+        "A": -2.5,
+        "FOW": -1.35
       },
       "reason": "score_difference"
     },
@@ -6855,13 +6855,13 @@
       "difference": -16.3,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
+        "Blk": -2.2,
+        "Hit": -2.1,
         "FOW": -0.7,
         "G": -3.0,
-        "SOG": -5.1,
         "Tk": -0.7,
-        "Blk": -2.2,
-        "Hit": -2.1
+        "A": -2.5,
+        "SOG": -5.1
       },
       "reason": "score_difference"
     },
@@ -6875,12 +6875,12 @@
       "difference": -16.25,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -10.0,
-        "FOW": -0.65,
-        "SOG": -1.5,
-        "Tk": -0.2,
         "Blk": -3.2,
-        "Hit": -0.7
+        "Hit": -0.7,
+        "Tk": -0.2,
+        "SOG": -1.5,
+        "A": -10.0,
+        "FOW": -0.65
       },
       "reason": "score_difference"
     },
@@ -6894,13 +6894,13 @@
       "difference": -15.55,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -0.75,
-        "G": -6.0,
-        "SOG": -3.0,
-        "Tk": -0.1,
         "Blk": -1.8,
-        "Hit": -1.4
+        "Hit": -1.4,
+        "G": -6.0,
+        "Tk": -0.1,
+        "SOG": -3.0,
+        "A": -2.5,
+        "FOW": -0.75
       },
       "reason": "score_difference"
     },
@@ -6914,12 +6914,12 @@
       "difference": -15.5,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.7,
-        "G": -9.0,
-        "SOG": -3.9,
-        "Tk": -0.5,
         "Blk": -0.4,
-        "Hit": -1.0
+        "Hit": -1.0,
+        "G": -9.0,
+        "Tk": -0.5,
+        "SOG": -3.9,
+        "FOW": -0.7
       },
       "reason": "score_difference"
     },
@@ -6933,12 +6933,12 @@
       "difference": -14.6,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -0.9,
-        "SOG": -4.8,
-        "Tk": -0.5,
         "Blk": -1.8,
-        "Hit": -1.6
+        "Hit": -1.6,
+        "Tk": -0.5,
+        "SOG": -4.8,
+        "A": -5.0,
+        "FOW": -0.9
       },
       "reason": "score_difference"
     },
@@ -6952,12 +6952,12 @@
       "difference": -14.6,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -1.4,
-        "SOG": -2.7,
-        "Tk": -0.4,
         "Blk": -3.8,
-        "Hit": -1.3
+        "Hit": -1.3,
+        "Tk": -0.4,
+        "SOG": -2.7,
+        "A": -5.0,
+        "FOW": -1.4
       },
       "reason": "score_difference"
     },
@@ -6971,12 +6971,12 @@
       "difference": -14.15,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -7.5,
-        "FOW": -0.25,
-        "SOG": -2.4,
-        "Tk": -0.4,
         "Blk": -2.0,
-        "Hit": -1.6
+        "Hit": -1.6,
+        "Tk": -0.4,
+        "SOG": -2.4,
+        "A": -7.5,
+        "FOW": -0.25
       },
       "reason": "score_difference"
     },
@@ -6990,13 +6990,13 @@
       "difference": -14.15,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -1.55,
-        "G": -3.0,
-        "SOG": -0.6,
-        "Tk": -0.5,
         "Blk": -4.2,
-        "Hit": -1.8
+        "Hit": -1.8,
+        "G": -3.0,
+        "Tk": -0.5,
+        "SOG": -0.6,
+        "A": -2.5,
+        "FOW": -1.55
       },
       "reason": "score_difference"
     },
@@ -7010,13 +7010,13 @@
       "difference": -14.1,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -0.1,
-        "G": -3.0,
-        "SOG": -2.1,
-        "Tk": -1.1,
         "Blk": -3.8,
-        "Hit": -1.5
+        "Hit": -1.5,
+        "G": -3.0,
+        "Tk": -1.1,
+        "SOG": -2.1,
+        "A": -2.5,
+        "FOW": -0.1
       },
       "reason": "score_difference"
     },
@@ -7030,13 +7030,13 @@
       "difference": -14.0,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -1.6,
-        "G": -3.0,
-        "SOG": -2.1,
-        "Tk": -0.1,
         "Blk": -1.0,
-        "Hit": -1.2
+        "Hit": -1.2,
+        "G": -3.0,
+        "Tk": -0.1,
+        "SOG": -2.1,
+        "A": -5.0,
+        "FOW": -1.6
       },
       "reason": "score_difference"
     },
@@ -7050,13 +7050,13 @@
       "difference": -13.1,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -0.6,
-        "G": -3.0,
-        "SOG": -0.9,
-        "Tk": -0.4,
         "Blk": -2.2,
-        "Hit": -1.0
+        "Hit": -1.0,
+        "G": -3.0,
+        "Tk": -0.4,
+        "SOG": -0.9,
+        "A": -5.0,
+        "FOW": -0.6
       },
       "reason": "score_difference"
     },
@@ -7070,12 +7070,12 @@
       "difference": -12.4,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.7,
-        "G": -6.0,
-        "SOG": -1.8,
-        "Tk": -0.3,
         "Blk": -2.0,
-        "Hit": -1.6
+        "Hit": -1.6,
+        "G": -6.0,
+        "Tk": -0.3,
+        "SOG": -1.8,
+        "FOW": -0.7
       },
       "reason": "score_difference"
     },
@@ -7089,12 +7089,12 @@
       "difference": -12.35,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -7.5,
-        "FOW": -0.75,
-        "SOG": -0.6,
-        "Tk": -0.2,
         "Blk": -1.8,
-        "Hit": -1.5
+        "Hit": -1.5,
+        "Tk": -0.2,
+        "SOG": -0.6,
+        "A": -7.5,
+        "FOW": -0.75
       },
       "reason": "score_difference"
     },
@@ -7108,13 +7108,13 @@
       "difference": -12.2,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -1.1,
-        "G": -6.0,
-        "SOG": -1.2,
-        "Tk": -0.1,
         "Blk": -0.8,
-        "Hit": -0.5
+        "Hit": -0.5,
+        "G": -6.0,
+        "Tk": -0.1,
+        "SOG": -1.2,
+        "A": -2.5,
+        "FOW": -1.1
       },
       "reason": "score_difference"
     },
@@ -7128,13 +7128,13 @@
       "difference": -12.15,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -0.75,
-        "G": -3.0,
-        "SOG": -2.1,
-        "Tk": -0.2,
         "Blk": -1.6,
-        "Hit": -2.0
+        "Hit": -2.0,
+        "G": -3.0,
+        "Tk": -0.2,
+        "SOG": -2.1,
+        "A": -2.5,
+        "FOW": -0.75
       },
       "reason": "score_difference"
     },
@@ -7148,12 +7148,12 @@
       "difference": -11.85,
       "unresolved": [],
       "categoryDifferences": {
+        "Blk": -0.8,
+        "Hit": -0.7,
         "FOW": -0.45,
         "G": -6.0,
-        "SOG": -3.6,
         "Tk": -0.3,
-        "Blk": -0.8,
-        "Hit": -0.7
+        "SOG": -3.6
       },
       "reason": "score_difference"
     },
@@ -7167,15 +7167,15 @@
       "difference": -11.75,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -0.35,
-        "SV": -6.4,
-        "G": -3.0,
-        "SOG": -1.5,
-        "Tk": -0.1,
         "Blk": -1.0,
-        "GA": 4.0,
-        "Hit": -0.9
+        "Hit": -0.9,
+        "FOW": -0.35,
+        "G": -3.0,
+        "Tk": -0.1,
+        "A": -2.5,
+        "SOG": -1.5,
+        "SV": -6.4,
+        "GA": 4.0
       },
       "reason": "score_difference"
     },
@@ -7189,12 +7189,12 @@
       "difference": -11.7,
       "unresolved": [],
       "categoryDifferences": {
+        "Blk": -0.6,
+        "Hit": -1.8,
         "FOW": -0.9,
         "G": -6.0,
-        "SOG": -2.1,
         "Tk": -0.3,
-        "Blk": -0.6,
-        "Hit": -1.8
+        "SOG": -2.1
       },
       "reason": "score_difference"
     },
@@ -7208,12 +7208,12 @@
       "difference": -11.6,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "G": -3.0,
-        "SOG": -2.4,
-        "Tk": -0.1,
         "Blk": -2.0,
-        "Hit": -1.6
+        "Hit": -1.6,
+        "G": -3.0,
+        "Tk": -0.1,
+        "SOG": -2.4,
+        "A": -2.5
       },
       "reason": "score_difference"
     },
@@ -7227,13 +7227,13 @@
       "difference": -11.5,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -0.6,
-        "G": -3.0,
-        "SOG": -2.7,
-        "Tk": -0.1,
         "Blk": -1.6,
-        "Hit": -1.0
+        "Hit": -1.0,
+        "G": -3.0,
+        "Tk": -0.1,
+        "SOG": -2.7,
+        "A": -2.5,
+        "FOW": -0.6
       },
       "reason": "score_difference"
     },
@@ -7247,13 +7247,13 @@
       "difference": -11.45,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -0.55,
-        "G": -3.0,
-        "SOG": -0.3,
-        "Tk": -0.2,
         "Blk": -1.2,
-        "Hit": -1.2
+        "Hit": -1.2,
+        "G": -3.0,
+        "Tk": -0.2,
+        "SOG": -0.3,
+        "A": -5.0,
+        "FOW": -0.55
       },
       "reason": "score_difference"
     },
@@ -7267,12 +7267,12 @@
       "difference": -11.4,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -0.4,
+        "Blk": -0.6,
+        "Hit": -0.4,
         "G": -6.0,
         "SOG": -1.5,
-        "Blk": -0.6,
-        "Hit": -0.4
+        "A": -2.5,
+        "FOW": -0.4
       },
       "reason": "score_difference"
     },
@@ -7286,12 +7286,12 @@
       "difference": -11.4,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -7.5,
-        "FOW": -0.7,
-        "SOG": -1.2,
-        "Tk": -0.2,
         "Blk": -1.2,
-        "Hit": -0.6
+        "Hit": -0.6,
+        "Tk": -0.2,
+        "SOG": -1.2,
+        "A": -7.5,
+        "FOW": -0.7
       },
       "reason": "score_difference"
     },
@@ -7305,12 +7305,12 @@
       "difference": -11.2,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "G": -3.0,
-        "SOG": -3.3,
-        "Tk": -0.2,
         "Blk": -1.2,
-        "Hit": -1.0
+        "Hit": -1.0,
+        "G": -3.0,
+        "Tk": -0.2,
+        "SOG": -3.3,
+        "A": -2.5
       },
       "reason": "score_difference"
     },
@@ -7324,11 +7324,11 @@
       "difference": -11.2,
       "unresolved": [],
       "categoryDifferences": {
-        "G": -6.0,
-        "SOG": -1.8,
-        "Tk": -0.3,
         "Blk": -2.4,
-        "Hit": -0.7
+        "Hit": -0.7,
+        "G": -6.0,
+        "Tk": -0.3,
+        "SOG": -1.8
       },
       "reason": "score_difference"
     },
@@ -7342,12 +7342,12 @@
       "difference": -11.1,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -0.1,
-        "SOG": -4.8,
-        "Tk": -0.4,
         "Blk": -0.6,
-        "Hit": -0.2
+        "Hit": -0.2,
+        "Tk": -0.4,
+        "SOG": -4.8,
+        "A": -5.0,
+        "FOW": -0.1
       },
       "reason": "score_difference"
     },
@@ -7361,12 +7361,12 @@
       "difference": -10.9,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -1.3,
-        "SOG": -0.6,
-        "Tk": -0.2,
         "Blk": -2.0,
-        "Hit": -1.8
+        "Hit": -1.8,
+        "Tk": -0.2,
+        "SOG": -0.6,
+        "A": -5.0,
+        "FOW": -1.3
       },
       "reason": "score_difference"
     },
@@ -7380,13 +7380,13 @@
       "difference": -10.8,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -0.3,
-        "G": -3.0,
-        "SOG": -1.5,
-        "Tk": -0.2,
         "Blk": -0.6,
-        "Hit": -0.2
+        "Hit": -0.2,
+        "G": -3.0,
+        "Tk": -0.2,
+        "SOG": -1.5,
+        "A": -5.0,
+        "FOW": -0.3
       },
       "reason": "score_difference"
     },
@@ -7400,12 +7400,12 @@
       "difference": -10.8,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -0.3,
-        "SOG": -1.8,
-        "Tk": -0.5,
         "Blk": -1.2,
-        "Hit": -2.0
+        "Hit": -2.0,
+        "Tk": -0.5,
+        "SOG": -1.8,
+        "A": -5.0,
+        "FOW": -0.3
       },
       "reason": "score_difference"
     },
@@ -7419,12 +7419,12 @@
       "difference": -10.65,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -0.15,
-        "SOG": -1.2,
-        "Tk": -0.7,
         "Blk": -1.6,
-        "Hit": -2.0
+        "Hit": -2.0,
+        "Tk": -0.7,
+        "SOG": -1.2,
+        "A": -5.0,
+        "FOW": -0.15
       },
       "reason": "score_difference"
     },
@@ -7438,11 +7438,11 @@
       "difference": -10.65,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -0.55,
-        "SOG": -2.7,
         "Blk": -1.2,
-        "Hit": -1.2
+        "Hit": -1.2,
+        "SOG": -2.7,
+        "A": -5.0,
+        "FOW": -0.55
       },
       "reason": "score_difference"
     },
@@ -7456,13 +7456,13 @@
       "difference": -10.55,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -0.05,
-        "G": -3.0,
-        "SOG": -2.7,
-        "Tk": -0.4,
         "Blk": -1.2,
-        "Hit": -0.7
+        "Hit": -0.7,
+        "G": -3.0,
+        "Tk": -0.4,
+        "SOG": -2.7,
+        "A": -2.5,
+        "FOW": -0.05
       },
       "reason": "score_difference"
     },
@@ -7476,13 +7476,13 @@
       "difference": -10.5,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -0.7,
-        "G": -3.0,
-        "SOG": -1.8,
-        "Tk": -0.3,
         "Blk": -1.8,
-        "Hit": -0.4
+        "Hit": -0.4,
+        "G": -3.0,
+        "Tk": -0.3,
+        "SOG": -1.8,
+        "A": -2.5,
+        "FOW": -0.7
       },
       "reason": "score_difference"
     },
@@ -7496,13 +7496,13 @@
       "difference": -10.4,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -0.1,
-        "G": -3.0,
-        "SOG": -1.5,
-        "Tk": -0.3,
         "Blk": -1.6,
-        "Hit": -1.4
+        "Hit": -1.4,
+        "G": -3.0,
+        "Tk": -0.3,
+        "SOG": -1.5,
+        "A": -2.5,
+        "FOW": -0.1
       },
       "reason": "score_difference"
     },
@@ -7516,12 +7516,12 @@
       "difference": -10.3,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -1.4,
+        "Blk": -2.2,
+        "Hit": -0.9,
         "G": -3.0,
         "SOG": -0.3,
-        "Blk": -2.2,
-        "Hit": -0.9
+        "A": -2.5,
+        "FOW": -1.4
       },
       "reason": "score_difference"
     },
@@ -7535,12 +7535,12 @@
       "difference": -10.25,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.05,
-        "G": -6.0,
-        "SOG": -1.5,
-        "Tk": -0.1,
         "Blk": -1.4,
-        "Hit": -1.2
+        "Hit": -1.2,
+        "G": -6.0,
+        "Tk": -0.1,
+        "SOG": -1.5,
+        "FOW": -0.05
       },
       "reason": "score_difference"
     },
@@ -7554,12 +7554,12 @@
       "difference": -9.9,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -1.0,
-        "SOG": -2.7,
-        "Tk": -0.1,
         "Blk": -0.8,
-        "Hit": -0.3
+        "Hit": -0.3,
+        "Tk": -0.1,
+        "SOG": -2.7,
+        "A": -5.0,
+        "FOW": -1.0
       },
       "reason": "score_difference"
     },
@@ -7573,12 +7573,12 @@
       "difference": -9.4,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -0.4,
-        "SOG": -1.2,
-        "Tk": -0.2,
         "Blk": -1.8,
-        "Hit": -0.8
+        "Hit": -0.8,
+        "Tk": -0.2,
+        "SOG": -1.2,
+        "A": -5.0,
+        "FOW": -0.4
       },
       "reason": "score_difference"
     },
@@ -7592,12 +7592,12 @@
       "difference": -9.4,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.4,
-        "G": -6.0,
-        "SOG": -0.6,
-        "Tk": -0.1,
         "Blk": -1.2,
-        "Hit": -1.1
+        "Hit": -1.1,
+        "G": -6.0,
+        "Tk": -0.1,
+        "SOG": -0.6,
+        "FOW": -0.4
       },
       "reason": "score_difference"
     },
@@ -7611,12 +7611,12 @@
       "difference": -9.3,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.2,
-        "G": -3.0,
-        "SOG": -0.6,
-        "Tk": -0.7,
         "Blk": -1.4,
-        "Hit": -2.4
+        "Hit": -2.4,
+        "G": -3.0,
+        "Tk": -0.7,
+        "SOG": -0.6,
+        "FOW": -1.2
       },
       "reason": "score_difference"
     },
@@ -7630,13 +7630,13 @@
       "difference": -9.25,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -0.25,
+        "Blk": -2.8,
+        "Hit": -1.4,
+        "Tk": -0.3,
         "SV": -0.2,
         "SOG": -1.8,
-        "Tk": -0.3,
-        "Blk": -2.8,
-        "Hit": -1.4
+        "A": -2.5,
+        "FOW": -0.25
       },
       "reason": "score_difference"
     },
@@ -7650,12 +7650,12 @@
       "difference": -9.2,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -1.0,
-        "SOG": -0.9,
-        "Tk": -0.5,
         "Blk": -2.6,
-        "Hit": -1.7
+        "Hit": -1.7,
+        "Tk": -0.5,
+        "SOG": -0.9,
+        "A": -2.5,
+        "FOW": -1.0
       },
       "reason": "score_difference"
     },
@@ -7669,12 +7669,12 @@
       "difference": -8.85,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.15,
-        "G": -3.0,
-        "SOG": -1.8,
-        "Tk": -0.2,
         "Blk": -1.2,
-        "Hit": -1.5
+        "Hit": -1.5,
+        "G": -3.0,
+        "Tk": -0.2,
+        "SOG": -1.8,
+        "FOW": -1.15
       },
       "reason": "score_difference"
     },
@@ -7688,12 +7688,12 @@
       "difference": -8.75,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.75,
-        "G": -3.0,
-        "SOG": -0.9,
-        "Tk": -0.4,
         "Blk": -1.2,
-        "Hit": -1.5
+        "Hit": -1.5,
+        "G": -3.0,
+        "Tk": -0.4,
+        "SOG": -0.9,
+        "FOW": -1.75
       },
       "reason": "score_difference"
     },
@@ -7707,12 +7707,12 @@
       "difference": -8.7,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -2.5,
-        "G": -3.0,
-        "SOG": -1.5,
-        "Tk": -0.1,
         "Blk": -1.0,
-        "Hit": -0.6
+        "Hit": -0.6,
+        "G": -3.0,
+        "Tk": -0.1,
+        "SOG": -1.5,
+        "FOW": -2.5
       },
       "reason": "score_difference"
     },
@@ -7726,11 +7726,11 @@
       "difference": -8.5,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "SOG": -0.3,
-        "Tk": -0.3,
         "Blk": -1.6,
-        "Hit": -1.3
+        "Hit": -1.3,
+        "Tk": -0.3,
+        "SOG": -0.3,
+        "A": -5.0
       },
       "reason": "score_difference"
     },
@@ -7744,11 +7744,11 @@
       "difference": -8.4,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
+        "Blk": -0.6,
+        "Hit": -0.5,
         "G": -3.0,
         "SOG": -1.8,
-        "Blk": -0.6,
-        "Hit": -0.5
+        "A": -2.5
       },
       "reason": "score_difference"
     },
@@ -7762,12 +7762,12 @@
       "difference": -8.4,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.1,
-        "G": -3.0,
-        "SOG": -2.4,
-        "Tk": -0.2,
         "Blk": -0.6,
-        "Hit": -1.1
+        "Hit": -1.1,
+        "G": -3.0,
+        "Tk": -0.2,
+        "SOG": -2.4,
+        "FOW": -1.1
       },
       "reason": "score_difference"
     },
@@ -7781,12 +7781,12 @@
       "difference": -8.2,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.3,
-        "G": -3.0,
-        "SOG": -1.5,
-        "Tk": -0.2,
         "Blk": -1.2,
-        "Hit": -1.0
+        "Hit": -1.0,
+        "G": -3.0,
+        "Tk": -0.2,
+        "SOG": -1.5,
+        "FOW": -1.3
       },
       "reason": "score_difference"
     },
@@ -7800,12 +7800,12 @@
       "difference": -8.15,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -0.25,
-        "SOG": -1.2,
-        "Tk": -0.2,
         "Blk": -1.0,
-        "Hit": -0.5
+        "Hit": -0.5,
+        "FOW": -0.25,
+        "Tk": -0.2,
+        "A": -5.0,
+        "SOG": -1.2
       },
       "reason": "score_difference"
     },
@@ -7819,12 +7819,12 @@
       "difference": -7.8,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -2.0,
-        "SOG": -0.9,
-        "Tk": -0.3,
         "Blk": -1.4,
-        "Hit": -0.7
+        "Hit": -0.7,
+        "Tk": -0.3,
+        "SOG": -0.9,
+        "A": -2.5,
+        "FOW": -2.0
       },
       "reason": "score_difference"
     },
@@ -7838,12 +7838,12 @@
       "difference": -7.8,
       "unresolved": [],
       "categoryDifferences": {
+        "Blk": -1.6,
+        "Hit": -0.3,
         "FOW": -2.3,
         "G": -3.0,
-        "SOG": -0.3,
         "Tk": -0.3,
-        "Blk": -1.6,
-        "Hit": -0.3
+        "SOG": -0.3
       },
       "reason": "score_difference"
     },
@@ -7857,12 +7857,12 @@
       "difference": -7.75,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.25,
-        "G": -3.0,
-        "SOG": -1.5,
-        "Tk": -0.2,
         "Blk": -1.4,
-        "Hit": -1.4
+        "Hit": -1.4,
+        "G": -3.0,
+        "Tk": -0.2,
+        "SOG": -1.5,
+        "FOW": -0.25
       },
       "reason": "score_difference"
     },
@@ -7876,12 +7876,12 @@
       "difference": -7.7,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -1.2,
-        "SOG": -1.8,
-        "Tk": -0.2,
         "Blk": -1.0,
-        "Hit": -1.0
+        "Hit": -1.0,
+        "Tk": -0.2,
+        "SOG": -1.8,
+        "A": -2.5,
+        "FOW": -1.2
       },
       "reason": "score_difference"
     },
@@ -7895,12 +7895,12 @@
       "difference": -7.55,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -0.65,
-        "SOG": -1.5,
-        "Tk": -0.3,
         "Blk": -1.8,
-        "Hit": -0.8
+        "Hit": -0.8,
+        "Tk": -0.3,
+        "SOG": -1.5,
+        "A": -2.5,
+        "FOW": -0.65
       },
       "reason": "score_difference"
     },
@@ -7914,12 +7914,12 @@
       "difference": -7.4,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
-        "FOW": -0.7,
-        "SOG": -1.2,
-        "Tk": -0.1,
         "Blk": -0.2,
-        "Hit": -0.2
+        "Hit": -0.2,
+        "Tk": -0.1,
+        "SOG": -1.2,
+        "A": -5.0,
+        "FOW": -0.7
       },
       "reason": "score_difference"
     },
@@ -7933,12 +7933,12 @@
       "difference": -7.3,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.4,
-        "G": -3.0,
-        "SOG": -1.2,
-        "Tk": -0.3,
         "Blk": -1.0,
-        "Hit": -1.4
+        "Hit": -1.4,
+        "G": -3.0,
+        "Tk": -0.3,
+        "SOG": -1.2,
+        "FOW": -0.4
       },
       "reason": "score_difference"
     },
@@ -7952,11 +7952,11 @@
       "difference": -7.1,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
+        "Blk": -3.0,
+        "Hit": -1.0,
         "FOW": -0.4,
         "Tk": -0.2,
-        "Blk": -3.0,
-        "Hit": -1.0
+        "A": -2.5
       },
       "reason": "score_difference"
     },
@@ -7970,12 +7970,12 @@
       "difference": -7.05,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -1.35,
-        "SOG": -0.6,
-        "Tk": -0.4,
         "Blk": -1.2,
-        "Hit": -1.0
+        "Hit": -1.0,
+        "Tk": -0.4,
+        "SOG": -0.6,
+        "A": -2.5,
+        "FOW": -1.35
       },
       "reason": "score_difference"
     },
@@ -7989,12 +7989,12 @@
       "difference": -6.85,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -0.45,
-        "SOG": -0.6,
-        "Tk": -0.3,
         "Blk": -2.4,
-        "Hit": -0.6
+        "Hit": -0.6,
+        "FOW": -0.45,
+        "Tk": -0.3,
+        "A": -2.5,
+        "SOG": -0.6
       },
       "reason": "score_difference"
     },
@@ -8008,11 +8008,11 @@
       "difference": -6.75,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -0.65,
-        "SOG": -1.5,
         "Blk": -1.4,
-        "Hit": -0.7
+        "Hit": -0.7,
+        "FOW": -0.65,
+        "A": -2.5,
+        "SOG": -1.5
       },
       "reason": "score_difference"
     },
@@ -8026,11 +8026,11 @@
       "difference": -6.45,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -5.0,
+        "Hit": -1.2,
         "FOW": -0.45,
-        "SOG": 0.3,
         "Tk": -0.1,
-        "Hit": -1.2
+        "A": -5.0,
+        "SOG": 0.3
       },
       "reason": "score_difference"
     },
@@ -8044,11 +8044,11 @@
       "difference": -6.0,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.8,
-        "SOG": -0.9,
-        "Tk": -0.4,
         "Blk": -2.4,
-        "Hit": -1.5
+        "Hit": -1.5,
+        "Tk": -0.4,
+        "SOG": -0.9,
+        "FOW": -0.8
       },
       "reason": "score_difference"
     },
@@ -8062,12 +8062,12 @@
       "difference": -6.0,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -0.7,
-        "SOG": -1.5,
-        "Tk": -0.2,
         "Blk": -0.6,
-        "Hit": -0.5
+        "Hit": -0.5,
+        "Tk": -0.2,
+        "SOG": -1.5,
+        "A": -2.5,
+        "FOW": -0.7
       },
       "reason": "score_difference"
     },
@@ -8081,11 +8081,11 @@
       "difference": -5.95,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.05,
-        "SOG": -0.9,
-        "Tk": -0.4,
         "Blk": -3.6,
-        "Hit": -1.0
+        "Hit": -1.0,
+        "Tk": -0.4,
+        "SOG": -0.9,
+        "FOW": -0.05
       },
       "reason": "score_difference"
     },
@@ -8099,11 +8099,11 @@
       "difference": -5.65,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.15,
-        "SOG": -0.9,
-        "Tk": -0.6,
         "Blk": -2.4,
-        "Hit": -0.6
+        "Hit": -0.6,
+        "Tk": -0.6,
+        "SOG": -0.9,
+        "FOW": -1.15
       },
       "reason": "score_difference"
     },
@@ -8117,10 +8117,10 @@
       "difference": -4.85,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.55,
-        "Tk": -0.3,
         "Blk": -2.6,
-        "Hit": -1.4
+        "Hit": -1.4,
+        "Tk": -0.3,
+        "FOW": -0.55
       },
       "reason": "score_difference"
     },
@@ -8134,11 +8134,11 @@
       "difference": -4.55,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.95,
-        "SOG": -0.9,
-        "Tk": -0.2,
         "Blk": -1.0,
-        "Hit": -0.5
+        "Hit": -0.5,
+        "Tk": -0.2,
+        "SOG": -0.9,
+        "FOW": -1.95
       },
       "reason": "score_difference"
     },
@@ -8152,10 +8152,10 @@
       "difference": -4.55,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.15,
-        "SOG": -1.2,
         "Blk": -1.0,
-        "Hit": -1.2
+        "Hit": -1.2,
+        "SOG": -1.2,
+        "FOW": -1.15
       },
       "reason": "score_difference"
     },
@@ -8169,12 +8169,12 @@
       "difference": -4.4,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.0,
+        "Blk": -2.0,
+        "Hit": -0.9,
+        "Tk": -0.4,
         "SV": 0.2,
         "SOG": -0.3,
-        "Tk": -0.4,
-        "Blk": -2.0,
-        "Hit": -0.9
+        "FOW": -1.0
       },
       "reason": "score_difference"
     },
@@ -8188,10 +8188,10 @@
       "difference": -4.3,
       "unresolved": [],
       "categoryDifferences": {
-        "SOG": -2.7,
-        "Tk": -0.1,
         "Blk": -0.6,
-        "Hit": -0.9
+        "Hit": -0.9,
+        "Tk": -0.1,
+        "SOG": -2.7
       },
       "reason": "score_difference"
     },
@@ -8205,10 +8205,10 @@
       "difference": -4.3,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.6,
-        "SOG": -1.8,
         "Blk": -1.0,
-        "Hit": -0.9
+        "Hit": -0.9,
+        "SOG": -1.8,
+        "FOW": -0.6
       },
       "reason": "score_difference"
     },
@@ -8222,11 +8222,11 @@
       "difference": -4.05,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.95,
-        "SOG": -0.9,
-        "Tk": -0.2,
         "Blk": -1.2,
-        "Hit": -0.8
+        "Hit": -0.8,
+        "Tk": -0.2,
+        "SOG": -0.9,
+        "FOW": -0.95
       },
       "reason": "score_difference"
     },
@@ -8240,12 +8240,12 @@
       "difference": -4.0,
       "unresolved": [],
       "categoryDifferences": {
-        "A": -2.5,
-        "FOW": -0.2,
-        "SOG": -0.3,
-        "Tk": -0.3,
         "Blk": -0.4,
-        "Hit": -0.3
+        "Hit": -0.3,
+        "Tk": -0.3,
+        "SOG": -0.3,
+        "A": -2.5,
+        "FOW": -0.2
       },
       "reason": "score_difference"
     },
@@ -8259,11 +8259,11 @@
       "difference": -3.9,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.2,
-        "SOG": -0.3,
-        "Tk": -0.1,
         "Blk": -1.4,
-        "Hit": -0.9
+        "Hit": -0.9,
+        "Tk": -0.1,
+        "SOG": -0.3,
+        "FOW": -1.2
       },
       "reason": "score_difference"
     },
@@ -8277,11 +8277,11 @@
       "difference": -3.7,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.6,
-        "SOG": -1.2,
-        "Tk": -0.3,
         "Blk": -0.8,
-        "Hit": -0.8
+        "Hit": -0.8,
+        "FOW": -0.6,
+        "Tk": -0.3,
+        "SOG": -1.2
       },
       "reason": "score_difference"
     },
@@ -8295,11 +8295,11 @@
       "difference": -3.55,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.75,
-        "SOG": -0.6,
-        "Tk": -0.2,
         "Blk": -1.4,
-        "Hit": -0.6
+        "Hit": -0.6,
+        "Tk": -0.2,
+        "SOG": -0.6,
+        "FOW": -0.75
       },
       "reason": "score_difference"
     },
@@ -8313,11 +8313,11 @@
       "difference": -3.35,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.05,
-        "SOG": -0.3,
-        "Tk": -0.2,
         "Blk": -1.2,
-        "Hit": -1.6
+        "Hit": -1.6,
+        "Tk": -0.2,
+        "SOG": -0.3,
+        "FOW": -0.05
       },
       "reason": "score_difference"
     },
@@ -8331,11 +8331,11 @@
       "difference": -3.05,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -1.05,
-        "SOG": -1.2,
-        "Tk": -0.2,
         "Blk": -0.2,
-        "Hit": -0.4
+        "Hit": -0.4,
+        "Tk": -0.2,
+        "SOG": -1.2,
+        "FOW": -1.05
       },
       "reason": "score_difference"
     },
@@ -8349,10 +8349,10 @@
       "difference": -2.05,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": -0.65,
-        "SOG": -0.6,
         "Blk": -0.6,
-        "Hit": -0.2
+        "Hit": -0.2,
+        "FOW": -0.65,
+        "SOG": -0.6
       },
       "reason": "score_difference"
     }
