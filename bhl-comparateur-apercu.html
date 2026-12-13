@@ -101,7 +101,7 @@ function selectedNhlYears(){const season=$('season').value;if(!season)return nul
 function seasonRows(profile){const years=selectedNhlYears(),phase=$('phase').value;return (profile?.seasonTotals||[]).filter(r=>r.leagueAbbrev==='NHL'&&(phase==='all'||Number(r.gameTypeId)===(phase==='playoffs'?3:2))&&(!years||years.has(String(r.season))))}
 function totals(profile){const list=seasonRows(profile);const result={};for(const r of list){for(const field of ['gamesPlayed','goals','assists','points','shots','shotsAgainst','wins','losses','savePctg','goalsAgainstAverage','shutouts'])if(Number.isFinite(Number(r[field])))result[field]=(result[field]||0)+Number(r[field]);}return result}
 function advancedTotals(id){
- const pid=profileId(id),source=advancedCache[String(pid)]||{},season=seasonRows(nhlProfiles.get(String(pid)));
+ const pid=profileId(id),source=advancedCache[String(pid)]||{},profile=nhlProfiles.get(String(pid))||historyCache.get(String(pid)),season=seasonRows(profile);
  const totals={},count={};
  for(const r of season){
   const key=String(r.season)+':'+String(r.gameTypeId),a=source[key];
