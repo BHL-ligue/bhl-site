@@ -8,7 +8,7 @@ from pathlib import Path
 
 DEST=Path(__file__).resolve().parents[1]/"data/nhl-advanced-stats.json"
 SEASONS=["20242025","20252026","20262027"]
-METRICS={"FPTS":"FPTS","PTS":"PTS","G":"B","A":"A","SOG":"TIRS","HIT":"HITS","BLK":"BLOCS","TK":"TK"}
+METRICS={"FPTS":"FPTS","PTS":"PTS","G":"B","A":"A","SOG":"TIRS","HIT":"HITS","BLK":"BLOCS","TK":"TK","FOW":"MÀJ"}
 WEIGHTS={"G":3,"A":2.5,"SOG":.3,"HIT":.1,"BLK":.2,"TK":.1,"FOW":.05}
 
 def get(url):
@@ -97,7 +97,9 @@ def one_season(season):
         else:values["PTS"]=None
         values["FPTS"]=(sum(values[k]*weight for k,weight in WEIGHTS.items())
                         if all(values[k] is not None for k in WEIGHTS) else None)
-        players[pid]={"gp":int(gp),"toiSeconds":seconds,"totals":values,
+        position=str(s.get("positionCode") or s.get("position") or "").upper()
+        group="defense" if position=="D" else "forward"
+        players[pid]={"gp":int(gp),"toiSeconds":seconds,"position":position,"group":group,"totals":values,
                       "faceoffWinsAvailable":faceoffs_available}
     unresolved=sum(any(p["totals"][key] is None for key in ("HIT","BLK","TK")) for p in players.values())
     print(f"{season}: {len(players)} eligible skaters, {len(missing_realtime)} realtime retries, {unresolved} unresolved")
@@ -107,7 +109,7 @@ def combine(season_data):
     merged={}
     for season_players in season_data:
         for pid,p in season_players.items():
-            entry=merged.setdefault(pid,{"gp":0,"toiSeconds":0,"totals":{},
+            entry=merged.setdefault(pid,{"gp":0,"toiSeconds":0,"position":p.get("position",""),"group":p.get("group","forward"),"totals":{},
                 "faceoffWinsAvailable":True})
             entry["gp"]+=p["gp"]
             entry["toiSeconds"]+=p["toiSeconds"]
@@ -118,27 +120,42 @@ def combine(season_data):
                 elif entry["totals"][key] is not None:entry["totals"][key]+=value
     return merged
 
+def percentile_map(players, field):
+    """Percentiles stay inside forward/defense groups and optional 200-minute population."""
+    result={}
+    for sample_name,minimum_seconds in (("all",0),("min200",12000)):
+        result[sample_name]={}
+        for group in ("forward","defense"):
+            group_players={pid:p for pid,p in players.items() if p.get("group")==group and p.get("toiSeconds",0)>=minimum_seconds}
+            result[sample_name][group]={"population":len(group_players),"metrics":{}}
+            for key in METRICS:
+                population=sorted(p[field][key] for p in group_players.values() if p[field].get(key) is not None)
+                metric={}
+                if population:
+                    for pid,p in group_players.items():
+                        value=p[field].get(key)
+                        metric[pid]=(round(100*(bisect.bisect_left(population,value)+bisect.bisect_right(population,value))/(2*len(population)),1) if value is not None else None)
+                result[sample_name][group]["metrics"][key]=metric
+    return result
+
 def publish_dataset(players):
     if len(players)<200:raise RuntimeError(f"Only {len(players)} eligible skaters")
     for p in players.values():
-        p["rates"]={key:round(value*3600/p["toiSeconds"],3) if value is not None else None
-                    for key,value in p["totals"].items()}
-        # Rates and totals have their own percentile populations.
-        p["percentiles"]={"total":{},"per60":{}}
-    for mode,field in (("total","totals"),("per60","rates")):
-        for key in METRICS:
-            population=sorted(p[field][key] for p in players.values() if p[field].get(key) is not None)
-            if not population:continue
-            for p in players.values():
-                value=p[field].get(key)
-                p["percentiles"][mode][key]=(round(100*(bisect.bisect_left(population,value)+
-                    bisect.bisect_right(population,value))/(2*len(population)),1)
-                    if value is not None else None)
+        p["rates"]={key:round(value*3600/p["toiSeconds"],3) if value is not None else None for key,value in p["totals"].items()}
+        p["perGame"]={key:round(value/p["gp"],3) if value is not None and p["gp"] else None for key,value in p["totals"].items()}
+        p["percentiles"]={}
+    percentile_sets={"total":percentile_map(players,"totals"),"perGame":percentile_map(players,"perGame"),"per60":percentile_map(players,"rates")}
+    for mode,samples in percentile_sets.items():
+        for sample_name,groups in samples.items():
+            for group,gdata in groups.items():
+                for key,values in gdata["metrics"].items():
+                    for pid,pct in values.items():
+                        players[pid].setdefault("percentiles",{}).setdefault(mode,{}).setdefault(sample_name,{})[key]=pct
+    populations={sample:{group:data["population"] for group,data in groups.items()} for sample,groups in percentile_sets["total"].items()}
     missing=sum(not p["faceoffWinsAvailable"] for p in players.values())
     complete=sum(p["totals"]["FPTS"] is not None for p in players.values())
     if not complete:raise RuntimeError("No valid FPTS values; preserving last published file")
-    return {"population":len(players),"missingFaceoffWinsCount":missing,
-            "fptsProvisional":missing>0,"players":players}
+    return {"population":len(players),"populations":populations,"minimumMinutes":{"all":0,"min200":200},"missingFaceoffWinsCount":missing,"fptsProvisional":missing>0,"players":players}
 
 def main():
     seasons={season:one_season(season) for season in SEASONS}
@@ -146,7 +163,7 @@ def main():
     last3=publish_dataset(combine([seasons[s] for s in SEASONS]))
     output={"season":SEASONS[-1],"seasons":SEASONS,
             "updatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
-            "minimumGames":1,"metrics":METRICS,
+            "minimumGames":1,"minimumMinutesOptions":[0,200],"groups":["forward","defense"],"modes":["total","perGame","per60"],"metrics":METRICS,
             "datasets":{"current":current,"last3":last3},
             "source":"NHL official skater summary, realtime, faceoffwins and timeonice reports"}
     # Atomic write so an interrupted run does not corrupt the snapshot.
