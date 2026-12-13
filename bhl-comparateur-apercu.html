@@ -195,10 +195,11 @@ async function loadBackgroundHistory(){
  Promise.allSettled(jobs).then(results=>{for(const r of results)if(r.status==='rejected')console.warn('Archive LNH en arrière-plan indisponible',r.reason)});
 }
 async function init(){try{
- const [scorersResult,detailsResult,idsResult,rosterResult,advancedResult,poolResult]=await Promise.allSettled([
+ const [scorersResult,detailsResult,idsResult,historicalIdsResult,rosterResult,advancedResult,poolResult]=await Promise.allSettled([
   fetch('data/production/scorers.json',{cache:'force-cache'}),
   fetch('data/fantrax-player-details.json',{cache:'force-cache'}),
   fetch('data/player-identity-map.json',{cache:'force-cache'}),
+  fetch('data/historical-player-identities.json',{cache:'force-cache'}),
   fetch('data/fantrax.json',{cache:'force-cache'}),
   fetch('data/nhl-advanced-stats.json',{cache:'no-cache'}),
   fetch('data/nhl-player-pool.json',{cache:'no-cache'})
@@ -206,7 +207,7 @@ async function init(){try{
  if(scorersResult.status!=='fulfilled'||!scorersResult.value.ok)throw Error('Fichier de statistiques indisponible');
  const json=await scorersResult.value.json();if(!Array.isArray(json.rows))throw Error('Format inattendu');rows=json.rows;
  if(detailsResult.status==='fulfilled'&&detailsResult.value.ok){const nhlData=await detailsResult.value.json();nhlExportDate=nhlData.exportDate||'';for(const p of Object.values(nhlData.players||{}))if(p?.name&&p.stats)nhlPlayers.set(normalizeName(p.name),p)}
- if(idsResult.status==='fulfilled'&&idsResult.value.ok){const identity=await idsResult.value.json();for(const p of Object.values(identity.players||{})){if(p.nhlId&&p.status==='confirmed'){for(const name of [p.fantraxName,p.nhlName,...(p.aliases||[])])if(name)identityMap.set(normalizeName(name),String(p.nhlId))}}}
+ const identitySources=[];if(historicalIdsResult.status==='fulfilled'&&historicalIdsResult.value.ok)identitySources.push(await historicalIdsResult.value.json());if(idsResult.status==='fulfilled'&&idsResult.value.ok)identitySources.push(await idsResult.value.json());for(const identity of identitySources){for(const p of Object.values(identity.players||{})){if(p.nhlId&&p.status==='confirmed'){for(const name of [p.fantraxName,p.nhlName,...(p.aliases||[])])if(name)identityMap.set(normalizeName(name),String(p.nhlId))}}}
  if(rosterResult.status==='fulfilled'&&rosterResult.value.ok){const roster=await rosterResult.value.json();for(const team of roster.teams||[])for(const player of team.players||[])if(player.name)currentTeams.set(normalizeName(player.name),team.name)}
  if(advancedResult.status==='fulfilled'&&advancedResult.value.ok){advancedPercentiles=await advancedResult.value.json();advancedNameIndex.clear();for(const [label,pid] of Object.entries(advancedPercentiles.nameIndex||{}))advancedNameIndex.set(normalizeName(label),String(pid));}
  const map=new Map(),byNhlId=new Map(),byName=new Map();
