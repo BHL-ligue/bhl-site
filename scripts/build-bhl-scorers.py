@@ -91,7 +91,16 @@ def main():
    # up to the latest completed one must be present before replacing the season.
    regular=sorted({int(p['period']) for p in report.get('periods',[]) if p.get('phase')=='regular' and p.get('status')!='not_scheduled' and p.get('teams')})
    if regular:
-    expected=list(range(min(regular),max(regular)+1))
+    # A missing first period is also a data loss, not a legitimate start.
+    # The season archive defines the expected completed periods; checking
+    # only min(regular)..max(regular) silently accepts a missing period 1.
+    archive=json.loads((ROOT/('data/ownership/'+report['season']+'.json')).read_text())
+    completed={int(p['number']) for p in archive.get('periods',[])
+               if int(p['number']) <= max(regular)
+               and p.get('available',True)
+               and (archive.get('firstPlayoffPeriod') is None
+                    or int(p['number']) < int(archive['firstPlayoffPeriod']))}
+    expected=sorted(completed) if completed else list(range(1,max(regular)+1))
     missing=sorted(set(expected)-set(regular))
     if missing:
      raise RuntimeError(f'Current-season regular periods missing from reconstruction: {missing}; keeping previously published Starts totals')
