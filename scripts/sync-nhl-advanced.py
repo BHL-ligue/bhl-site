@@ -6,7 +6,10 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-DEST=Path(__file__).resolve().parents[1]/"data/nhl-advanced-stats.json"
+ROOT=Path(__file__).resolve().parents[1]
+DEST=ROOT/"data/nhl-advanced-stats.json"
+PLAYERS_DEST=ROOT/"data/nhl-player-pool.json"
+TEAM_CODES=["ANA","BOS","BUF","CAR","CBJ","CGY","CHI","COL","DAL","DET","EDM","FLA","LAK","MIN","MTL","NJD","NSH","NYI","NYR","OTT","PHI","PIT","SEA","SJS","STL","TBL","TOR","UTA","VAN","VGK","WPG","WSH"]
 SEASONS=["20242025","20252026","20262027"]
 METRICS={"FPTS":"FPTS","PTS":"PTS","G":"B","A":"A","SOG":"TIRS","HIT":"HITS","BLK":"BLOCS","TK":"TK","FOW":"MÀJ","TOI":"TOI","PPTOI":"PPTOI","PKTOI":"PKTOI"}
 GOALIE_METRICS={"FPTS":"FPTS","FPG":"FP/GP","W":"V","GA":"BA","SV":"ARR","SHO":"BL","SVPCT":"%ARR","GAA":"MBA"}
@@ -63,6 +66,31 @@ def realtime_fallback(season,pid):
     except (OSError,ValueError,KeyError) as exc:
         print(f"Realtime fallback unavailable for {season} / {pid}: {exc}")
         return {}
+
+def localized(value):
+    if isinstance(value,dict):return str(value.get("default") or next(iter(value.values()),""))
+    return str(value or "")
+
+def player_pool():
+    """Current NHL rosters plus every NHL club prospect list."""
+    players={}
+    for team in TEAM_CODES:
+        endpoints=[(f"https://api-web.nhle.com/v1/roster/{team}/current","roster"),
+                   (f"https://api-web.nhle.com/v1/prospects/{team}","prospect")]
+        for endpoint,source in endpoints:
+            try:data=get(endpoint)
+            except Exception as exc:
+                print(f"Player pool {source} unavailable for {team}: {exc}");continue
+            for section in ("forwards","defensemen","goalies"):
+                for p in data.get(section,[]) or []:
+                    pid=str(p.get("id") or "")
+                    if not pid:continue
+                    name=(localized(p.get("firstName"))+" "+localized(p.get("lastName"))).strip()
+                    old=players.get(pid,{})
+                    players[pid]={"id":pid,"name":name or old.get("name",""),"position":p.get("positionCode") or old.get("position",""),
+                        "team":team if source=="roster" or not old.get("team") else old.get("team"),"headshot":p.get("headshot") or old.get("headshot",""),
+                        "roster":bool(old.get("roster")) or source=="roster","prospect":bool(old.get("prospect")) or source=="prospect"}
+    return players
 
 def one_season(season):
     summary=by_id(report("summary",season))
@@ -237,6 +265,11 @@ def main():
     last3=publish_dataset(combine([seasons[s] for s in SEASONS]))
     current_goalies=publish_goalies(combine_goalies([goalies[SEASONS[-1]]]))
     last3_goalies=publish_goalies(combine_goalies([goalies[s] for s in SEASONS]))
+    pool=player_pool()
+    for dataset in (last3,current):
+        for pid,p in dataset["players"].items():
+            pool.setdefault(pid,{"id":pid,"name":p.get("name",""),"position":p.get("position",""),"team":"","headshot":"","roster":False,"prospect":False})
+    PLAYERS_DEST.write_text(json.dumps({"updatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"players":pool},ensure_ascii=False,separators=(",",":"))+"\\n",encoding="utf-8")
     name_index={}
     for dataset in (last3,current):
         for pid,p in dataset["players"].items():
