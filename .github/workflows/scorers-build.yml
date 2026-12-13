@@ -122,13 +122,21 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/ownership data/production/starts.json data/production/scorers.json data/production/summary.json data/production/diagnostics.json data/production/hit-investigation-2023-24.json data/production/hit-player-evidence-2023-24.json data/production/hit-reconciliation-2023-24.csv data/production/fantrax-hit-source-check-2023-24.json data/home-top-scorers.json data/player-profile-index.json
           if ! git diff --cached --quiet; then
-            git commit -m "Publier le classement historique BHL provisoire"
-            # Changes to the website may land while the long scorer audit runs.
-            # Replay only this generated-data commit on top of the latest main,
-            # without overwriting any intervening website modifications.
+            # Save only the generated files, then replay them on the latest
+            # main. A rebase of generated JSON frequently conflicts with the
+            # parallel Fantrax and scorer workflows.
+            mkdir -p /tmp/bhl-generated
+            git diff --cached --name-only -z | tar --null -T - -cf /tmp/bhl-generated.tar
             for attempt in 1 2 3 4 5; do
               git fetch origin main
-              git rebase origin/main
+              git reset --hard origin/main
+              tar -xf /tmp/bhl-generated.tar
+              git add data/ownership data/production/starts.json data/production/scorers.json data/production/summary.json data/production/diagnostics.json data/production/hit-investigation-2023-24.json data/production/hit-player-evidence-2023-24.json data/production/hit-reconciliation-2023-24.csv data/production/fantrax-hit-source-check-2023-24.json data/home-top-scorers.json data/player-profile-index.json
+              if git diff --cached --quiet; then
+                echo "Les données calculées sont déjà publiées." >> "$GITHUB_STEP_SUMMARY"
+                break
+              fi
+              git commit -m "Publier le classement historique BHL provisoire"
               if git push origin HEAD:main; then
                 echo "Données BHL publiées avec succès (tentative $attempt)." >> "$GITHUB_STEP_SUMMARY"
                 break
