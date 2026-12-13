@@ -708,7 +708,21 @@ async function bhlHistoricalScorers(name,target,fantraxId){
   if(!bhlHistoricalScorersCache.promise)bhlHistoricalScorersCache.promise=fetch('data/production/scorers.json').then(r=>{if(!r.ok)throw Error('Données non disponibles');return r.json()}).catch(e=>{bhlHistoricalScorersCache.promise=null;throw e});
   const data=await bhlHistoricalScorersCache.promise;
   if(!target.isConnected)return;
-  const rows=(data.rows||[]).map((row,index)=>({...row,_index:index})).filter(row=>fantraxId?String(row.id)===String(fantraxId):norm(row.name)===norm(name));
+  let allRows=(data.rows||[]).map((row,index)=>({...row,_index:index}));
+  try{
+   const response=await fetch('data/production/current-period.json',{cache:'no-store'});
+   if(response.ok){
+    const live=await response.json();
+    for(const p of live.players||[])allRows.push({season:'2026-27',phase:'regular',id:p.id,name:p.name,team:p.team,kind:p.positionGroup==='goalie'?'goalie':'skater',positionGroup:p.positionGroup,fpts:Number(p.fpts)||0,starts:Number(p.starts)||1,gp:Number(p.gp)||0,_current:true,_index:allRows.length});
+   }
+  }catch(e){console.warn('Production BHL courante indisponible',e)}
+  const grouped=new Map();
+  for(const row of allRows.filter(row=>fantraxId?String(row.id)===String(fantraxId):norm(row.name)===norm(name))){
+   const key=[row.season,row.phase,row.id,row.team,row.positionGroup].join('|');
+   if(!grouped.has(key))grouped.set(key,{...row});
+   else{const x=grouped.get(key);x.fpts=Number(x.fpts||0)+Number(row.fpts||0);x.starts=Number(x.starts||0)+Number(row.starts||0);x.gp=Number(x.gp||0)+Number(row.gp||0);x._current=x._current||row._current;}
+  }
+  const rows=[...grouped.values()];
   if(!rows.length){target.textContent='Aucune production BHL reconstituée pour ce joueur.';return}
   // The scorer builder inserts records in period order. For multiple BHL teams
   // in one season, the last encountered team is the most recently played for.
