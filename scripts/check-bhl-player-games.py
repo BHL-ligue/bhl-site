@@ -61,13 +61,27 @@ def main():
         historical = [r for r in starts if r.get('season') == '2026-27' and r.get('id') == pid]
         published = {int(r['period']): r.get('gp', 0) for r in historical}
         provisional = [r for r in live.get('players', []) if r.get('id') == pid]
+        current_period = int(live.get('period') or 0)
+        live_gp = sum(int(r.get('gp') or 0) for r in provisional)
+        # Current-period data are provisional; do not mistake an absent
+        # historical period (such as period 10) for zero NHL games.
+        duplicated = {str(g['gameId']): sorted({n for n, entries in by_period.items()
+                       for entry in entries if str(entry['gameId']) == str(g['gameId'])})
+                      for g in games}
+        duplicated = {gid: periods for gid, periods in duplicated.items() if len(periods) > 1}
         details = []
         for p in periods:
             n = p['number']
             expected = by_period.get(n, [])
             actual = published.get(n)
+            if actual is None and n == current_period:
+                actual = live_gp
+                source = 'current_period_provisional'
+            else:
+                source = 'historical' if actual is not None else 'missing_period'
             details.append({'period': n, 'start': p['start'], 'end': p['end'],
                             'calendarGames': len(expected), 'publishedGP': actual,
+                            'source': source,
                             'difference': None if actual is None else len(expected) - actual,
                             'gameIds': expected,
                             'status': 'not_published' if actual is None else
@@ -77,7 +91,9 @@ def main():
             'historicalGP': sum(r.get('gp', 0) for r in historical),
             'liveGP': sum(r.get('gp', 0) for r in provisional),
             'calendarEligibleGP': sum(len(v) for v in by_period.values()),
-            'outsideCalendar': outside, 'periodDetails': details
+            'outsideCalendar': outside, 'duplicateGameAssignments': duplicated,
+            'missingHistoricalPeriods': [d['period'] for d in details if d['source'] == 'missing_period'],
+            'periodDetails': details
         }, ensure_ascii=False), flush=True)
 
 
