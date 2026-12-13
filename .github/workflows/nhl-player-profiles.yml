@@ -2,7 +2,9 @@ name: Actualiser les profils officiels LNH
 on:
   workflow_dispatch:
   schedule:
-    # Deux passages nocturnes: le second rattrape un retard de l'API LNH ou de GitHub Actions.\n    - cron: '28 8 * * *'\n    - cron: '28 10 * * *'
+    # Deux passages nocturnes: le second rattrape un retard de l'API LNH ou de GitHub Actions.
+    - cron: '28 8 * * *'
+    - cron: '28 10 * * *'
   push:
     branches: [main]
     paths:
