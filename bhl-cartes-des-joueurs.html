@@ -1301,10 +1301,16 @@ async function init(){try{
  try{
   if(document.fonts?.ready)await document.fonts.ready;
   card.classList.add('exporting-card');
-  if(photo&&originalPhoto){
-   const proxy='https://wsrv.nl/?url='+encodeURIComponent(originalPhoto)+'&output=png';
-   photo.src=proxy;
-   await new Promise(resolve=>{if(photo.complete)return resolve();const done=()=>resolve();photo.addEventListener('load',done,{once:true});photo.addEventListener('error',done,{once:true});setTimeout(resolve,5000)});
+  if(photo&&originalPhoto&&!photo.hidden){
+   await photo.decode();
+   const source=photo.currentSrc||photo.src;
+   const proxy='https://wsrv.nl/?url='+encodeURIComponent(source)+'&output=png';
+   const response=await fetch(proxy,{cache:'no-store'});
+   if(!response.ok)throw new Error('Portrait indisponible');
+   const blob=await response.blob();
+   const embedded=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)});
+   photo.src=embedded;
+   await photo.decode();
   }
   const width=Math.ceil(card.getBoundingClientRect().width);
   const height=Math.ceil(card.getBoundingClientRect().height);
@@ -1313,7 +1319,7 @@ async function init(){try{
    filter:node=>{
     if(node?.tagName!=='IMG'||!node?.src)return true;
     const src=String(node.src);
-    return new URL(src,location.href).origin===location.origin||src.startsWith('https://wsrv.nl/');
+    return src.startsWith('data:image/')||new URL(src,location.href).origin===location.origin||src.startsWith('https://wsrv.nl/');
    }
   });
   const player=(names.get($('playerA').value)||'joueur').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
