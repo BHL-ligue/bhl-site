@@ -86,6 +86,38 @@ def main():
                             'gameIds': expected,
                             'status': 'not_published' if actual is None else
                                       'mismatch' if len(expected) != actual else 'match'})
+        # Compare the exact NHL summary game IDs used by the production
+        # calculator, not just the aggregate GP total. This identifies which
+        # games disappear from the stats REST report.
+        if pid == '02un4':
+            import urllib.parse
+            for detail in details:
+                if detail['status'] not in ('mismatch', 'not_published'):
+                    continue
+                expected_ids = {str(g['gameId']) for g in detail['gameIds']}
+                if not expected_ids:
+                    continue
+                first = (dt.date.fromisoformat(detail['start'][:10]) - dt.timedelta(days=2)).isoformat()
+                last = (dt.date.fromisoformat(detail['end'][:10]) + dt.timedelta(days=2)).isoformat()
+                expr = f'gameTypeId=2 and seasonId=20262027 and gameDate>="{first}" and gameDate<="{last}"'
+                found = set()
+                offset = 0
+                while True:
+                    query = urllib.parse.urlencode({'isAggregate': 'false', 'isGame': 'true',
+                                                    'start': offset, 'limit': 100, 'cayenneExp': expr})
+                    page = fetch('https://api.nhle.com/stats/rest/en/skater/summary?' + query)
+                    rows = page.get('data', [])
+                    found.update(str(x.get('gameId')) for x in rows
+                                 if str(x.get('playerId')) == str(nhl_id))
+                    offset += len(rows)
+                    if not rows or offset >= int(page.get('total', offset)):
+                        break
+                print('BHL_GAME_REPORT_GAP', json.dumps({
+                    'fantraxId': pid, 'period': detail['period'],
+                    'expectedGameIds': sorted(expected_ids),
+                    'presentInNhlSummary': sorted(expected_ids & found),
+                    'missingFromNhlSummary': sorted(expected_ids - found),
+                }), flush=True)
         print('BHL_GAME_AUDIT', json.dumps({
             'fantraxId': pid, 'nhlId': nhl_id, 'nhlGames': len(games),
             'historicalGP': sum(r.get('gp', 0) for r in historical),
