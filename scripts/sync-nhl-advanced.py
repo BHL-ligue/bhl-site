@@ -269,7 +269,7 @@ def main():
     for dataset in (last3,current):
         for pid,p in dataset["players"].items():
             pool.setdefault(pid,{"id":pid,"name":p.get("name",""),"position":p.get("position",""),"team":"","headshot":"","roster":False,"prospect":False})
-    PLAYERS_DEST.write_text(json.dumps({"updatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"players":pool},ensure_ascii=False,separators=(",",":"))+"\\n",encoding="utf-8")
+    PLAYERS_DEST.write_text(json.dumps({"updatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"players":pool},ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
     name_index={}
     for dataset in (last3,current):
         for pid,p in dataset["players"].items():
