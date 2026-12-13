@@ -77,22 +77,24 @@
     {
       "season": "2026-27",
       "compared": 160,
-      "matching": 34,
-      "mismatches": 126,
-      "unresolvedPlayerPeriods": 88,
-      "scoreDifferencePeriods": 38,
+      "matching": 0,
+      "mismatches": 160,
+      "unresolvedPlayerPeriods": 44,
+      "scoreDifferencePeriods": 116,
       "categoryOnlyPeriods": 0
     }
   ],
   "categoryFrequency": {
-    "Hit": 396,
-    "SOG": 150,
-    "Blk": 120,
-    "FOW": 110,
-    "Tk": 80,
-    "A": 75,
-    "G": 65,
-    "SV": 42
+    "Hit": 445,
+    "SOG": 195,
+    "Blk": 177,
+    "FOW": 173,
+    "Tk": 137,
+    "A": 117,
+    "G": 81,
+    "SV": 44,
+    "GA": 2,
+    "W": 2
   },
   "mismatches": [
     {
@@ -5164,38 +5166,21 @@
       "season": "2026-27",
       "phase": "regular",
       "period": 1,
-      "team": "Ottawa Senators",
-      "official": 169.1,
-      "calculated": 159.9,
+      "team": "Nashville Predators",
+      "official": 125.4,
+      "calculated": 111.25,
       "difference": null,
       "unresolved": [
-        "04qy5"
+        "03w5m",
+        "05ltt"
       ],
       "categoryDifferences": {
-        "SOG": -2.7,
-        "G": -3.0,
-        "A": -2.5,
-        "Hit": -0.8,
-        "Blk": -0.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 1,
-      "team": "Québec Nordiques",
-      "official": 144.4,
-      "calculated": 144.1,
-      "difference": null,
-      "unresolved": [
-        "06bdr"
-      ],
-      "categoryDifferences": {
-        "SOG": -0.3,
+        "Blk": -0.6,
+        "SOG": -1.5,
+        "FOW": -0.55,
         "Tk": -0.1,
-        "Hit": -0.5,
-        "Blk": 0.6
+        "Hit": -1.4,
+        "A": -10.0
       },
       "reason": "unresolved_player"
     },
@@ -5203,21 +5188,42 @@
       "season": "2026-27",
       "phase": "regular",
       "period": 1,
-      "team": "Boston Bruins",
-      "official": 97.7,
-      "calculated": 87.35,
+      "team": "Chicago Blackhawks",
+      "official": 117.0,
+      "calculated": 99.25,
       "difference": null,
       "unresolved": [
-        "05r1i"
+        "051xf",
+        "03rad"
       ],
       "categoryDifferences": {
-        "SOG": -0.6,
-        "Tk": -0.3,
-        "G": -3.0,
-        "A": -5.0,
-        "Hit": -0.3,
-        "FOW": -0.75,
-        "Blk": -0.4
+        "Blk": -3.6,
+        "SOG": -2.1,
+        "FOW": -0.55,
+        "Tk": -0.1,
+        "Hit": -0.4,
+        "G": -6.0,
+        "A": -5.0
+      },
+      "reason": "unresolved_player"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 1,
+      "team": "New York Rangers",
+      "official": 128.0,
+      "calculated": 118.2,
+      "difference": null,
+      "unresolved": [
+        "04xjf"
+      ],
+      "categoryDifferences": {
+        "Blk": -0.6,
+        "SOG": -0.3,
+        "FOW": -0.8,
+        "Hit": -0.6,
+        "A": -7.5
       },
       "reason": "unresolved_player"
     },
@@ -5227,37 +5233,102 @@
       "period": 1,
       "team": "Atlanta Thrashers",
       "official": 113.25,
-      "calculated": 112.25,
+      "calculated": 110.3,
       "difference": null,
       "unresolved": [
-        "02azb"
+        "05xrx"
       ],
       "categoryDifferences": {
-        "SOG": -0.6,
-        "Tk": -0.2,
-        "Hit": 0.4,
-        "FOW": -0.6
+        "Blk": -0.6,
+        "SOG": -1.2,
+        "FOW": -0.25,
+        "Tk": -0.1,
+        "Hit": -0.8
       },
       "reason": "unresolved_player"
     },
     {
       "season": "2026-27",
       "phase": "regular",
-      "period": 2,
-      "team": "Nashville Predators",
-      "official": 141.35,
-      "calculated": 133.95,
+      "period": 1,
+      "team": "Florida Panthers",
+      "official": 81.05,
+      "calculated": 75.75,
       "difference": null,
       "unresolved": [
-        "03eb3",
-        "03w5m"
+        "02g00"
       ],
       "categoryDifferences": {
-        "SOG": -3.3,
-        "Tk": -0.3,
+        "Blk": -1.6,
+        "FOW": -0.4,
+        "Tk": -0.1,
+        "Hit": -0.7,
+        "A": -2.5
+      },
+      "reason": "unresolved_player"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 1,
+      "team": "Hartford Whalers",
+      "official": 99.0,
+      "calculated": 87.0,
+      "difference": null,
+      "unresolved": [
+        "02fzj",
+        "01f6d"
+      ],
+      "categoryDifferences": {
+        "Blk": -1.8,
+        "SOG": -2.7,
+        "FOW": -1.1,
+        "Tk": -0.2,
+        "Hit": -0.7,
         "G": -3.0,
-        "Hit": -0.4,
-        "Blk": -0.4
+        "A": -2.5
+      },
+      "reason": "unresolved_player"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 1,
+      "team": "Colorado Avalanche",
+      "official": 139.4,
+      "calculated": 129.25,
+      "difference": null,
+      "unresolved": [
+        "01c12"
+      ],
+      "categoryDifferences": {
+        "Blk": -1.2,
+        "SOG": -2.4,
+        "FOW": -0.95,
+        "Tk": -0.1,
+        "Hit": -0.5,
+        "A": -5.0
+      },
+      "reason": "unresolved_player"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 1,
+      "team": "Anaheim Mighty Ducks",
+      "official": 126.75,
+      "calculated": 112.85,
+      "difference": null,
+      "unresolved": [
+        "05rjh"
+      ],
+      "categoryDifferences": {
+        "Blk": -1.2,
+        "SOG": -2.7,
+        "FOW": -0.8,
+        "Tk": -0.5,
+        "Hit": -1.2,
+        "A": -7.5
       },
       "reason": "unresolved_player"
     },
@@ -5267,81 +5338,22 @@
       "period": 2,
       "team": "Ottawa Senators",
       "official": 174.3,
-      "calculated": 147.1,
+      "calculated": 152.9,
       "difference": null,
       "unresolved": [
-        "03924"
+        "02azh"
       ],
       "categoryDifferences": {
-        "SOG": -5.1,
-        "Tk": 0.2,
-        "G": -6.0,
-        "A": -15.0,
-        "Hit": 1.3,
-        "FOW": -1.2,
-        "Blk": -1.4
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 2,
-      "team": "Minnesota North Stars",
-      "official": 83.5,
-      "calculated": 79.1,
-      "difference": null,
-      "unresolved": [
-        "04lo0"
-      ],
-      "categoryDifferences": {
-        "SOG": -2.7,
-        "Tk": -0.2,
-        "Hit": -0.3,
-        "Blk": -1.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 2,
-      "team": "Chicago Blackhawks",
-      "official": 141.85,
-      "calculated": 127.65,
-      "difference": null,
-      "unresolved": [
-        "0644f",
-        "03rad"
-      ],
-      "categoryDifferences": {
-        "SOG": -6.3,
-        "Tk": 0.1,
+        "GA": 1.0,
+        "W": -4.0,
+        "Blk": -1.2,
+        "SOG": -3.6,
+        "FOW": -1.0,
+        "Tk": -0.3,
+        "SV": -2.8,
+        "Hit": -1.5,
         "G": -3.0,
-        "A": -7.5,
-        "Hit": 0.2,
-        "FOW": 1.7,
-        "Blk": 0.6
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 2,
-      "team": "California Golden Seals",
-      "official": 128.6,
-      "calculated": 122.4,
-      "difference": null,
-      "unresolved": [
-        "020f4"
-      ],
-      "categoryDifferences": {
-        "SOG": -1.2,
-        "Tk": -0.1,
-        "A": -2.5,
-        "Hit": -0.4,
-        "Blk": -2.0
+        "A": -5.0
       },
       "reason": "unresolved_player"
     },
@@ -5351,17 +5363,18 @@
       "period": 2,
       "team": "Montréal Canadiens",
       "official": 181.6,
-      "calculated": 174.5,
+      "calculated": 168.85,
       "difference": null,
       "unresolved": [
-        "03d09"
+        "03ra8"
       ],
       "categoryDifferences": {
-        "SOG": -3.0,
-        "Tk": -0.3,
-        "G": -3.0,
-        "Hit": -0.2,
-        "Blk": -0.6
+        "Blk": -1.0,
+        "SOG": -4.5,
+        "FOW": -0.85,
+        "Tk": -0.2,
+        "Hit": -1.2,
+        "A": -5.0
       },
       "reason": "unresolved_player"
     },
@@ -5369,19 +5382,22 @@
       "season": "2026-27",
       "phase": "regular",
       "period": 2,
-      "team": "Québec Nordiques",
-      "official": 150.9,
-      "calculated": 141.25,
+      "team": "New York Rangers",
+      "official": 138.8,
+      "calculated": 117.4,
       "difference": null,
       "unresolved": [
-        "05y3a"
+        "05ymj",
+        "061im"
       ],
       "categoryDifferences": {
-        "SOG": -0.9,
-        "A": -7.5,
-        "Hit": -0.1,
-        "FOW": -0.75,
-        "Blk": -0.4
+        "Blk": -1.4,
+        "SOG": -4.2,
+        "FOW": -0.7,
+        "Tk": -0.6,
+        "Hit": -1.0,
+        "G": -6.0,
+        "A": -7.5
       },
       "reason": "unresolved_player"
     },
@@ -5391,19 +5407,16 @@
       "period": 2,
       "team": "Boston Bruins",
       "official": 126.8,
-      "calculated": 116.2,
+      "calculated": 123.9,
       "difference": null,
       "unresolved": [
-        "05gvo",
-        "0042t"
+        "06bde"
       ],
       "categoryDifferences": {
-        "SOG": -3.0,
+        "Blk": -0.6,
+        "SOG": -1.5,
         "Tk": -0.3,
-        "G": -3.0,
-        "A": -2.5,
-        "Hit": -0.8,
-        "Blk": -1.0
+        "Hit": -0.5
       },
       "reason": "unresolved_player"
     },
@@ -5413,17 +5426,17 @@
       "period": 2,
       "team": "Atlanta Thrashers",
       "official": 98.5,
-      "calculated": 85.8,
+      "calculated": 87.45,
       "difference": null,
       "unresolved": [
-        "02nok"
+        "03as9"
       ],
       "categoryDifferences": {
-        "SOG": -1.8,
-        "G": -6.0,
-        "A": -5.0,
-        "Hit": -0.3,
-        "Blk": 0.4
+        "Blk": -1.0,
+        "SOG": -2.1,
+        "FOW": -2.55,
+        "Hit": -0.4,
+        "A": -5.0
       },
       "reason": "unresolved_player"
     },
@@ -5431,164 +5444,23 @@
       "season": "2026-27",
       "phase": "regular",
       "period": 2,
-      "team": "Hartford Whalers",
-      "official": 166.8,
-      "calculated": 161.0,
+      "team": "Florida Panthers",
+      "official": 72.0,
+      "calculated": 56.5,
       "difference": null,
       "unresolved": [
-        "05k8c"
+        "04ezy"
       ],
       "categoryDifferences": {
-        "SOG": -2.7,
-        "G": -3.0,
-        "Hit": -0.5,
-        "Blk": 0.4
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 2,
-      "team": "Colorado Avalanche",
-      "official": 193.5,
-      "calculated": 180.7,
-      "difference": null,
-      "unresolved": [
-        "02b76",
-        "01c12"
-      ],
-      "categoryDifferences": {
-        "SOG": -3.0,
-        "G": -6.0,
-        "Hit": -1.0,
-        "FOW": -2.6,
-        "Blk": -0.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 2,
-      "team": "Anaheim Mighty Ducks",
-      "official": 143.9,
-      "calculated": 135.7,
-      "difference": null,
-      "unresolved": [
-        "04uqa"
-      ],
-      "categoryDifferences": {
-        "SOG": -1.2,
-        "G": -6.0,
-        "Hit": -0.8,
-        "Blk": -0.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 3,
-      "team": "Nashville Predators",
-      "official": 180.75,
-      "calculated": 177.0,
-      "difference": null,
-      "unresolved": [
-        "03w5m"
-      ],
-      "categoryDifferences": {
-        "SOG": -1.2,
-        "Tk": 0.2,
-        "A": -2.5,
-        "FOW": 0.15,
-        "Blk": -0.4
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 3,
-      "team": "Toronto Maple Leafs",
-      "official": 163.9,
-      "calculated": 151.95,
-      "difference": null,
-      "unresolved": [
-        "02wy3"
-      ],
-      "categoryDifferences": {
-        "SOG": -1.2,
-        "G": -6.0,
-        "A": -2.5,
-        "FOW": -2.05,
-        "Blk": -0.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 3,
-      "team": "Minnesota North Stars",
-      "official": 116.9,
-      "calculated": 111.4,
-      "difference": null,
-      "unresolved": [
-        "04lo0",
-        "06hcr"
-      ],
-      "categoryDifferences": {
-        "SOG": -2.4,
+        "GA": 2.0,
+        "W": -4.0,
+        "Blk": -1.2,
+        "SOG": -2.1,
+        "FOW": -0.6,
         "Tk": -0.2,
-        "A": -2.5,
-        "Hit": -0.2,
-        "Blk": -0.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 3,
-      "team": "Chicago Blackhawks",
-      "official": 131.2,
-      "calculated": 120.4,
-      "difference": null,
-      "unresolved": [
-        "0644f",
-        "03rad"
-      ],
-      "categoryDifferences": {
-        "SOG": -3.0,
-        "G": -3.0,
-        "A": -7.5,
-        "Hit": 0.6,
-        "FOW": 0.9,
-        "Blk": 1.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 3,
-      "team": "California Golden Seals",
-      "official": 94.95,
-      "calculated": 80.6,
-      "difference": null,
-      "unresolved": [
-        "051lz",
-        "020f4"
-      ],
-      "categoryDifferences": {
-        "SOG": -2.7,
-        "Tk": -0.1,
-        "G": -3.0,
-        "A": -5.0,
-        "Hit": -0.8,
-        "FOW": -1.15,
-        "Blk": -1.6
+        "SV": -4.8,
+        "Hit": -1.6,
+        "G": -3.0
       },
       "reason": "unresolved_player"
     },
@@ -5598,87 +5470,19 @@
       "period": 3,
       "team": "Montréal Canadiens",
       "official": 181.4,
-      "calculated": 150.55,
+      "calculated": 162.35,
       "difference": null,
       "unresolved": [
-        "03d09",
-        "03jvu"
+        "023wa"
       ],
       "categoryDifferences": {
+        "Blk": -0.8,
         "SOG": -3.6,
-        "Tk": -0.7,
-        "G": -6.0,
-        "A": -20.0,
-        "Hit": -0.6,
-        "FOW": 1.25,
-        "Blk": -1.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 3,
-      "team": "Québec Nordiques",
-      "official": 156.15,
-      "calculated": 151.6,
-      "difference": null,
-      "unresolved": [
-        "05y3a"
-      ],
-      "categoryDifferences": {
-        "SOG": -0.9,
-        "G": -3.0,
-        "Hit": -0.1,
-        "FOW": -0.35,
-        "Blk": -0.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 3,
-      "team": "Boston Bruins",
-      "official": 112.8,
-      "calculated": 89.0,
-      "difference": null,
-      "unresolved": [
-        "05gvo",
-        "0042t",
-        "04mx6"
-      ],
-      "categoryDifferences": {
-        "SOG": -3.9,
+        "FOW": -0.25,
         "Tk": -0.3,
-        "G": -9.0,
-        "A": -10.0,
-        "Hit": -1.4,
-        "FOW": 1.4,
-        "Blk": -0.6
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 3,
-      "team": "Atlanta Thrashers",
-      "official": 123.85,
-      "calculated": 106.95,
-      "difference": null,
-      "unresolved": [
-        "02nok",
-        "03as9"
-      ],
-      "categoryDifferences": {
-        "SOG": -3.3,
-        "Tk": 0.1,
+        "Hit": -0.6,
         "G": -6.0,
-        "A": -5.0,
-        "Hit": -0.2,
-        "FOW": -1.5,
-        "Blk": -1.0
+        "A": -7.5
       },
       "reason": "unresolved_player"
     },
@@ -5688,80 +5492,19 @@
       "period": 3,
       "team": "Florida Panthers",
       "official": 196.25,
-      "calculated": 184.0,
+      "calculated": 164.4,
       "difference": null,
       "unresolved": [
         "04y4m"
       ],
       "categoryDifferences": {
-        "SOG": -2.4,
-        "Tk": -0.1,
-        "G": -3.0,
-        "A": -5.0,
-        "Hit": -0.2,
-        "FOW": -1.15,
-        "Blk": -0.4
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 3,
-      "team": "Hartford Whalers",
-      "official": 194.75,
-      "calculated": 191.85,
-      "difference": null,
-      "unresolved": [
-        "05k8c"
-      ],
-      "categoryDifferences": {
-        "SOG": -2.1,
-        "Tk": -0.1,
-        "Hit": -0.7
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 3,
-      "team": "Colorado Avalanche",
-      "official": 171.1,
-      "calculated": 162.3,
-      "difference": null,
-      "unresolved": [
-        "01c12"
-      ],
-      "categoryDifferences": {
-        "SOG": -0.9,
-        "Tk": 0.3,
-        "G": -3.0,
-        "A": -7.5,
-        "Hit": 0.9,
-        "FOW": 1.0,
-        "Blk": 0.4
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 4,
-      "team": "Nashville Predators",
-      "official": 137.2,
-      "calculated": 129.65,
-      "difference": null,
-      "unresolved": [
-        "062h5"
-      ],
-      "categoryDifferences": {
-        "SOG": -1.5,
-        "G": -3.0,
-        "A": -5.0,
-        "Hit": 0.4,
-        "FOW": 1.35,
-        "Blk": 0.2
+        "Blk": -1.6,
+        "SOG": -5.4,
+        "FOW": -2.45,
+        "Tk": -0.3,
+        "Hit": -0.6,
+        "G": -9.0,
+        "A": -12.5
       },
       "reason": "unresolved_player"
     },
@@ -5771,20 +5514,20 @@
       "period": 4,
       "team": "Ottawa Senators",
       "official": 149.6,
-      "calculated": 133.85,
+      "calculated": 135.15,
       "difference": null,
       "unresolved": [
-        "04kyh",
-        "03169",
-        "03wor"
+        "03kra",
+        "03169"
       ],
       "categoryDifferences": {
-        "SOG": -4.5,
-        "G": -6.0,
-        "A": -5.0,
-        "Hit": -1.0,
-        "FOW": 0.95,
-        "Blk": -0.2
+        "Blk": -2.4,
+        "SOG": -4.2,
+        "FOW": -0.25,
+        "Tk": -0.2,
+        "Hit": -1.9,
+        "G": -3.0,
+        "A": -2.5
       },
       "reason": "unresolved_player"
     },
@@ -5794,18 +5537,19 @@
       "period": 4,
       "team": "Minnesota North Stars",
       "official": 142.15,
-      "calculated": 121.3,
+      "calculated": 114.35,
       "difference": null,
       "unresolved": [
-        "05rf2"
+        "05riz"
       ],
       "categoryDifferences": {
-        "SOG": -4.5,
-        "G": -12.0,
-        "A": -2.5,
-        "Hit": -0.2,
-        "FOW": -1.05,
-        "Blk": -0.6
+        "Blk": -1.4,
+        "SOG": -2.7,
+        "FOW": -0.6,
+        "Tk": -0.2,
+        "Hit": -2.4,
+        "G": -3.0,
+        "A": -17.5
       },
       "reason": "unresolved_player"
     },
@@ -5813,21 +5557,21 @@
       "season": "2026-27",
       "phase": "regular",
       "period": 4,
-      "team": "Detroit Red Wings",
-      "official": 187.7,
-      "calculated": 165.5,
+      "team": "Montréal Canadiens",
+      "official": 153.85,
+      "calculated": 135.25,
       "difference": null,
       "unresolved": [
-        "027i6",
-        "03e1m"
+        "03jvu"
       ],
       "categoryDifferences": {
-        "SOG": -3.6,
+        "Blk": -1.8,
+        "SOG": -5.1,
+        "FOW": -0.8,
         "Tk": -0.1,
-        "G": -6.0,
-        "A": -10.0,
-        "Hit": -0.4,
-        "FOW": -2.1
+        "Hit": -0.3,
+        "G": -3.0,
+        "A": -7.5
       },
       "reason": "unresolved_player"
     },
@@ -5835,25 +5579,21 @@
       "season": "2026-27",
       "phase": "regular",
       "period": 4,
-      "team": "Chicago Blackhawks",
-      "official": 135.2,
-      "calculated": 85.2,
+      "team": "New York Rangers",
+      "official": 184.7,
+      "calculated": 165.7,
       "difference": null,
       "unresolved": [
-        "05rjd",
-        "01f3e",
-        "01sif",
-        "03jxy",
-        "04zb4"
+        "02zpp"
       ],
       "categoryDifferences": {
-        "SOG": -12.9,
-        "Tk": -0.4,
-        "G": -15.0,
-        "A": -15.0,
-        "Hit": -1.4,
-        "FOW": -2.7,
-        "Blk": -2.6
+        "Blk": -1.0,
+        "SOG": -3.3,
+        "FOW": -0.5,
+        "Tk": -0.5,
+        "Hit": -0.7,
+        "G": -3.0,
+        "A": -10.0
       },
       "reason": "unresolved_player"
     },
@@ -5863,58 +5603,19 @@
       "period": 4,
       "team": "Québec Nordiques",
       "official": 166.65,
-      "calculated": 154.2,
+      "calculated": 146.45,
       "difference": null,
       "unresolved": [
-        "05r50",
-        "01skr"
+        "06hco"
       ],
       "categoryDifferences": {
-        "SOG": -3.6,
+        "Blk": -1.2,
+        "SOG": -3.9,
+        "FOW": -0.4,
         "Tk": -0.1,
-        "G": -6.0,
-        "Hit": -0.1,
-        "FOW": -1.65,
-        "Blk": -1.0
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 4,
-      "team": "Atlanta Thrashers",
-      "official": 125.4,
-      "calculated": 124.9,
-      "difference": null,
-      "unresolved": [
-        "039ch"
-      ],
-      "categoryDifferences": {
-        "SOG": -1.2,
-        "Tk": 0.1,
-        "Hit": 0.2,
-        "Blk": 0.4
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 4,
-      "team": "Florida Panthers",
-      "official": 120.3,
-      "calculated": 112.95,
-      "difference": null,
-      "unresolved": [
-        "04y4m"
-      ],
-      "categoryDifferences": {
-        "SOG": -0.9,
-        "G": -3.0,
-        "A": -2.5,
-        "FOW": -0.55,
-        "Blk": -0.4
+        "Hit": -0.6,
+        "G": -9.0,
+        "A": -5.0
       },
       "reason": "unresolved_player"
     },
@@ -5924,20 +5625,18 @@
       "period": 4,
       "team": "Hartford Whalers",
       "official": 160.35,
-      "calculated": 141.25,
+      "calculated": 149.75,
       "difference": null,
       "unresolved": [
-        "04r0j",
-        "01f6d"
+        "02b3w"
       ],
       "categoryDifferences": {
-        "SOG": -3.9,
-        "Tk": -0.2,
-        "G": -6.0,
-        "A": -7.5,
-        "Hit": -0.3,
-        "FOW": -0.4,
-        "Blk": -0.8
+        "Blk": -0.8,
+        "SOG": -2.7,
+        "FOW": -0.6,
+        "Tk": -0.1,
+        "Hit": -0.4,
+        "G": -6.0
       },
       "reason": "unresolved_player"
     },
@@ -5945,43 +5644,20 @@
       "season": "2026-27",
       "phase": "regular",
       "period": 4,
-      "team": "Colorado Avalanche",
-      "official": 206.15,
-      "calculated": 186.85,
+      "team": "Anaheim Mighty Ducks",
+      "official": 133.4,
+      "calculated": 114.7,
       "difference": null,
       "unresolved": [
-        "03rae"
+        "048xc"
       ],
       "categoryDifferences": {
-        "SOG": -5.7,
-        "Tk": -0.1,
+        "Blk": -1.2,
+        "SOG": -4.2,
+        "FOW": -1.0,
+        "Hit": -1.3,
         "G": -6.0,
-        "A": -5.0,
-        "Hit": -0.4,
-        "FOW": -2.1
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 5,
-      "team": "Nashville Predators",
-      "official": 158.5,
-      "calculated": 137.95,
-      "difference": null,
-      "unresolved": [
-        "02un4",
-        "03w5m"
-      ],
-      "categoryDifferences": {
-        "SOG": -6.0,
-        "Tk": -0.3,
-        "G": -3.0,
-        "A": -12.5,
-        "Hit": -0.3,
-        "FOW": -0.65,
-        "Blk": 2.2
+        "A": -5.0
       },
       "reason": "unresolved_player"
     },
@@ -5991,82 +5667,18 @@
       "period": 5,
       "team": "Toronto Maple Leafs",
       "official": 138.65,
-      "calculated": 131.4,
+      "calculated": 129.2,
       "difference": null,
       "unresolved": [
-        "02wy3"
+        "05gd8"
       ],
       "categoryDifferences": {
-        "SOG": -1.2,
+        "Blk": -0.4,
+        "SOG": -4.5,
+        "FOW": -0.95,
         "Tk": -0.1,
-        "G": -3.0,
-        "A": -2.5,
-        "Hit": -0.1,
-        "FOW": -1.95,
-        "Blk": 1.6
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 5,
-      "team": "Ottawa Senators",
-      "official": 159.1,
-      "calculated": 155.05,
-      "difference": null,
-      "unresolved": [
-        "03924"
-      ],
-      "categoryDifferences": {
-        "SOG": -0.3,
-        "Tk": 0.1,
-        "G": -3.0,
-        "Hit": -0.1,
-        "FOW": -0.55,
-        "Blk": -0.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 5,
-      "team": "Minnesota North Stars",
-      "official": 171.95,
-      "calculated": 162.3,
-      "difference": null,
-      "unresolved": [
-        "04lo0"
-      ],
-      "categoryDifferences": {
-        "SOG": -3.9,
-        "Tk": -0.2,
-        "G": -3.0,
-        "A": -2.5,
-        "Hit": 0.4,
-        "FOW": -2.05,
-        "Blk": 1.6
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 5,
-      "team": "Chicago Blackhawks",
-      "official": 144.05,
-      "calculated": 137.05,
-      "difference": null,
-      "unresolved": [
-        "04dwk",
-        "0644f"
-      ],
-      "categoryDifferences": {
-        "SOG": -3.6,
-        "Hit": -1.1,
-        "FOW": -0.7,
-        "Blk": -1.6
+        "Hit": -0.5,
+        "G": -3.0
       },
       "reason": "unresolved_player"
     },
@@ -6076,83 +5688,19 @@
       "period": 5,
       "team": "Montréal Canadiens",
       "official": 150.45,
-      "calculated": 137.05,
+      "calculated": 116.7,
       "difference": null,
       "unresolved": [
-        "03d09"
+        "039cg"
       ],
       "categoryDifferences": {
-        "SOG": -3.0,
-        "Tk": -0.3,
-        "G": -9.0,
-        "Hit": -0.3,
-        "Blk": -0.8
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 5,
-      "team": "New York Rangers",
-      "official": 177.45,
-      "calculated": 174.45,
-      "difference": null,
-      "unresolved": [
-        "03nfr"
-      ],
-      "categoryDifferences": {
-        "SOG": -1.2,
-        "Tk": -0.1,
+        "Blk": -0.8,
+        "SOG": -5.7,
+        "FOW": -0.85,
+        "Tk": -0.2,
         "Hit": -0.7,
-        "FOW": -0.8,
-        "Blk": -0.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 5,
-      "team": "Québec Nordiques",
-      "official": 174.1,
-      "calculated": 151.85,
-      "difference": null,
-      "unresolved": [
-        "05y3a"
-      ],
-      "categoryDifferences": {
-        "SOG": -2.4,
-        "Tk": -0.1,
         "G": -3.0,
-        "A": -17.5,
-        "Hit": 0.1,
-        "FOW": 0.65
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 5,
-      "team": "Boston Bruins",
-      "official": 138.7,
-      "calculated": 109.3,
-      "difference": null,
-      "unresolved": [
-        "05gvo",
-        "0042t",
-        "04mx6",
-        "02b76"
-      ],
-      "categoryDifferences": {
-        "SOG": -6.3,
-        "Tk": -0.5,
-        "G": -9.0,
-        "A": -7.5,
-        "Hit": -2.5,
-        "FOW": -1.6,
-        "Blk": -2.0
+        "A": -22.5
       },
       "reason": "unresolved_player"
     },
@@ -6162,58 +5710,18 @@
       "period": 5,
       "team": "Atlanta Thrashers",
       "official": 116.85,
-      "calculated": 116.15,
+      "calculated": 103.5,
       "difference": null,
       "unresolved": [
-        "02nok"
+        "01ztp"
       ],
       "categoryDifferences": {
-        "SOG": -1.2,
-        "Hit": -0.7,
-        "Blk": 1.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 5,
-      "team": "Florida Panthers",
-      "official": 130.9,
-      "calculated": 115.75,
-      "difference": null,
-      "unresolved": [
-        "04y4m"
-      ],
-      "categoryDifferences": {
-        "SOG": -3.9,
-        "Tk": -0.2,
-        "G": -6.0,
-        "A": -5.0,
-        "Hit": 0.4,
-        "FOW": -0.85,
-        "Blk": 0.4
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 5,
-      "team": "Colorado Avalanche",
-      "official": 190.0,
-      "calculated": 177.45,
-      "difference": null,
-      "unresolved": [
-        "03rmx"
-      ],
-      "categoryDifferences": {
+        "Blk": -1.0,
         "SOG": -2.1,
-        "Tk": -0.3,
-        "G": -6.0,
-        "A": -2.5,
-        "Hit": -0.2,
-        "FOW": -1.45
+        "FOW": -1.45,
+        "Hit": -0.8,
+        "G": -3.0,
+        "A": -5.0
       },
       "reason": "unresolved_player"
     },
@@ -6223,192 +5731,64 @@
       "period": 5,
       "team": "Anaheim Mighty Ducks",
       "official": 149.5,
-      "calculated": 131.15,
+      "calculated": 120.75,
       "difference": null,
       "unresolved": [
-        "03l0t",
-        "04uqa"
-      ],
-      "categoryDifferences": {
-        "SOG": -3.6,
-        "Tk": -0.1,
-        "G": -9.0,
-        "A": -2.5,
-        "Hit": -1.3,
-        "FOW": -1.45,
-        "Blk": -0.4
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 6,
-      "team": "Ottawa Senators",
-      "official": 191.65,
-      "calculated": 145.6,
-      "difference": null,
-      "unresolved": [
-        "02yjl",
-        "03924"
-      ],
-      "categoryDifferences": {
-        "SOG": -9.6,
-        "Tk": -0.4,
-        "G": -15.0,
-        "A": -15.0,
-        "Hit": -0.5,
-        "FOW": -4.55,
-        "Blk": -1.0
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 6,
-      "team": "Minnesota North Stars",
-      "official": 135.0,
-      "calculated": 139.0,
-      "difference": null,
-      "unresolved": [
-        "02nq2"
-      ],
-      "categoryDifferences": {
-        "SOG": 0.6,
-        "Tk": -0.1,
-        "G": 6.0,
-        "A": -2.5,
-        "Hit": -0.1,
-        "FOW": 0.1
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 6,
-      "team": "Detroit Red Wings",
-      "official": 207.65,
-      "calculated": 173.65,
-      "difference": null,
-      "unresolved": [
-        "049k7"
-      ],
-      "categoryDifferences": {
-        "SOG": -4.8,
-        "Tk": -0.1,
-        "G": -12.0,
-        "A": -15.0,
-        "Hit": -0.5,
-        "FOW": -1.2,
-        "Blk": -0.4
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 6,
-      "team": "New York Rangers",
-      "official": 174.95,
-      "calculated": 170.45,
-      "difference": null,
-      "unresolved": [
-        "04ymu"
-      ],
-      "categoryDifferences": {
-        "SOG": -0.6,
-        "Tk": -0.1,
-        "A": -2.5,
-        "Hit": -0.6,
-        "FOW": -0.5,
-        "Blk": -0.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 6,
-      "team": "Boston Bruins",
-      "official": 146.95,
-      "calculated": 151.9,
-      "difference": null,
-      "unresolved": [
-        "02b76"
-      ],
-      "categoryDifferences": {
-        "SOG": 3.6,
-        "Tk": -0.1,
-        "G": 3.0,
-        "Hit": -0.6,
-        "FOW": -0.75,
-        "Blk": -0.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 6,
-      "team": "Hartford Whalers",
-      "official": 161.45,
-      "calculated": 155.4,
-      "difference": null,
-      "unresolved": [
-        "042t5"
-      ],
-      "categoryDifferences": {
-        "SOG": -2.1,
-        "Tk": -0.1,
-        "A": -5.0,
-        "Hit": -0.1,
-        "FOW": 1.45,
-        "Blk": -0.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 6,
-      "team": "Colorado Avalanche",
-      "official": 177.35,
-      "calculated": 182.1,
-      "difference": null,
-      "unresolved": [
-        "03rae"
-      ],
-      "categoryDifferences": {
-        "SOG": -0.9,
-        "Tk": -0.1,
-        "A": 7.5,
-        "Hit": -0.4,
-        "FOW": 0.05,
-        "Blk": -1.4
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 6,
-      "team": "Anaheim Mighty Ducks",
-      "official": 153.8,
-      "calculated": 148.75,
-      "difference": null,
-      "unresolved": [
+        "03rfl",
         "02b6w"
       ],
       "categoryDifferences": {
-        "SOG": -2.1,
-        "Tk": -0.2,
-        "G": 6.0,
-        "A": -5.0,
-        "Hit": -0.8,
-        "FOW": -1.35,
-        "Blk": -1.6
+        "Blk": -1.6,
+        "SOG": -2.7,
+        "FOW": -2.05,
+        "Tk": -0.3,
+        "Hit": -0.6,
+        "G": -9.0,
+        "A": -12.5
+      },
+      "reason": "unresolved_player"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 6,
+      "team": "Nashville Predators",
+      "official": 159.8,
+      "calculated": 137.55,
+      "difference": null,
+      "unresolved": [
+        "05y7m"
+      ],
+      "categoryDifferences": {
+        "Blk": -3.4,
+        "SOG": -4.2,
+        "FOW": -1.05,
+        "SV": -0.2,
+        "Hit": -2.4,
+        "G": -6.0,
+        "A": -5.0
+      },
+      "reason": "unresolved_player"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 6,
+      "team": "Montréal Canadiens",
+      "official": 185.45,
+      "calculated": 167.1,
+      "difference": null,
+      "unresolved": [
+        "03rf8"
+      ],
+      "categoryDifferences": {
+        "Blk": -4.8,
+        "SOG": -4.5,
+        "FOW": -0.65,
+        "Tk": -0.7,
+        "Hit": -2.2,
+        "G": -3.0,
+        "A": -2.5
       },
       "reason": "unresolved_player"
     },
@@ -6416,19 +5796,21 @@
       "season": "2026-27",
       "phase": "regular",
       "period": 7,
-      "team": "Toronto Maple Leafs",
-      "official": 141.75,
-      "calculated": 134.1,
+      "team": "Chicago Blackhawks",
+      "official": 154.2,
+      "calculated": 129.6,
       "difference": null,
       "unresolved": [
-        "02wy3"
+        "01f3e"
       ],
       "categoryDifferences": {
-        "SOG": -0.9,
-        "A": -5.0,
-        "Hit": -0.3,
-        "FOW": -1.25,
-        "Blk": -0.2
+        "Blk": -2.0,
+        "SOG": -6.6,
+        "FOW": -1.1,
+        "Tk": -0.3,
+        "Hit": -1.6,
+        "G": -3.0,
+        "A": -10.0
       },
       "reason": "unresolved_player"
     },
@@ -6438,18 +5820,18 @@
       "period": 7,
       "team": "New York Rangers",
       "official": 142.5,
-      "calculated": 132.65,
+      "calculated": 128.15,
       "difference": null,
       "unresolved": [
-        "061im"
+        "02wy5"
       ],
       "categoryDifferences": {
-        "SOG": -4.8,
+        "Blk": -1.6,
+        "SOG": -2.4,
+        "FOW": -0.95,
         "Tk": -0.5,
-        "A": -2.5,
-        "Hit": -0.4,
-        "FOW": -0.85,
-        "Blk": -0.8
+        "Hit": -1.4,
+        "A": -7.5
       },
       "reason": "unresolved_player"
     },
@@ -6457,69 +5839,42 @@
       "season": "2026-27",
       "phase": "regular",
       "period": 7,
-      "team": "Boston Bruins",
-      "official": 120.75,
-      "calculated": 101.3,
+      "team": "Anaheim Mighty Ducks",
+      "official": 133.1,
+      "calculated": 122.0,
       "difference": null,
       "unresolved": [
-        "05gvo",
-        "05yn2",
-        "02b76"
+        "03rfl"
       ],
       "categoryDifferences": {
-        "SOG": -4.5,
-        "Tk": -0.2,
-        "G": -6.0,
-        "A": -5.0,
-        "Hit": -1.3,
-        "FOW": -1.65,
-        "Blk": -0.8
+        "Blk": -0.6,
+        "SOG": -0.3,
+        "FOW": -0.8,
+        "Tk": -0.5,
+        "Hit": -1.4,
+        "A": -7.5
       },
       "reason": "unresolved_player"
     },
     {
       "season": "2026-27",
       "phase": "regular",
-      "period": 7,
-      "team": "Florida Panthers",
-      "official": 153.0,
-      "calculated": 142.95,
+      "period": 8,
+      "team": "Toronto Maple Leafs",
+      "official": 153.4,
+      "calculated": 137.55,
       "difference": null,
       "unresolved": [
-        "02un6",
-        "04ezy"
+        "01zti"
       ],
       "categoryDifferences": {
-        "SOG": -1.8,
+        "Blk": -3.2,
+        "SOG": -2.7,
+        "FOW": -1.05,
         "Tk": -0.1,
+        "Hit": -0.8,
         "G": -3.0,
-        "A": -2.5,
-        "Hit": -0.1,
-        "FOW": -1.95,
-        "Blk": -0.6
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 7,
-      "team": "Colorado Avalanche",
-      "official": 179.2,
-      "calculated": 163.75,
-      "difference": null,
-      "unresolved": [
-        "03wpi",
-        "03rae"
-      ],
-      "categoryDifferences": {
-        "SOG": -3.6,
-        "Tk": -0.1,
-        "G": -6.0,
-        "A": -2.5,
-        "Hit": -1.1,
-        "FOW": -1.15,
-        "Blk": -1.0
+        "A": -5.0
       },
       "reason": "unresolved_player"
     },
@@ -6529,18 +5884,19 @@
       "period": 8,
       "team": "Detroit Red Wings",
       "official": 144.15,
-      "calculated": 138.0,
+      "calculated": 129.25,
       "difference": null,
       "unresolved": [
-        "03167"
+        "027i6"
       ],
       "categoryDifferences": {
-        "SOG": -1.8,
+        "Blk": -1.0,
+        "SOG": -4.5,
+        "FOW": -0.7,
         "Tk": -0.1,
-        "A": -2.5,
-        "Hit": -0.1,
-        "FOW": -1.05,
-        "Blk": -0.6
+        "Hit": -0.6,
+        "G": -3.0,
+        "A": -5.0
       },
       "reason": "unresolved_player"
     },
@@ -6550,17 +5906,40 @@
       "period": 8,
       "team": "Chicago Blackhawks",
       "official": 178.5,
-      "calculated": 174.1,
+      "calculated": 164.7,
       "difference": null,
       "unresolved": [
         "04qzh"
       ],
       "categoryDifferences": {
-        "SOG": -0.6,
+        "Blk": -1.6,
+        "SOG": -2.1,
         "Tk": -0.1,
-        "A": -2.5,
-        "Hit": -0.4,
-        "Blk": -0.8
+        "Hit": -2.0,
+        "G": -3.0,
+        "A": -5.0
+      },
+      "reason": "unresolved_player"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 8,
+      "team": "California Golden Seals",
+      "official": 165.4,
+      "calculated": 148.85,
+      "difference": null,
+      "unresolved": [
+        "05ymq"
+      ],
+      "categoryDifferences": {
+        "Blk": -2.0,
+        "SOG": -5.1,
+        "FOW": -0.05,
+        "Tk": -0.8,
+        "Hit": -0.6,
+        "G": -3.0,
+        "A": -5.0
       },
       "reason": "unresolved_player"
     },
@@ -6570,13 +5949,41 @@
       "period": 8,
       "team": "New York Rangers",
       "official": 163.8,
-      "calculated": 163.6,
+      "calculated": 155.4,
       "difference": null,
       "unresolved": [
         "04lc8"
       ],
       "categoryDifferences": {
-        "Hit": -0.2
+        "Blk": -1.6,
+        "SOG": -3.0,
+        "FOW": -0.3,
+        "Tk": -0.1,
+        "Hit": -0.9,
+        "A": -2.5
+      },
+      "reason": "unresolved_player"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 8,
+      "team": "Québec Nordiques",
+      "official": 144.9,
+      "calculated": 128.0,
+      "difference": null,
+      "unresolved": [
+        "04ymt",
+        "01zu5"
+      ],
+      "categoryDifferences": {
+        "Blk": -2.2,
+        "SOG": -1.8,
+        "FOW": -0.2,
+        "Tk": -0.2,
+        "Hit": -1.0,
+        "G": -9.0,
+        "A": -2.5
       },
       "reason": "unresolved_player"
     },
@@ -6586,143 +5993,18 @@
       "period": 8,
       "team": "Florida Panthers",
       "official": 132.75,
-      "calculated": 127.75,
+      "calculated": 122.05,
       "difference": null,
       "unresolved": [
-        "04ezy"
+        "06age"
       ],
       "categoryDifferences": {
-        "SOG": -0.9,
-        "A": -2.5,
-        "Hit": -0.2,
-        "FOW": -1.0,
-        "Blk": -0.4
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 8,
-      "team": "Colorado Avalanche",
-      "official": 199.7,
-      "calculated": 192.4,
-      "difference": null,
-      "unresolved": [
-        "03wpi"
-      ],
-      "categoryDifferences": {
-        "SOG": -2.4,
-        "G": -3.0,
-        "Hit": -0.2,
-        "FOW": -1.3,
-        "Blk": -0.4
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 8,
-      "team": "Anaheim Mighty Ducks",
-      "official": 147.5,
-      "calculated": 141.9,
-      "difference": null,
-      "unresolved": [
-        "03rfl"
-      ],
-      "categoryDifferences": {
-        "SOG": -0.3,
-        "G": -3.0,
-        "Hit": -0.5,
-        "FOW": -1.2,
-        "Blk": -0.6
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 9,
-      "team": "Nashville Predators",
-      "official": 171.25,
-      "calculated": 161.7,
-      "difference": null,
-      "unresolved": [
-        "05kdw"
-      ],
-      "categoryDifferences": {
-        "SOG": -2.4,
-        "Tk": 0.1,
-        "G": -3.0,
-        "A": -5.0,
-        "Hit": -0.2,
-        "FOW": 0.55,
-        "Blk": 0.4
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 9,
-      "team": "Toronto Maple Leafs",
-      "official": 165.3,
-      "calculated": 146.8,
-      "difference": null,
-      "unresolved": [
-        "01587",
-        "04kyn",
-        "048vf"
-      ],
-      "categoryDifferences": {
-        "SOG": -5.4,
-        "Tk": -0.1,
-        "G": -6.0,
-        "A": -5.0,
-        "Hit": -0.8,
-        "Blk": -1.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 9,
-      "team": "Ottawa Senators",
-      "official": 198.85,
-      "calculated": 176.45,
-      "difference": null,
-      "unresolved": [
-        "06mb0",
-        "03924"
-      ],
-      "categoryDifferences": {
-        "SOG": -4.2,
-        "G": -9.0,
-        "A": -7.5,
-        "Hit": 0.2,
-        "FOW": -1.7,
-        "Blk": -0.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 9,
-      "team": "Minnesota North Stars",
-      "official": 138.0,
-      "calculated": 135.1,
-      "difference": null,
-      "unresolved": [
-        "03wpm"
-      ],
-      "categoryDifferences": {
-        "SOG": -1.5,
-        "Tk": 0.3,
-        "A": -2.5,
-        "Hit": 0.8
+        "Blk": -3.0,
+        "SOG": -2.7,
+        "FOW": -0.9,
+        "Tk": -0.5,
+        "Hit": -1.1,
+        "A": -2.5
       },
       "reason": "unresolved_player"
     },
@@ -6732,139 +6014,38 @@
       "period": 9,
       "team": "Chicago Blackhawks",
       "official": 131.45,
-      "calculated": 128.25,
+      "calculated": 127.6,
       "difference": null,
       "unresolved": [
-        "05tur",
         "04qzh"
       ],
       "categoryDifferences": {
-        "SOG": -1.8,
-        "Hit": -1.2,
-        "Blk": -0.2
+        "Blk": -2.0,
+        "SOG": -0.3,
+        "FOW": -0.95,
+        "Hit": -0.6
       },
       "reason": "unresolved_player"
     },
     {
       "season": "2026-27",
       "phase": "regular",
-      "period": 9,
-      "team": "California Golden Seals",
-      "official": 150.35,
-      "calculated": 148.95,
+      "period": 10,
+      "team": "Toronto Maple Leafs",
+      "official": 113.2,
+      "calculated": 92.4,
       "difference": null,
       "unresolved": [
-        "02ni5"
+        "04amg"
       ],
       "categoryDifferences": {
-        "SOG": -1.2,
-        "Hit": -0.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 9,
-      "team": "Montréal Canadiens",
-      "official": 172.1,
-      "calculated": 134.7,
-      "difference": null,
-      "unresolved": [
-        "03ra8",
-        "039cg",
-        "04lcf"
-      ],
-      "categoryDifferences": {
-        "SOG": -8.7,
+        "Blk": -1.8,
+        "SOG": -3.9,
+        "FOW": -0.9,
         "Tk": -0.4,
-        "G": -15.0,
-        "A": -10.0,
-        "Hit": -1.7,
-        "FOW": -0.6,
-        "Blk": -1.0
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 9,
-      "team": "Hartford Whalers",
-      "official": 190.0,
-      "calculated": 183.8,
-      "difference": null,
-      "unresolved": [
-        "01zvf"
-      ],
-      "categoryDifferences": {
-        "SOG": -2.1,
-        "A": -2.5,
-        "Hit": 0.4,
-        "Blk": -2.0
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 9,
-      "team": "Colorado Avalanche",
-      "official": 190.5,
-      "calculated": 177.7,
-      "difference": null,
-      "unresolved": [
-        "03rh3"
-      ],
-      "categoryDifferences": {
-        "SOG": -1.8,
+        "Hit": -0.8,
         "G": -3.0,
-        "A": -7.5,
-        "Hit": -0.3,
-        "Blk": -0.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 10,
-      "team": "Nashville Predators",
-      "official": 162.5,
-      "calculated": 156.5,
-      "difference": null,
-      "unresolved": [
-        "062h5"
-      ],
-      "categoryDifferences": {
-        "SOG": -1.2,
-        "G": -3.0,
-        "A": -2.5,
-        "Hit": 0.1,
-        "Blk": 0.6
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 10,
-      "team": "Ottawa Senators",
-      "official": 182.25,
-      "calculated": 160.25,
-      "difference": null,
-      "unresolved": [
-        "03924",
-        "03wor"
-      ],
-      "categoryDifferences": {
-        "SOG": -4.2,
-        "Tk": -0.1,
-        "G": -12.0,
-        "A": -2.5,
-        "Hit": -0.6,
-        "FOW": -1.2,
-        "Blk": -1.4
+        "A": -10.0
       },
       "reason": "unresolved_player"
     },
@@ -6874,439 +6055,19 @@
       "period": 10,
       "team": "Chicago Blackhawks",
       "official": 158.2,
-      "calculated": 123.35,
+      "calculated": 150.75,
       "difference": null,
       "unresolved": [
-        "05rjd",
-        "03jxy",
-        "04zb4",
         "04qzh"
       ],
       "categoryDifferences": {
-        "SOG": -9.0,
-        "Tk": -0.2,
-        "G": -6.0,
-        "A": -17.5,
-        "Hit": 0.2,
-        "FOW": -1.15,
-        "Blk": -1.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 10,
-      "team": "California Golden Seals",
-      "official": 174.7,
-      "calculated": 171.4,
-      "difference": null,
-      "unresolved": [
-        "051v9"
-      ],
-      "categoryDifferences": {
-        "SOG": -2.1,
-        "Hit": -1.0,
-        "Blk": -0.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 10,
-      "team": "Montréal Canadiens",
-      "official": 175.65,
-      "calculated": 172.45,
-      "difference": null,
-      "unresolved": [
-        "031nw"
-      ],
-      "categoryDifferences": {
-        "SOG": -2.1,
-        "Tk": 0.1,
-        "Hit": -0.2,
-        "FOW": -1.0
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 10,
-      "team": "Québec Nordiques",
-      "official": 145.75,
-      "calculated": 138.05,
-      "difference": null,
-      "unresolved": [
-        "03rjq"
-      ],
-      "categoryDifferences": {
-        "SOG": -1.5,
-        "Tk": -0.1,
-        "A": -5.0,
-        "Hit": -0.5,
-        "Blk": -0.6
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 10,
-      "team": "Atlanta Thrashers",
-      "official": 131.95,
-      "calculated": 129.05,
-      "difference": null,
-      "unresolved": [
-        "039ch"
-      ],
-      "categoryDifferences": {
-        "SOG": -2.4,
-        "Tk": 0.1,
-        "Hit": -0.4,
-        "Blk": -0.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 10,
-      "team": "Hartford Whalers",
-      "official": 201.45,
-      "calculated": 182.95,
-      "difference": null,
-      "unresolved": [
-        "01f6d"
-      ],
-      "categoryDifferences": {
-        "SOG": -2.4,
-        "Tk": -0.1,
-        "A": -15.0,
-        "Hit": 0.8,
-        "FOW": -1.6,
-        "Blk": -0.2
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 10,
-      "team": "Colorado Avalanche",
-      "official": 171.55,
-      "calculated": 166.8,
-      "difference": null,
-      "unresolved": [
-        "03rae"
-      ],
-      "categoryDifferences": {
-        "SOG": -2.1,
-        "Tk": -0.3,
-        "Hit": -0.7,
-        "FOW": -1.65
-      },
-      "reason": "unresolved_player"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 7,
-      "team": "Atlanta Thrashers",
-      "official": 126.05,
-      "calculated": 149.35,
-      "difference": 23.3,
-      "unresolved": [],
-      "categoryDifferences": {
-        "SOG": 1.8,
-        "G": 9.0,
-        "A": 12.5
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 7,
-      "team": "California Golden Seals",
-      "official": 115.3,
-      "calculated": 138.3,
-      "difference": 23.0,
-      "unresolved": [],
-      "categoryDifferences": {
-        "SOG": 4.5,
-        "G": 6.0,
-        "A": 12.5
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 6,
-      "team": "California Golden Seals",
-      "official": 110.8,
-      "calculated": 133.1,
-      "difference": 22.3,
-      "unresolved": [],
-      "categoryDifferences": {
-        "SOG": 2.4,
-        "G": 9.0,
-        "A": 10.0,
-        "FOW": 0.9
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 7,
-      "team": "Minnesota North Stars",
-      "official": 145.7,
-      "calculated": 126.25,
-      "difference": -19.45,
-      "unresolved": [],
-      "categoryDifferences": {
-        "SOG": -4.2,
-        "Tk": -0.1,
-        "G": -9.0,
-        "A": -5.0,
-        "Hit": -0.4,
-        "FOW": 0.45,
-        "Blk": -1.2
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 9,
-      "team": "New York Rangers",
-      "official": 154.3,
-      "calculated": 139.3,
-      "difference": -15.0,
-      "unresolved": [],
-      "categoryDifferences": {
-        "SOG": -1.8,
-        "Tk": 0.2,
-        "G": -3.0,
-        "A": -10.0,
-        "Hit": 0.7,
-        "FOW": -1.9,
-        "Blk": 0.8
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 7,
-      "team": "Montréal Canadiens",
-      "official": 153.65,
-      "calculated": 167.35,
-      "difference": 13.7,
-      "unresolved": [],
-      "categoryDifferences": {
-        "SOG": 3.3,
-        "Tk": 0.1,
-        "A": 7.5,
-        "Hit": 1.1,
-        "FOW": 1.7
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 6,
-      "team": "Florida Panthers",
-      "official": 163.0,
-      "calculated": 153.7,
-      "difference": -9.3,
-      "unresolved": [],
-      "categoryDifferences": {
-        "SOG": -1.5,
-        "G": -3.0,
-        "A": -5.0,
-        "Hit": -0.4,
-        "FOW": 1.2,
-        "Blk": -0.6
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 4,
-      "team": "Montréal Canadiens",
-      "official": 153.85,
-      "calculated": 162.95,
-      "difference": 9.1,
-      "unresolved": [],
-      "categoryDifferences": {
-        "SOG": 1.2,
-        "Tk": 0.2,
-        "G": 3.0,
-        "A": 2.5,
-        "Hit": 1.6,
-        "Blk": 0.6
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 2,
-      "team": "Toronto Maple Leafs",
-      "official": 177.0,
-      "calculated": 168.8,
-      "difference": -8.2,
-      "unresolved": [],
-      "categoryDifferences": {
+        "Blk": -1.2,
         "SOG": -0.9,
-        "A": -5.0,
-        "Hit": -0.3,
-        "FOW": -1.6,
-        "Blk": -0.4
+        "FOW": -1.45,
+        "Hit": -1.4,
+        "A": -2.5
       },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 6,
-      "team": "Nashville Predators",
-      "official": 159.8,
-      "calculated": 154.0,
-      "difference": -5.8,
-      "unresolved": [],
-      "categoryDifferences": {
-        "SOG": -2.1,
-        "A": -2.5,
-        "Hit": -0.1,
-        "SV": -0.2,
-        "FOW": -0.5,
-        "Blk": -0.4
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 4,
-      "team": "Boston Bruins",
-      "official": 155.0,
-      "calculated": 160.2,
-      "difference": 5.2,
-      "unresolved": [],
-      "categoryDifferences": {
-        "Tk": 0.2,
-        "Hit": 1.1,
-        "FOW": 2.1,
-        "Blk": 1.8
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 7,
-      "team": "Anaheim Mighty Ducks",
-      "official": 133.1,
-      "calculated": 137.6,
-      "difference": 4.5,
-      "unresolved": [],
-      "categoryDifferences": {
-        "SOG": 1.8,
-        "A": 2.5,
-        "FOW": 0.4,
-        "Blk": -0.2
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 9,
-      "team": "Anaheim Mighty Ducks",
-      "official": 137.65,
-      "calculated": 140.75,
-      "difference": 3.1,
-      "unresolved": [],
-      "categoryDifferences": {
-        "Tk": 0.4,
-        "Hit": 0.3,
-        "SV": 0.2,
-        "Blk": 2.2
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 3,
-      "team": "Ottawa Senators",
-      "official": 204.65,
-      "calculated": 207.6,
-      "difference": 2.95,
-      "unresolved": [],
-      "categoryDifferences": {
-        "Tk": 0.2,
-        "Hit": 1.3,
-        "FOW": 1.05,
-        "Blk": 0.4
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 4,
-      "team": "Anaheim Mighty Ducks",
-      "official": 133.4,
-      "calculated": 135.95,
-      "difference": 2.55,
-      "unresolved": [],
-      "categoryDifferences": {
-        "Hit": 0.8,
-        "FOW": 1.35,
-        "Blk": 0.4
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 4,
-      "team": "Toronto Maple Leafs",
-      "official": 144.0,
-      "calculated": 146.4,
-      "difference": 2.4,
-      "unresolved": [],
-      "categoryDifferences": {
-        "Hit": 0.2,
-        "FOW": 1.8,
-        "Blk": 0.4
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 7,
-      "team": "Hartford Whalers",
-      "official": 137.05,
-      "calculated": 134.95,
-      "difference": -2.1,
-      "unresolved": [],
-      "categoryDifferences": {
-        "SOG": -1.5,
-        "G": -3.0,
-        "A": 2.5,
-        "Hit": -0.1
-      },
-      "reason": "score_difference"
+      "reason": "unresolved_player"
     },
     {
       "season": "2026-27",
@@ -7314,103 +6075,79 @@
       "period": 10,
       "team": "Florida Panthers",
       "official": 144.55,
-      "calculated": 146.65,
-      "difference": 2.1,
+      "calculated": 114.75,
+      "difference": null,
+      "unresolved": [
+        "0243f"
+      ],
+      "categoryDifferences": {
+        "Blk": -2.4,
+        "SOG": -4.8,
+        "FOW": -0.9,
+        "Tk": -0.3,
+        "Hit": -0.4,
+        "G": -6.0,
+        "A": -15.0
+      },
+      "reason": "unresolved_player"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 10,
+      "team": "Anaheim Mighty Ducks",
+      "official": 159.35,
+      "calculated": 142.15,
+      "difference": null,
+      "unresolved": [
+        "06amv"
+      ],
+      "categoryDifferences": {
+        "Blk": -1.8,
+        "SOG": -3.9,
+        "FOW": -0.7,
+        "Tk": -1.0,
+        "Hit": -1.8,
+        "G": -3.0,
+        "A": -5.0
+      },
+      "reason": "unresolved_player"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 5,
+      "team": "Nashville Predators",
+      "official": 158.5,
+      "calculated": 124.95,
+      "difference": -33.55,
       "unresolved": [],
       "categoryDifferences": {
-        "Tk": 0.1,
-        "Hit": 0.6,
-        "Blk": 1.4
+        "Blk": -0.6,
+        "SOG": -4.2,
+        "FOW": -0.25,
+        "G": -21.0,
+        "A": -7.5
       },
       "reason": "score_difference"
     },
     {
       "season": "2026-27",
       "phase": "regular",
-      "period": 2,
-      "team": "Detroit Red Wings",
-      "official": 162.35,
-      "calculated": 164.35,
-      "difference": 2.0,
+      "period": 10,
+      "team": "Ottawa Senators",
+      "official": 182.25,
+      "calculated": 152.95,
+      "difference": -29.3,
       "unresolved": [],
       "categoryDifferences": {
-        "Tk": 0.1,
-        "Hit": 1.1,
-        "Blk": 0.8
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 6,
-      "team": "Québec Nordiques",
-      "official": 233.45,
-      "calculated": 235.45,
-      "difference": 2.0,
-      "unresolved": [],
-      "categoryDifferences": {
-        "FOW": 2.0
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 2,
-      "team": "New York Rangers",
-      "official": 138.8,
-      "calculated": 140.6,
-      "difference": 1.8,
-      "unresolved": [],
-      "categoryDifferences": {
-        "SOG": 1.8
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 7,
-      "team": "Detroit Red Wings",
-      "official": 156.35,
-      "calculated": 158.1,
-      "difference": 1.75,
-      "unresolved": [],
-      "categoryDifferences": {
-        "FOW": 1.75
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 7,
-      "team": "Québec Nordiques",
-      "official": 140.3,
-      "calculated": 142.05,
-      "difference": 1.75,
-      "unresolved": [],
-      "categoryDifferences": {
-        "Hit": 0.1,
-        "FOW": 1.25,
-        "Blk": 0.4
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 3,
-      "team": "Detroit Red Wings",
-      "official": 168.9,
-      "calculated": 170.6,
-      "difference": 1.7,
-      "unresolved": [],
-      "categoryDifferences": {
-        "Tk": 0.3,
-        "Hit": 0.6,
-        "Blk": 0.8
+        "Blk": -1.4,
+        "SOG": -4.5,
+        "FOW": -0.4,
+        "Tk": -0.1,
+        "Hit": -1.9,
+        "G": -6.0,
+        "A": -15.0
       },
       "reason": "score_difference"
     },
@@ -7418,32 +6155,19 @@
       "season": "2026-27",
       "phase": "regular",
       "period": 6,
-      "team": "Montréal Canadiens",
-      "official": 185.45,
-      "calculated": 187.05,
-      "difference": 1.6,
+      "team": "Colorado Avalanche",
+      "official": 177.35,
+      "calculated": 151.05,
+      "difference": -26.3,
       "unresolved": [],
       "categoryDifferences": {
-        "SOG": -0.3,
-        "FOW": 1.7,
-        "Blk": 0.2
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 7,
-      "team": "Chicago Blackhawks",
-      "official": 154.2,
-      "calculated": 152.85,
-      "difference": -1.35,
-      "unresolved": [],
-      "categoryDifferences": {
-        "SOG": -1.2,
-        "Hit": -0.6,
-        "FOW": 1.05,
-        "Blk": -0.6
+        "Blk": -1.4,
+        "SOG": -3.9,
+        "FOW": -1.1,
+        "Tk": -0.7,
+        "Hit": -0.7,
+        "G": -6.0,
+        "A": -12.5
       },
       "reason": "score_difference"
     },
@@ -7451,13 +6175,117 @@
       "season": "2026-27",
       "phase": "regular",
       "period": 8,
-      "team": "Atlanta Thrashers",
-      "official": 158.85,
-      "calculated": 160.15,
-      "difference": 1.3,
+      "team": "Minnesota North Stars",
+      "official": 174.6,
+      "calculated": 149.7,
+      "difference": -24.9,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": 1.3
+        "Blk": -1.2,
+        "SOG": -3.9,
+        "FOW": -0.3,
+        "Tk": -0.4,
+        "Hit": -0.6,
+        "G": -6.0,
+        "A": -12.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 8,
+      "team": "Hartford Whalers",
+      "official": 182.65,
+      "calculated": 160.4,
+      "difference": -22.25,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.4,
+        "SOG": -0.9,
+        "FOW": -0.65,
+        "Tk": -0.1,
+        "Hit": -0.7,
+        "G": -6.0,
+        "A": -12.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 4,
+      "team": "California Golden Seals",
+      "official": 129.35,
+      "calculated": 108.35,
+      "difference": -21.0,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.6,
+        "SOG": -3.3,
+        "FOW": -0.5,
+        "Tk": -0.3,
+        "Hit": -0.8,
+        "G": -3.0,
+        "A": -12.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 2,
+      "team": "Hartford Whalers",
+      "official": 166.8,
+      "calculated": 146.2,
+      "difference": -20.6,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -2.4,
+        "SOG": -3.6,
+        "Tk": -0.2,
+        "Hit": -1.4,
+        "G": -3.0,
+        "A": -10.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 4,
+      "team": "Detroit Red Wings",
+      "official": 187.7,
+      "calculated": 167.7,
+      "difference": -20.0,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.2,
+        "SOG": -2.7,
+        "FOW": -1.1,
+        "Hit": -1.5,
+        "G": -6.0,
+        "A": -7.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 1,
+      "team": "Ottawa Senators",
+      "official": 169.1,
+      "calculated": 149.65,
+      "difference": -19.45,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.8,
+        "SOG": -1.2,
+        "FOW": -0.65,
+        "Tk": -0.2,
+        "Hit": -0.6,
+        "G": -6.0,
+        "A": -10.0
       },
       "reason": "score_difference"
     },
@@ -7465,31 +6293,194 @@
       "season": "2026-27",
       "phase": "regular",
       "period": 9,
-      "team": "Florida Panthers",
-      "official": 101.5,
-      "calculated": 102.8,
-      "difference": 1.3,
+      "team": "Québec Nordiques",
+      "official": 176.0,
+      "calculated": 157.05,
+      "difference": -18.95,
       "unresolved": [],
       "categoryDifferences": {
-        "Tk": 0.1,
-        "Hit": 0.6,
-        "Blk": 0.6
+        "Blk": -1.4,
+        "SOG": -2.1,
+        "FOW": -0.95,
+        "Tk": -0.2,
+        "Hit": -0.8,
+        "G": -6.0,
+        "A": -7.5
       },
       "reason": "score_difference"
     },
     {
       "season": "2026-27",
       "phase": "regular",
-      "period": 9,
-      "team": "Boston Bruins",
-      "official": 109.45,
-      "calculated": 110.45,
-      "difference": 1.0,
+      "period": 5,
+      "team": "Chicago Blackhawks",
+      "official": 144.05,
+      "calculated": 125.15,
+      "difference": -18.9,
       "unresolved": [],
       "categoryDifferences": {
-        "Tk": 0.1,
-        "Hit": 0.1,
-        "Blk": 0.8
+        "Blk": -0.8,
+        "SOG": -3.6,
+        "FOW": -1.4,
+        "Tk": -0.1,
+        "Hit": -1.0,
+        "G": -12.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 7,
+      "team": "Ottawa Senators",
+      "official": 216.1,
+      "calculated": 197.35,
+      "difference": -18.75,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -3.0,
+        "SOG": -4.8,
+        "FOW": -1.35,
+        "Tk": -0.3,
+        "Hit": -1.3,
+        "G": -3.0,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 8,
+      "team": "Ottawa Senators",
+      "official": 166.85,
+      "calculated": 148.45,
+      "difference": -18.4,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.0,
+        "SOG": -2.7,
+        "FOW": -1.8,
+        "Tk": -0.2,
+        "Hit": -1.2,
+        "G": -9.0,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 3,
+      "team": "Toronto Maple Leafs",
+      "official": 163.9,
+      "calculated": 145.6,
+      "difference": -18.3,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.0,
+        "SOG": -3.6,
+        "Tk": -0.3,
+        "Hit": -0.4,
+        "G": -3.0,
+        "A": -10.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 5,
+      "team": "Hartford Whalers",
+      "official": 188.4,
+      "calculated": 170.35,
+      "difference": -18.05,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.2,
+        "SOG": -2.1,
+        "FOW": -1.15,
+        "Hit": -1.1,
+        "G": -6.0,
+        "A": -7.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 3,
+      "team": "Minnesota North Stars",
+      "official": 116.9,
+      "calculated": 99.15,
+      "difference": -17.75,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.2,
+        "SOG": -1.5,
+        "FOW": -0.65,
+        "Tk": -0.6,
+        "Hit": -0.8,
+        "G": -3.0,
+        "A": -10.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 8,
+      "team": "Nashville Predators",
+      "official": 119.8,
+      "calculated": 102.2,
+      "difference": -17.6,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.4,
+        "SOG": -4.2,
+        "FOW": -0.8,
+        "Tk": -0.2,
+        "Hit": -0.5,
+        "G": -3.0,
+        "A": -7.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 2,
+      "team": "Colorado Avalanche",
+      "official": 193.5,
+      "calculated": 177.05,
+      "difference": -16.45,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -2.6,
+        "SOG": -1.5,
+        "FOW": -0.95,
+        "Tk": -0.4,
+        "Hit": -1.0,
+        "A": -10.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 6,
+      "team": "Detroit Red Wings",
+      "official": 207.65,
+      "calculated": 191.6,
+      "difference": -16.05,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -2.4,
+        "SOG": -3.6,
+        "FOW": -1.35,
+        "Tk": -0.3,
+        "Hit": -0.9,
+        "A": -7.5
       },
       "reason": "score_difference"
     },
@@ -7499,27 +6490,17 @@
       "period": 6,
       "team": "Chicago Blackhawks",
       "official": 146.25,
-      "calculated": 147.2,
-      "difference": 0.95,
+      "calculated": 130.3,
+      "difference": -15.95,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": 0.95
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 10,
-      "team": "Anaheim Mighty Ducks",
-      "official": 159.35,
-      "calculated": 160.25,
-      "difference": 0.9,
-      "unresolved": [],
-      "categoryDifferences": {
-        "Tk": 0.1,
-        "Hit": 0.6,
-        "Blk": 0.2
+        "Blk": -1.0,
+        "SOG": -3.6,
+        "FOW": -0.55,
+        "Tk": -0.6,
+        "Hit": -1.7,
+        "G": -6.0,
+        "A": -2.5
       },
       "reason": "score_difference"
     },
@@ -7527,13 +6508,19 @@
       "season": "2026-27",
       "phase": "regular",
       "period": 4,
-      "team": "New York Rangers",
-      "official": 184.7,
-      "calculated": 185.5,
-      "difference": 0.8,
+      "team": "Colorado Avalanche",
+      "official": 206.15,
+      "calculated": 190.45,
+      "difference": -15.7,
       "unresolved": [],
       "categoryDifferences": {
-        "FOW": 0.8
+        "Blk": -1.8,
+        "SOG": -3.3,
+        "FOW": -1.7,
+        "Tk": -0.3,
+        "Hit": -0.6,
+        "G": -3.0,
+        "A": -5.0
       },
       "reason": "score_difference"
     },
@@ -7541,31 +6528,157 @@
       "season": "2026-27",
       "phase": "regular",
       "period": 9,
-      "team": "Detroit Red Wings",
-      "official": 142.85,
-      "calculated": 143.65,
-      "difference": 0.8,
+      "team": "Minnesota North Stars",
+      "official": 138.0,
+      "calculated": 122.35,
+      "difference": -15.65,
       "unresolved": [],
       "categoryDifferences": {
-        "Tk": 0.1,
-        "Hit": 0.3,
-        "Blk": 0.4
+        "Blk": -0.8,
+        "SOG": -2.7,
+        "FOW": -0.55,
+        "Tk": -0.3,
+        "Hit": -1.3,
+        "A": -10.0
       },
       "reason": "score_difference"
     },
     {
       "season": "2026-27",
       "phase": "regular",
-      "period": 10,
-      "team": "Minnesota North Stars",
-      "official": 169.0,
-      "calculated": 169.7,
-      "difference": 0.7,
+      "period": 2,
+      "team": "Québec Nordiques",
+      "official": 150.9,
+      "calculated": 135.35,
+      "difference": -15.55,
       "unresolved": [],
       "categoryDifferences": {
-        "Tk": 0.1,
-        "Hit": 0.2,
-        "Blk": 0.4
+        "Blk": -1.2,
+        "SOG": -3.6,
+        "FOW": -1.05,
+        "Tk": -0.5,
+        "Hit": -1.2,
+        "G": -3.0,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 9,
+      "team": "Hartford Whalers",
+      "official": 190.0,
+      "calculated": 174.45,
+      "difference": -15.55,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.0,
+        "SOG": -1.5,
+        "FOW": -0.65,
+        "Tk": -0.2,
+        "Hit": -1.2,
+        "G": -6.0,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 9,
+      "team": "Nashville Predators",
+      "official": 171.25,
+      "calculated": 155.9,
+      "difference": -15.35,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.6,
+        "SOG": -3.3,
+        "FOW": -1.05,
+        "Tk": -0.1,
+        "Hit": -0.8,
+        "G": -6.0,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 8,
+      "team": "Anaheim Mighty Ducks",
+      "official": 147.5,
+      "calculated": 132.4,
+      "difference": -15.1,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.2,
+        "SOG": -1.2,
+        "FOW": -1.4,
+        "Tk": -0.2,
+        "Hit": -1.1,
+        "G": -6.0,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 2,
+      "team": "Anaheim Mighty Ducks",
+      "official": 143.9,
+      "calculated": 129.15,
+      "difference": -14.75,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.0,
+        "SOG": -3.3,
+        "FOW": -0.85,
+        "Tk": -0.2,
+        "Hit": -0.9,
+        "G": -6.0,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 9,
+      "team": "Ottawa Senators",
+      "official": 198.85,
+      "calculated": 184.1,
+      "difference": -14.75,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.4,
+        "SOG": -2.4,
+        "FOW": -1.65,
+        "Tk": -0.2,
+        "Hit": -1.1,
+        "G": -3.0,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 9,
+      "team": "California Golden Seals",
+      "official": 150.35,
+      "calculated": 135.75,
+      "difference": -14.6,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.4,
+        "SOG": -3.6,
+        "Tk": -0.3,
+        "Hit": -1.3,
+        "G": -3.0,
+        "A": -5.0
       },
       "reason": "score_difference"
     },
@@ -7573,14 +6686,228 @@
       "season": "2026-27",
       "phase": "regular",
       "period": 5,
-      "team": "Detroit Red Wings",
-      "official": 145.65,
-      "calculated": 146.25,
-      "difference": 0.6,
+      "team": "New York Rangers",
+      "official": 177.45,
+      "calculated": 163.45,
+      "difference": -14.0,
       "unresolved": [],
       "categoryDifferences": {
-        "SV": 0.2,
-        "FOW": 0.4
+        "Blk": -2.4,
+        "SOG": -2.4,
+        "FOW": -0.6,
+        "Hit": -1.1,
+        "A": -7.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 3,
+      "team": "Ottawa Senators",
+      "official": 204.65,
+      "calculated": 191.1,
+      "difference": -13.55,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.0,
+        "SOG": -1.5,
+        "FOW": -0.45,
+        "Hit": -0.6,
+        "A": -10.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 2,
+      "team": "Nashville Predators",
+      "official": 141.35,
+      "calculated": 128.05,
+      "difference": -13.3,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.6,
+        "SOG": -1.5,
+        "FOW": -1.8,
+        "Tk": -0.1,
+        "Hit": -2.3,
+        "G": -6.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 4,
+      "team": "Boston Bruins",
+      "official": 155.0,
+      "calculated": 142.1,
+      "difference": -12.9,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.4,
+        "SOG": -0.9,
+        "FOW": -0.8,
+        "Tk": -0.7,
+        "Hit": -1.1,
+        "G": -3.0,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 7,
+      "team": "Florida Panthers",
+      "official": 153.0,
+      "calculated": 140.1,
+      "difference": -12.9,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.8,
+        "SOG": -1.5,
+        "FOW": -0.3,
+        "Tk": -0.1,
+        "Hit": -1.2,
+        "G": -3.0,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 8,
+      "team": "Atlanta Thrashers",
+      "official": 158.85,
+      "calculated": 146.1,
+      "difference": -12.75,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.8,
+        "SOG": -2.1,
+        "FOW": -0.45,
+        "Tk": -0.4,
+        "Hit": -1.5,
+        "A": -7.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 8,
+      "team": "Montréal Canadiens",
+      "official": 159.35,
+      "calculated": 146.95,
+      "difference": -12.4,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.8,
+        "SOG": -2.4,
+        "Tk": -0.5,
+        "Hit": -0.7,
+        "G": -3.0,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 4,
+      "team": "Nashville Predators",
+      "official": 137.2,
+      "calculated": 125.1,
+      "difference": -12.1,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.4,
+        "SOG": -3.0,
+        "FOW": -0.3,
+        "Tk": -0.2,
+        "Hit": -1.2,
+        "G": -6.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 9,
+      "team": "Florida Panthers",
+      "official": 101.5,
+      "calculated": 89.5,
+      "difference": -12.0,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.2,
+        "SOG": -2.4,
+        "FOW": -0.9,
+        "Tk": -0.3,
+        "Hit": -1.7,
+        "G": -3.0,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 6,
+      "team": "Ottawa Senators",
+      "official": 191.65,
+      "calculated": 179.8,
+      "difference": -11.85,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.0,
+        "SOG": -1.8,
+        "FOW": -1.35,
+        "Tk": -0.5,
+        "Hit": -1.7,
+        "G": -3.0,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 9,
+      "team": "Toronto Maple Leafs",
+      "official": 165.3,
+      "calculated": 153.65,
+      "difference": -11.65,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -2.2,
+        "SOG": -1.5,
+        "FOW": -2.25,
+        "Hit": -0.7,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 5,
+      "team": "Québec Nordiques",
+      "official": 174.1,
+      "calculated": 162.5,
+      "difference": -11.6,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.4,
+        "SOG": -2.7,
+        "FOW": -0.4,
+        "Hit": -0.1,
+        "G": -3.0,
+        "A": -5.0
       },
       "reason": "score_difference"
     },
@@ -7590,13 +6917,1099 @@
       "period": 10,
       "team": "Boston Bruins",
       "official": 179.4,
-      "calculated": 179.9,
-      "difference": 0.5,
+      "calculated": 167.9,
+      "difference": -11.5,
       "unresolved": [],
       "categoryDifferences": {
-        "Tk": 0.2,
-        "Hit": 0.1,
-        "Blk": 0.2
+        "Blk": -1.8,
+        "SOG": -2.4,
+        "FOW": -1.4,
+        "Tk": -0.5,
+        "Hit": -0.4,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 7,
+      "team": "Québec Nordiques",
+      "official": 140.3,
+      "calculated": 128.85,
+      "difference": -11.45,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -2.4,
+        "SOG": -0.9,
+        "FOW": -1.25,
+        "Tk": -0.4,
+        "Hit": -1.0,
+        "G": -3.0,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 3,
+      "team": "Québec Nordiques",
+      "official": 156.15,
+      "calculated": 144.75,
+      "difference": -11.4,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -2.8,
+        "SOG": -4.2,
+        "FOW": -0.4,
+        "Tk": -0.6,
+        "Hit": -0.4,
+        "G": -3.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 3,
+      "team": "Anaheim Mighty Ducks",
+      "official": 187.6,
+      "calculated": 176.4,
+      "difference": -11.2,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.8,
+        "SOG": -0.9,
+        "Tk": -0.4,
+        "Hit": -1.1,
+        "G": -3.0,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 5,
+      "team": "Ottawa Senators",
+      "official": 159.1,
+      "calculated": 147.9,
+      "difference": -11.2,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.6,
+        "SOG": -3.0,
+        "FOW": -0.8,
+        "Tk": -0.2,
+        "Hit": -0.6,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 6,
+      "team": "California Golden Seals",
+      "official": 110.8,
+      "calculated": 99.6,
+      "difference": -11.2,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.2,
+        "SOG": -0.9,
+        "FOW": -0.1,
+        "Tk": -0.2,
+        "Hit": -0.8,
+        "G": -3.0,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 6,
+      "team": "Atlanta Thrashers",
+      "official": 145.8,
+      "calculated": 134.85,
+      "difference": -10.95,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.4,
+        "SOG": -0.9,
+        "FOW": -0.95,
+        "Tk": -0.5,
+        "Hit": -1.2,
+        "G": -6.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 6,
+      "team": "Boston Bruins",
+      "official": 146.95,
+      "calculated": 136.15,
+      "difference": -10.8,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -2.6,
+        "SOG": -0.3,
+        "FOW": -0.7,
+        "Tk": -0.1,
+        "Hit": -2.1,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 7,
+      "team": "Colorado Avalanche",
+      "official": 179.2,
+      "calculated": 168.65,
+      "difference": -10.55,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.8,
+        "SOG": -2.1,
+        "FOW": -1.35,
+        "Tk": -0.3,
+        "Hit": -1.0,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 3,
+      "team": "Nashville Predators",
+      "official": 180.75,
+      "calculated": 170.25,
+      "difference": -10.5,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.6,
+        "SOG": -4.2,
+        "FOW": -0.9,
+        "Tk": -0.3,
+        "Hit": -1.0,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 10,
+      "team": "Detroit Red Wings",
+      "official": 176.65,
+      "calculated": 166.2,
+      "difference": -10.45,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.8,
+        "SOG": -0.9,
+        "FOW": -0.55,
+        "Tk": -0.1,
+        "Hit": -0.1,
+        "G": -3.0,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 10,
+      "team": "Hartford Whalers",
+      "official": 201.45,
+      "calculated": 191.0,
+      "difference": -10.45,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.4,
+        "SOG": -2.4,
+        "FOW": -0.65,
+        "Tk": -0.2,
+        "Hit": -0.8,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 7,
+      "team": "Toronto Maple Leafs",
+      "official": 141.75,
+      "calculated": 131.75,
+      "difference": -10.0,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.0,
+        "SOG": -2.4,
+        "FOW": -1.3,
+        "Tk": -0.2,
+        "Hit": -0.1,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 10,
+      "team": "Montréal Canadiens",
+      "official": 175.65,
+      "calculated": 165.7,
+      "difference": -9.95,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -2.2,
+        "SOG": -0.6,
+        "FOW": -0.55,
+        "Tk": -0.4,
+        "Hit": -0.7,
+        "G": -3.0,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 5,
+      "team": "California Golden Seals",
+      "official": 125.2,
+      "calculated": 115.35,
+      "difference": -9.85,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.4,
+        "SOG": -2.4,
+        "FOW": -0.15,
+        "Hit": -0.9,
+        "G": -6.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 7,
+      "team": "Nashville Predators",
+      "official": 165.45,
+      "calculated": 155.8,
+      "difference": -9.65,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.0,
+        "SOG": -2.1,
+        "FOW": -0.55,
+        "Hit": -1.0,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 7,
+      "team": "Montréal Canadiens",
+      "official": 153.65,
+      "calculated": 144.0,
+      "difference": -9.65,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.6,
+        "SOG": -3.3,
+        "FOW": -0.65,
+        "Tk": -0.3,
+        "Hit": -1.3,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 2,
+      "team": "California Golden Seals",
+      "official": 128.6,
+      "calculated": 119.1,
+      "difference": -9.5,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.0,
+        "SOG": -2.1,
+        "FOW": -0.1,
+        "Tk": -0.1,
+        "Hit": -0.7,
+        "G": -3.0,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 6,
+      "team": "Toronto Maple Leafs",
+      "official": 163.05,
+      "calculated": 153.75,
+      "difference": -9.3,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.8,
+        "SOG": -1.5,
+        "FOW": -0.6,
+        "Tk": -0.9,
+        "Hit": -1.5,
+        "G": -3.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 4,
+      "team": "Chicago Blackhawks",
+      "official": 135.2,
+      "calculated": 126.1,
+      "difference": -9.1,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -2.8,
+        "SOG": -1.8,
+        "FOW": -0.3,
+        "Tk": -0.4,
+        "Hit": -1.3,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 4,
+      "team": "Toronto Maple Leafs",
+      "official": 144.0,
+      "calculated": 135.2,
+      "difference": -8.8,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.4,
+        "SOG": -1.5,
+        "FOW": -0.8,
+        "Tk": -0.4,
+        "Hit": -0.7,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 2,
+      "team": "Toronto Maple Leafs",
+      "official": 177.0,
+      "calculated": 168.35,
+      "difference": -8.65,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.2,
+        "SOG": -0.9,
+        "FOW": -0.65,
+        "Tk": -0.3,
+        "Hit": -0.6,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 2,
+      "team": "Minnesota North Stars",
+      "official": 83.5,
+      "calculated": 74.85,
+      "difference": -8.65,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.8,
+        "SOG": -1.8,
+        "FOW": -1.75,
+        "Tk": -0.4,
+        "Hit": -0.4,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 10,
+      "team": "Atlanta Thrashers",
+      "official": 131.95,
+      "calculated": 123.35,
+      "difference": -8.6,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.0,
+        "SOG": -1.8,
+        "FOW": -0.4,
+        "Tk": -0.3,
+        "Hit": -0.1,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 7,
+      "team": "Boston Bruins",
+      "official": 120.75,
+      "calculated": 112.3,
+      "difference": -8.45,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.4,
+        "SOG": -1.2,
+        "FOW": -1.05,
+        "Tk": -0.4,
+        "Hit": -1.4,
+        "G": -3.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 7,
+      "team": "Detroit Red Wings",
+      "official": 156.35,
+      "calculated": 148.0,
+      "difference": -8.35,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.8,
+        "SOG": -0.6,
+        "FOW": -0.95,
+        "Tk": -0.1,
+        "Hit": -1.9,
+        "G": -3.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 6,
+      "team": "Florida Panthers",
+      "official": 163.0,
+      "calculated": 154.9,
+      "difference": -8.1,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.4,
+        "SOG": -1.2,
+        "FOW": -1.0,
+        "Tk": -0.2,
+        "Hit": -1.3,
+        "G": -3.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 7,
+      "team": "Atlanta Thrashers",
+      "official": 126.05,
+      "calculated": 117.95,
+      "difference": -8.1,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.0,
+        "SOG": -3.6,
+        "Tk": -0.2,
+        "Hit": -0.8,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 7,
+      "team": "Minnesota North Stars",
+      "official": 145.7,
+      "calculated": 137.75,
+      "difference": -7.95,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -2.4,
+        "SOG": -1.2,
+        "FOW": -2.05,
+        "Tk": -0.4,
+        "Hit": -1.9
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 10,
+      "team": "Colorado Avalanche",
+      "official": 171.55,
+      "calculated": 163.6,
+      "difference": -7.95,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.6,
+        "SOG": -2.1,
+        "FOW": -0.55,
+        "Tk": -0.3,
+        "Hit": -0.4,
+        "G": -3.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 1,
+      "team": "Detroit Red Wings",
+      "official": 146.1,
+      "calculated": 138.2,
+      "difference": -7.9,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -2.2,
+        "SOG": -0.6,
+        "FOW": -1.0,
+        "Tk": -0.4,
+        "Hit": -1.2,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 6,
+      "team": "New York Rangers",
+      "official": 174.95,
+      "calculated": 167.1,
+      "difference": -7.85,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.6,
+        "SOG": -2.4,
+        "FOW": -0.55,
+        "Tk": -0.2,
+        "Hit": -0.6,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 3,
+      "team": "Colorado Avalanche",
+      "official": 171.1,
+      "calculated": 163.4,
+      "difference": -7.7,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.6,
+        "FOW": -0.6,
+        "Tk": -0.2,
+        "Hit": -0.3,
+        "A": -5.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 5,
+      "team": "Colorado Avalanche",
+      "official": 190.0,
+      "calculated": 182.5,
+      "difference": -7.5,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.4,
+        "SOG": -2.4,
+        "FOW": -1.3,
+        "Hit": -0.4,
+        "G": -3.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 4,
+      "team": "Florida Panthers",
+      "official": 120.3,
+      "calculated": 113.05,
+      "difference": -7.25,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.8,
+        "SOG": -0.9,
+        "FOW": -1.15,
+        "Tk": -0.3,
+        "Hit": -0.6,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 7,
+      "team": "Hartford Whalers",
+      "official": 137.05,
+      "calculated": 129.8,
+      "difference": -7.25,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.0,
+        "SOG": -0.9,
+        "FOW": -1.55,
+        "Tk": -0.4,
+        "Hit": -0.4,
+        "G": -3.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 6,
+      "team": "Minnesota North Stars",
+      "official": 135.0,
+      "calculated": 127.8,
+      "difference": -7.2,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -2.2,
+        "FOW": -1.4,
+        "Tk": -0.4,
+        "Hit": -0.7,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 6,
+      "team": "Anaheim Mighty Ducks",
+      "official": 153.8,
+      "calculated": 146.7,
+      "difference": -7.1,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -2.0,
+        "SOG": -0.9,
+        "FOW": -0.8,
+        "Tk": -0.4,
+        "Hit": -0.5,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 3,
+      "team": "Hartford Whalers",
+      "official": 194.75,
+      "calculated": 187.75,
+      "difference": -7.0,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.2,
+        "SOG": -3.6,
+        "Tk": -0.3,
+        "Hit": -0.4,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 2,
+      "team": "Detroit Red Wings",
+      "official": 162.35,
+      "calculated": 155.4,
+      "difference": -6.95,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.2,
+        "SOG": -2.1,
+        "FOW": -1.25,
+        "Tk": -0.3,
+        "Hit": -0.6,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 3,
+      "team": "Detroit Red Wings",
+      "official": 168.9,
+      "calculated": 162.1,
+      "difference": -6.8,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.2,
+        "SOG": -1.8,
+        "FOW": -0.4,
+        "Hit": -0.9,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 7,
+      "team": "California Golden Seals",
+      "official": 115.3,
+      "calculated": 108.65,
+      "difference": -6.65,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.6,
+        "SOG": -0.9,
+        "FOW": -0.75,
+        "Tk": -0.5,
+        "Hit": -0.4,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 3,
+      "team": "California Golden Seals",
+      "official": 94.95,
+      "calculated": 88.45,
+      "difference": -6.5,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.8,
+        "SOG": -2.4,
+        "Tk": -0.1,
+        "Hit": -0.7,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 6,
+      "team": "Hartford Whalers",
+      "official": 161.45,
+      "calculated": 154.95,
+      "difference": -6.5,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.0,
+        "SOG": -1.5,
+        "Tk": -0.7,
+        "Hit": -0.8,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 10,
+      "team": "California Golden Seals",
+      "official": 174.7,
+      "calculated": 168.4,
+      "difference": -6.3,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.0,
+        "SOG": -1.2,
+        "FOW": -0.2,
+        "Tk": -0.3,
+        "Hit": -0.6,
+        "G": -3.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 5,
+      "team": "Minnesota North Stars",
+      "official": 171.95,
+      "calculated": 165.9,
+      "difference": -6.05,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.6,
+        "SOG": -0.6,
+        "FOW": -0.75,
+        "Tk": -0.1,
+        "Hit": -1.5,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 9,
+      "team": "Montréal Canadiens",
+      "official": 172.1,
+      "calculated": 166.25,
+      "difference": -5.85,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -3.2,
+        "SOG": -0.6,
+        "FOW": -0.85,
+        "Tk": -0.6,
+        "Hit": -0.6
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 9,
+      "team": "Anaheim Mighty Ducks",
+      "official": 137.65,
+      "calculated": 131.85,
+      "difference": -5.8,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.2,
+        "SOG": -0.9,
+        "FOW": -0.9,
+        "Tk": -0.1,
+        "SV": 0.2,
+        "Hit": -0.4,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 3,
+      "team": "Boston Bruins",
+      "official": 112.8,
+      "calculated": 107.15,
+      "difference": -5.65,
+      "unresolved": [],
+      "categoryDifferences": {
+        "SOG": -2.1,
+        "FOW": -0.75,
+        "Hit": -0.3,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 4,
+      "team": "Atlanta Thrashers",
+      "official": 125.4,
+      "calculated": 119.9,
+      "difference": -5.5,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.6,
+        "SOG": -1.8,
+        "FOW": -1.1,
+        "Tk": -0.2,
+        "Hit": -0.8
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 10,
+      "team": "New York Rangers",
+      "official": 155.25,
+      "calculated": 149.75,
+      "difference": -5.5,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.4,
+        "FOW": -0.4,
+        "Tk": -0.5,
+        "Hit": -0.7,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 5,
+      "team": "Boston Bruins",
+      "official": 138.7,
+      "calculated": 133.25,
+      "difference": -5.45,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.4,
+        "FOW": -0.65,
+        "Tk": -0.3,
+        "Hit": -0.6,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 9,
+      "team": "Atlanta Thrashers",
+      "official": 144.05,
+      "calculated": 138.6,
+      "difference": -5.45,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -2.8,
+        "FOW": -1.05,
+        "Tk": -0.3,
+        "Hit": -1.3
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 5,
+      "team": "Detroit Red Wings",
+      "official": 145.65,
+      "calculated": 140.25,
+      "difference": -5.4,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.4,
+        "SOG": -0.9,
+        "FOW": -1.0,
+        "Tk": -0.2,
+        "SV": 0.2,
+        "Hit": -0.1,
+        "G": -3.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 3,
+      "team": "New York Rangers",
+      "official": 140.9,
+      "calculated": 135.85,
+      "difference": -5.05,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.4,
+        "SOG": -0.6,
+        "FOW": -0.85,
+        "Tk": -0.3,
+        "Hit": -0.4,
+        "A": -2.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 9,
+      "team": "Detroit Red Wings",
+      "official": 142.85,
+      "calculated": 137.85,
+      "difference": -5.0,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.8,
+        "SOG": -1.2,
+        "FOW": -1.8,
+        "Tk": -0.5,
+        "Hit": -0.7
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 6,
+      "team": "Québec Nordiques",
+      "official": 233.45,
+      "calculated": 228.5,
+      "difference": -4.95,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.8,
+        "FOW": -1.75,
+        "Tk": -0.4,
+        "Hit": -1.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 10,
+      "team": "Nashville Predators",
+      "official": 162.5,
+      "calculated": 158.1,
+      "difference": -4.4,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.8,
+        "SOG": -1.8,
+        "Tk": -0.3,
+        "Hit": -0.5
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 8,
+      "team": "Colorado Avalanche",
+      "official": 199.7,
+      "calculated": 195.35,
+      "difference": -4.35,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.8,
+        "SOG": -0.9,
+        "FOW": -1.85,
+        "Hit": -0.8
       },
       "reason": "score_difference"
     },
@@ -7606,12 +8019,104 @@
       "period": 1,
       "team": "Toronto Maple Leafs",
       "official": 129.55,
-      "calculated": 129.95,
-      "difference": 0.4,
+      "calculated": 125.3,
+      "difference": -4.25,
       "unresolved": [],
       "categoryDifferences": {
-        "Hit": 0.2,
-        "Blk": 0.2
+        "Blk": -1.2,
+        "SOG": -1.5,
+        "FOW": -0.35,
+        "Tk": -0.3,
+        "Hit": -0.9
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 9,
+      "team": "New York Rangers",
+      "official": 154.3,
+      "calculated": 150.1,
+      "difference": -4.2,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -2.0,
+        "SOG": -0.3,
+        "FOW": -1.0,
+        "Tk": -0.5,
+        "Hit": -0.4
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 1,
+      "team": "Boston Bruins",
+      "official": 97.7,
+      "calculated": 94.05,
+      "difference": -3.65,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.4,
+        "FOW": -0.35,
+        "Tk": -0.2,
+        "Hit": -1.7
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 3,
+      "team": "Atlanta Thrashers",
+      "official": 123.85,
+      "calculated": 120.2,
+      "difference": -3.65,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.8,
+        "SOG": -0.9,
+        "FOW": -0.75,
+        "Tk": -0.1,
+        "Hit": -1.1
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 8,
+      "team": "Boston Bruins",
+      "official": 139.05,
+      "calculated": 135.45,
+      "difference": -3.6,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.8,
+        "SOG": -1.2,
+        "FOW": -0.9,
+        "Tk": -0.1,
+        "Hit": -0.6
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 1,
+      "team": "Minnesota North Stars",
+      "official": 135.85,
+      "calculated": 132.6,
+      "difference": -3.25,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.8,
+        "SOG": -0.3,
+        "FOW": -0.85,
+        "Tk": -0.3,
+        "Hit": -1.0
       },
       "reason": "score_difference"
     },
@@ -7619,13 +8124,165 @@
       "season": "2026-27",
       "phase": "regular",
       "period": 2,
-      "team": "Florida Panthers",
-      "official": 72.0,
-      "calculated": 72.2,
-      "difference": 0.2,
+      "team": "Chicago Blackhawks",
+      "official": 141.85,
+      "calculated": 138.65,
+      "difference": -3.2,
       "unresolved": [],
       "categoryDifferences": {
-        "Blk": 0.2
+        "Blk": -0.8,
+        "SOG": -0.3,
+        "FOW": -0.3,
+        "Tk": -0.1,
+        "Hit": -1.7
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 10,
+      "team": "Minnesota North Stars",
+      "official": 169.0,
+      "calculated": 165.9,
+      "difference": -3.1,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.2,
+        "SOG": -0.9,
+        "FOW": -1.0,
+        "Hit": -1.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 9,
+      "team": "Colorado Avalanche",
+      "official": 190.5,
+      "calculated": 187.45,
+      "difference": -3.05,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.8,
+        "FOW": -1.35,
+        "Tk": -0.2,
+        "Hit": -0.7
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 5,
+      "team": "Florida Panthers",
+      "official": 130.9,
+      "calculated": 128.05,
+      "difference": -2.85,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.2,
+        "SOG": -0.9,
+        "FOW": -1.35,
+        "Hit": -0.4
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 9,
+      "team": "Boston Bruins",
+      "official": 109.45,
+      "calculated": 106.7,
+      "difference": -2.75,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.8,
+        "FOW": -1.25,
+        "Hit": -0.7
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 3,
+      "team": "Chicago Blackhawks",
+      "official": 131.2,
+      "calculated": 128.8,
+      "difference": -2.4,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -1.0,
+        "SOG": -0.3,
+        "Tk": -0.3,
+        "Hit": -0.8
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 1,
+      "team": "Montréal Canadiens",
+      "official": 140.45,
+      "calculated": 138.45,
+      "difference": -2.0,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.6,
+        "Tk": -0.4,
+        "Hit": -1.0
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 10,
+      "team": "Québec Nordiques",
+      "official": 145.75,
+      "calculated": 143.75,
+      "difference": -2.0,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.6,
+        "SOG": -0.3,
+        "FOW": -0.9,
+        "Hit": -0.2
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 1,
+      "team": "California Golden Seals",
+      "official": 101.7,
+      "calculated": 100.4,
+      "difference": -1.3,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.2,
+        "FOW": -0.4,
+        "Hit": -0.7
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 1,
+      "team": "Québec Nordiques",
+      "official": 144.4,
+      "calculated": 143.8,
+      "difference": -0.6,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Blk": -0.4,
+        "Hit": -0.2
       },
       "reason": "score_difference"
     }
