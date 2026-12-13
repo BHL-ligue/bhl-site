@@ -93,6 +93,7 @@ def main():
     # Use game dates in Montreal; never include future games or unfinished boxscores.
     totals = defaultdict(lambda: {"forward": 0.0, "defense": 0.0, "goalie": 0.0})
     players = defaultdict(float)
+    player_games = defaultdict(int)
     seen = set()
     checked = 0
     date = start
@@ -110,6 +111,7 @@ def main():
                 for team_name, fantrax_id, player_name, group in active.get(nhl_id, []):
                     totals[team_name][group] += fpts
                     players[(team_name, fantrax_id, player_name, group)] += fpts
+                    player_games[(team_name, fantrax_id, player_name, group)] += 1
             checked += 1
         date += dt.timedelta(days=1)
     # A new period may have no completed games yet; publish zero provisional FPTS.
@@ -119,7 +121,7 @@ def main():
         "period": period, "startDate": start.isoformat(), "throughDate": today.isoformat(),
         "gamesChecked": checked, "unresolved": unresolved,
         "teams": {team: {group: round(value + 1e-8, 2) for group, value in groups.items()} for team, groups in totals.items()},
-        "players": [{"team": team, "id": pid, "name": name, "positionGroup": group, "fpts": round(value + 1e-8, 2)}
+        "players": [{"team": team, "id": pid, "name": name, "positionGroup": group, "fpts": round(value + 1e-8, 2), "gp": player_games[(team, pid, name, group)], "starts": 1}
                     for (team, pid, name, group), value in players.items()]
     }
     target = ROOT / "data/production/current-period.json"
