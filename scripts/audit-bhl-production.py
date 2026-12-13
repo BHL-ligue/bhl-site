@@ -26,7 +26,7 @@ def number(row,category):
  for field in FIELDS[category]:
   if row and row.get(field) is not None:return float(row[field])
  return None
-def nhl_report(kind,name,start=None,end=None,season_id=None):
+def nhl_report(kind,name,start=None,end=None,season_id=None,allow_duplicate_players=False):
  expr='gameTypeId=2 and seasonId='+(season_id or NHL_SEASON_ID)
  if start:expr+=f' and gameDate>="{start}" and gameDate<="{end}"'
  base='https://api.nhle.com/stats/rest/en/'+kind+'/'+name
@@ -46,7 +46,7 @@ def nhl_report(kind,name,start=None,end=None,season_id=None):
     if not page:break
    if total==len(rows):
     ids=[str(r['playerId']) for r in rows]
-    if len(ids)!=len(set(ids)):raise ValueError('Multiple NHL rows per player require explicit aggregation')
+    if len(ids)!=len(set(ids)) and not allow_duplicate_players:raise ValueError('Multiple NHL rows per player require explicit aggregation')
     return rows
   except Exception:
    if attempt==2:raise
