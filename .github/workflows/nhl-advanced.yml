@@ -34,7 +34,7 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             cp /tmp/bhl-advanced-stats.json data/nhl-advanced-stats.json
-            git add data/nhl-advanced-stats.json
+            git add data/nhl-advanced-stats.json data/nhl-player-pool.json
             if git diff --cached --quiet; then break; fi
             git commit -m "Actualiser les statistiques avancées LNH"
             if git push origin HEAD:main; then break; fi
