@@ -169,7 +169,9 @@ def calculate(period,archive,directory,identities,season_rows,raw,official):
    if all(v is not None for v in player['stats'].values()):player['points']=round(sum(player['categoryPoints'].values()),4)
    else:player['error']='NHL statistical category missing'
   team=teams[tid];team['players'].append(player)
-  if player['points'] is None:team['unresolved'].append(pid)
+  if player['points'] is None:
+   team['unresolved'].append(pid)
+   print('BHL_UNRESOLVED_PLAYER',json.dumps({'period':n,'fantraxId':pid,'nhlId':nhl_id,'name':name,'error':player.get('error'),'gp':player.get('gamesPlayed'),'missingCategories':[c for c,v in player['stats'].items() if v is None]},ensure_ascii=False),flush=True)
   else:
    team['calculated']+=player['points']
    for c,v in player['categoryPoints'].items():team['calculatedCategoryPoints'][c]=team['calculatedCategoryPoints'].get(c,0)+v
