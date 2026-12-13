@@ -1,5 +1,9 @@
 name: Statistiques avancées LNH BHL
 on:
+  push:
+    paths:
+      - 'scripts/sync-nhl-advanced.py'
+      - '.github/workflows/nhl-advanced.yml'
   schedule:
     - cron: '43 10 * * *'
   workflow_dispatch:
