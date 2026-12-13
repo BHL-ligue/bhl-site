@@ -85,6 +85,16 @@ def main():
   for report in reports:
    if report.get('status')=='blocked' or any(p.get('status')=='blocked' for p in report.get('periods',[])):
     raise RuntimeError('Current-season reports incomplete; keeping published statistics for the next retry')
+   # Never publish a deceptively low Starts total when completed regular-season
+   # periods contain a gap (for example 1-7, then 11). Starts is derived from
+   # one row per actual BHL starting-lineup period, so every completed period
+   # up to the latest completed one must be present before replacing the season.
+   regular=sorted({int(p['period']) for p in report.get('periods',[]) if p.get('phase')=='regular' and p.get('status')!='not_scheduled' and p.get('teams')})
+   if regular:
+    expected=list(range(min(regular),max(regular)+1))
+    missing=sorted(set(expected)-set(regular))
+    if missing:
+     raise RuntimeError(f'Current-season regular periods missing from reconstruction: {missing}; keeping previously published Starts totals')
  # Preserve individual BHL starting-lineup periods for true single-start records.
  starts=[]
  for report in reports:
