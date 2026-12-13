@@ -1,0 +1,18 @@
+name: Diagnose BHL player games
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/diagnose-bhl-player-games.yml'
+jobs:
+  compare-games:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare McDavid and Bouchard NHL game IDs with BHL periods
+        run: python scripts/check-bhl-player-games.py
