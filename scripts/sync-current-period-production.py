@@ -114,6 +114,13 @@ def main():
                     player_games[(team_name, fantrax_id, player_name, group)] += 1
             checked += 1
         date += dt.timedelta(days=1)
+    # Include all active starters, even those with zero NHL games this period.
+    for entries in active.values():
+        for team_name, fantrax_id, player_name, group in entries:
+            player_key = (team_name, fantrax_id, player_name, group)
+            players[player_key] += 0.0
+            player_games[player_key] += 0
+
     # A new period may have no completed games yet; publish zero provisional FPTS.
     output = {
         "source": "NHL public boxscores and play-by-play; provisional BHL calculation",
