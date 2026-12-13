@@ -144,7 +144,7 @@ async function init(){try{
   fetch('data/fantrax-player-details.json',{cache:'force-cache'}),
   fetch('data/player-identity-map.json',{cache:'force-cache'}),
   fetch('data/fantrax.json',{cache:'force-cache'}),
-  fetch('data/nhl-advanced-stats.json',{cache:'force-cache'})
+  fetch('data/nhl-advanced-stats.json',{cache:'no-cache'})
  ]);
  if(scorersResult.status!=='fulfilled'||!scorersResult.value.ok)throw Error('Fichier de statistiques indisponible');
  const json=await scorersResult.value.json();if(!Array.isArray(json.rows))throw Error('Format inattendu');rows=json.rows;
