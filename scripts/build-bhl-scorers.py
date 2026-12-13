@@ -60,7 +60,7 @@ def main():
  # only if it maps to a single NHL ID across the entire archived range.
  all_seasons=sorted(s['season'] for s in manifest['seasons']);seasons=all_seasons[-1:] if args.current else all_seasons;lookups=[]
  def get_names(job):
-  season,kind=job;year=int(season[:4]);return kind,audit.nhl_report(kind,'summary',season_id=str(year)+str(year+1))
+  season,kind=job;year=int(season[:4]);return kind,audit.nhl_report(kind,'summary',season_id=str(year)+str(year+1),allow_duplicate_players=True)
  with cf.ThreadPoolExecutor(max_workers=4) as pool:lookups=list(pool.map(get_names,[(s,k) for s in seasons for k in ['skater','goalie']]))
  role={}
  for season in seasons:
