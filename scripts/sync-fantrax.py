@@ -160,6 +160,10 @@ def build_snapshot(now=None):
         if following and dt.datetime.fromisoformat(following["startDate"]).astimezone(ZoneInfo("America/Toronto")).date() == local_today:
             roster_period = following["number"]
     rosters = fetch("getTeamRosters", period=roster_period)
+    # Current ownership is intentionally independent from the scoring/lineup period.
+    # Fantrax documents the period-less call as the upcoming/current roster, which
+    # reflects accepted moves sooner than a locked current-period roster.
+    current_rosters = fetch("getTeamRosters")
     standings = fetch("getStandings")
     # On Mondays, Fantrax's API can still consider the previous scoring
     # period active until 19:00. Show the new week's scores immediately.
@@ -399,6 +403,11 @@ def build_snapshot(now=None):
     return {
         "leagueId": LEAGUE, "leagueName": info["leagueName"],
         "season": info.get("seasonYear"), "updatedAt": now.isoformat(),
+        "currentOwnership": {
+            item["id"]: {"teamId": team_id, "teamName": roster["teamName"]}
+            for team_id, roster in current_rosters.get("rosters", {}).items()
+            for item in roster.get("rosterItems", [])
+        },
         "rosterPeriod": roster_period, "scoringPeriod": scoring_period,
         "periodDates": next(p for p in info["scoringPeriods"] if p["number"] == scoring_period),
         "teams": teams,
