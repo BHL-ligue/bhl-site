@@ -26,46 +26,57 @@ def number(row,category):
  for field in FIELDS[category]:
   if row and row.get(field) is not None:return float(row[field])
  return None
+def aggregate_nhl_games(rows):
+ """Aggregate per-game NHL records; a player can play only once per game."""
+ additive={'goals','assists','shots','shotsOnGoal','hits','blockedShotAttempts',
+           'blockedShots','takeaways','faceoffWins','faceoffsWon',
+           'totalFaceoffWins','faceoffsWonTotal','totalFaceoffsWon',
+           'wins','goalsAgainst','saves','shutouts'}
+ seen={}
+ for row in rows:
+  game=row.get('gameId')
+  if game is None:raise ValueError('Missing gameId in NHL game report')
+  key=(str(row['playerId']),str(game))
+  if key in seen:
+   if any(seen[key].get(f)!=row.get(f) for f in additive):
+    raise ValueError('Conflicting NHL player-game rows: '+str(key))
+   continue
+  seen[key]=row
+ grouped={}
+ for (pid,_),row in seen.items():
+  if pid not in grouped:
+   grouped[pid]=dict(row)
+   grouped[pid]['gamesPlayed']=0
+   for field in additive:grouped[pid][field]=None
+  out=grouped[pid];out['gamesPlayed']+=1
+  for field in additive:
+   if row.get(field) is not None:
+    out[field]=(out[field] or 0)+row[field]
+ return list(grouped.values())
+
 def nhl_report(kind,name,start=None,end=None,season_id=None,allow_duplicate_players=False):
  expr='gameTypeId=2 and seasonId='+(season_id or NHL_SEASON_ID)
  if start:expr+=f' and gameDate>="{start}" and gameDate<="{end}"'
  base='https://api.nhle.com/stats/rest/en/'+kind+'/'+name
- # The NHL endpoint can intermittently truncate limit=-1 responses. Fetch in
- # deterministic pages and retry each page so a transient partial response
- # never blocks the entire BHL Starts/FPTS refresh.
+ # Period reports must use individual game rows: NHL aggregate rows may
+ # overlap across teams and are not safe to add for GP or fantasy points.
+ game_level=bool(start)
  page_size=100
  for attempt in range(3):
   rows=[];start_at=0;total=None
   try:
    while total is None or start_at<total:
-    url=base+'?'+urllib.parse.urlencode({'isAggregate':'true','isGame':'true','start':start_at,'limit':page_size,'cayenneExp':expr})
+    url=base+'?'+urllib.parse.urlencode({'isAggregate':'false' if game_level else 'true','isGame':'true','start':start_at,'limit':page_size,'cayenneExp':expr})
     data=get(url);page=data.get('data',[])
     if total is None:total=int(data.get('total',len(page)))
     if not page and start_at<total:raise ValueError('Empty NHL report page')
     rows.extend(page);start_at+=len(page)
     if not page:break
    if total==len(rows):
+    if game_level:return aggregate_nhl_games(rows)
     ids=[str(r['playerId']) for r in rows]
     if len(ids)!=len(set(ids)) and not allow_duplicate_players:
-     # NHL reports can contain separate rows for a player traded between
-     # clubs. Combine additive counts, never identity/metadata fields.
-     grouped={}
-     additive={'gamesPlayed','goals','assists','shots','shotsOnGoal',
-               'hits','blockedShotAttempts','blockedShots','takeaways',
-               'faceoffWins','faceoffsWon','totalFaceoffWins',
-               'faceoffsWonTotal','totalFaceoffsWon','wins',
-               'goalsAgainst','saves','shutouts'}
-     for row in rows:
-      pid=str(row['playerId'])
-      if pid not in grouped:
-       grouped[pid]=dict(row)
-       continue
-      merged=grouped[pid]
-      for field in additive:
-       a,b=merged.get(field),row.get(field)
-       if a is not None or b is not None:
-        merged[field]=(a or 0)+(b or 0)
-     return list(grouped.values())
+     raise ValueError('Multiple NHL season rows per player require explicit aggregation')
     return rows
   except Exception:
    if attempt==2:raise
