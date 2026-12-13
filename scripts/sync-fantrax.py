@@ -303,6 +303,27 @@ def build_snapshot(now=None):
                             "eligiblePositions": list(dict.fromkeys(eligible)),
                             "status": item.get("status", "")})
         teams.append({"id": team_id, "name": roster["teamName"], "players": players})
+    # League-wide Fantrax eligibility, including free agents.
+    # This lets profiles/cards use Fantrax positions even when a player is not on a BHL roster.
+    player_eligibility = {}
+    if isinstance(player_info, dict):
+        for player_id, player in player_info.items():
+            if not isinstance(player, dict):
+                continue
+            name = player.get("name") or player.get("playerName")
+            if name and ", " in name:
+                last, first = name.split(", ", 1)
+                name = first + " " + last
+            eligible = official_eligible(str(player_id))
+            if not eligible:
+                raw = player.get("eligiblePositions") or player.get("positions") or player.get("position") or []
+                if isinstance(raw, str):
+                    eligible = re.findall(r"(?<![A-Z])(LW|RW|C|D|G)(?![A-Z])", raw.upper())
+                elif isinstance(raw, (list, tuple)):
+                    eligible = [str(v).upper() for v in raw if isinstance(v, str) and str(v).upper() in ("C","LW","RW","D","G")]
+            if eligible:
+                player_eligibility[str(player_id)] = {"name": name or "", "eligiblePositions": list(dict.fromkeys(eligible))}
+
     # Public draft picks: publish only documented league-level fields.
     draft_data = {"futurePicks": [], "currentPicks": [], "results": [], "status": "unavailable"}
     allowed_pick = ("year", "round", "currentOwnerTeamId", "originalOwnerTeamId")
@@ -381,6 +402,7 @@ def build_snapshot(now=None):
         "rosterPeriod": roster_period, "scoringPeriod": scoring_period,
         "periodDates": next(p for p in info["scoringPeriods"] if p["number"] == scoring_period),
         "teams": teams,
+        "playerEligibility": player_eligibility,
         "draft": draft_data,
         "playerStats": live_stats,
         "playerStatsSync": {"status": ("ok" if live_stats and stats_diagnostics["teamsWithData"] == len(teams) else "partial" if live_stats else "unavailable"),
