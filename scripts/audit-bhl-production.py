@@ -226,11 +226,21 @@ def main(season='2025-26',completed_only=False):
      fields=sorted({field for aliases in FIELDS.values() for field in aliases}|{'gamesPlayed'})
      return sorted((str(row['playerId']),tuple((field,str(row.get(field))) for field in fields))
                    for row in rows)
+    # Retry inconsistent NHL snapshots, requiring consecutive complete matches.
     for job in REPORTS:
-     second=nhl_report(*job,start,end,allowed_game_ids=games)
-     if scoring_signature(raw[job])!=scoring_signature(second):
+     previous=scoring_signature(raw[job])
+     stable=False
+     for retry in range(4):
+      second=nhl_report(*job,start,end,allowed_game_ids=games)
+      current=scoring_signature(second)
+      if current==previous:
+       raw[job]=second
+       stable=True
+       break
+      previous=current
+     if not stable:
       raise ValueError('Unstable NHL '+job[0]+'/'+job[1]+
-                       ' across identical period requests; refusing inconsistent GP/FPTS')
+                       ' after five complete requests; refusing inconsistent GP/FPTS')
     scores=get('https://www.fantrax.com/fxea/general/getMatchupScores?leagueId='+archive['leagueId']+'&period='+str(n))
     if scores.get('period')!=n:raise ValueError('Wrong Fantrax scoring period')
     official=official_scores(scores,allow_partial=result['phase']=='playoffs');result['competingTeams']=len(official);result['notInMatchups']=[tid for tid in archive['teams'] if tid not in official]
