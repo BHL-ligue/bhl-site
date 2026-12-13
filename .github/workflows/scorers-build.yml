@@ -23,6 +23,7 @@ on:
       - 'scripts/check-fantrax-hit-source.py'
       - '.github/workflows/scorers-build.yml'
       - 'scripts/audit-bhl-production.py'
+      - 'scripts/check-bhl-player-games.py'
 permissions:
   contents: write
   pages: write
@@ -48,6 +49,9 @@ jobs:
         run: python tests/test-scorer-current.py
       - name: Vérifier le calcul
         run: python tests/test-production-audit.py
+      - name: Diagnostiquer les matchs LNH de McDavid et Bouchard
+        continue-on-error: true
+        run: python scripts/check-bhl-player-games.py
       - name: Actualiser les alignements de la saison courante
         run: python scripts/archive-fantrax-ownership.py --current
       - name: Conserver le relevé précédent pour contrôler la couverture
