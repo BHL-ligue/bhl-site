@@ -100,6 +100,8 @@ def player_pool():
                     old=players.get(pid,{})
                     players[pid]={"id":pid,"name":name or old.get("name",""),"position":p.get("positionCode") or old.get("position",""),
                         "team":team if source=="roster" or not old.get("team") else old.get("team"),"headshot":p.get("headshot") or old.get("headshot",""),
+                        "birthDate":p.get("birthDate") or old.get("birthDate",""),"birthCountry":p.get("birthCountry") or old.get("birthCountry",""),
+                        "heightInInches":p.get("heightInInches") or old.get("heightInInches"),"weightInPounds":p.get("weightInPounds") or old.get("weightInPounds"),
                         "roster":bool(old.get("roster")) or source=="roster","prospect":bool(old.get("prospect")) or source=="prospect"}
     return players
 
