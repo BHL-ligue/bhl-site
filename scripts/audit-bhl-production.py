@@ -29,12 +29,28 @@ def number(row,category):
 def nhl_report(kind,name,start=None,end=None,season_id=None):
  expr='gameTypeId=2 and seasonId='+(season_id or NHL_SEASON_ID)
  if start:expr+=f' and gameDate>="{start}" and gameDate<="{end}"'
- url='https://api.nhle.com/stats/rest/en/'+kind+'/'+name+'?'+urllib.parse.urlencode({'isAggregate':'true','isGame':'true','start':0,'limit':-1,'cayenneExp':expr})
- data=get(url);rows=data.get('data',[])
- if data.get('total')!=len(rows):raise ValueError('Incomplete NHL report '+kind+'/'+name)
- ids=[str(r['playerId']) for r in rows]
- if len(ids)!=len(set(ids)):raise ValueError('Multiple NHL rows per player require explicit aggregation')
- return rows
+ base='https://api.nhle.com/stats/rest/en/'+kind+'/'+name
+ # The NHL endpoint can intermittently truncate limit=-1 responses. Fetch in
+ # deterministic pages and retry each page so a transient partial response
+ # never blocks the entire BHL Starts/FPTS refresh.
+ page_size=100
+ for attempt in range(3):
+  rows=[];start_at=0;total=None
+  try:
+   while total is None or start_at<total:
+    url=base+'?'+urllib.parse.urlencode({'isAggregate':'true','isGame':'true','start':start_at,'limit':page_size,'cayenneExp':expr})
+    data=get(url);page=data.get('data',[])
+    if total is None:total=int(data.get('total',len(page)))
+    if not page and start_at<total:raise ValueError('Empty NHL report page')
+    rows.extend(page);start_at+=len(page)
+    if not page:break
+   if total==len(rows):
+    ids=[str(r['playerId']) for r in rows]
+    if len(ids)!=len(set(ids)):raise ValueError('Multiple NHL rows per player require explicit aggregation')
+    return rows
+  except Exception:
+   if attempt==2:raise
+ raise ValueError('Incomplete NHL report '+kind+'/'+name)
 def date_window(period,schedules):
  """Reject a boundary day containing games on both sides of the cutoff."""
  start=dt.datetime.fromisoformat(period['start']);end=dt.datetime.fromisoformat(period['end'])
