@@ -2,6 +2,37 @@ const seasonLabel=season=>String(season||'').replace('-', '–');
 const imageSeasons=season=>{const [year,end]=String(season||'').split('-');if(!year||!end)return ['20252026'];const prior=String(Number(year)-1);return [year+'20'+end,prior+'20'+year.slice(-2)]};
 const number=value=>Number(value||0).toLocaleString('fr-CA',{minimumFractionDigits:1,maximumFractionDigits:2});
 const groups=[['forward','Attaquants'],['defense','Défenseurs'],['goalie','Gardiens']];
+function groupFor(player){
+ const group=String(player.positionGroup||'').toLowerCase();
+ if(group==='goalie')return 'goalie';
+ if(group==='defense')return 'defense';
+ return 'forward';
+}
+async function liveLeaders(data){
+ try{
+  const response=await fetch('data/production/current-period.json',{cache:'no-store'});
+  if(!response.ok)return data;
+  const live=await response.json();
+  const leaders={forward:[],defense:[],goalie:[]};
+  const byId=new Map();
+  for(const [group] of groups)for(const p of data.leaders?.[group]||[]){
+   const copy={...p,_group:group};byId.set(String(p.id),copy);
+  }
+  for(const p of live.players||[]){
+   const id=String(p.id||'');if(!id)continue;
+   let player=byId.get(id);
+   if(!player){
+    player={id:p.id,name:p.name,fpts:0,positionGroup:p.positionGroup};
+    byId.set(id,player);
+   }
+   player.fpts=Number(player.fpts||0)+Number(p.fpts||0);
+   player._group=player._group||groupFor(p);
+  }
+  for(const player of byId.values())leaders[player._group||groupFor(player)].push(player);
+  for(const [group] of groups)leaders[group].sort((a,b)=>Number(b.fpts||0)-Number(a.fpts||0)).splice(10);
+  return {...data,leaders,liveUpdatedAt:live.updatedAt||null};
+ }catch(error){console.warn('Meneurs courants indisponibles',error);return data}
+}
 const initials=name=>String(name||'').split(/\s+/).filter(Boolean).slice(0,2).map(part=>part[0]).join('').toLocaleUpperCase('fr');
 function renderPlayer(player,rank,season){
  const row=document.createElement('li');row.className='home-leader-row';
@@ -22,7 +53,7 @@ async function load(){
  const status=document.getElementById('home-leaders-status'),grid=document.getElementById('home-leaders-grid');
  try{
   const response=await fetch('data/home-top-scorers.json',{cache:'no-cache'});if(!response.ok)throw Error('Classements indisponibles');
-  const data=await response.json();document.getElementById('home-leaders-season').textContent='Saison régulière '+seasonLabel(data.season)+' · FPTS produits pendant les présences dans les alignements BHL · données provisoires';
+  const data=await liveLeaders(await response.json());document.getElementById('home-leaders-season').textContent='Saison régulière '+seasonLabel(data.season)+' · FPTS produits pendant les présences dans les alignements BHL · données provisoires';
   for(const [key,title] of groups){
    const card=document.createElement('section');card.className='home-leader-card';card.setAttribute('aria-labelledby','home-leader-'+key);
    const heading=document.createElement('h3');heading.id='home-leader-'+key;heading.textContent=title;
@@ -34,4 +65,4 @@ async function load(){
   grid.hidden=false;status.hidden=true;
  }catch(error){status.textContent='Les classements FPTS ne sont pas disponibles pour le moment.';console.warn(error)}
 }
-load();
+load();setInterval(()=>location.reload(),300000);
