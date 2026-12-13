@@ -126,7 +126,8 @@ function playerCard(id,subtitle){
  const accent=identity?.[0]||'#253e5b',logo=identity?.[1]?'logos/'+identity[1]:'logos/BHLlogo.png';
  const nhlId=profileId(id),profile=nhlId?historyCache.get(String(nhlId)):null,pool=nhlPlayers.get(normalizeName(name))||{},p=players.find(x=>x.id===id)||{},bio=nhlId?(nhlBioCache.get(String(nhlId))||{}):{};
  requestNhlBio(id);
- const birth=bio.birthDate||pool.birthDate||p.birthDate||'',country=bio.birthCountry||bio.birthCountryCode||pool.birthCountry||p.birthCountry||'',h=Number(bio.heightInInches||pool.heightInInches||p.heightInInches||0),w=Number(bio.weightInPounds||pool.weightInPounds||p.weightInPounds||0),pos=pool.position||p.nhlPosition||bio.position||bio.positionCode||profile?.position||'—',nhlTeam=bio.currentTeamAbbrev||pool.nhlTeam||profile?.teamAbbrev||p.nhlTeam||'—';
+ const liveId=profileId(id),liveBio=liveId?(nhlBioCache.get(String(liveId))||bio):bio;
+ const birth=liveBio.birthDate||pool.birthDate||p.birthDate||'',country=liveBio.nationality||liveBio.birthCountry||liveBio.birthCountryCode||pool.birthCountry||p.birthCountry||'',h=Number(liveBio.heightInInches||pool.heightInInches||p.heightInInches||0),w=Number(liveBio.weightInPounds||pool.weightInPounds||p.weightInPounds||0),pos=pool.position||p.nhlPosition||liveBio.position||liveBio.positionCode||profile?.position||'—',nhlTeam=liveBio.currentTeamAbbrev||pool.nhlTeam||profile?.teamAbbrev||p.nhlTeam||'—';
  let age='—',birthday='—';if(birth){const d=new Date(birth+'T12:00:00Z');if(!Number.isNaN(d.getTime())){const now=new Date();let a=now.getUTCFullYear()-d.getUTCFullYear();if(now.getUTCMonth()<d.getUTCMonth()||(now.getUTCMonth()===d.getUTCMonth()&&now.getUTCDate()<d.getUTCDate()))a--;age=String(a);birthday=d.toLocaleDateString('fr-CA',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});}}
  const height=h?Math.floor(h/12)+"' "+(h%12)+'"':'—',weight=w?w+' lb':'—';
  const sources=[];
