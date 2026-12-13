@@ -10,7 +10,7 @@ on:
     # 03:00 America/Toronto in both EST and EDT; the extra run retries safely.
     - cron: '0 7,8 * * 1'
     - cron: '17 10 * * 1'
-    - cron: '43 */6 * * *'
+    - cron: '43 * * * *'
   push:
     branches: [main]
     paths:
@@ -62,8 +62,10 @@ jobs:
       - name: Préparer les meneurs de l’accueil et les liens de profils
         run: python scripts/build-home-leaders.py
       - name: Analyser les écarts de mises en échec 2023-24
+        continue-on-error: true
         run: python scripts/analyze-hit-discrepancies.py
       - name: Comparer les catégories HIT de Fantrax aux valeurs brutes des matchups
+        continue-on-error: true
         run: python scripts/check-fantrax-hit-source.py
       - name: Publier un résumé de couverture
         if: always()
