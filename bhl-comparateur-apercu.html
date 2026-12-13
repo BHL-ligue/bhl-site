@@ -1279,15 +1279,42 @@ async function init(){try{
  const btn=$('downloadCard'),card=document.querySelector('#results .analytics-card');
  if(!card){alert('Choisis un joueur pour afficher sa carte.');return}
  if(typeof html2canvas!=='function'){alert('Le module de téléchargement n’est pas encore chargé. Réessaie dans un instant.');return}
- const old=btn.textContent;btn.disabled=true;btn.textContent='Préparation…';
+ const oldLabel=btn.textContent;btn.disabled=true;btn.textContent='Préparation…';
+ const hiddenImages=[];
  try{
   if(document.fonts?.ready)await document.fonts.ready;
-  const canvas=await html2canvas(card,{scale:2,useCORS:true,allowTaint:false,backgroundColor:null,logging:false,scrollX:0,scrollY:0});
+  await Promise.all([...card.querySelectorAll('img')].map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true});setTimeout(resolve,2500)})));
+  // html2canvas can fail on Android when a cross-origin image cannot be read.
+  // Test each image and temporarily omit only images that are not canvas-safe.
+  for(const img of card.querySelectorAll('img')){
+   if(!img.currentSrc&&!img.src)continue;
+   try{
+    const test=document.createElement('canvas');test.width=test.height=2;
+    test.getContext('2d').drawImage(img,0,0,2,2);test.toDataURL('image/png');
+   }catch(_){hiddenImages.push([img,img.style.visibility]);img.style.visibility='hidden'}
+  }
+  const canvas=await html2canvas(card,{
+   scale:Math.min(2,window.devicePixelRatio||2),
+   useCORS:true,allowTaint:false,backgroundColor:'#0b1d30',
+   logging:false,scrollX:0,scrollY:-window.scrollY,
+   imageTimeout:8000,
+   onclone:doc=>{const c=doc.querySelector('#results .analytics-card');if(c){c.style.transform='none';c.style.margin='0'}}
+  });
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png',1));
+  if(!blob)throw new Error('PNG indisponible');
   const player=(names.get($('playerA').value)||'joueur').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
   const style=$('cardStyle').value==='bars'?'barres':'cases';
-  const a=document.createElement('a');a.download='bhl-'+player+'-'+style+'.png';a.href=canvas.toDataURL('image/png',1);document.body.appendChild(a);a.click();a.remove();
- }catch(e){console.error(e);alert('Impossible de créer l’image pour le moment. Réessaie après le chargement complet de la carte.')}
- finally{btn.disabled=false;btn.textContent=old}
+  const filename='bhl-'+player+'-'+style+'.png';
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),15000);
+ }catch(e){
+  console.error('Téléchargement carte BHL:',e);
+  alert('La création de l’image a échoué. Recharge la page puis réessaie.');
+ }finally{
+  for(const [img,visibility] of hiddenImages)img.style.visibility=visibility;
+  btn.disabled=false;btn.textContent=oldLabel;
+ }
 }
 $('downloadCard').addEventListener('click',downloadCurrentCard);
 init()})();
