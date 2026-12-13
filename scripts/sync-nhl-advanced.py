@@ -74,7 +74,10 @@ def one_season(season):
     for pid,s in summary.items():
         gp=number(s,"gamesPlayed") or 0
         seconds=number(toi.get(pid,{}),"timeOnIce","totalTimeOnIce")
-        if gp<1 or seconds is None or seconds<=0:continue
+        if gp<1:continue
+        # A missing secondary TOI report must never remove a valid NHL skater.
+        # Keep the player and leave TOI-dependent metrics unavailable until that report resolves.
+        if seconds is None:seconds=0
         r=realtime.get(pid,{})
         f=faceoffs.get(pid,{})
         if any(number(r,*fields) is None for fields in
@@ -178,8 +181,9 @@ def combine(season_data):
     merged={}
     for season_players in season_data:
         for pid,p in season_players.items():
-            entry=merged.setdefault(pid,{"gp":0,"toiSeconds":0,"position":p.get("position",""),"group":p.get("group","forward"),"totals":{},
+            entry=merged.setdefault(pid,{"gp":0,"toiSeconds":0,"position":p.get("position",""),"group":p.get("group","forward"),"name":p.get("name",""),"totals":{},
                 "faceoffWinsAvailable":True})
+            if not entry.get("name") and p.get("name"):entry["name"]=p["name"]
             entry["gp"]+=p["gp"]
             entry["toiSeconds"]+=p["toiSeconds"]
             entry["faceoffWinsAvailable"] &= p["faceoffWinsAvailable"]
