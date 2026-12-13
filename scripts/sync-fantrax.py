@@ -160,10 +160,16 @@ def build_snapshot(now=None):
         if following and dt.datetime.fromisoformat(following["startDate"]).astimezone(ZoneInfo("America/Toronto")).date() == local_today:
             roster_period = following["number"]
     rosters = fetch("getTeamRosters", period=roster_period)
-    # Current ownership is intentionally independent from the scoring/lineup period.
-    # Fantrax documents the period-less call as the upcoming/current roster, which
-    # reflects accepted moves sooner than a locked current-period roster.
-    current_rosters = fetch("getTeamRosters")
+    # Cards need current BHL ownership, not the locked scoring-period lineup.
+    # Fantrax's UI defaults to the upcoming roster period when it is available
+    # (e.g. P12 while P11 is still scoring), so mirror that simple roster view.
+    ownership_period = roster_period
+    following_ownership = next(
+        (p for p in info["rosterPeriods"] if p["number"] == roster_period + 1), None
+    )
+    if following_ownership:
+        ownership_period = following_ownership["number"]
+    current_rosters = fetch("getTeamRosters", period=ownership_period)
     standings = fetch("getStandings")
     # On Mondays, Fantrax's API can still consider the previous scoring
     # period active until 19:00. Show the new week's scores immediately.
