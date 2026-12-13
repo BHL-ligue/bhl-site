@@ -208,8 +208,10 @@ def main(season='2025-26',completed_only=False):
     # report's date label (which can use a different timezone).
     begin=dt.datetime.fromisoformat(period['start']).astimezone(dt.timezone.utc)
     finish=dt.datetime.fromisoformat(period['end']).astimezone(dt.timezone.utc)
-    games={str(game['id']) for date in (period['start'][:10],period['end'][:10])
-           for day in schedules[date].get('gameWeek',[])
+    days=(finish.date()-begin.date()).days+1
+    schedule_dates=[(begin.date()+dt.timedelta(days=i)).isoformat() for i in range(days+1)]
+    games={str(game['id']) for date in schedule_dates
+           for day in get('https://api-web.nhle.com/v1/schedule/'+date).get('gameWeek',[])
            for game in day.get('games',[])
            if game.get('gameType')==2 and game.get('id') and game.get('startTimeUTC')
            and begin<=dt.datetime.fromisoformat(game['startTimeUTC'].replace('Z','+00:00'))<=finish}
