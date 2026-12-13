@@ -120,7 +120,7 @@
 const teamKey=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const currentTeams=new Map();const advancedNameIndex=new Map();
 function teamOf(id){return currentTeams.get(normalizeName(names.get(id)))||''}
-function requestNhlBio(id){const pid=profileId(id);if(!pid||nhlBioCache.has(String(pid))||nhlBioPending.has(String(pid)))return;nhlBioPending.add(String(pid));fetch('https://api-web.nhle.com/v1/player/'+pid+'/landing').then(r=>{if(!r.ok)throw Error('Profil LNH '+r.status);return r.json()}).then(p=>{nhlBioCache.set(String(pid),p||{});const current=$('playerA')?.value,second=$('playerB')?.value;if(current===id||second===id)renderPlayerCards()}).catch(e=>console.warn('Bio LNH indisponible',e)).finally(()=>nhlBioPending.delete(String(pid)))}
+function requestNhlBio(id){const pid=profileId(id);if(!pid||nhlBioCache.has(String(pid))||nhlBioPending.has(String(pid)))return;nhlBioPending.add(String(pid));fetch('https://api-web.nhle.com/v1/player/'+pid+'/landing').then(r=>{if(!r.ok)throw Error('Profil LNH '+r.status);return r.json()}).then(p=>{nhlBioCache.set(String(pid),p||{});const current=$('playerA')?.value,second=$('playerB')?.value;if(current===id||second===id){if(mode==='nhl')renderPlayerCards();else render()}}).catch(e=>console.warn('Bio LNH indisponible',e)).finally(()=>nhlBioPending.delete(String(pid)))}
 function playerCard(id,subtitle){
  const name=names.get(id)||'Joueur',team=teamOf(id),identity=TEAM_IDENTITIES[teamKey(team)];
  const accent=identity?.[0]||'#253e5b',logo=identity?.[1]?'logos/'+identity[1]:'logos/BHLlogo.png';
