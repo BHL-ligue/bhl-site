@@ -1263,7 +1263,7 @@ async function init(){try{
   fetch('data/fantrax-player-details.json',{cache:'force-cache'}),
   fetch('data/player-identity-map.json',{cache:'force-cache'}),
   fetch('data/historical-player-identities.json',{cache:'force-cache'}),
-  fetch('data/fantrax.json',{cache:'force-cache'}),
+  fetch('data/fantrax.json?eligibility=20261213-v2',{cache:'no-store'}),
   fetch('data/nhl-advanced-stats.json',{cache:'no-cache'}),
   fetch('data/nhl-player-pool.json',{cache:'no-cache'})
  ]);
@@ -1354,6 +1354,26 @@ init()})();
    width:100%!important;
    min-width:0!important;
    max-width:none!important;
+ }
+}
+
+/* FINAL BAR TYPOGRAPHY — label, value and percentile must match exactly */
+.analytics-card.style-bars .analytics-metric-label,
+.analytics-card.style-bars .analytics-box strong,
+.analytics-card.style-bars .analytics-box .pct-badge{
+ font-family:inherit!important;
+ font-size:14px!important;
+ font-weight:900!important;
+ line-height:1!important;
+ letter-spacing:0!important;
+}
+@media(max-width:600px){
+ .analytics-card.style-bars .analytics-metric-label,
+ .analytics-card.style-bars .analytics-box strong,
+ .analytics-card.style-bars .analytics-box .pct-badge{
+   font-size:14px!important;
+   font-weight:900!important;
+   line-height:1!important;
  }
 }
 </style>
