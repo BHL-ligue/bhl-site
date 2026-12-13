@@ -46,7 +46,26 @@ def nhl_report(kind,name,start=None,end=None,season_id=None,allow_duplicate_play
     if not page:break
    if total==len(rows):
     ids=[str(r['playerId']) for r in rows]
-    if len(ids)!=len(set(ids)) and not allow_duplicate_players:raise ValueError('Multiple NHL rows per player require explicit aggregation')
+    if len(ids)!=len(set(ids)) and not allow_duplicate_players:
+     # NHL reports can contain separate rows for a player traded between
+     # clubs. Combine additive counts, never identity/metadata fields.
+     grouped={}
+     additive={'gamesPlayed','goals','assists','shots','shotsOnGoal',
+               'hits','blockedShotAttempts','blockedShots','takeaways',
+               'faceoffWins','faceoffsWon','totalFaceoffWins',
+               'faceoffsWonTotal','totalFaceoffsWon','wins',
+               'goalsAgainst','saves','shutouts'}
+     for row in rows:
+      pid=str(row['playerId'])
+      if pid not in grouped:
+       grouped[pid]=dict(row)
+       continue
+      merged=grouped[pid]
+      for field in additive:
+       a,b=merged.get(field),row.get(field)
+       if a is not None or b is not None:
+        merged[field]=(a or 0)+(b or 0)
+     return list(grouped.values())
     return rows
   except Exception:
    if attempt==2:raise
