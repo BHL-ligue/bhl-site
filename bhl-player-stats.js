@@ -793,9 +793,13 @@ async function populatePlayerBio(dialog,id,name){
       ?rosterPlayers.find(p=>String(p.id)===String(id))
       :rosterPlayers.filter(p=>norm(p.name)===norm(name)).length===1
        ?rosterPlayers.find(p=>norm(p.name)===norm(name)):null;
-     if(rosterPlayer&&pos?.isConnected&&dialog.isConnected){
-      const eligible=Array.isArray(rosterPlayer.eligiblePositions)&&rosterPlayer.eligiblePositions.length
-       ?rosterPlayer.eligiblePositions.join(', '):rosterPlayer.position;
+     const eligibilityEntries=Object.entries(live.playerEligibility||{});
+     const eligibilityMatch=eligibilityEntries.filter(([,p])=>norm(p?.name)===norm(name));
+     const eligibilityPlayer=eligibilityMatch.length===1?eligibilityMatch[0][1]:null;
+     if((rosterPlayer||eligibilityPlayer)&&pos?.isConnected&&dialog.isConnected){
+      const source=rosterPlayer||eligibilityPlayer;
+      const eligible=Array.isArray(source.eligiblePositions)&&source.eligiblePositions.length
+       ?['C','LW','RW','D','G'].filter(x=>source.eligiblePositions.includes(x)).join(', '):source.position;
       if(eligible)pos.textContent='Position Fantrax : '+eligible;
      }
     }
