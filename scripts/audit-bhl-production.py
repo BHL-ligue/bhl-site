@@ -76,7 +76,12 @@ def nhl_report(kind,name,start=None,end=None,season_id=None,allow_duplicate_play
     if game_level:return aggregate_nhl_games(rows)
     ids=[str(r['playerId']) for r in rows]
     if len(ids)!=len(set(ids)) and not allow_duplicate_players:
-     raise ValueError('Multiple NHL season rows per player require explicit aggregation')
+     # Season-wide reports are used for identity resolution only.
+     # Keep one representative row per player; period FPTS/GP are
+     # calculated separately from unique individual NHL games.
+     unique={}
+     for row in rows:unique.setdefault(str(row['playerId']),row)
+     return list(unique.values())
     return rows
   except Exception:
    if attempt==2:raise
