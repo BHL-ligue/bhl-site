@@ -76,18 +76,18 @@
     },
     {
       "season": "2026-27",
-      "compared": 160,
-      "matching": 143,
-      "mismatches": 17,
-      "unresolvedPlayerPeriods": 3,
-      "scoreDifferencePeriods": 14,
+      "compared": 176,
+      "matching": 156,
+      "mismatches": 20,
+      "unresolvedPlayerPeriods": 4,
+      "scoreDifferencePeriods": 16,
       "categoryOnlyPeriods": 0
     }
   ],
   "categoryFrequency": {
-    "Hit": 293,
-    "SOG": 56,
-    "SV": 42,
+    "Hit": 294,
+    "SOG": 57,
+    "SV": 43,
     "FOW": 28,
     "Blk": 24,
     "A": 4,
@@ -5171,11 +5171,11 @@
         "04qzh"
       ],
       "categoryDifferences": {
-        "A": -2.5,
         "SOG": -0.6,
-        "Blk": -0.8,
+        "Tk": -0.1,
         "Hit": -0.4,
-        "Tk": -0.1
+        "A": -2.5,
+        "Blk": -0.8
       },
       "reason": "unresolved_player"
     },
@@ -5192,8 +5192,8 @@
       ],
       "categoryDifferences": {
         "SOG": -0.3,
-        "Blk": -0.2,
-        "Hit": -0.4
+        "Hit": -0.4,
+        "Blk": -0.2
       },
       "reason": "unresolved_player"
     },
@@ -5209,10 +5209,26 @@
         "04qzh"
       ],
       "categoryDifferences": {
-        "A": -2.5,
         "SOG": -0.3,
-        "Blk": -0.6,
-        "Hit": -0.2
+        "Hit": -0.2,
+        "A": -2.5,
+        "Blk": -0.6
+      },
+      "reason": "unresolved_player"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 11,
+      "team": "Chicago Blackhawks",
+      "official": 132.25,
+      "calculated": 131.95,
+      "difference": null,
+      "unresolved": [
+        "04qzh"
+      ],
+      "categoryDifferences": {
+        "SOG": -0.3
       },
       "reason": "unresolved_player"
     },
@@ -5345,6 +5361,20 @@
     {
       "season": "2026-27",
       "phase": "regular",
+      "period": 11,
+      "team": "Florida Panthers",
+      "official": 127.85,
+      "calculated": 128.05,
+      "difference": 0.2,
+      "unresolved": [],
+      "categoryDifferences": {
+        "SV": 0.2
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
       "period": 4,
       "team": "Minnesota North Stars",
       "official": 142.15,
@@ -5406,6 +5436,20 @@
       "team": "Colorado Avalanche",
       "official": 190.5,
       "calculated": 190.4,
+      "difference": -0.1,
+      "unresolved": [],
+      "categoryDifferences": {
+        "Hit": -0.1
+      },
+      "reason": "score_difference"
+    },
+    {
+      "season": "2026-27",
+      "phase": "regular",
+      "period": 11,
+      "team": "Hartford Whalers",
+      "official": 222.35,
+      "calculated": 222.25,
       "difference": -0.1,
       "unresolved": [],
       "categoryDifferences": {
