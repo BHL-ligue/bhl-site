@@ -89,21 +89,14 @@ def main():
    # periods contain a gap (for example 1-7, then 11). Starts is derived from
    # one row per actual BHL starting-lineup period, so every completed period
    # up to the latest completed one must be present before replacing the season.
-   regular=sorted({int(p['period']) for p in report.get('periods',[]) if p.get('phase')=='regular' and p.get('status')!='not_scheduled' and p.get('teams')})
-   if regular:
-    # A missing first period is also a data loss, not a legitimate start.
-    # The season archive defines the expected completed periods; checking
-    # only min(regular)..max(regular) silently accepts a missing period 1.
-    archive=json.loads((ROOT/('data/ownership/'+report['season']+'.json')).read_text())
-    completed={int(p['number']) for p in archive.get('periods',[])
-               if int(p['number']) <= max(regular)
-               and p.get('available',True)
-               and (archive.get('firstPlayoffPeriod') is None
-                    or int(p['number']) < int(archive['firstPlayoffPeriod']))}
-    expected=sorted(completed) if completed else list(range(1,max(regular)+1))
-    missing=sorted(set(expected)-set(regular))
-    if missing:
-     raise RuntimeError(f'Current-season regular periods missing from reconstruction: {missing}; keeping previously published Starts totals')
+   import bhl_periods
+   archive=json.loads((ROOT/('data/ownership/'+report['season']+'.json')).read_text())
+   expected={int(p['number']) for p in archive.get('periods',[])
+             if p.get('available',True) and bhl_periods.complete(p)}
+   actual={int(p['period']) for p in report.get('periods',[]) if p.get('teams')}
+   missing=sorted(expected-actual)
+   if missing:
+    raise RuntimeError(f'Completed periods missing from reconstruction: {missing}; keeping published statistics')
  # Preserve individual BHL starting-lineup periods for true single-start records.
  starts=[]
  for report in reports:
