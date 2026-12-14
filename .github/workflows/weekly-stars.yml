@@ -2,7 +2,7 @@ name: Étoiles de la semaine BHL
 on:
   schedule:
     # 03:00 America/Toronto in both EST and EDT; the extra run retries safely.
-    - cron: '0 7,8 * * 1'
+    - cron: '11,41 7,8,9 * * 1'
     - cron: '17 10 * * 1'
     - cron: '28 */6 * * *'
   workflow_dispatch:
