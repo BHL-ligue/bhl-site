@@ -5171,11 +5171,11 @@
         "04qzh"
       ],
       "categoryDifferences": {
-        "SOG": -0.6,
-        "Tk": -0.1,
-        "Hit": -0.4,
         "A": -2.5,
-        "Blk": -0.8
+        "Tk": -0.1,
+        "Blk": -0.8,
+        "SOG": -0.6,
+        "Hit": -0.4
       },
       "reason": "unresolved_player"
     },
@@ -5191,9 +5191,9 @@
         "04qzh"
       ],
       "categoryDifferences": {
+        "Blk": -0.2,
         "SOG": -0.3,
-        "Hit": -0.4,
-        "Blk": -0.2
+        "Hit": -0.4
       },
       "reason": "unresolved_player"
     },
@@ -5209,10 +5209,10 @@
         "04qzh"
       ],
       "categoryDifferences": {
-        "SOG": -0.3,
-        "Hit": -0.2,
         "A": -2.5,
-        "Blk": -0.6
+        "Blk": -0.6,
+        "SOG": -0.3,
+        "Hit": -0.2
       },
       "reason": "unresolved_player"
     },
@@ -5396,8 +5396,8 @@
       "difference": -0.1,
       "unresolved": [],
       "categoryDifferences": {
-        "SOG": -0.3,
-        "Blk": 0.2
+        "Blk": 0.2,
+        "SOG": -0.3
       },
       "reason": "score_difference"
     },
