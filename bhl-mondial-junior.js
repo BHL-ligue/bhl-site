@@ -1,6 +1,7 @@
 'use strict';
 let DATA,year,tab='standings',selectedTeam=null;
 let publicDraft=null,lastLiveCheck=null;
+let rosterGalleryTeam='',rosterGalleryQuery='';
 let liveEdition={year:2027,teams:[]},liveUpdatedAt=null,liveLoadError='',liveLoading=false;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const edition=()=>year===2027?liveEdition:DATA.editions.find(e=>e.year===year);
@@ -128,9 +129,7 @@ function renderUpcoming(){
  }else if(tab==='teams'){
   c.innerHTML=head('Les équipes · 2027','Les joueurs présents sont ajoutés après enregistrement dans le Portail Admin.')+'<div class="team-grid">'+teams.map(t=>'<button class="team-card" data-team="'+esc(t.id)+'">'+logo(t)+'<div><h3>'+esc(t.name)+'</h3><p>'+t.players.length+' / '+t.capacity+' joueurs prévus</p><b>'+Math.max(0,t.capacity-t.players.length)+' places à combler →</b></div></button>').join('')+'</div>';
  }else if(tab==='players'){
-  c.innerHTML=head('Les alignements prévisionnels','Retours de 2026 et sélections du repêchage 2027.')+'<div class="filters"><label>Recherche<input id="live-player-search" type="search" placeholder="Nom ou position"></label><label>Équipe<select id="live-team-filter"><option value="">Toutes les équipes</option>'+teams.map(t=>'<option value="'+esc(t.id)+'">'+esc(t.name)+'</option>').join('')+'</select></label></div><div id="live-players"></div>';
-  const filter=()=>{const q=norm($('#live-player-search').value),id=$('#live-team-filter').value;const rows=teams.filter(t=>!id||t.id===id).flatMap(t=>t.players.map(p=>({...p,team:t}))).filter(p=>norm(p.name+' '+p.position).includes(q));$('#live-players').innerHTML=upcomingRoster(rows);};
-  $('#live-player-search').oninput=filter;$('#live-team-filter').onchange=filter;filter();
+  renderRosterGallery(c,teams);
  }else if(tab==='standings'){
   c.innerHTML=head('Les effectifs se construisent','Édition 2027 en préparation.')+table([['Équipe','team-col'],['Joueurs prévus'],['Places à combler']],teams.map(t=>'<tr><td class="team-col">'+teamLink(t)+'</td><td>'+t.players.length+' / '+t.capacity+'</td><td>'+Math.max(0,t.capacity-t.players.length)+'</td></tr>'));
  }else{
@@ -174,4 +173,15 @@ function publicDraftCandidates(board){
  if(!board)return '';
  const block=(title,note,rows,pending)=>head(title,note)+(rows.length?table([['Joueur','name-col'],['Position'],['Naissance'],['Pays'],['Lien EP'],['Statut']],rows.map(p=>'<tr><td class="name-col"><strong>'+esc(p.name)+'</strong></td><td>'+esc(p.position||'—')+'</td><td>'+esc(p.birthYear||'—')+'</td><td>'+esc(p.country||'—')+'</td><td>'+(epUrl(p)?'<a href="'+esc(epUrl(p))+'" target="_blank" rel="noopener noreferrer">Profil EP ↗</a>':'—')+'</td><td><span class="'+(pending?'potential-badge':'presence-badge')+'">'+(pending?'Présence à confirmer':'Disponible au repêchage')+'</span></td></tr>')):'<p class="empty">'+(pending?'Les cibles seront affichées dès leur ajout par l’administration.':'La liste des joueurs disponibles sera ajoutée par l’administration.')+'</p>');
  return '<section class="draft-candidates">'+block('Cibles potentielles','Liste préliminaire · Ces présences restent à confirmer.',board.targets||[],true)+block('Joueurs disponibles','Banque de joueurs rendus disponibles par l’administration.',board.available||[],false)+'</section>';
+}
+
+
+function renderRosterGallery(c,teams){
+ const flags={'canada':'ca','finlande':'fi','finland':'fi','tchequie':'cz','czechia':'cz','suede':'se','sweden':'se','etats-unis':'us','usa':'us','slovaquie':'sk','slovakia':'sk','suisse':'ch','switzerland':'ch','allemagne':'de','germany':'de','lettonie':'lv','latvia':'lv','norvege':'no','norway':'no'};
+ const flag=p=>{const k=flags[norm(String(p.country||''))];return k?'<img class="gallery-flag" src="https://flagcdn.com/24x18/'+k+'.png" alt="">': '';};
+ const role=p=>{const pos=String(p.position||'').toUpperCase().split(/[ /,]+/);return pos.includes('G')||p.role==='GAR'?'GAR':pos.some(x=>['D','LD','RD'].includes(x))||p.role==='DEF'?'DEF':'ATT';};
+ const teamCard=(t,q)=>{const rows=t.players.filter(p=>norm(p.name+' '+p.position+' '+(p.country||'')).includes(q));if(q&&!rows.length)return '';const cap=Number(t.capacity)||10;return '<article class="wjc-nation-team gallery-team" data-nation="'+esc(t.id)+'"><header class="gallery-hero">'+logo(t)+'<div class="gallery-title"><small>MONDIAL JUNIOR · 2027</small><h2>'+esc(t.name)+'</h2><span>'+t.players.filter(p=>p.source==='draft').length+' repêchés · '+t.players.filter(p=>p.source!=='draft').length+' retours prévus</span></div><div class="gallery-count"><strong>'+t.players.length+' / '+cap+'</strong><span>joueurs</span><progress max="'+cap+'" value="'+t.players.length+'"></progress></div></header><div class="gallery-positions">'+[['ATT','Attaquants'],['DEF','Défenseurs'],['GAR','Gardiens']].map(([key,label])=>{const members=rows.filter(p=>role(p)===key);return '<section><h3>'+label+' <span>'+members.length+'</span></h3>'+ (members.length?members.map(p=>'<div class="gallery-player"><div class="gallery-player-name">'+flag(p)+(epUrl(p)?'<a href="'+esc(epUrl(p))+'" target="_blank" rel="noopener noreferrer">'+esc(p.name)+' ↗</a>':'<strong>'+esc(p.name)+'</strong>')+'</div><div class="gallery-meta"><span>'+esc(p.position||'—')+' · '+esc(p.birthYear||'—')+(p.country?' · '+esc(p.country):'')+'</span><small>'+ (p.source==='draft'?'Repêché':'Retour probable')+'</small></div></div>').join(''):'<p class="gallery-empty">Aucun joueur</p>')+'</section>';}).join('')+'</div></article>';};
+ c.innerHTML=head('Les alignements · 2027','')+'<div class="gallery-nav"><button type="button" data-gallery-team="">Toutes les équipes</button>'+teams.map(t=>'<button type="button" data-gallery-team="'+esc(t.id)+'" title="'+esc(t.name)+'">'+logo(t)+'<span>'+esc(t.name)+'</span></button>').join('')+'</div><div class="filters"><label>Recherche<input id="live-player-search" type="search" placeholder="Nom, position ou pays" value="'+esc(rosterGalleryQuery)+'"></label></div><div id="live-players" class="gallery-list"></div>';
+ const filter=()=>{const q=norm(rosterGalleryQuery.trim());c.querySelectorAll('[data-gallery-team]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.galleryTeam===rosterGalleryTeam)));$('#live-players').innerHTML=teams.filter(t=>!rosterGalleryTeam||t.id===rosterGalleryTeam).map(t=>teamCard(t,q)).join('')||'<p class="empty">Aucun joueur pour cette recherche.</p>';};
+ c.querySelectorAll('[data-gallery-team]').forEach(b=>b.onclick=()=>{rosterGalleryTeam=b.dataset.galleryTeam;filter();});$('#live-player-search').oninput=e=>{rosterGalleryQuery=e.target.value;filter();};filter();
 }
