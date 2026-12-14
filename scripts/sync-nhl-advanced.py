@@ -24,7 +24,7 @@ def report(kind,season):
     out=[];start=0
     while True:
         params=urllib.parse.urlencode({"cayenneExp":f"seasonId={season} and gameTypeId=2",
-            "isAggregate":"true","isGame":"false","start":start,"limit":100})
+            "isAggregate":"true","isGame":"false","sort":json.dumps([{"property":"playerId","direction":"ASC"}]),"start":start,"limit":100})
         data=get(f"https://api.nhle.com/stats/rest/en/skater/{kind}?{params}")
         batch=data.get("data",[])
         if not batch:break
@@ -143,10 +143,19 @@ def one_season(season):
         wins=number(f,"faceoffWins","faceoffsWon","faceoffsWonTotal","totalFaceoffWins","totalFaceoffsWon")
         if wins is None:
             wins=number(s,"faceoffWins","faceoffsWon","faceoffsWonTotal","totalFaceoffsWon")
+        if wins is None:
+            for kind in ("faceoffwins","faceoffpercentages"):
+                params=urllib.parse.urlencode({"cayenneExp":f"seasonId={season} and gameTypeId=2 and playerId={pid}","isAggregate":"true","isGame":"false","start":0,"limit":100})
+                try:
+                    row=by_id(get(f"https://api.nhle.com/stats/rest/en/skater/{kind}?{params}").get("data",[])).get(pid,{})
+                    wins=number(row,"faceoffWins","faceoffsWon","faceoffsWonTotal","totalFaceoffWins","totalFaceoffsWon")
+                    if wins is not None:break
+                except (OSError,ValueError,KeyError) as exc:
+                    print(f"Faceoff fallback {season}/{pid}: {exc}")
         faceoffs_available=wins is not None
-        # NHL report omits some players' faceoff totals. Missing values
-        # are provisionally zero, but flagged in output and the UI.
-        values["FOW"]=wins if faceoffs_available else 0
+        values["FOW"]=wins
+        if not faceoffs_available:
+            print(f"Unresolved FOW {season}/{pid}: {s.get('skaterFullName')}")
         # Some NHL responses expose special-teams usage only as per-game seconds.
         if values["PPTOI"] is None:
             pp_pg=number(toi_row,"ppTimeOnIcePerGame")
