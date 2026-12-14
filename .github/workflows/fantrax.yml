@@ -1,7 +1,7 @@
 name: Synchronisation Fantrax et publication
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '3,18,33,48 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
