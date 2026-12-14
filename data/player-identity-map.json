@@ -4,7 +4,7 @@
   "source": {
     "roster": "data/fantrax.json",
     "details": "data/fantrax-player-details.json",
-    "rosterUpdatedAt": "2026-12-13T23:06:20.412857+00:00"
+    "rosterUpdatedAt": "2026-12-14T10:25:02.798298+00:00"
   },
   "players": {
     "02un4": {
@@ -520,7 +520,7 @@
       "nhlName": "Connor McMichael",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "03duf": {
@@ -556,7 +556,7 @@
       "nhlName": "Gustav Forsling",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "03yg3": {
@@ -586,13 +586,13 @@
     "048vf": {
       "fantraxName": "Andrei Svechnikov",
       "bhlTeam": "Toronto Maple Leafs",
-      "position": "LW",
+      "position": "RW",
       "nhlTeam": "CAR",
       "nhlId": 8480830,
       "nhlName": "Andrei Svechnikov",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "02noq": {
@@ -604,7 +604,7 @@
       "nhlName": "Mike Matheson",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "0457b": {
@@ -652,7 +652,7 @@
       "nhlName": "Dawson Mercer",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "05gd8": {
@@ -736,7 +736,7 @@
       "nhlName": "Bobby McMann",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "05ui4": {
@@ -826,13 +826,13 @@
     "02unz": {
       "fantraxName": "Nick Schmaltz",
       "bhlTeam": "Ottawa Senators",
-      "position": "RW",
+      "position": "C",
       "nhlTeam": "UTA",
       "nhlId": 8477951,
       "nhlName": "Nick Schmaltz",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "INJURED_RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "04mv3": {
@@ -964,7 +964,7 @@
       "nhlName": "Emil Heineman",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "01z7v": {
@@ -1060,7 +1060,7 @@
       "nhlName": "Brock Nelson",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "INJURED_RESERVE",
       "onCurrentRoster": true
     },
     "075w6": {
@@ -1108,7 +1108,7 @@
       "nhlName": "Cole Knuble",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "05ltj": {
@@ -1132,7 +1132,7 @@
       "nhlName": "Mason Marchment",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "05riz": {
@@ -1594,7 +1594,7 @@
     "05tqt": {
       "fantraxName": "Wyatt Johnston",
       "bhlTeam": "Detroit Red Wings",
-      "position": "C",
+      "position": "RW",
       "nhlTeam": "DAL",
       "nhlId": 8482740,
       "nhlName": "Wyatt Johnston",
@@ -1624,7 +1624,7 @@
       "nhlName": "Jordan Staal",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "060pq": {
@@ -1708,7 +1708,7 @@
       "nhlName": "Samuel Girard",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "03mn8": {
@@ -1732,7 +1732,7 @@
       "nhlName": "David Pastrnak",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "INJURED_RESERVE",
       "onCurrentRoster": true
     },
     "06pyk": {
@@ -1773,15 +1773,15 @@
     },
     "04qyw": {
       "fantraxName": "Linus Karlsson",
-      "bhlTeam": "Detroit Red Wings",
+      "bhlTeam": null,
       "position": "RW",
       "nhlTeam": "VAN",
       "nhlId": 8481024,
       "nhlName": "Linus Karlsson",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
-      "onCurrentRoster": true
+      "rosterStatus": null,
+      "onCurrentRoster": false
     },
     "06imq": {
       "fantraxName": "Maxim Shabanov",
@@ -1864,7 +1864,7 @@
       "nhlName": "Darnell Nurse",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "0322w": {
@@ -2056,7 +2056,7 @@
       "nhlName": "Cole Sillinger",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "06jhc": {
@@ -2080,7 +2080,7 @@
       "nhlName": "Josh Norris",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "051xf": {
@@ -2140,7 +2140,7 @@
       "nhlName": "Justin Sourdif",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "03rgk": {
@@ -2155,7 +2155,7 @@
       ],
       "status": "confirmed",
       "verificationSource": "NHL.com official player profile",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "03bxl": {
@@ -2203,7 +2203,7 @@
       "nhlName": "Noah Cates",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "059e5": {
@@ -2793,7 +2793,7 @@
       "nhlName": "Pius Suter",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "070fo": {
@@ -3039,7 +3039,7 @@
     },
     "05nzz": {
       "fantraxName": "Simon Edvinsson",
-      "bhlTeam": "New York Rangers",
+      "bhlTeam": "Atlanta Thrashers",
       "position": "D",
       "nhlTeam": "DET",
       "nhlId": 8482762,
@@ -3099,15 +3099,15 @@
     },
     "02wy5": {
       "fantraxName": "Nikita Zadorov",
-      "bhlTeam": "New York Rangers",
+      "bhlTeam": null,
       "position": "D",
       "nhlTeam": "BOS",
       "nhlId": 8477507,
       "nhlName": "Nikita Zadorov",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
-      "onCurrentRoster": true
+      "rosterStatus": null,
+      "onCurrentRoster": false
     },
     "04lc8": {
       "fantraxName": "Jesperi Kotkaniemi",
@@ -3183,7 +3183,7 @@
     },
     "061im": {
       "fantraxName": "Michael Misa",
-      "bhlTeam": "New York Rangers",
+      "bhlTeam": "Atlanta Thrashers",
       "position": "LW",
       "nhlTeam": "SJS",
       "nhlId": 8485402,
@@ -3315,7 +3315,7 @@
     },
     "06maz": {
       "fantraxName": "Ilya Protas",
-      "bhlTeam": "New York Rangers",
+      "bhlTeam": "Atlanta Thrashers",
       "position": "LW",
       "nhlTeam": "WSH",
       "nhlId": 8484999,
@@ -3358,7 +3358,7 @@
       "nhlName": "Declan Carlile",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "04qya": {
@@ -3538,7 +3538,7 @@
       "nhlName": "Mackie Samoskevich",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "031nx": {
@@ -3659,13 +3659,13 @@
       "aliases": [],
       "status": "confirmed",
       "verificationSource": "NHL.com official player profile",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "06bdr": {
       "fantraxName": "Roman Kantserov",
       "bhlTeam": "Québec Nordiques",
-      "position": "LW",
+      "position": "RW",
       "nhlTeam": "CHI",
       "nhlId": 8484390,
       "nhlName": "Roman Kantserov",
@@ -3725,7 +3725,7 @@
     "03rfx": {
       "fantraxName": "Tommy Novak",
       "bhlTeam": "Québec Nordiques",
-      "position": "C",
+      "position": "LW",
       "nhlTeam": "PIT",
       "nhlId": 8478438,
       "nhlName": "Tommy Novak",
@@ -3875,7 +3875,7 @@
       "nhlName": "Oliver Bonk",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "06h8h": {
@@ -4019,7 +4019,7 @@
       "nhlName": "Hampus Lindholm",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "051um": {
@@ -4055,7 +4055,7 @@
       "nhlName": "Viggo Björck",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "03e7p": {
@@ -4121,13 +4121,13 @@
     "04y8g": {
       "fantraxName": "Trevor Zegras",
       "bhlTeam": "Boston Bruins",
-      "position": "LW",
+      "position": "C",
       "nhlTeam": "PHI",
       "nhlId": 8481533,
       "nhlName": "Trevor Zegras",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "05gda": {
@@ -4229,7 +4229,7 @@
     "02nok": {
       "fantraxName": "Tomas Hertl",
       "bhlTeam": "Atlanta Thrashers",
-      "position": "C",
+      "position": "LW",
       "nhlTeam": "VGK",
       "nhlId": 8476881,
       "nhlName": "Tomas Hertl",
@@ -4283,7 +4283,7 @@
       "nhlName": "Pavel Dorofeyev",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "INJURED_RESERVE",
       "onCurrentRoster": true
     },
     "05962": {
@@ -4307,7 +4307,7 @@
       "nhlName": "Oliver Kapanen",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "MINORS",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "065d1": {
@@ -4319,7 +4319,7 @@
       "nhlName": "Matthew Wood",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "05xrx": {
@@ -4348,15 +4348,15 @@
     },
     "04bw4": {
       "fantraxName": "Andrei Kuzmenko",
-      "bhlTeam": "Atlanta Thrashers",
+      "bhlTeam": null,
       "position": "RW",
       "nhlTeam": "PIT",
       "nhlId": 8483808,
       "nhlName": "Andrei Kuzmenko",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
-      "onCurrentRoster": true
+      "rosterStatus": null,
+      "onCurrentRoster": false
     },
     "042vx": {
       "fantraxName": "Filip Hronek",
@@ -4384,14 +4384,14 @@
     },
     "01ztp": {
       "fantraxName": "Zach Hyman",
-      "bhlTeam": "Atlanta Thrashers",
+      "bhlTeam": "New York Rangers",
       "position": "RW",
       "nhlTeam": "EDM",
       "nhlId": 8475786,
       "nhlName": "Zach Hyman",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "INJURED_RESERVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "03w5s": {
@@ -4432,7 +4432,7 @@
     },
     "02noe": {
       "fantraxName": "Morgan Rielly",
-      "bhlTeam": "Atlanta Thrashers",
+      "bhlTeam": "New York Rangers",
       "position": "D",
       "nhlTeam": "TOR",
       "nhlId": 8476853,
@@ -4492,7 +4492,7 @@
     },
     "031p0": {
       "fantraxName": "Jake Guentzel",
-      "bhlTeam": "Atlanta Thrashers",
+      "bhlTeam": "New York Rangers",
       "position": "LW",
       "nhlTeam": "TBL",
       "nhlId": 8477404,
@@ -4955,7 +4955,7 @@
       "nhlName": "Mackenzie Blackwood",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "INJURED_RESERVE",
       "onCurrentRoster": true
     },
     "03de2": {
@@ -5056,15 +5056,15 @@
     },
     "03yuc": {
       "fantraxName": "Kailer Yamamoto",
-      "bhlTeam": "Hartford Whalers",
+      "bhlTeam": null,
       "position": "RW",
       "nhlTeam": "UTA",
       "nhlId": 8479977,
       "nhlName": "Kailer Yamamoto",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "INJURED_RESERVE",
-      "onCurrentRoster": true
+      "rosterStatus": null,
+      "onCurrentRoster": false
     },
     "050rc": {
       "fantraxName": "Dmitry Voronkov",
@@ -5183,7 +5183,7 @@
       "nhlName": "Mark Jankowski",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "04apb": {
@@ -5363,13 +5363,13 @@
       "nhlName": "Vladislav Gavrikov",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "00qru": {
       "fantraxName": "Steven Stamkos",
       "bhlTeam": "Colorado Avalanche",
-      "position": "RW",
+      "position": "LW",
       "nhlTeam": "NSH",
       "nhlId": 8474564,
       "nhlName": "Steven Stamkos",
@@ -5573,13 +5573,13 @@
     "03kng": {
       "fantraxName": "Frederick Gaudreau",
       "bhlTeam": "Colorado Avalanche",
-      "position": "C",
+      "position": "RW",
       "nhlTeam": "SEA",
       "nhlId": 8477919,
       "nhlName": "Frederick Gaudreau",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "026p4": {
@@ -5615,7 +5615,7 @@
       "nhlName": "Kirill Kaprizov",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "02azg": {
@@ -5627,7 +5627,7 @@
       "nhlName": "Jonas Brodin",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "071wk": {
@@ -5771,7 +5771,7 @@
       "nhlName": "Nick Robertson",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "INJURED_RESERVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "06sn9": {
@@ -5837,7 +5837,7 @@
     "06ag2": {
       "fantraxName": "James Hagens",
       "bhlTeam": "Anaheim Mighty Ducks",
-      "position": "C",
+      "position": "LW",
       "nhlTeam": "BOS",
       "nhlId": 8485395,
       "nhlName": "James Hagens",
@@ -5849,13 +5849,13 @@
     "02ybl": {
       "fantraxName": "Valeri Nichushkin",
       "bhlTeam": "Anaheim Mighty Ducks",
-      "position": "LW",
+      "position": "RW",
       "nhlTeam": "CBJ",
       "nhlId": 8477501,
       "nhlName": "Valeri Nichushkin",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "03rik": {
@@ -5867,7 +5867,7 @@
       "nhlName": "Troy Terry",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "INJURED_RESERVE",
       "onCurrentRoster": true
     },
     "016g3": {
@@ -5951,7 +5951,7 @@
       "nhlName": "Rasmus Sandin",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "03rf5": {
@@ -6005,7 +6005,7 @@
     "051z0": {
       "fantraxName": "Tim Stutzle",
       "bhlTeam": "Anaheim Mighty Ducks",
-      "position": "LW",
+      "position": "C",
       "nhlTeam": "OTT",
       "nhlId": 8482116,
       "nhlName": "Tim Stützle",
@@ -6071,7 +6071,7 @@
       "fantraxName": "Erik Gustafsson",
       "bhlTeam": "Detroit Red Wings",
       "position": "D",
-      "rosterStatus": "INJURED_RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "068a6": {
@@ -6107,7 +6107,7 @@
       "fantraxName": "Isaac Howard",
       "bhlTeam": "Atlanta Thrashers",
       "position": "LW",
-      "rosterStatus": "MINORS",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "031oq": {
@@ -6143,7 +6143,7 @@
       "fantraxName": "Erik Cernak",
       "bhlTeam": "Detroit Red Wings",
       "position": "D",
-      "rosterStatus": "INJURED_RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "066qt": {
@@ -6167,7 +6167,7 @@
       "fantraxName": "John St. Ivany",
       "bhlTeam": "Chicago Blackhawks",
       "position": "D",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "06hcp": {
@@ -6263,7 +6263,7 @@
       "fantraxName": "Juuso Valimaki",
       "bhlTeam": "Anaheim Mighty Ducks",
       "position": "D",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "04ld9": {
@@ -6311,7 +6311,7 @@
       "fantraxName": "Nils Lundkvist",
       "bhlTeam": "Toronto Maple Leafs",
       "position": "D",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "031nw": {
@@ -6406,7 +6406,7 @@
       "status": "confirmed",
       "fantraxName": "Rutger McGroarty",
       "bhlTeam": "Atlanta Thrashers",
-      "position": "LW",
+      "position": "RW",
       "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
@@ -6467,7 +6467,7 @@
       "fantraxName": "Nicolas Roy",
       "bhlTeam": "Montréal Canadiens",
       "position": "C",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "04yla": {
@@ -6491,7 +6491,7 @@
       "fantraxName": "Jake McCabe",
       "bhlTeam": "Toronto Maple Leafs",
       "position": "D",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "0222k": {
@@ -6528,6 +6528,30 @@
       "bhlTeam": "Boston Bruins",
       "position": "D",
       "rosterStatus": "ACTIVE",
+      "onCurrentRoster": true
+    },
+    "05yn1": {
+      "nhlId": 8483442,
+      "nhlName": "Jagger Firkus",
+      "nhlTeam": null,
+      "aliases": [],
+      "status": "confirmed",
+      "fantraxName": "Jagger Firkus",
+      "bhlTeam": "Atlanta Thrashers",
+      "position": "C",
+      "rosterStatus": "MINORS",
+      "onCurrentRoster": true
+    },
+    "067y1": {
+      "nhlId": 8484829,
+      "nhlName": "Justin Hryckowian",
+      "nhlTeam": null,
+      "aliases": [],
+      "status": "confirmed",
+      "fantraxName": "Justin Hryckowian",
+      "bhlTeam": "Hartford Whalers",
+      "position": "C",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     }
   },
