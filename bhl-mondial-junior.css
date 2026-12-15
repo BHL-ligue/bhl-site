@@ -70,3 +70,6 @@ html{scroll-behavior:smooth}.skip{position:absolute;left:16px;top:-70px;backgrou
 
 .gallery-team[data-nation="united-skates"]{--secondary:#f5d629;--accent:#1465b8}
 .gallery-team[data-nation="united-skates"] .gallery-positions h3{color:#123b70}
+
+.gallery-team[data-nation="south-hatricka"]{--secondary:#003399;--accent:#e6bd39}
+.gallery-team[data-nation="south-hatricka"] .gallery-player{border-left-color:#de3831}
