@@ -80,3 +80,7 @@ html{scroll-behavior:smooth}.skip{position:absolute;left:16px;top:-70px;backgrou
 .gallery-team[data-nation="scoreway"] .gallery-player{border-left-color:#b5232d}
 .gallery-team:is([data-nation="republihp-check"],[data-nation="republhip-check"]) .gallery-positions h3{background:#d32132;border-bottom-color:#174b89;color:white}
 .gallery-team:is([data-nation="republihp-check"],[data-nation="republhip-check"]) .gallery-player{border-left-color:#d32132}
+
+/* Mobile roster hero: prominent flag and uncluttered title */
+.gallery-hero>img{width:132px;height:92px;object-fit:contain;flex-shrink:0}
+@media(max-width:760px){.gallery-team .gallery-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;padding:16px}.gallery-team .gallery-hero>img{grid-column:1;grid-row:1;width:116px;height:66px;object-fit:contain;object-position:left center}.gallery-team .gallery-title{grid-column:1/-1;grid-row:2;min-width:0}.gallery-team .gallery-title small{font-size:10px;letter-spacing:.08em}.gallery-team .gallery-title h2{font-size:24px;overflow-wrap:anywhere}.gallery-team .gallery-count{grid-column:2;grid-row:1;align-self:center}.gallery-team .gallery-count progress{width:64px}}
