@@ -102,7 +102,7 @@ async function refreshPublicRosters(){
   const rows=await response.json();if(!rows[0])throw Error('Édition 2027 en préparation');
   const changed=liveUpdatedAt!==rows[0].updated_at||!!liveLoadError;
   lastLiveCheck=new Date();publicDraft=rows[0].payload.draft||null;liveUpdatedAt=rows[0].updated_at;liveLoadError='';prepareLiveEdition(rows[0].payload.teams||[]);
-  if(year===2027&&(changed||tab==='draft'))render();
+  if(year===2027&&(changed||tab==='draft')){if(tab==='draft'&&draftView==='players'&&document.querySelector('#public-draft-list')){if(changed)drawPublicDraftList()}else render();}
  }catch(error){liveLoadError=error.message;if(year===2027)render();}
  finally{liveLoading=false;}
 }
@@ -150,6 +150,7 @@ function showUpcomingPlayer(name){
 setInterval(()=>{if(!document.hidden)refreshPublicRosters();},5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPublicRosters();});
 
+let draftView='order',draftQuery='',draftPos='',draftSort=0,draftDir=1;
 function renderPublicDraft(){
  const board=publicDraft,picks=board?.picks||[],done=board?.completed||0;
  const states={setup:'En préparation',open:'En cours',paused:'En pause',complete:'Terminé'};
@@ -167,7 +168,10 @@ function renderPublicDraft(){
  const t=team(pick.teamId),p=pick.player,isCurrent=i===done&&board.status!=='complete';
  return '<tr class="'+(isCurrent?'draft-current':'')+'"><td class="rank">'+pick.number+'</td><td class="team-col">'+(t?teamLink(t):esc(pick.teamId))+'</td><td class="name-col">'+(p?playerLink(p):'<span class="note">'+(isCurrent&&board.status==='open'?'Sélection en attente':'À venir')+'</span>')+'</td><td>'+esc(p?.position||'—')+'</td><td>'+esc(p?.birthYear||'—')+'</td><td>'+esc(p?.country||'—')+'</td><td><span class="presence-badge">'+(p?'Sélectionné':isCurrent?(board.status==='open'?'Au tour actuel':'Prochain choix'):'À venir')+'</span></td></tr>';
  })):'<p class="empty">'+(liveLoadError?'Le repêchage est temporairement indisponible.':board?'Aucun choix enregistré pour le moment.':'Chargement du repêchage…')+'</p>');
- $('#content').insertAdjacentHTML('beforeend',publicDraftCandidates(board));
+ const c=$('#content');const nav='<div class="public-draft-nav"><button data-draft-view="order" aria-pressed="'+(draftView==='order')+'">Ordre</button><button data-draft-view="players" aria-pressed="'+(draftView==='players')+'">Joueurs disponibles</button></div>';
+ c.insertAdjacentHTML('afterbegin',nav);
+ if(draftView==='players'){c.innerHTML=nav+'<div class="public-draft-filters"><label>Rechercher <input id="draft-search" placeholder="Nom, pays ou année" value="'+esc(draftQuery)+'"></label><label>Position <select id="draft-pos">'+[['','Toutes les positions'],['F','Attaquants'],['D','Défenseurs'],['G','Gardiens']].map(([v,l])=>'<option value="'+v+'" '+(draftPos===v?'selected':'')+'>'+l+'</option>').join('')+'</select></label></div><div id="public-draft-list"></div>';drawPublicDraftList();c.querySelector('#draft-search').oninput=e=>{draftQuery=e.target.value;drawPublicDraftList()};c.querySelector('#draft-pos').onchange=e=>{draftPos=e.target.value;drawPublicDraftList()};}
+ c.querySelectorAll('[data-draft-view]').forEach(b=>b.onclick=()=>{draftView=b.dataset.draftView;renderPublicDraft()});
 }
 
 function epUrl(p){try{const u=new URL(p?.epUrl||'');return u.protocol==='https:'&&['eliteprospects.com','www.eliteprospects.com'].includes(u.hostname)&&/^\/player\/\d+(?:\/|$)/.test(u.pathname)?u.href:'';}catch{return '';}}
@@ -193,4 +197,15 @@ function renderRosterGallery(c,teams){
  c.innerHTML=head('Les alignements · 2027','')+'<div class="gallery-nav"><button type="button" data-gallery-team="">Toutes les équipes</button>'+teams.map(t=>'<button type="button" data-gallery-team="'+esc(t.id)+'" title="'+esc(t.name)+'">'+logo(t)+'<span>'+esc(t.name)+'</span></button>').join('')+'</div><div class="filters"><label>Recherche<input id="live-player-search" type="search" placeholder="Nom, position ou pays" value="'+esc(rosterGalleryQuery)+'"></label></div><div id="live-players" class="gallery-list"></div>';
  const filter=()=>{const q=norm(rosterGalleryQuery.trim());c.querySelectorAll('[data-gallery-team]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.galleryTeam===rosterGalleryTeam)));$('#live-players').innerHTML=teams.filter(t=>!rosterGalleryTeam||t.id===rosterGalleryTeam).map(t=>teamCard(t,q)).join('')||'<p class="empty">Aucun joueur pour cette recherche.</p>';};
  c.querySelectorAll('[data-gallery-team]').forEach(b=>b.onclick=()=>{rosterGalleryTeam=b.dataset.galleryTeam;filter();});$('#live-player-search').oninput=e=>{rosterGalleryQuery=e.target.value;filter();};filter();
+}
+
+function drawPublicDraftList(){
+ const el=document.querySelector('#public-draft-list');if(!el)return;
+ const flags={'canada':'ca','finlande':'fi','tchequie':'cz','suede':'se','etats-unis':'us','slovaquie':'sk','suisse':'ch','allemagne':'de','lettonie':'lv','norvege':'no'};
+ const role=p=>/^(G|GK)$/.test(p.position)?'G':/^(D|LD|RD)/.test(p.position)?'D':'F';
+ const rows=(publicDraft?.available||[]).filter(p=>(!draftPos||role(p)===draftPos)&&norm([p.name,p.country,p.birthYear].join(' ')).includes(norm(draftQuery)));
+ const cols=[['Joueur',p=>p.name],['POS',p=>p.position],['Né',p=>p.birthYear],['Taille',p=>p.height],['Poids',p=>p.weight],['Repêchage',p=>p.nhlDraftLabel||[p.nhlDraftYear,p.nhlDraftRound&&p.nhlDraftOverall?p.nhlDraftRound+'-'+p.nhlDraftOverall:'',p.nhlDraftTeam].filter(Boolean).join(' ')],['Org.',p=>p.nhlOrganization],['Club',p=>p.club],['Ligue',p=>p.league],['PJ',p=>p.clubStats?.gp],...(draftPos==='G'?[['V',p=>p.clubStats?.wins],['MBA',p=>p.clubStats?.gaa],['%ARR',p=>p.clubStats?.savePct],['BL',p=>p.clubStats?.shutouts]]:[['B',p=>p.clubStats?.goals],['A',p=>p.clubStats?.assists],['PTS',p=>p.clubStats?.points],['PTS/PJ',p=>p.clubStats?.pointsPerGame]])];
+ const get=cols[draftSort]?.[1]||cols[0][1];rows.sort((a,b)=>{let x=get(a),y=get(b);return x==null?y==null?0:1:y==null?-1:String(x).localeCompare(String(y),'fr',{numeric:true})*draftDir});
+ el.innerHTML='<div class="public-draft-count"><strong>'+rows.length+' joueurs disponibles</strong><small>STATISTIQUES EN CLUB · 2026-2027</small></div><div class="public-draft-scroll"><table><thead><tr><th colspan="5" class="identity">IDENTITÉ</th><th colspan="2" class="nhl">LNH</th><th colspan="'+(cols.length-7)+'" class="stats">STATISTIQUES 2026-2027</th></tr><tr>'+cols.map(([l],i)=>'<th class="'+(i<5?'identity':i<7?'nhl':'stats')+'"><button data-draft-sort="'+i+'">'+l+(draftSort===i?(draftDir===1?' ↑':' ↓'):'')+'</button></th>').join('')+'</tr></thead><tbody>'+rows.map(p=>'<tr>'+cols.map(([l,get],i)=>'<td>'+ (i===0?((flags[norm(p.country||'')]?'<img width="22" src="https://flagcdn.com/w80/'+flags[norm(p.country||'')]+'.png" alt=""> ':'')+(epUrl(p)?'<a href="'+esc(epUrl(p))+'" target="_blank" rel="noopener noreferrer">'+esc(p.name)+'</a>':esc(p.name))):esc(get(p)??'—'))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ el.querySelectorAll('[data-draft-sort]').forEach(b=>b.onclick=()=>{let i=Number(b.dataset.draftSort);draftDir=i===draftSort?-draftDir:1;draftSort=i;drawPublicDraftList()});
 }
