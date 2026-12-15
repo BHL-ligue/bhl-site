@@ -2,6 +2,7 @@
 (function(){
 'use strict';
 function ensurePlayerProfile(){
+ if(location.pathname.split('/').pop()==='bhl-mondial-repechage.html')return;
  const needsProfile=!document.querySelector('script[src^="bhl-player-stats.js"]');
  if(!document.querySelector('link[href^="bhl-player-stats.css"]')){
   const css=document.createElement('link');css.rel='stylesheet';css.href='bhl-player-stats.css?v=global3';document.head.append(css);
