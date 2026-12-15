@@ -121,7 +121,7 @@ function renderUpcoming(){
   b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-pressed',String(b.dataset.tab===tab));
  });
  const c=$('#content');
- if(tab==='bracket'){if(!c.querySelector('#bracket-frame'))c.innerHTML='<iframe id="bracket-frame" title="Bracket Maker WJC 2027" src="bhl-wjc-bracket.html?v=export-clean-20261215" style="width:100%;height:85vh;border:0;border-radius:12px"></iframe>'; }else if(tab==='draft'){renderPublicDraft();
+ if(tab==='bracket'){if(!c.querySelector('#bracket-frame'))c.innerHTML='<iframe id="bracket-frame" title="Bracket Maker WJC 2027" src="bhl-wjc-bracket.html?v=separate-medals-20261215" style="width:100%;height:85vh;border:0;border-radius:12px"></iframe>'; }else if(tab==='draft'){renderPublicDraft();
  }else if(tab==='teams'&&selectedTeam){
   const t=teams.find(t=>t.id===selectedTeam);
   if(!t){selectedTeam=null;renderUpcoming();return;}
