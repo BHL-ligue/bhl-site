@@ -1,16 +1,25 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BHL — Championnat mondial junior</title><link rel="stylesheet" href="bhl-mondial-junior.css?v=roster-gallery-v14"><link rel="stylesheet" href="bhl-navigation.css?v=logo-shadow-20261114"><style>
 .gallery-player.scout-card{padding:0!important;overflow:hidden;border-radius:12px;display:block;min-width:0}
-.scout-head{display:flex;align-items:center;gap:9px;padding:12px;background:var(--nation-primary,#013254);color:white}
+.scout-head{display:flex;align-items:center;gap:9px;padding:12px;background:var(--nation-dark,#013254);color:white}
 .scout-head .gallery-flag{width:40px!important;height:auto!important;max-height:30px;object-fit:contain;border-radius:3px;flex-shrink:0}
 .scout-name{flex:1;min-width:0;line-height:1.1}.scout-name a{color:inherit!important;text-decoration:none}.scout-first{display:block;font-size:11px;text-transform:uppercase}.scout-last{display:block;font-size:19px;text-transform:uppercase;overflow-wrap:anywhere}
 .scout-pos{background:#0003;border-radius:7px;padding:6px;text-align:center;flex-shrink:0}.scout-pos b,.scout-pos small{display:block}.scout-pos small{font-size:10px}
 .scout-bio{display:flex;justify-content:space-between;gap:5px;padding:8px 10px;font-size:11px;font-weight:600}
 .scout-club{margin:5px 9px;padding:8px;border-radius:7px;background:#ffffffb0;display:grid;gap:2px;color:#172b3a}.scout-club small,.scout-season{font-size:9px;font-weight:700;letter-spacing:.05em}.scout-club b{font-size:13px}.scout-club span{font-size:11px}
-.scout-season{padding:8px 10px 3px}.scout-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:5px 8px 10px}.scout-stats div{background:#ffffffb0;border-radius:5px;text-align:center;padding:6px 1px;color:#172b3a}.scout-stats b,.scout-stats small{display:block}.scout-stats b{font-size:15px}.scout-stats small{font-size:9px}.scout-stats div:nth-child(4){background:var(--nation-primary,#013254);color:white}
+.scout-season{padding:8px 10px 3px}.scout-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:5px 8px 10px}.scout-stats div{background:#ffffffb0;border-radius:5px;text-align:center;padding:6px 1px;color:#172b3a}.scout-stats b,.scout-stats small{display:block}.scout-stats b{font-size:15px}.scout-stats small{font-size:9px}.scout-stats div:nth-child(4){background:var(--nation-dark,#013254);color:white}
+</style><style>
+.gallery-team .scout-head{background:linear-gradient(115deg,var(--nation-dark),color-mix(in srgb,var(--nation) 70%,var(--nation-dark)));color:#fff}
+.gallery-team .scout-card{background:linear-gradient(120deg,color-mix(in srgb,var(--nation) 20%,white),color-mix(in srgb,var(--secondary) 12%,white))}
+.gallery-team .scout-stats div{background:color-mix(in srgb,var(--nation) 9%,white);color:var(--nation-dark)}
+.gallery-team .scout-stats div:nth-child(4){background:var(--nation-dark);color:white}
+.gallery-team .scout-draft-line{color:var(--nation-dark);font-weight:600}
+.gallery-team .scout-affiliations{margin:0 10px}
+.gallery-team .scout-season{color:var(--nation-dark)}
+.gallery-team[data-nation="republhip-check"]{--nation:#d32132;--nation-dark:#174b89;--nation-tint:#f3f7fd;--secondary:#d32132}
 </style></head><body><a class="skip" href="#content">Aller au contenu</a>
 <div id="bhl-global-nav"></div>
 <main><header class="heading"><div><h1>Championnat<br><span>mondial junior</span></h1></div><label class="year-label">Édition<select id="year" aria-label="Édition"><option>Chargement…</option></select></label></header>
 <div id="status" role="status">Chargement des archives…</div><section id="podium" aria-label="Podium de l’édition"></section>
 <nav class="tabs" aria-label="Sections du Mondial junior"><button class="active" data-tab="standings" aria-pressed="true">Classement</button><button data-tab="teams" aria-pressed="false">Équipes</button><button data-tab="players" aria-pressed="false">Pointeurs</button><button data-tab="draft" aria-pressed="false" hidden>Repêchage</button><button data-tab="history" aria-pressed="false">Palmarès</button><button data-tab="records" aria-pressed="false">Records</button><button data-tab="rules" aria-pressed="false">Règlements</button><button data-tab="sources" aria-pressed="false">Documents</button></nav>
 <section id="content" aria-live="polite"></section><button class="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Retour en haut ↑</button><footer><strong>BHL · MONDIAL JUNIOR</strong><span>Édition 2027 · Archives 2024 — 2026</span></footer></main>
-<dialog id="player-dialog"><button class="close" aria-label="Fermer la fiche">×</button><div id="player-detail"></div></dialog><script src="bhl-mondial-junior.js?v=roster-gallery-v16"></script><script src="bhl-navigation.js?v=tournois-20261114" defer></script></body></html>
+<dialog id="player-dialog"><button class="close" aria-label="Fermer la fiche">×</button><div id="player-detail"></div></dialog><script src="bhl-mondial-junior.js?v=roster-gallery-v18"></script><script src="bhl-navigation.js?v=tournois-20261114" defer></script></body></html>
