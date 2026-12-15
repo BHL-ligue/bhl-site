@@ -115,7 +115,7 @@ function render(){
  if(replacement){replacement.focus({preventScroll:true});if(caret!==null)replacement.setSelectionRange(caret,caret);}
 }
 function renderContent(){const el=root.querySelector('#wjc-room-content'),c=state.config;
- el.style.background=(view==='watch'||view==='available'||view==='players')?'#edf1f4':'';
+ el.style.setProperty('background','#edf1f4','important');
  if(view==='available'){
   el.innerHTML='<div class="wjc-row"><label>Rechercher<input id="wjc-search" type="search" placeholder="Nom, pays ou année" value="'+esc(query)+'"></label><label>Position<select id="wjc-position"><option value="">Toutes les positions</option><option value="F" '+(position==="F"?"selected":"")+'>Attaquants</option><option value="D" '+(position==="D"?"selected":"")+'>Défenseurs</option><option value="G" '+(position==="G"?"selected":"")+'>Gardiens</option></select></label><label>Pays<select id="wjc-country"><option value="">Tous les pays</option>'+[...new Set(available(c,state.selections).map(p=>String(p.country||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr')).map(v=>'<option value="'+esc(v)+'" '+(country===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label></div><div id="wjc-available-table"></div>';
   el.querySelector('#wjc-search').oninput=e=>{query=e.target.value;renderAvailable();};el.querySelector('#wjc-position').onchange=e=>{position=e.target.value;renderAvailable();};el.querySelector('#wjc-country').onchange=e=>{country=e.target.value;renderAvailable();};renderAvailable();
