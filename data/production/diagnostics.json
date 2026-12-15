@@ -77,15 +77,15 @@
     {
       "season": "2026-27",
       "compared": 176,
-      "matching": 156,
-      "mismatches": 20,
+      "matching": 157,
+      "mismatches": 19,
       "unresolvedPlayerPeriods": 4,
-      "scoreDifferencePeriods": 16,
+      "scoreDifferencePeriods": 15,
       "categoryOnlyPeriods": 0
     }
   ],
   "categoryFrequency": {
-    "Hit": 294,
+    "Hit": 293,
     "SOG": 57,
     "SV": 43,
     "FOW": 28,
@@ -5171,11 +5171,11 @@
         "04qzh"
       ],
       "categoryDifferences": {
+        "A": -2.5,
+        "SOG": -0.6,
         "Blk": -0.8,
         "Hit": -0.4,
-        "A": -2.5,
-        "Tk": -0.1,
-        "SOG": -0.6
+        "Tk": -0.1
       },
       "reason": "unresolved_player"
     },
@@ -5191,9 +5191,9 @@
         "04qzh"
       ],
       "categoryDifferences": {
+        "SOG": -0.3,
         "Blk": -0.2,
-        "Hit": -0.4,
-        "SOG": -0.3
+        "Hit": -0.4
       },
       "reason": "unresolved_player"
     },
@@ -5209,10 +5209,10 @@
         "04qzh"
       ],
       "categoryDifferences": {
-        "Blk": -0.6,
-        "Hit": -0.2,
         "A": -2.5,
-        "SOG": -0.3
+        "SOG": -0.3,
+        "Blk": -0.6,
+        "Hit": -0.2
       },
       "reason": "unresolved_player"
     },
@@ -5396,8 +5396,8 @@
       "difference": -0.1,
       "unresolved": [],
       "categoryDifferences": {
-        "Blk": 0.2,
-        "SOG": -0.3
+        "SOG": -0.3,
+        "Blk": 0.2
       },
       "reason": "score_difference"
     },
@@ -5436,20 +5436,6 @@
       "team": "Colorado Avalanche",
       "official": 190.5,
       "calculated": 190.4,
-      "difference": -0.1,
-      "unresolved": [],
-      "categoryDifferences": {
-        "Hit": -0.1
-      },
-      "reason": "score_difference"
-    },
-    {
-      "season": "2026-27",
-      "phase": "regular",
-      "period": 11,
-      "team": "Hartford Whalers",
-      "official": 222.35,
-      "calculated": 222.25,
       "difference": -0.1,
       "unresolved": [],
       "categoryDifferences": {
