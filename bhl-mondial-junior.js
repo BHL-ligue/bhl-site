@@ -73,6 +73,7 @@ function setupEditionTabs(){
  });
 }
 function updateEditionTabs(){
+ document.querySelectorAll('[data-tab="teams"]').forEach(b=>{b.hidden=year===2027;b.style.display=year===2027?'none':''});
  document.querySelectorAll('[data-edition]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.edition)===year)));
 }
 function syncPublicHash(){
@@ -110,6 +111,7 @@ function upcomingRoster(players){
  return table([['Joueur','name-col'],['Position'],['Naissance'],['Pays'],['Statut']],players.map(p=>'<tr><td class="name-col">'+(epUrl(p)?'<a class="player-link wjc-ep-player" href="'+esc(epUrl(p))+'" target="_blank" rel="noopener noreferrer" title="Ouvrir la fiche Elite Prospects">'+esc(p.name)+'</a>':'<strong>'+esc(p.name)+'</strong>')+'</td><td>'+esc(p.position)+'</td><td>'+esc(p.birthYear||'—')+'</td><td>'+(p.country?esc(p.country):icon(p,'countryImage'))+'</td><td><span class="presence-badge">'+(p.source==='draft'?'Repêché en 2027':'Retour probable')+'</span></td></tr>'),'roster');
 }
 function renderUpcoming(){
+ if(tab==='teams'){tab='players';selectedTeam=null;}
  const teams=liveEdition.teams,players=teams.flatMap(t=>t.players),capacity=teams.reduce((n,t)=>n+t.capacity,0);
  $('#podium').hidden=true;
  let summary=$('#edition-summary');if(!summary){summary=document.createElement('section');summary.id='edition-summary';summary.className='summary-grid';$('#podium').after(summary);}
@@ -117,7 +119,7 @@ function renderUpcoming(){
  $('#status').textContent=liveLoadError?'2027 · '+liveLoadError:liveUpdatedAt?'2027 · Alignements enregistrés dans le Portail Admin · actualisation automatique':'2027 · Chargement des alignements prévisionnels…';
  document.querySelectorAll('[data-tab]').forEach(b=>{
   if(b.dataset.tab==='standings')b.textContent='Vue d’ensemble';
-  if(b.dataset.tab==='players')b.textContent='Alignements';
+  if(b.dataset.tab==='players')b.textContent='Équipes';
   b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-pressed',String(b.dataset.tab===tab));
  });
  const c=$('#content');
@@ -134,7 +136,7 @@ function renderUpcoming(){
   c.innerHTML=head('Les effectifs se construisent','Édition 2027 en préparation.')+table([['Équipe','team-col'],['Joueurs prévus'],['Places à combler']],teams.map(t=>'<tr><td class="team-col">'+teamLink(t)+'</td><td>'+t.players.length+' / '+t.capacity+'</td><td>'+Math.max(0,t.capacity-t.players.length)+'</td></tr>'));
  }else{
   baseRender();$('#podium').hidden=true;
-  document.querySelectorAll('[data-tab]').forEach(b=>{if(b.dataset.tab==='standings')b.textContent='Vue d’ensemble';if(b.dataset.tab==='players')b.textContent='Alignements';});
+  document.querySelectorAll('[data-tab]').forEach(b=>{if(b.dataset.tab==='standings')b.textContent='Vue d’ensemble';if(b.dataset.tab==='players')b.textContent='Équipes';});
   if(tab==='records')renderRecords();
   $('#status').textContent='Édition 2027 · Alignements en préparation';
  }
