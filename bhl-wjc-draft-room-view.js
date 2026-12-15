@@ -1,7 +1,7 @@
 import {YEAR,available,summary,slug} from './bhl-wjc-draft-model.mjs?v=1';
 export function initWjcDraftRoom(db,root){
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let state=null,user=null,admin=false,channel=null,loading=false,busy=false,pending=null,view='available',query='',position='',targetGroup='all',watchGroup='all',rosterId='',message='',messageError=false,bootId=0;
+let state=null,user=null,admin=false,channel=null,loading=false,busy=false,pending=null,view='available',query='',position='',country='',targetGroup='all',watchGroup='all',rosterId='',message='',messageError=false,bootId=0;
 let archive=null,watchIds=[],watchVersion=null,watchSaving=false,watchDirty=false,watchNotice='';
 const watchKey=()=>user?'bhl-wjc-watchlist-'+YEAR+'-'+user.id:'';
 function loadWatchLocal(){try{const ids=JSON.parse(localStorage.getItem(watchKey())||'[]');return Array.isArray(ids)?[...new Set(ids.filter(x=>typeof x==='string'))].slice(0,250):[];}catch{return [];}}
@@ -112,8 +112,8 @@ function render(){
 }
 function renderContent(){const el=root.querySelector('#wjc-room-content'),c=state.config;
  if(view==='available'){
-  el.innerHTML='<div class="wjc-row"><label>Rechercher<input id="wjc-search" type="search" placeholder="Nom, pays ou année" value="'+esc(query)+'"></label><label>Position<select id="wjc-position"><option value="">Toutes les positions</option><option value="F" '+(position==="F"?"selected":"")+'>Attaquants</option><option value="D" '+(position==="D"?"selected":"")+'>Défenseurs</option><option value="G" '+(position==="G"?"selected":"")+'>Gardiens</option></select></label></div><div id="wjc-available-table"></div>';
-  el.querySelector('#wjc-search').oninput=e=>{query=e.target.value;renderAvailable();};el.querySelector('#wjc-position').onchange=e=>{position=e.target.value;renderAvailable();};renderAvailable();
+  el.innerHTML='<div class="wjc-row"><label>Rechercher<input id="wjc-search" type="search" placeholder="Nom, pays ou année" value="'+esc(query)+'"></label><label>Position<select id="wjc-position"><option value="">Toutes les positions</option><option value="F" '+(position==="F"?"selected":"")+'>Attaquants</option><option value="D" '+(position==="D"?"selected":"")+'>Défenseurs</option><option value="G" '+(position==="G"?"selected":"")+'>Gardiens</option></select></label><label>Pays<select id="wjc-country"><option value="">Tous les pays</option>'+[...new Set(available(c,state.selections).map(p=>String(p.country||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr')).map(v=>'<option value="'+esc(v)+'" '+(country===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label></div><div id="wjc-available-table"></div>';
+  el.querySelector('#wjc-search').oninput=e=>{query=e.target.value;renderAvailable();};el.querySelector('#wjc-position').onchange=e=>{position=e.target.value;renderAvailable();};el.querySelector('#wjc-country').onchange=e=>{country=e.target.value;renderAvailable();};renderAvailable();
  }else if(view==='watch'){
   el.innerHTML='<h3>★ Ma liste des cibles</h3><p class="muted">Ta liste et son ordre sont liés à ton compte DG et synchronisés entre tes appareils. Les joueurs repêchés restent visibles avec leur statut.</p>'+groupFilter('watch',watchGroup)+'<button type="button" class="secondary" id="watch-rank">Ordre de préférence</button><div id="wjc-available-table"></div>';renderAvailable();
  }else if(view==='targets'){
@@ -132,7 +132,7 @@ const nhlDraft=p=>p.nhlDraftLabel||((p.nhlDraftYear&&p.nhlDraftRound&&p.nhlDraft
 let sortKey='',sortDirection=1;
 function renderAvailable(){
  const watching=view==='watch', eligible=new Set(available(state.config,state.selections).map(p=>p.id)), picked=new Set(state.selections.map(p=>p.playerId));
- const list=watching?watchIds.map(id=>player(id)||(state.config.targets||[]).find(p=>p.id===id)).filter(p=>p&&(watchGroup==='all'||positionGroup(p)===watchGroup)):available(state.config,state.selections).filter(p=>(!position||positionGroup(p)===position)&&norm(p.name+' '+p.country+' '+birthYear(p)+' '+nhlDraft(p)+' '+(p.nhlOrganization||'')+' '+(p.club||'')+' '+(p.league||'')).includes(norm(query)));
+ const list=watching?watchIds.map(id=>player(id)||(state.config.targets||[]).find(p=>p.id===id)).filter(p=>p&&(watchGroup==='all'||positionGroup(p)===watchGroup)):available(state.config,state.selections).filter(p=>(!position||positionGroup(p)===position)&&(!country||String(p.country||'').trim()===country)&&norm(p.name+' '+p.country+' '+birthYear(p)+' '+nhlDraft(p)+' '+(p.nhlOrganization||'')+' '+(p.club||'')+' '+(p.league||'')).includes(norm(query)));
  const reorder=watching&&watchGroup==='all'&&(!sortKey||(sortKey==='rank'&&sortDirection===1));
  const goalie=watching?watchGroup==='G':position==='G';
  const cols=[['name','Joueur',p=>p.name],['position','POS',p=>p.position],['birth','Né',birthYear],['height','Taille',p=>p.height],['weight','Poids',p=>p.weight],['draft','Repêchage',nhlDraft],['org','Org.',p=>p.nhlOrganization],['club','Club',p=>p.club],['league','Ligue',p=>p.league],['gp','PJ',p=>p.clubStats?.gp],...(goalie?[['wins','V',p=>p.clubStats?.wins],['losses','D',p=>p.clubStats?.losses],['gaa','MBA',p=>p.clubStats?.gaa],['sv','%ARR',p=>p.clubStats?.savePct],['so','BL',p=>p.clubStats?.shutouts]]:[['g','B',p=>p.clubStats?.goals],['a','A',p=>p.clubStats?.assists],['pts','PTS',p=>p.clubStats?.points],['ppg','PTS/PJ',p=>p.clubStats?.pointsPerGame]])];
