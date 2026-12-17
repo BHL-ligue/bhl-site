@@ -11,25 +11,14 @@ LEAGUE = "32q8rjpomo2tig1z"
 
 def fetch(method, **params):
     query = urllib.parse.urlencode(({"sport": "NHL", **params} if method == "getPlayerIds" else {"leagueId": LEAGUE, **params}))
-    cookie = os.environ.get("FANTRAX_COOKIE", "").strip()
-    headers = {"User-Agent": "Mozilla/5.0 BHL-Sync/1.0", "Accept": "application/json",
-               "Referer": f"https://www.fantrax.com/fantasy/league/{LEAGUE}/home"}
-    if cookie:
-        headers["Cookie"] = cookie
     request = urllib.request.Request(
         "https://www.fantrax.com/fxea/general/" + method + "?" + query,
-        headers=headers,
+        headers={"User-Agent": "BHL-Sync/1.0", "Accept": "application/json"},
     )
     with urllib.request.urlopen(request, timeout=45) as response:
         result = json.load(response)
-    if not isinstance(result, (dict, list)):
-        raise ValueError("Invalid Fantrax response type: " + method)
-    if isinstance(result, dict) and ("error" in result or "errors" in result):
-        # Keep the failure diagnosable without ever logging request headers/cookies.
-        detail = result.get("error") or result.get("errors")
-        if isinstance(detail, (dict, list)):
-            detail = json.dumps(detail, ensure_ascii=False)[:240]
-        raise ValueError("Fantrax rejected " + method + ": " + str(detail)[:240])
+    if not isinstance(result, (dict, list)) or (isinstance(result, dict) and ("error" in result or "errors" in result)):
+        raise ValueError("Invalid Fantrax response: " + method)
     return result
 
 def fetch_roster_stats(team_id, period):
