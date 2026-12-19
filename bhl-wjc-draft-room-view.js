@@ -236,6 +236,21 @@ function renderConfirm(){const el=root.querySelector('#wjc-confirm-area');if(!pe
   finally{busy=false;if(state)render();}
  };
 }
+const canRelease=(p,t)=>!!(p&&t&&user&&state?.status==='setup'&&state.selections.length===0&&!simulation&&p?.keeperTeamId===t?.id&&(admin||mine(t)));
+root.addEventListener('click',async e=>{
+ const btn=e.target.closest('[data-release-keeper]');if(!btn||!root.contains(btn)||busy||loading)return;
+ const p=player(btn.dataset.releaseKeeper),t=team(p?.keeperTeamId);
+ if(!canRelease(p,t))return;
+ if(!window.confirm('Libérer '+p.name+' de '+t.name+' ? Le joueur redeviendra disponible au repêchage et ton équipe recevra un choix supplémentaire.'))return;
+ const revision=state.revision;busy=true;renderRoster();
+ try{
+  const {error}=await db.rpc('bhl_wjc_action',{p_year:YEAR,p_action:'release_keeper',p_payload:{playerId:p.id},p_revision:revision});if(error)throw error;
+  tell(p.name+' a été libéré : un choix supplémentaire est ajouté à '+t.name+'.');
+  while(loading)await new Promise(resolve=>setTimeout(resolve,50));
+  await refresh(true);
+ }catch(error){tell('Libération impossible : '+error.message,true);while(loading)await new Promise(resolve=>setTimeout(resolve,50));await refresh(true);}
+ finally{busy=false;if(state)render();}
+});
 function renderRoster(){
  const el=root.querySelector('#wjc-roster');
  const t=summary(state.config,state.selections).find(x=>x.id===rosterId);
@@ -249,7 +264,7 @@ function renderRoster(){
  const name='<span class="scout-first">'+esc(first)+'</span><strong class="scout-last">'+esc(last)+'</strong>';
  const st=p.clubStats||{},draft=p.nhlDraftLabel||[p.nhlDraftYear,p.nhlDraftRound?'R'+p.nhlDraftRound:'',p.nhlDraftOverall?'#'+p.nhlDraftOverall:''].filter(Boolean).join(' · ');
  const metrics=group(p)==='G'?[['PJ','gp'],['V','wins'],['MBA','gaa'],['%ARR','savePct'],['BL','shutouts']]:[['PJ','gp'],['B','goals'],['A','assists'],['PTS','points'],['PTS/PJ','pointsPerGame']];
- return '<div class="gallery-player scout-card"><div class="scout-head">'+draftFlag(p.country).replace('wjc-country-flag','gallery-flag').replace('24x18/','w80/')+'<div class="scout-name">'+(epLink(p)?'<a href="'+esc(epLink(p))+'" target="_blank" rel="noopener noreferrer">'+name+'</a>':name)+'</div><div class="scout-pos"><b>'+esc(p.position||'—')+'</b><small>'+esc(p.birthYear||'—')+'</small></div></div><div class="scout-bio" style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 10px"><div style="min-width:0">'+((draft||p.nhlOrganization)?'<div class="scout-draft-line" style="display:flex;align-items:center;gap:7px;padding:0;font-size:11px;grid-column:1/-1;min-height:26px">'+(/^[A-Z]{2,3}$/.test(String(p.nhlDraftTeam||'').toUpperCase())?'<img loading="lazy" src="logos/logos-nhl/'+esc(String(p.nhlDraftTeam).toUpperCase())+'.png" alt="'+esc(p.nhlOrganization||p.nhlDraftTeam)+'" style="width:26px;height:26px;object-fit:contain;flex-shrink:0" onerror="this.replaceWith(document.createTextNode(this.alt))">':'<b>'+esc(p.nhlOrganization||p.nhlDraftTeam||'')+'</b>')+'<span>'+esc(draft)+'</span></div>':'')+'</div><span style="white-space:nowrap;margin-left:auto">'+esc([p.height,p.weight].filter(Boolean).join(' · '))+'</span></div>'+(metrics.some(([l,k])=>st[k]!=null)?'<div class="scout-season" style="display:flex;justify-content:space-between;gap:5px;align-items:baseline"><span style="font-size:11px;letter-spacing:0;font-weight:600;text-transform:none">'+esc([p.club,p.league].filter(Boolean).join(' · '))+'</span><span>'+esc(st.season||'2026-27')+'</span></div><div class="scout-stats">'+metrics.map(([l,k])=>'<div><b>'+esc(st[k]??'—')+'</b><small>'+l+'</small></div>').join('')+'</div>':(p.club?'<div class="scout-season">'+esc([p.club,p.league].filter(Boolean).join(' · '))+'</div>':''))+'</div>';
+ return '<div class="gallery-player scout-card"><div class="scout-head">'+draftFlag(p.country).replace('wjc-country-flag','gallery-flag').replace('24x18/','w80/')+'<div class="scout-name">'+(epLink(p)?'<a href="'+esc(epLink(p))+'" target="_blank" rel="noopener noreferrer">'+name+'</a>':name)+'</div><div class="scout-pos"><b>'+esc(p.position||'—')+'</b><small>'+esc(p.birthYear||'—')+'</small></div></div><div class="scout-bio" style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 10px"><div style="min-width:0">'+((draft||p.nhlOrganization)?'<div class="scout-draft-line" style="display:flex;align-items:center;gap:7px;padding:0;font-size:11px;grid-column:1/-1;min-height:26px">'+(/^[A-Z]{2,3}$/.test(String(p.nhlDraftTeam||'').toUpperCase())?'<img loading="lazy" src="logos/logos-nhl/'+esc(String(p.nhlDraftTeam).toUpperCase())+'.png" alt="'+esc(p.nhlOrganization||p.nhlDraftTeam)+'" style="width:26px;height:26px;object-fit:contain;flex-shrink:0" onerror="this.replaceWith(document.createTextNode(this.alt))">':'<b>'+esc(p.nhlOrganization||p.nhlDraftTeam||'')+'</b>')+'<span>'+esc(draft)+'</span></div>':'')+'</div><span style="white-space:nowrap;margin-left:auto">'+esc([p.height,p.weight].filter(Boolean).join(' · '))+'</span></div>'+(metrics.some(([l,k])=>st[k]!=null)?'<div class="scout-season" style="display:flex;justify-content:space-between;gap:5px;align-items:baseline"><span style="font-size:11px;letter-spacing:0;font-weight:600;text-transform:none">'+esc([p.club,p.league].filter(Boolean).join(' · '))+'</span><span>'+esc(st.season||'2026-27')+'</span></div><div class="scout-stats">'+metrics.map(([l,k])=>'<div><b>'+esc(st[k]??'—')+'</b><small>'+l+'</small></div>').join('')+'</div>':(p.club?'<div class="scout-season">'+esc([p.club,p.league].filter(Boolean).join(' · '))+'</div>':''))+(canRelease(p,t)?'<div style="padding:6px 10px"><button type="button" class="secondary" style="width:100%;color:#a00;border:1px solid #c00;font-size:12px;padding:6px" data-release-keeper="'+esc(p.id)+'" aria-label="Libérer '+esc(p.name)+'" '+(busy?'disabled':'')+'>Libérer</button></div>':'')+'</div>';
  };
 
  const groups=[['F','Attaquants'],['D','Défenseurs'],['G','Gardiens']];
