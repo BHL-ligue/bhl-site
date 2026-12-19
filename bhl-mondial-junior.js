@@ -87,7 +87,7 @@ function prepareLiveEdition(published){
  merged.push(...published.filter(t=>!findOriginal(t)));
  liveEdition={year:2027,teams:merged.map(t=>{
   const old=findOriginal(t);
-  return {...t,logo:old?.logo||'logos/BHLlogo.png',players:(t.players||[]).map(p=>{
+  return {...t,logo:t.id==='danglemark'?'logos/danglemark.png':old?.logo||'logos/BHLlogo.png',players:(t.players||[]).map(p=>{
    const original=known.find(x=>norm(x.name)===norm(p.name));
    return {...p,birthYear:p.birthYear||original?.birthYear||null,position:p.position||original?.position||'—',countryImage:original?.countryImage,role:p.position==='G'?'GAR':p.position==='D'?'DEF':'ATT'};
   })};
