@@ -481,6 +481,19 @@ def refresh_player_identities(snapshot, root):
     identity_path.write_text(json.dumps(directory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 if __name__ == "__main__":
+    # Probe the existing roster interface independently of the official API.
+    # Read-only diagnostic: never publish stale data as a fresh snapshot.
+    cached_path = Path(__file__).resolve().parents[1] / "data" / "fantrax.json"
+    try:
+        cached = json.loads(cached_path.read_text(encoding="utf-8"))
+        team = cached["teams"][0]
+        tables = fetch_roster_stats(team["id"], cached["rosterPeriod"])
+        rows = parse_roster_stats(tables)
+        print("Independent roster probe:", len(tables), "tables;",
+              sum(valid_player_stats(row) for row in rows.values()), "valid player stats", flush=True)
+    except Exception as error:
+        print("Independent roster probe failed:", type(error).__name__,
+              "login_required" if "WARNING_NOT_LOGGED_IN" in str(error) else "unavailable", flush=True)
     snapshot = build_snapshot()
     path = Path(__file__).resolve().parents[1] / "data" / "fantrax.json"
     path.parent.mkdir(parents=True, exist_ok=True)
