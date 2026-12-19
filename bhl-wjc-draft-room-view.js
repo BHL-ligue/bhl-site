@@ -83,14 +83,14 @@ function syncStamp(){const el=root.querySelector('#wjc-sync');if(el)el.textConte
 function teamIdentity(t){
  if(!t)return '';
  const original=archive?.teams.find(x=>x.id===(t.archiveId||t.id)||slug(x.name)===slug(t.name));
- const logo=original?.logo;
+ const logo=t?.id==='danglemark'?'logos/danglemark.png':original?.logo;
  return (logo&&/^logos\/[a-z0-9_-]+\.(png|webp)$/i.test(logo)?'<img class="wjc-logo" src="'+esc(logo)+'" alt="">':'')+'<span>'+esc(t.name)+'</span>';
 }
 function birthYear(p){
  return p.birthYear||archive?.teams.flatMap(t=>t.players).find(x=>slug(x.name)===slug(p.name))?.birthYear||'—';
 }
-const nationPalette={'toedrago':['#00778c','#00a6bf'],'saucer-kingdom':['#1e3b72','#c62828'],'slapzerland':['#a91119','#e11b22'],'republihp-check':['#174b89','#d32132'],'republhip-check':['#174b89','#d32132'],'united-skates':['#134b86','#1465b8'],'goalivie':['#16713c','#279c4d'],'dekearagua':['#125c98','#177bc2'],'scoreway':['#a9252d','#e63a35'],'south-hatricka':['#145b3a','#1d914c']};
-const nationFor=t=>archive?.teams.find(x=>x.id===(t?.archiveId||t?.id)||slug(x.name)===slug(t?.name||''));
+const nationPalette={'danglemark':['#a50021','#d92342'],'toedrago':['#00778c','#00a6bf'],'saucer-kingdom':['#1e3b72','#c62828'],'slapzerland':['#a91119','#e11b22'],'republihp-check':['#174b89','#d32132'],'republhip-check':['#174b89','#d32132'],'united-skates':['#134b86','#1465b8'],'goalivie':['#16713c','#279c4d'],'dekearagua':['#125c98','#177bc2'],'scoreway':['#a9252d','#e63a35'],'south-hatricka':['#145b3a','#1d914c']};
+const nationFor=t=>t?.id==='danglemark'?{id:'danglemark',logo:'logos/danglemark.png'}:archive?.teams.find(x=>x.id===(t?.archiveId||t?.id)||slug(x.name)===slug(t?.name||''));
 const nationColors=t=>nationPalette[nationFor(t)?.id||t?.id]||['#172b40','#344b62'];
 const rowStyle=t=>{const [dark,light]=nationColors(t);return 'background:linear-gradient(110deg,'+dark+','+light+');border-left:4px solid '+dark+';color:#fff';};
 function renderDashboard(){
