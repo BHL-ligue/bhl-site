@@ -18,6 +18,14 @@ def fetch(method, **params):
     with urllib.request.urlopen(request, timeout=45) as response:
         result = json.load(response)
     if not isinstance(result, (dict, list)) or (isinstance(result, dict) and ("error" in result or "errors" in result)):
+        if isinstance(result, dict):
+            error = result.get("error") or result.get("errors")
+            # Classify the response without printing credentials or raw payloads.
+            message = json.dumps(error, ensure_ascii=False).lower()
+            reason = ("api_key_required" if "api key" in message or "apikey" in message
+                      else "authentication" if "auth" in message or "login" in message
+                      else "rate_limit" if "rate limit" in message else "unclassified")
+            print(f"Fantrax diagnostic: {method}: {reason}", flush=True)
         raise ValueError("Invalid Fantrax response: " + method)
     return result
 
