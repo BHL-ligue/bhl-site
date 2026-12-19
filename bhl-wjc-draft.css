@@ -281,3 +281,7 @@
 .wjc-line-owner img{width:24px;height:auto}
 .wjc-line-slot select{width:100%;min-width:0;font-size:12px;padding:5px}
 @media(max-width:600px){.wjc-line-grid{gap:4px}.wjc-line-row{padding:7px 5px}.wjc-line-slot{padding:6px 3px;font-size:12px}.wjc-line-grid[style="--slots:5"]{grid-template-columns:repeat(3,minmax(0,1fr))}.wjc-line-toolbar button{font-size:12px}.wjc-line-slot select{font-size:11px}}
+
+/* Danglemark — official orange and white identity */
+.gallery-team[data-nation="danglemark"]{--nation:#ed781c;--nation-dark:#b84b00;--nation-tint:#fbe8d6;--secondary:#b84b00;--accent:#fff}
+.gallery-team[data-nation="danglemark"] .gallery-hero{border-bottom:4px solid #fff!important}
