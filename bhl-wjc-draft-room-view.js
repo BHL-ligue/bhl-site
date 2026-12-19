@@ -4,17 +4,21 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let state=null,user=null,admin=false,channel=null,loading=false,busy=false,pending=null,view='available',query='',position='',country='',targetGroup='all',watchGroup='all',rosterId='',message='',messageError=false,bootId=0;
 let simulation=false,liveSnapshot=null;
 let archive=null,watchIds=[],watchVersion=null,watchSaving=false,watchDirty=false,watchNotice='';
-const watchKey=()=>user?'bhl-wjc-watchlist-'+YEAR+'-'+user.id:'';
+const watchNation=()=>state?.config?.teams?.find(t=>t.dgIds.includes(user?.id))?.id;
+const watchKey=()=>user?'bhl-wjc-watchlist-'+YEAR+'-'+(watchNation()||user.id):'';
+const watchTable=()=>watchNation()?'bhl_wjc_nation_watchlists':'bhl_wjc_watchlists';
+const watchColumn=()=>watchNation()?'nation_id':'user_id';
+const watchOwner=()=>watchNation()||user?.id;
 function loadWatchLocal(){try{const ids=JSON.parse(localStorage.getItem(watchKey())||'[]');return Array.isArray(ids)?[...new Set(ids.filter(x=>typeof x==='string'))].slice(0,250):[];}catch{return [];}}
 function saveWatchLocal(){try{localStorage.setItem(watchKey(),JSON.stringify(watchIds));}catch{}}
 async function loadWatch(){
  const local=loadWatchLocal();watchIds=local;watchNotice='';
  const uid=user?.id;if(!uid)return;
- const {data,error}=await db.from('bhl_wjc_watchlists').select('player_ids,updated_at').eq('user_id',uid).eq('year',YEAR).maybeSingle();
+ const {data,error}=await db.from(watchTable()).select('player_ids,updated_at').eq(watchColumn(),watchOwner()).eq('year',YEAR).maybeSingle();
  if(user?.id!==uid)return;
  if(error){watchNotice='Synchronisation indisponible. Les modifications restent dans ce navigateur.';return;}
  if(data){watchIds=Array.isArray(data.player_ids)?data.player_ids.filter(x=>typeof x==='string').slice(0,250):[];watchVersion=data.updated_at;saveWatchLocal();}
- else if(local.length){watchIds=local;watchDirty=true;watchVersion=null;await syncWatch();}
+ else if(local.length&&!watchNation()){watchIds=local;watchDirty=true;watchVersion=null;await syncWatch();}
  else {watchIds=[];watchVersion=null;}
 }
 async function syncWatch(){
@@ -23,10 +27,10 @@ async function syncWatch(){
  try{
   let result;
   if(watchVersion){
-   result=await db.from('bhl_wjc_watchlists').update({player_ids:JSON.parse(snapshot),updated_at:new Date().toISOString()}).eq('user_id',uid).eq('year',YEAR).eq('updated_at',watchVersion).select('updated_at').maybeSingle();
+   result=await db.from(watchTable()).update({player_ids:JSON.parse(snapshot),updated_at:new Date().toISOString()}).eq(watchColumn(),watchOwner()).eq('year',YEAR).eq('updated_at',watchVersion).select('updated_at').maybeSingle();
    if(!result.error&&!result.data){watchDirty=true;watchNotice='Ta liste a été modifiée sur un autre appareil. Recharge la page avant de continuer.';return;}
   }else{
-   result=await db.from('bhl_wjc_watchlists').insert({user_id:uid,year:YEAR,player_ids:JSON.parse(snapshot)}).select('updated_at').single();
+   result=await db.from(watchTable()).insert({[watchColumn()]:watchOwner(),year:YEAR,player_ids:JSON.parse(snapshot)}).select('updated_at').single();
   }
   if(result.error)throw result.error;
   watchVersion=result.data.updated_at;if(JSON.stringify(watchIds)!==snapshot)watchDirty=true;watchNotice='';
@@ -60,9 +64,9 @@ function stopChannel(){if(channel){db.removeChannel(channel);channel=null;}}
 function tell(text,error=false){message=text;messageError=error;const el=root.querySelector('#wjc-room-status');if(el){el.textContent=text;el.className='wjc-status '+(error?'error':'ok');}}
 async function boot(){const id=++bootId;stopChannel();state=null;user=null;pending=null;
  const {data:{user:me}}=await db.auth.getUser();if(id!==bootId)return;
- if(!me){root.innerHTML='<section class="wjc-card wjc-login"><h2>Connexion au portail DG</h2><p>Utilise ton compte BHL habituel.</p><form id="wjc-login"><label>Courriel<input name="email" type="email" autocomplete="email" required></label><label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label><button>Se connecter</button></form><p id="wjc-room-status" class="wjc-status" role="status"></p><a href="bhl-espace-dg.html">Compte ou mot de passe oublié →</a></section>';root.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=e.currentTarget.querySelector('button');b.disabled=true;const f=new FormData(e.currentTarget);const {error}=await db.auth.signInWithPassword({email:String(f.get('email')).trim(),password:f.get('password')});if(error){tell(error.message,true);b.disabled=false;}else await boot();};return;}
+ if(!me){root.innerHTML='<section class="wjc-card wjc-login"><h2>Connexion au portail DG</h2><p>Utilise ton compte BHL ou Invité CMJ.</p><form id="wjc-login"><label>Courriel<input name="email" type="email" autocomplete="email" required></label><label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label><button>Se connecter</button></form><p id="wjc-room-status" class="wjc-status" role="status"></p><a href="bhl-espace-dg.html">Compte ou mot de passe oublié →</a></section>';root.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=e.currentTarget.querySelector('button');b.disabled=true;const f=new FormData(e.currentTarget);const {error}=await db.auth.signInWithPassword({email:String(f.get('email')).trim(),password:f.get('password')});if(error){tell(error.message,true);b.disabled=false;}else await boot();};return;}
  const {data:p,error}=await db.from('bhl_profiles').select('role').eq('user_id',me.id).maybeSingle();if(id!==bootId)return;
- if(error||!['dg','admin'].includes(p?.role)){root.innerHTML='<div class="wjc-card">Accès réservé aux DG approuvés. <a href="bhl-espace-dg.html">Retour au portail</a></div>';return;}
+ if(error||!['dg','admin','wjc_guest'].includes(p?.role)){root.innerHTML='<div class="wjc-card">Accès réservé aux DG approuvés. <a href="bhl-espace-dg.html">Retour au portail</a></div>';return;}
  user=me;admin=p.role==='admin';archive=await archiveRequest;await refresh(true);void loadWatch().then(()=>{if(id===bootId&&state)render();}).catch(()=>{});if(id!==bootId||!state)return;
  channel=db.channel('wjc-room-'+YEAR).on('postgres_changes',{event:'UPDATE',schema:'public',table:'bhl_wjc_drafts',filter:'year=eq.'+YEAR},()=>refresh()).subscribe();
 }
@@ -190,7 +194,7 @@ function renderRoster(){
  const sections=groups.map(([key,label])=>{const members=all.filter(p=>group(p)===key);return '<section><h3>'+label+' <span>'+members.length+'</span></h3>'+(members.length?members.map(playerCard).join(''):'<p class="gallery-empty">Aucun joueur</p>')+'</section>';}).join('');
  el.innerHTML='<div class="wjc-roster-themed wjc-nation-team gallery-team" data-nation="'+esc(t.id)+'" data-team="'+esc(t.id)+'"><header class="gallery-hero wjc-draft-roster-hero" style="background:linear-gradient(110deg,'+nationColors(t).join(',')+')">'+(nationFor(t)?.logo?'<img src="'+esc(nationFor(t).logo)+'" alt="">':'')+'<div class="gallery-title"><small>MONDIAL JUNIOR · 2027</small><h2>'+esc(t.name)+'</h2></div><div class="gallery-count"><strong>'+(t.capacity-t.remaining)+' / '+t.capacity+'</strong><span>joueurs</span><progress max="'+t.capacity+'" value="'+(t.capacity-t.remaining)+'"></progress></div></header><div class="gallery-positions">'+sections+'</div>';
 }
-const timer=setInterval(()=>{if(!document.hidden&&user)refresh();},5000);
+const timer=setInterval(()=>{if(!document.hidden&&user){refresh();if(state&&watchNation()&&!watchSaving&&!watchDirty&&!simulation){const previous=JSON.stringify(watchIds);void loadWatch().then(()=>{if(state&&previous!==JSON.stringify(watchIds))renderContent();});}}},5000);
 const visibility=()=>{if(!document.hidden&&user)refresh();};document.addEventListener('visibilitychange',visibility);
 const authListener=db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT')setTimeout(()=>boot(),0);});
 boot().catch(error=>{root.textContent='Chargement impossible : '+error.message;});
