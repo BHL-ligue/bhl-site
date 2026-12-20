@@ -236,12 +236,31 @@ function renderConfirm(){const el=root.querySelector('#wjc-confirm-area');if(!pe
  };
 }
 const canRelease=(p,t)=>!!(p&&t&&user&&state?.status==='setup'&&state.selections.length===0&&!simulation&&p?.keeperTeamId===t?.id&&(admin||mine(t)));
+let releasePromptOpen=false;
+function confirmKeeperRelease(p,t){
+ const question='Êtes-vous sûr de vouloir libérer « '+p.name+' » ?';
+ const detail='Le joueur redeviendra disponible au repêchage et '+t.name+' recevra un choix supplémentaire.';
+ return new Promise(resolve=>{
+  const dialog=document.createElement('dialog');
+  if(typeof dialog.showModal!=='function'){resolve(window.confirm(question+'\n\n'+detail));return;}
+  dialog.className='wjc-release-dialog';dialog.setAttribute('aria-labelledby','wjc-release-title');dialog.setAttribute('aria-describedby','wjc-release-detail');
+  dialog.innerHTML='<form method="dialog"><h2 id="wjc-release-title">'+esc(question)+'</h2><p id="wjc-release-detail">'+esc(detail)+'</p><div class="wjc-release-buttons"><button type="submit" value="cancel" autofocus>Annuler</button><button type="submit" value="confirm" class="wjc-release-confirm">Libérer le joueur</button></div></form>';
+  const previous=document.activeElement;document.body.append(dialog);
+  dialog.addEventListener('close',()=>{const accepted=dialog.returnValue==='confirm';dialog.remove();if(previous?.isConnected)previous.focus({preventScroll:true});resolve(accepted);},{once:true});
+  try{dialog.showModal();}catch{dialog.remove();resolve(window.confirm(question+'\n\n'+detail));}
+ });
+}
 root.addEventListener('click',async e=>{
- const btn=e.target.closest('[data-release-keeper]');if(!btn||!root.contains(btn)||busy||loading)return;
+ const btn=e.target.closest('[data-release-keeper]');if(!btn||!root.contains(btn)||busy||loading||releasePromptOpen)return;
  const p=player(btn.dataset.releaseKeeper),t=team(p?.keeperTeamId);
  if(!canRelease(p,t))return;
- if(!window.confirm('Libérer '+p.name+' de '+t.name+' ? Le joueur redeviendra disponible au repêchage et ton équipe recevra un choix supplémentaire.'))return;
- const revision=state.revision;busy=true;renderRoster();
+ const revision=state.revision;
+ releasePromptOpen=true;let confirmed=false;
+ try{confirmed=await confirmKeeperRelease(p,t);}finally{releasePromptOpen=false;}
+ if(!confirmed)return;
+ while(loading)await new Promise(resolve=>setTimeout(resolve,50));
+ if(busy||state?.revision!==revision||!canRelease(player(p.id),team(t.id))){tell('Le repêchage a changé. Vérifie l’effectif avant de confirmer une nouvelle libération.',true);return;}
+ busy=true;renderRoster();
  try{
   const {error}=await db.rpc('bhl_wjc_action',{p_year:YEAR,p_action:'release_keeper',p_payload:{playerId:p.id},p_revision:revision});if(error)throw error;
   tell(p.name+' a été libéré : un choix supplémentaire est ajouté à '+t.name+'.');
