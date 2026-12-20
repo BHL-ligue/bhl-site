@@ -4,7 +4,7 @@
   "source": {
     "roster": "data/fantrax.json",
     "details": "data/fantrax-player-details.json",
-    "rosterUpdatedAt": "2026-12-15T07:53:07.323418+00:00"
+    "rosterUpdatedAt": "2026-12-20T15:35:49.737017+00:00"
   },
   "players": {
     "02un4": {
@@ -1336,7 +1336,7 @@
       "nhlName": "Jesper Bratt",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "04yu6": {
@@ -1504,7 +1504,7 @@
       "nhlName": "Andrew Copp",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "066on": {
@@ -1558,7 +1558,7 @@
     "01xfq": {
       "fantraxName": "Vladimir Tarasenko",
       "bhlTeam": "Detroit Red Wings",
-      "position": "RW",
+      "position": "LW",
       "nhlTeam": "(N/A)",
       "nhlId": 8475765,
       "nhlName": "Vladimir Tarasenko",
@@ -1732,7 +1732,7 @@
       "nhlName": "David Pastrnak",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "INJURED_RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "06pyk": {
@@ -1840,7 +1840,7 @@
       "nhlName": "Tye Kartye",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "02fzm": {
@@ -2161,13 +2161,13 @@
     "03bxl": {
       "fantraxName": "Trevor Moore",
       "bhlTeam": "Hartford Whalers",
-      "position": "RW",
+      "position": "LW",
       "nhlTeam": "LAK",
       "nhlId": 8479675,
       "nhlName": "Trevor Moore",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "02o78": {
@@ -5021,7 +5021,7 @@
     "02b3w": {
       "fantraxName": "Boone Jenner",
       "bhlTeam": "Hartford Whalers",
-      "position": "LW",
+      "position": "C",
       "nhlTeam": "WSH",
       "nhlId": 8476432,
       "nhlName": "Boone Jenner",
@@ -5039,7 +5039,7 @@
       "nhlName": "Victor Hedman",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "0644c": {
@@ -5195,7 +5195,7 @@
       "nhlName": "Robert Thomas",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "0457f": {
@@ -5243,7 +5243,7 @@
       "nhlName": "Brady Skjei",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "05gvq": {
@@ -5315,7 +5315,7 @@
       "nhlName": "Kyle Palmieri",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "INJURED_RESERVE",
       "onCurrentRoster": true
     },
     "03rag": {
@@ -5591,7 +5591,7 @@
       "nhlName": "Jonathan Huberdeau",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "INJURED_RESERVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "075u7": {
@@ -6357,10 +6357,10 @@
       "aliases": [],
       "status": "confirmed",
       "fantraxName": "Yegor Sharangovich",
-      "bhlTeam": "Detroit Red Wings",
+      "bhlTeam": null,
       "position": "RW",
-      "rosterStatus": "RESERVE",
-      "onCurrentRoster": true
+      "rosterStatus": null,
+      "onCurrentRoster": false
     },
     "05r2y": {
       "nhlId": 8483491,
