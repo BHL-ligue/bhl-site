@@ -1,6 +1,6 @@
 export const lineupGroups=[
  {title:'Attaquants',rows:Array.from({length:4},(_,i)=>({prefix:'F'+(i+1),label:'Trio '+(i+1),positions:['AG','C','AD'],group:'F'}))},
- {title:'Défenseurs',rows:Array.from({length:3},(_,i)=>({prefix:'D'+(i+1),label:'Paire '+(i+1),positions:['DG','DD'],group:'D'}))},
+ {title:'Défenseurs',rows:Array.from({length:4},(_,i)=>({prefix:'D'+(i+1),label:'Paire '+(i+1),positions:['DG','DD'],group:'D'}))},
  {title:'Gardiens',rows:[{prefix:'G',label:'Gardiens',positions:['Titulaire','Auxiliaire','3e gardien'],group:'G'}]},
  {title:'Joueurs supplémentaires',rows:[{prefix:'EX',label:'Extras',positions:['Attaquant','Défenseur'],groups:['F','D']}]},
  {title:'Avantage numérique',rows:Array.from({length:2},(_,i)=>({prefix:'AN'+(i+1),label:'AN'+(i+1),positions:['1','2','3','4','5'],group:'S'}))}
