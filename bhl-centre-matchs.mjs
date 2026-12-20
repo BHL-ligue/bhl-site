@@ -1,4 +1,4 @@
-import {finite,gameKey,periodList,matchGroups,statusFor,currentRows,historicalRows,historicalMeetings,closestMeetings,meetingRecord,franchiseKey,franchiseAliases,parseFranchiseRecord,scoreSeries,lineupColumns,lineupValue,fpPerGame} from './bhl-centre-matchs-model.mjs?v=5';
+import {finite,gameKey,periodList,matchGroups,statusFor,currentRows,historicalRows,historicalMeetings,closestMeetings,meetingRecord,franchiseKey,franchiseAliases,parseFranchiseRecord,scoreSeries,lineupColumns,lineupValue,fpPerGame} from './bhl-centre-matchs-model.mjs?v=6';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>finite(v)?v.toLocaleString('fr-CA',{maximumFractionDigits:2}):'—';
@@ -42,7 +42,7 @@ function playerPhoto(r){
 const fmtDate=v=>Number.isFinite(Date.parse(v))?new Date(v).toLocaleDateString('fr-CA',{month:'short',day:'numeric',timeZone:'America/Toronto'}):'';
 const fmtTime=v=>new Date(v).toLocaleString('fr-CA',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'America/Toronto'});
 const get=async(path,optional=false)=>{try{const res=await fetch(path,{cache:'no-cache'});if(!res.ok)throw Error('HTTP '+res.status);return await res.json()}catch(e){if(optional)return null;throw e}};
-let snap,production,identities={},playoffPromise=null,recordCache=new Map(),periods=[],period,round=0,filter='',selected=null,tab='summary',archivePromise=null,historyCache=new Map(),token=0;
+let snap,production,identities={},playoffPromise=null,regularHistoryPromise=null,recordCache=new Map(),periods=[],period,round=0,filter='',selected=null,tab='summary',archivePromise=null,historyCache=new Map(),token=0;
 const groups=[['forward','Attaquants'],['defense','Défenseurs'],['goalie','Gardiens']];
 const season=()=>snap.season+'-'+String(snap.season+1).slice(-2);
 const dataPeriod=()=>periods.find(p=>p.period===period);
@@ -168,6 +168,7 @@ function stats(d,m){
 }
 const MATCHUP_RECORD_API='https://script.google.com/macros/s/AKfycbxPZkzRtbhtS3l-p52_40Qk2KhaRPQh9c52KXlmgONZDt73KNTIGupa7kHSffEuiNH5Nw/exec';
 function archivedPlayoffs(){return playoffPromise??=get('data/playoffs.json',true)}
+function archivedRegular(){return regularHistoryPromise??=get('data/gamecenter/historical-regular.json',true)}
 function franchiseRecord(m){
  const code=franchiseKey(m.away.teamName);
  if(!code)return Promise.resolve(null);
@@ -193,14 +194,14 @@ function h2hTeamCards(m,r,label){
  const stats=[{wins:r.wins,losses:r.losses,avg:r.aAvg},{wins:r.losses,losses:r.wins,avg:r.bAvg}];
  return '<div class="gc-h2h-record-label">'+esc(label)+'</div><div class="gc-h2h-teams">'+[m.away,m.home].map((t,i)=>'<article class="gc-h2h-team" style="'+style(t.teamName)+'"><div class="gc-h2h-team-head">'+logo(t.teamName)+'<div><strong>'+esc(t.teamName)+'</strong><small>'+esc(franchiseAliases(t.teamName).filter(n=>n!==t.teamName&&n!==short(t.teamName)&&n!=='New York').join(' · '))+'</small></div></div><div class="gc-h2h-record"><div><strong>'+stats[i].wins+'</strong><small>V</small></div><div><strong>'+stats[i].losses+'</strong><small>D</small></div><div><strong>'+r.ties+'</strong><small>N</small></div><div><strong>'+ (r.games?num(stats[i].wins/r.games*100)+' %':'—')+'</strong><small>VIC.</small></div></div>'+(finite(stats[i].avg)?'<div class="gc-h2h-average"><strong>'+num(stats[i].avg)+'</strong> FPTS / duel documenté</div>':'')+'</article>').join('')+'</div>';
 }
-const historicalCoverage='Scores disponibles : saison régulière 2026-27 et séries éliminatoires 2018-19 à 2025-26. Les saisons régulières antérieures ne sont pas encore documentées individuellement. Ronde 2019-20 interrompue exclue.';
-function past(m,list){
+function historicalCoverage(archive){const complete=(archive?.seasons||[]).filter(s=>s.status==='complete').map(s=>s.season),partial=(archive?.seasons||[]).filter(s=>s.status==='partial'&&s.periods?.length).map(s=>s.season);return 'Scores officiels Fantrax : saison régulière '+season()+' (périodes terminées), séries 2018-19 à 2025-26'+(complete.length?' et saisons régulières archivées : '+complete.join(', '):'')+'. '+(partial.length?'Couverture partielle : '+partial.join(', ')+'. ':'')+(complete.length<8?'Certaines saisons régulières historiques restent incomplètes. ':'')+'Ronde 2019-20 interrompue exclue.';}
+function past(m,list,archive){
  const top=closestMeetings(list);
- return '<section class="gc-box gc-history-box"><h2>Face à face · Duels les plus serrés</h2><div class="gc-h2h-summary"><span>Top 5 · '+top.length+' duel(s) disponible(s)</span><button type="button" class="gc-history-link" data-open-history>Voir l’historique ›</button></div>'+(top.length?'<div class="gc-h2h-list">'+top.map((g,i)=>historicalCard(g,i,true)).join('')+'</div>':'<p class="gc-note">Aucun duel terminé avec pointage disponible.</p>')+'<p class="gc-note">'+historicalCoverage+'</p></section>';
+ return '<section class="gc-box gc-history-box"><h2>Face à face · Duels les plus serrés</h2><div class="gc-h2h-summary"><span>Top 5 · '+top.length+' duel(s) disponible(s)</span><button type="button" class="gc-history-link" data-open-history>Voir l’historique ›</button></div>'+(top.length?'<div class="gc-h2h-list">'+top.map((g,i)=>historicalCard(g,i,true)).join('')+'</div>':'<p class="gc-note">Aucun duel terminé avec pointage disponible.</p>')+'<p class="gc-note">'+esc(historicalCoverage(archive))+'</p></section>';
 }
-function historyDetail(m,list){
+function historyDetail(m,list,archive){
  const r=meetingRecord(list);
- return '<section class="gc-box gc-history-box gc-h2h-profile"><h2>Historique des franchises</h2><div id="gc-h2h-official"><p class="gc-note">Chargement du bilan historique BHL…</p></div>'+h2hTeamCards(m,r,'Bilan des '+list.length+' duels dont les pointages sont disponibles')+'<p class="gc-note">'+historicalCoverage+'</p></section><section class="gc-box gc-history-box gc-h2h-detail"><h2>Liste des affrontements documentés · '+list.length+'</h2>'+(list.length?'<div class="gc-h2h-list gc-h2h-full">'+list.map((g,i)=>historicalCard(g,i)).join('')+'</div>':'<p class="gc-note">Aucun duel terminé avec pointage disponible.</p>')+'</section>';
+ return '<section class="gc-box gc-history-box gc-h2h-profile"><h2>Historique des franchises</h2>'+h2hTeamCards(m,r,'Bilan des '+list.length+' duels dont les pointages sont disponibles')+'<p class="gc-note">'+esc(historicalCoverage(archive))+'</p>'+((archive?.seasons||[]).filter(s=>s.status==='complete').length<8?'<div id="gc-h2h-official"></div>':'')+'</section><section class="gc-box gc-history-box gc-h2h-detail"><h2>Liste des affrontements documentés · '+list.length+'</h2>'+(list.length?'<div class="gc-h2h-list gc-h2h-full">'+list.map((g,i)=>historicalCard(g,i)).join('')+'</div>':'<p class="gc-note">Aucun duel terminé avec pointage disponible.</p>')+'</section>';
 }
 async function renderDetail(){
  const request=++token,m=selected,p=period,t=tab;
@@ -208,19 +209,19 @@ async function renderDetail(){
  $('gc-content').innerHTML='<p class="gc-note">Chargement…</p>';
  try{
   if(t==='history'){
-   const playoffs=await archivedPlayoffs();if(request!==token)return;
-   const list=historicalMeetings(periods,m,snap.scoringPeriod,season(),playoffs);
-   $('gc-content').innerHTML=historyDetail(m,list);
+   const [playoffs,archive]=await Promise.all([archivedPlayoffs(),archivedRegular()]);if(request!==token)return;
+   const list=historicalMeetings(periods,m,snap.scoringPeriod,season(),playoffs,archive);
+   $('gc-content').innerHTML=historyDetail(m,list,archive);
    // Historical aggregate remains distinct: its cutoff and regular/playoff scope are not inferred.
-   franchiseRecord(m).then(r=>{if(request!==token)return;const target=$('gc-h2h-official');if(target)target.innerHTML=r?h2hTeamCards(m,r,'Bilan historique officiel du site BHL · '+r.games+' matchs')+'<p class="gc-note">Source : classeur des affrontements BHL; bilan agrégé, sans pointages individuels ni date de couverture confirmée.</p>':'<p class="gc-note">Bilan historique agrégé temporairement indisponible.</p>';});
+   if($('gc-h2h-official'))franchiseRecord(m).then(r=>{if(request!==token)return;const target=$('gc-h2h-official');if(target)target.innerHTML=r?h2hTeamCards(m,r,'Bilan historique officiel du site BHL · '+r.games+' matchs')+'<p class="gc-note">Source : classeur des affrontements BHL; bilan agrégé, sans pointages individuels ni date de couverture confirmée.</p>':'<p class="gc-note">Bilan historique agrégé temporairement indisponible.</p>';});
    return;
   }
-  const [d,h,playoffs]=await Promise.all([details(),t==='summary'?historyFor(p):null,t==='summary'?archivedPlayoffs():null]);if(request!==token)return;
+  const [d,h,playoffs,archive]=await Promise.all([details(),t==='summary'?historyFor(p):null,t==='summary'?archivedPlayoffs():null,t==='summary'?archivedRegular():null]);if(request!==token)return;
   if(t==='lineups')$('gc-content').innerHTML=lineup(d,m);
   else if(t==='stats')$('gc-content').innerHTML=stats(d,m);
   else{
    const stars=d.rows.flatMap((rows,i)=>rows.filter(r=>finite(r.fpts)).map(r=>({...r,team:[m.away,m.home][i].teamName}))).sort((a,b)=>b.fpts-a.fpts||String(a.name).localeCompare(String(b.name),'fr')).slice(0,3);
-   $('gc-content').innerHTML=note(d.type)+'<div class="gc-grid"><section class="gc-box gc-trend-box"><h2>Évolution du pointage</h2>'+chart(h,m,p)+'</section><section class="gc-box gc-stars-box"><h2>Trois étoiles provisoires</h2>'+(stars.length?'<ol class="gc-stars">'+stars.map((r,i)=>'<li style="'+style(r.team)+'"><span class="gc-star-rank" aria-label="Étoile '+(i+1)+'">'+(i+1)+'</span>'+playerPhoto(r)+'<div class="gc-star-info"><strong>'+esc(r.name)+'</strong><small>'+esc(short(r.team))+' · '+esc(r.position||'')+'</small></div><div class="gc-star-points"><strong>'+num(r.fpts)+'</strong><small>FPTS</small></div></li>').join('')+'</ol>':'<p class="gc-note">Production individuelle indisponible.</p>')+'</section><section class="gc-box gc-comparison-box"><h2>Comparaison officielle</h2><div class="gc-compare"><strong>'+esc(short(m.away.teamName))+'</strong><span></span><strong>'+esc(short(m.home.teamName))+'</strong></div>'+comparison('FPTS',p>snap.scoringPeriod?null:m.away.score,p>snap.scoringPeriod?null:m.home.score)+comparison('PJ',p>snap.scoringPeriod?null:m.away.gamesPlayed,p>snap.scoringPeriod?null:m.home.gamesPlayed)+'</section>'+past(m,historicalMeetings(periods,m,snap.scoringPeriod,season(),playoffs))+'</div>';
+   $('gc-content').innerHTML=note(d.type)+'<div class="gc-grid"><section class="gc-box gc-trend-box"><h2>Évolution du pointage</h2>'+chart(h,m,p)+'</section><section class="gc-box gc-stars-box"><h2>Trois étoiles provisoires</h2>'+(stars.length?'<ol class="gc-stars">'+stars.map((r,i)=>'<li style="'+style(r.team)+'"><span class="gc-star-rank" aria-label="Étoile '+(i+1)+'">'+(i+1)+'</span>'+playerPhoto(r)+'<div class="gc-star-info"><strong>'+esc(r.name)+'</strong><small>'+esc(short(r.team))+' · '+esc(r.position||'')+'</small></div><div class="gc-star-points"><strong>'+num(r.fpts)+'</strong><small>FPTS</small></div></li>').join('')+'</ol>':'<p class="gc-note">Production individuelle indisponible.</p>')+'</section><section class="gc-box gc-comparison-box"><h2>Comparaison officielle</h2><div class="gc-compare"><strong>'+esc(short(m.away.teamName))+'</strong><span></span><strong>'+esc(short(m.home.teamName))+'</strong></div>'+comparison('FPTS',p>snap.scoringPeriod?null:m.away.score,p>snap.scoringPeriod?null:m.home.score)+comparison('PJ',p>snap.scoringPeriod?null:m.away.gamesPlayed,p>snap.scoringPeriod?null:m.home.gamesPlayed)+'</section>'+past(m,historicalMeetings(periods,m,snap.scoringPeriod,season(),playoffs,archive),archive)+'</div>';
   }
  }catch(e){if(request===token)$('gc-content').innerHTML='<p class="gc-alert">Certaines données ne sont pas disponibles. Réessayez plus tard.</p>'}
 }
@@ -229,7 +230,7 @@ async function init(refresh=false){
   const [s,pr,ids]=await Promise.all([get('data/fantrax.json'),get('data/production/current-period.json',true),get('data/player-identity-map.json',true)]);
   identities=ids?.players||{};
   if(!Array.isArray(s.teams)||!Number.isInteger(s.scoringPeriod))throw Error('snapshot invalide');
-  snap=s;production=pr;periods=periodList(s);historyCache.clear();
+  snap=s;production=pr;periods=periodList(s);historyCache.clear();regularHistoryPromise=null;
   if(!refresh||!periods.some(p=>p.period===period))period=s.scoringPeriod;
   $('gc-season').textContent='Saison '+season();
   $('gc-period').innerHTML=periods.map(p=>'<option value="'+p.period+'">Période '+p.period+'</option>').join('');
