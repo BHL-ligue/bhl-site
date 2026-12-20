@@ -57,3 +57,63 @@ export function lineupValue(row,key){
 
 // Per-game production is meaningful only when a positive GP count is known.
 export function fpPerGame(row){return finite(row?.fpts)&&finite(row?.gp)&&row.gp>0?row.fpts/row.gp:null;}
+
+
+// Franchise aliases maintained consistently with the BHL team pages.
+// Names from the historical season remain visible in the detailed records.
+const franchiseNames={
+ ANA:['Anaheim','Anaheim Mighty Ducks'],ATL:['Atlanta','Atlanta Thrashers'],
+ BOS:['Boston','Boston Bruins','Cleveland','Cleveland Barons'],
+ CAL:['Californie','California','California Golden Seals'],
+ CHI:['Chicago','Chicago Blackhawks'],COL:['Colorado','Colorado Avalanche','Winnipeg','Winnipeg Jets'],
+ DET:['Detroit','Detroit Red Wings','Detroit Cougars'],FLA:['Floride','Florida','Florida Panthers','Vegas','Vegas Golden Knights'],
+ HAR:['Hartford','Hartford Whalers'],MIN:['Minnesota','Minnesota North Stars'],
+ MTL:['Montréal','Montréal Canadiens','Montréal Maroons'],NSH:['Nashville','Nashville Predators'],
+ NYR:['New York','New York Rangers'],OTT:['Ottawa','Ottawa Senators','Edmonton','Edmonton Oilers'],
+ QUE:['Québec','Québec Nordiques'],TOR:['Toronto','Toronto Maple Leafs']
+};
+const normalizeFranchise=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const franchiseMap=new Map(Object.entries(franchiseNames).flatMap(([code,names])=>names.map(n=>[normalizeFranchise(n),code])));
+export const franchiseKey=name=>franchiseMap.get(normalizeFranchise(name))||null;
+export const franchiseAliases=name=>(franchiseNames[franchiseKey(name)]||[]).filter(n=>n.includes(' '));
+export function historicalMeetings(periods,match,currentPeriod,currentSeason,playoffs){
+ const aId=franchiseKey(match.away.teamName),bId=franchiseKey(match.home.teamName);
+ if(!aId||!bId||aId===bId)return [];
+ const result=new Map(),conflicts=new Set();
+ function add(season,period,phase,round,one,two,winner=null){
+  if(!/^\d{4}-\d{2}$/.test(season)||!Number.isInteger(period)||!finite(one?.score)||!finite(two?.score))return;
+  const oneKey=franchiseKey(one.name),twoKey=franchiseKey(two.name);
+  if(!((oneKey===aId&&twoKey===bId)||(oneKey===bId&&twoKey===aId)))return;
+  const [a,b]=oneKey===aId?[one,two]:[two,one],diff=Math.round(Math.abs(a.score-b.score)*100)/100;
+  const winning=winner===a.id?'a':winner===b.id?'b':a.score>b.score?'a':b.score>a.score?'b':null;
+  const key=[season,period,phase,aId,bId].join('|');
+  const row={season,period,phase,round,a,b,diff,winner:winning};
+  const prev=result.get(key);
+  if(prev&&(prev.a.score!==a.score||prev.b.score!==b.score||prev.winner!==winning)){conflicts.add(key);result.delete(key);return}
+  if(!conflicts.has(key))result.set(key,row);
+ }
+ for(const p of periods||[])if(p.period<currentPeriod){
+  for(const g of p.matchups||[])add(currentSeason,p.period,'regular',null,{id:g.away.teamId,name:g.away.teamName,score:g.away.score},{id:g.home.teamId,name:g.home.teamName,score:g.home.score});
+ }
+ for(const s of playoffs?.seasons||[])for(const r of s.rounds||[]){
+  if(r.interrupted)continue;
+  for(const g of r.matches||[])if(g.teams?.length===2)add(s.season,r.period,'playoff',r.number,g.teams[0],g.teams[1],g.winner);
+ }
+ return [...result.values()].sort((a,b)=>b.season.localeCompare(a.season)||b.period-a.period);
+}
+export function closestMeetings(list){return [...list].sort((a,b)=>a.diff-b.diff||b.season.localeCompare(a.season)||b.period-a.period).slice(0,5)}
+export function meetingRecord(list){
+ let wins=0,losses=0,ties=0,aPoints=0,bPoints=0;
+ for(const m of list){if(m.winner==='a')wins++;else if(m.winner==='b')losses++;else ties++;aPoints+=m.a.score;bPoints+=m.b.score}
+ return {wins,losses,ties,games:list.length,aAvg:list.length?aPoints/list.length:null,bAvg:list.length?bPoints/list.length:null};
+}
+export function parseFranchiseRecord(payload,opponent){
+ if(!payload?.ok||!Array.isArray(payload.data?.rows))return null;
+ const target=franchiseKey(opponent);
+ if(!target)return null;
+ const row=payload.data.rows.find(r=>franchiseKey(r[2])===target);
+ if(!row||[row[3],row[4],row[6]].some(v=>v==null||String(v).trim()===''))return null;
+ const [wins,losses,games]=[row[3],row[4],row[6]].map(Number);
+ if(![wins,losses,games].every(v=>Number.isInteger(v)&&v>=0)||wins+losses>games)return null;
+ return {wins,losses,games,ties:games-wins-losses};
+}

@@ -31,3 +31,26 @@ assert.equal(fpPerGame({fpts:-2,gp:1}),-2);
 assert.equal(fpPerGame({fpts:10,gp:0}),null);
 assert.equal(fpPerGame({fpts:null,gp:2}),null);
 assert.equal(fpPerGame({fpts:10,gp:null}),null);
+
+
+const {franchiseKey,historicalMeetings,closestMeetings,meetingRecord,parseFranchiseRecord}=await import('../bhl-centre-matchs-model.mjs');
+assert.equal(franchiseKey('Cleveland Barons'),franchiseKey('Boston Bruins'));
+assert.equal(franchiseKey('Edmonton Oilers'),franchiseKey('Ottawa Senators'));
+assert.equal(franchiseKey('Detroit Cougars'),franchiseKey('Detroit Red Wings'));
+assert.equal(franchiseKey('Winnipeg Jets'),franchiseKey('Colorado Avalanche'));
+assert.equal(franchiseKey('Vegas Golden Knights'),franchiseKey('Florida Panthers'));
+assert.equal(franchiseKey('Montreal Maroons'),franchiseKey('Montréal Canadiens'));
+const duel={away:{teamName:'Detroit Red Wings'},home:{teamName:'Boston Bruins'}};
+const archived={seasons:[{season:'2018-19',rounds:[
+ {period:24,number:1,matches:[{teams:[{id:'a',name:'Cleveland Barons',score:101.55},{id:'b',name:'Detroit Cougars',score:101.5}],winner:'a'}]},
+ {period:25,number:2,interrupted:true,matches:[{teams:[{id:'a',name:'Cleveland Barons',score:100},{id:'b',name:'Detroit Cougars',score:100}],winner:null}]}
+]}]};
+const cur={period:1,matchups:[{away:{teamId:'x',teamName:'Detroit Red Wings',score:90},home:{teamId:'y',teamName:'Boston Bruins',score:85}}]};
+const h2h=historicalMeetings([cur,{...cur,period:2}],duel,2,'2026-27',archived);
+assert.equal(h2h.length,2);
+assert.equal(closestMeetings(h2h)[0].diff,.05);
+assert.equal(closestMeetings(h2h)[0].a.name,'Detroit Cougars');
+assert.equal(meetingRecord(h2h).wins,1);
+assert.equal(meetingRecord(h2h).losses,1);
+assert.deepEqual(parseFranchiseRecord({ok:true,data:{rows:[['','','BOSTON','22','6','0.786','28']]}},'Cleveland Barons'),{wins:22,losses:6,games:28,ties:0});
+console.log('Franchise history tests passed');

@@ -1,4 +1,4 @@
-import {finite,gameKey,periodList,matchGroups,statusFor,currentRows,historicalRows,meetings,scoreSeries,lineupColumns,lineupValue,fpPerGame} from './bhl-centre-matchs-model.mjs?v=4';
+import {finite,gameKey,periodList,matchGroups,statusFor,currentRows,historicalRows,historicalMeetings,closestMeetings,meetingRecord,franchiseKey,franchiseAliases,parseFranchiseRecord,scoreSeries,lineupColumns,lineupValue,fpPerGame} from './bhl-centre-matchs-model.mjs?v=5';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>finite(v)?v.toLocaleString('fr-CA',{maximumFractionDigits:2}):'—';
@@ -19,7 +19,13 @@ const CLUBS={
  'new york rangers':['New York','newyork-rangers.png','#0038a8','#ce1126'],
  'ottawa senators':['Ottawa','ottawa-senators.png','#da1a32','#181818'],
  'quebec nordiques':['Québec','quebec-nordiques.png','#005eb8','#173c68'],
- 'toronto maple leafs':['Toronto','toronto-mapleleafs.png','#00205b','#092347']
+ 'toronto maple leafs':['Toronto','toronto-mapleleafs.png','#00205b','#092347'],
+ 'cleveland barons':['Cleveland','cleveland-barons.png','#b5a36a','#282519'],
+ 'edmonton oilers':['Edmonton','edmonton-oilers.png','#ff4c00','#003266'],
+ 'detroit cougars':['Detroit','detroit-cougars.png','#ce1126','#881426'],
+ 'winnipeg jets':['Winnipeg','winnipeg-jets.png','#041e42','#566b80'],
+ 'vegas golden knights':['Vegas','vegas-golden-knights.png','#b4975a','#333f48'],
+ 'montreal maroons':['Montréal','montreal-maroons.png','#6d1f2a','#292429']
 };
 const club=n=>CLUBS[key(n)]||[n,'BHLlogo.png','#667382','#172c45'];
 const style=n=>'--club:'+club(n)[2]+';--secondary:'+club(n)[3];
@@ -36,7 +42,7 @@ function playerPhoto(r){
 const fmtDate=v=>Number.isFinite(Date.parse(v))?new Date(v).toLocaleDateString('fr-CA',{month:'short',day:'numeric',timeZone:'America/Toronto'}):'';
 const fmtTime=v=>new Date(v).toLocaleString('fr-CA',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'America/Toronto'});
 const get=async(path,optional=false)=>{try{const res=await fetch(path,{cache:'no-cache'});if(!res.ok)throw Error('HTTP '+res.status);return await res.json()}catch(e){if(optional)return null;throw e}};
-let snap,production,identities={},periods=[],period,round=0,filter='',selected=null,tab='summary',archivePromise=null,historyCache=new Map(),token=0;
+let snap,production,identities={},playoffPromise=null,recordCache=new Map(),periods=[],period,round=0,filter='',selected=null,tab='summary',archivePromise=null,historyCache=new Map(),token=0;
 const groups=[['forward','Attaquants'],['defense','Défenseurs'],['goalie','Gardiens']];
 const season=()=>snap.season+'-'+String(snap.season+1).slice(-2);
 const dataPeriod=()=>periods.find(p=>p.period===period);
@@ -160,24 +166,61 @@ function stats(d,m){
  const metrics=[['Buts','G'],['Passes','A'],['Tirs','SOG'],['Mises en échec','Hit'],['Tirs bloqués','Blk'],['Revirements provoqués','Tk'],['Mises en jeu gagnées','FOW'],['Victoires gardiens','W',true],['Buts accordés','GA',true],['Arrêts','SV',true],['Blanchissages','SHO',true]];
  return note(d.type)+'<div class="gc-grid"><section class="gc-box gc-stat-box"><h2>Production par position</h2>'+'<div class="gc-compare"><strong>'+esc(short(m.away.teamName))+'</strong><span>FPTS</span><strong>'+esc(short(m.home.teamName))+'</strong></div>'+groups.map(([g,label])=>comparison(label,teamTotals(a,g),teamTotals(b,g))).join('')+'<p class="gc-note">✱ Total partiel : production des joueurs identifiés seulement.</p></section><section class="gc-box gc-stat-box gc-category-box"><h2>Catégories statistiques</h2><div class="gc-compare"><strong>'+esc(short(m.away.teamName))+'</strong><span>Catégorie</span><strong>'+esc(short(m.home.teamName))+'</strong></div>'+metrics.map(([label,k,g])=>comparison(label,categories(a,k,!!g),categories(b,k,!!g))).join('')+'<p class="gc-note">✱ Total partiel : au moins un joueur n’a pas de donnée pour cette catégorie. Les tirets signalent une donnée indisponible, pas un zéro. Les statistiques LNH de la période sont provisoires.</p></section></div>';
 }
-function past(m,p){
- const list=meetings(periods,m,p,snap.scoringPeriod),id=m.away.teamId;
- let wins=0,losses=0,ties=0;
- for(const g of list){let [a,b]=g.away.teamId===id?[g.away,g.home]:[g.home,g.away];if(a.score>b.score)wins++;else if(a.score<b.score)losses++;else ties++}
- return '<section class="gc-box gc-history-box"><h2>Face à face · '+esc(season())+'</h2><p>'+esc(short(m.away.teamName))+' : <strong>'+wins+' V · '+losses+' D · '+ties+' N</strong></p>'+(list.length?'<div class="gc-table-wrap"><table class="gc-table"><thead><tr><th>Période</th><th>'+esc(short(m.away.teamName))+'</th><th>'+esc(short(m.home.teamName))+'</th></tr></thead><tbody>'+list.map(g=>{let [a,b]=g.away.teamId===id?[g.away,g.home]:[g.home,g.away];return '<tr><td>'+g.period+'</td><td>'+num(a.score)+'</td><td>'+num(b.score)+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="gc-note">Aucun autre affrontement terminé publié cette saison.</p>')+'<p class="gc-note">Saison actuelle seulement; les saisons antérieures n’ont pas été importées dans le Centre des matchs.</p></section>';
+const MATCHUP_RECORD_API='https://script.google.com/macros/s/AKfycbxPZkzRtbhtS3l-p52_40Qk2KhaRPQh9c52KXlmgONZDt73KNTIGupa7kHSffEuiNH5Nw/exec';
+function archivedPlayoffs(){return playoffPromise??=get('data/playoffs.json',true)}
+function franchiseRecord(m){
+ const code=franchiseKey(m.away.teamName);
+ if(!code)return Promise.resolve(null);
+ if(!recordCache.has(code)){
+  const promise=new Promise(resolve=>{
+   const cb='bhlGcRecord_'+Date.now()+'_'+Math.random().toString(36).slice(2),script=document.createElement('script');
+   const finish=payload=>{clearTimeout(timer);delete window[cb];script.remove();resolve(payload)};
+   const timer=setTimeout(()=>finish(null),15000);
+   window[cb]=finish;script.onerror=()=>finish(null);
+   script.src=MATCHUP_RECORD_API+'?sheet='+encodeURIComponent(code)+'&callback='+encodeURIComponent(cb);
+   document.body.appendChild(script);
+  });
+  recordCache.set(code,promise);promise.then(payload=>{if(!payload?.ok)recordCache.delete(code)}).catch(()=>recordCache.delete(code));
+ }
+ return recordCache.get(code).then(payload=>parseFranchiseRecord(payload,m.home.teamName)).catch(()=>null);
+}
+function gameLabel(g){return g.phase==='playoff'?(g.round===3?'Finale':'Séries · ronde '+g.round):'Période '+g.period}
+function historicalCard(g,i,ranked=false){
+ const side=(t,k)=>'<div class="gc-h2h-side '+(g.winner===k?'gc-h2h-winner':'')+'" style="'+style(t.name)+'">'+logo(t.name)+'<div class="gc-h2h-name">'+esc(t.name)+'</div><strong>'+num(t.score)+'</strong></div>';
+ return '<article class="gc-h2h-game"><div class="gc-h2h-info">'+(ranked?'<span class="gc-h2h-rank">'+(i+1)+'</span>':'')+'<div><strong>'+esc(g.season)+'</strong><small>'+esc(gameLabel(g))+'</small></div><span class="gc-h2h-diff"><strong>'+num(g.diff)+'</strong><small>FPTS d’écart</small></span></div><div class="gc-h2h-scoreline">'+side(g.a,'a')+side(g.b,'b')+'</div></article>';
+}
+function h2hTeamCards(m,r,label){
+ const stats=[{wins:r.wins,losses:r.losses,avg:r.aAvg},{wins:r.losses,losses:r.wins,avg:r.bAvg}];
+ return '<div class="gc-h2h-record-label">'+esc(label)+'</div><div class="gc-h2h-teams">'+[m.away,m.home].map((t,i)=>'<article class="gc-h2h-team" style="'+style(t.teamName)+'"><div class="gc-h2h-team-head">'+logo(t.teamName)+'<div><strong>'+esc(t.teamName)+'</strong><small>'+esc(franchiseAliases(t.teamName).filter(n=>n!==t.teamName&&n!==short(t.teamName)&&n!=='New York').join(' · '))+'</small></div></div><div class="gc-h2h-record"><div><strong>'+stats[i].wins+'</strong><small>V</small></div><div><strong>'+stats[i].losses+'</strong><small>D</small></div><div><strong>'+r.ties+'</strong><small>N</small></div><div><strong>'+ (r.games?num(stats[i].wins/r.games*100)+' %':'—')+'</strong><small>VIC.</small></div></div>'+(finite(stats[i].avg)?'<div class="gc-h2h-average"><strong>'+num(stats[i].avg)+'</strong> FPTS / duel documenté</div>':'')+'</article>').join('')+'</div>';
+}
+const historicalCoverage='Scores disponibles : saison régulière 2026-27 et séries éliminatoires 2018-19 à 2025-26. Les saisons régulières antérieures ne sont pas encore documentées individuellement. Ronde 2019-20 interrompue exclue.';
+function past(m,list){
+ const top=closestMeetings(list);
+ return '<section class="gc-box gc-history-box"><h2>Face à face · Duels les plus serrés</h2><div class="gc-h2h-summary"><span>Top 5 · '+top.length+' duel(s) disponible(s)</span><button type="button" class="gc-history-link" data-open-history>Voir l’historique ›</button></div>'+(top.length?'<div class="gc-h2h-list">'+top.map((g,i)=>historicalCard(g,i,true)).join('')+'</div>':'<p class="gc-note">Aucun duel terminé avec pointage disponible.</p>')+'<p class="gc-note">'+historicalCoverage+'</p></section>';
+}
+function historyDetail(m,list){
+ const r=meetingRecord(list);
+ return '<section class="gc-box gc-history-box gc-h2h-profile"><h2>Historique des franchises</h2><div id="gc-h2h-official"><p class="gc-note">Chargement du bilan historique BHL…</p></div>'+h2hTeamCards(m,r,'Bilan des '+list.length+' duels dont les pointages sont disponibles')+'<p class="gc-note">'+historicalCoverage+'</p></section><section class="gc-box gc-history-box gc-h2h-detail"><h2>Liste des affrontements documentés · '+list.length+'</h2>'+(list.length?'<div class="gc-h2h-list gc-h2h-full">'+list.map((g,i)=>historicalCard(g,i)).join('')+'</div>':'<p class="gc-note">Aucun duel terminé avec pointage disponible.</p>')+'</section>';
 }
 async function renderDetail(){
  const request=++token,m=selected,p=period,t=tab;
  $('gc-match').innerHTML=hero();document.querySelectorAll('#gc-tabs button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.tab===t)));
  $('gc-content').innerHTML='<p class="gc-note">Chargement…</p>';
  try{
-  if(t==='history'){ $('gc-content').innerHTML=past(m,p);return }
-  const [d,h]=await Promise.all([details(),t==='summary'?historyFor(p):null]);if(request!==token)return;
+  if(t==='history'){
+   const playoffs=await archivedPlayoffs();if(request!==token)return;
+   const list=historicalMeetings(periods,m,snap.scoringPeriod,season(),playoffs);
+   $('gc-content').innerHTML=historyDetail(m,list);
+   // Historical aggregate remains distinct: its cutoff and regular/playoff scope are not inferred.
+   franchiseRecord(m).then(r=>{if(request!==token)return;const target=$('gc-h2h-official');if(target)target.innerHTML=r?h2hTeamCards(m,r,'Bilan historique officiel du site BHL · '+r.games+' matchs')+'<p class="gc-note">Source : classeur des affrontements BHL; bilan agrégé, sans pointages individuels ni date de couverture confirmée.</p>':'<p class="gc-note">Bilan historique agrégé temporairement indisponible.</p>';});
+   return;
+  }
+  const [d,h,playoffs]=await Promise.all([details(),t==='summary'?historyFor(p):null,t==='summary'?archivedPlayoffs():null]);if(request!==token)return;
   if(t==='lineups')$('gc-content').innerHTML=lineup(d,m);
   else if(t==='stats')$('gc-content').innerHTML=stats(d,m);
   else{
    const stars=d.rows.flatMap((rows,i)=>rows.filter(r=>finite(r.fpts)).map(r=>({...r,team:[m.away,m.home][i].teamName}))).sort((a,b)=>b.fpts-a.fpts||String(a.name).localeCompare(String(b.name),'fr')).slice(0,3);
-   $('gc-content').innerHTML=note(d.type)+'<div class="gc-grid"><section class="gc-box gc-trend-box"><h2>Évolution du pointage</h2>'+chart(h,m,p)+'</section><section class="gc-box gc-stars-box"><h2>Trois étoiles provisoires</h2>'+(stars.length?'<ol class="gc-stars">'+stars.map((r,i)=>'<li style="'+style(r.team)+'"><span class="gc-star-rank" aria-label="Étoile '+(i+1)+'">'+(i+1)+'</span>'+playerPhoto(r)+'<div class="gc-star-info"><strong>'+esc(r.name)+'</strong><small>'+esc(short(r.team))+' · '+esc(r.position||'')+'</small></div><div class="gc-star-points"><strong>'+num(r.fpts)+'</strong><small>FPTS</small></div></li>').join('')+'</ol>':'<p class="gc-note">Production individuelle indisponible.</p>')+'</section><section class="gc-box gc-comparison-box"><h2>Comparaison officielle</h2><div class="gc-compare"><strong>'+esc(short(m.away.teamName))+'</strong><span></span><strong>'+esc(short(m.home.teamName))+'</strong></div>'+comparison('FPTS',p>snap.scoringPeriod?null:m.away.score,p>snap.scoringPeriod?null:m.home.score)+comparison('PJ',p>snap.scoringPeriod?null:m.away.gamesPlayed,p>snap.scoringPeriod?null:m.home.gamesPlayed)+'</section>'+past(m,p)+'</div>';
+   $('gc-content').innerHTML=note(d.type)+'<div class="gc-grid"><section class="gc-box gc-trend-box"><h2>Évolution du pointage</h2>'+chart(h,m,p)+'</section><section class="gc-box gc-stars-box"><h2>Trois étoiles provisoires</h2>'+(stars.length?'<ol class="gc-stars">'+stars.map((r,i)=>'<li style="'+style(r.team)+'"><span class="gc-star-rank" aria-label="Étoile '+(i+1)+'">'+(i+1)+'</span>'+playerPhoto(r)+'<div class="gc-star-info"><strong>'+esc(r.name)+'</strong><small>'+esc(short(r.team))+' · '+esc(r.position||'')+'</small></div><div class="gc-star-points"><strong>'+num(r.fpts)+'</strong><small>FPTS</small></div></li>').join('')+'</ol>':'<p class="gc-note">Production individuelle indisponible.</p>')+'</section><section class="gc-box gc-comparison-box"><h2>Comparaison officielle</h2><div class="gc-compare"><strong>'+esc(short(m.away.teamName))+'</strong><span></span><strong>'+esc(short(m.home.teamName))+'</strong></div>'+comparison('FPTS',p>snap.scoringPeriod?null:m.away.score,p>snap.scoringPeriod?null:m.home.score)+comparison('PJ',p>snap.scoringPeriod?null:m.away.gamesPlayed,p>snap.scoringPeriod?null:m.home.gamesPlayed)+'</section>'+past(m,historicalMeetings(periods,m,snap.scoringPeriod,season(),playoffs))+'</div>';
   }
  }catch(e){if(request===token)$('gc-content').innerHTML='<p class="gc-alert">Certaines données ne sont pas disponibles. Réessayez plus tard.</p>'}
 }
@@ -205,9 +248,11 @@ $('gc-today').addEventListener('click',()=>{if(snap)setPeriod(snap.scoringPeriod
 $('gc-filter').addEventListener('change',e=>{filter=e.target.value;round=0;selected=null;draw()});
 $('gc-rounds').addEventListener('click',e=>{const b=e.target.closest('[data-round]');if(b){round=Number(b.dataset.round);selected=null;draw()}});
 $('gc-games').addEventListener('click',e=>{const b=e.target.closest('[data-game]');if(!b)return;selected=visibleMatches().find(m=>gameKey(m)===b.dataset.game);draw();$('gc-detail').scrollIntoView({block:'start',behavior:'smooth'})});
+$('gc-content').addEventListener('click',e=>{if(e.target.closest('[data-open-history]')&&selected){tab='history';renderDetail();$('gc-detail').scrollIntoView({block:'start',behavior:'smooth'})}});
 $('gc-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b&&selected){tab=b.dataset.tab;renderDetail()}});
 document.addEventListener('error',e=>{const img=e.target;if(img instanceof HTMLImageElement&&img.classList.contains('gc-headshot'))img.hidden=true},true);
 init();setInterval(()=>init(true),15*60*1000);
+
 
 
 
