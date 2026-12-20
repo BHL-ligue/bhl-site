@@ -215,3 +215,9 @@ body{background:#edf1f5}
 }
 @media(max-width:360px){.gc-number{font-size:13px}.gc-row{grid-template-columns:19px minmax(0,1fr) auto}.gc-row .gc-logo{width:19px;height:19px}.gc-team-name{font-size:10px}.gc-hero{grid-template-columns:minmax(0,1fr) 65px minmax(0,1fr)}.gc-tabs button{padding-inline:4px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.gc *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Keep both official scores on the same baseline, even when only one leads. */
+.gc-hero-info{position:relative;padding-bottom:25px}
+.gc-lead{position:absolute;left:0;bottom:0;margin:0}
+.gc-home .gc-lead{left:auto;right:0;margin:0}
+@media(max-width:700px){.gc-hero-info{padding-bottom:21px}.gc-lead,.gc-home .gc-lead{left:50%;right:auto;transform:translateX(-50%);margin:0;white-space:nowrap}}
