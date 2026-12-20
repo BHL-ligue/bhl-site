@@ -67,6 +67,52 @@ def game_points(box, wins):
                 0.2 * saves + 4 * shutout)
     return result
 
+# Category breakdown is additive only: the existing FPTS formula is unchanged.
+SKATER_FIELDS = {"G":"goals", "A":"assists", "SOG":"sog", "Hit":"hits",
+                  "Blk":"blockedShots", "Tk":"takeaways"}
+GOALIE_FIELDS = {"GA":"goalsAgainst"}
+SKATER_KEYS = (*SKATER_FIELDS, "FOW")
+GOALIE_KEYS = ("W", "GA", "SV", "SHO")
+
+def known_number(value):
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        result = float(value)
+        return result if result == result and abs(result) != float("inf") else None
+    except (TypeError, ValueError):
+        return None
+
+def game_categories(box, wins):
+    result = {}
+    for side in ("awayTeam", "homeTeam"):
+        team = (box.get("playerByGameStats") or {}).get(side) or {}
+        for position in ("forwards", "defense"):
+            for p in team.get(position) or []:
+                pid = str(p.get("playerId"))
+                result[pid] = {k: known_number(p.get(field)) for k, field in SKATER_FIELDS.items()}
+                result[pid]["FOW"] = wins.get(pid, 0)
+        for p in team.get("goalies") or []:
+            pid = str(p.get("playerId"))
+            ga = known_number(p.get("goalsAgainst"))
+            saves = known_number(p.get("saves"))
+            if saves is None and p.get("saveShotsAgainst"):
+                saves = known_number(str(p["saveShotsAgainst"]).split("/")[0])
+            decision = p.get("decision")
+            result[pid] = {"W": int(decision == "W") if decision is not None or (saves is not None and ga is not None) else None,
+                           "GA": ga, "SV": saves,
+                           "SHO": int(ga == 0 and saves > 0 and decision == "W") if ga is not None and saves is not None else None}
+    return result
+
+def add_categories(total, stats):
+    for key, value in stats.items():
+        if key not in total:
+            total[key] = value
+        elif total[key] is None or value is None:
+            total[key] = None
+        else:
+            total[key] += value
+
 def main():
     snapshot = json.loads((ROOT / "data/fantrax.json").read_text())
     identities = json.loads((ROOT / "data/player-identity-map.json").read_text()).get("players", {})
@@ -94,6 +140,7 @@ def main():
     totals = defaultdict(lambda: {"forward": 0.0, "defense": 0.0, "goalie": 0.0})
     players = defaultdict(float)
     player_games = defaultdict(int)
+    player_categories = defaultdict(dict)
     seen = set()
     checked = 0
     date = start
@@ -106,12 +153,15 @@ def main():
             seen.add(game_id)
             box = get(f"{API}/gamecenter/{game_id}/boxscore")
             play = get(f"{API}/gamecenter/{game_id}/play-by-play")
-            points = game_points(box, faceoff_wins(play.get("plays") or []))
+            wins = faceoff_wins(play.get("plays") or [])
+            points = game_points(box, wins)
+            categories = game_categories(box, wins)
             for nhl_id, fpts in points.items():
                 for team_name, fantrax_id, player_name, group in active.get(nhl_id, []):
                     totals[team_name][group] += fpts
                     players[(team_name, fantrax_id, player_name, group)] += fpts
                     player_games[(team_name, fantrax_id, player_name, group)] += 1
+                    add_categories(player_categories[(team_name, fantrax_id, player_name, group)], categories.get(nhl_id, {}))
             checked += 1
         date += dt.timedelta(days=1)
     # Include all active starters, even those with zero NHL games this period.
@@ -120,6 +170,8 @@ def main():
             player_key = (team_name, fantrax_id, player_name, group)
             players[player_key] += 0.0
             player_games[player_key] += 0
+            if not player_games[player_key]:
+                player_categories[player_key] = dict.fromkeys(GOALIE_KEYS if group == "goalie" else SKATER_KEYS, 0)
 
     # A new period may have no completed games yet; publish zero provisional FPTS.
     output = {
@@ -128,7 +180,7 @@ def main():
         "period": period, "startDate": start.isoformat(), "throughDate": today.isoformat(),
         "gamesChecked": checked, "unresolved": unresolved,
         "teams": {team: {group: round(value + 1e-8, 2) for group, value in groups.items()} for team, groups in totals.items()},
-        "players": [{"team": team, "id": pid, "name": name, "positionGroup": group, "fpts": round(value + 1e-8, 2), "gp": player_games[(team, pid, name, group)], "starts": 1}
+        "players": [{"team": team, "id": pid, "name": name, "positionGroup": group, "fpts": round(value + 1e-8, 2), "gp": player_games[(team, pid, name, group)], "starts": 1, "stats": player_categories[(team, pid, name, group)]}
                     for (team, pid, name, group), value in players.items()]
     }
     target = ROOT / "data/production/current-period.json"
@@ -138,3 +190,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

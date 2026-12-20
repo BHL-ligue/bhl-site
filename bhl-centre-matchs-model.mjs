@@ -33,7 +33,7 @@ export function currentRows(snapshot,production,period,team){
  const stats=new Map((valid?production.players:[]).filter(p=>p.team===team.name).map(p=>[p.id,p]));
  return (team.players||[]).filter(p=>p.status==='ACTIVE').map(p=>{
   const row=stats.get(p.id);
-  return {id:p.id,name:p.name,position:p.position,positionGroup:row?.positionGroup||groupOf(p.position),fpts:row?.fpts??null,gp:row?.gp??null};
+  return {id:p.id,name:p.name,position:p.position,positionGroup:row?.positionGroup||groupOf(p.position),fpts:row?.fpts??null,gp:row?.gp??null,stats:row?.stats??null};
  });
 }
 export function historicalRows(archive,season,period,team){

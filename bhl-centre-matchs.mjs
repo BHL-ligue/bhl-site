@@ -1,4 +1,4 @@
-import {finite,gameKey,periodList,matchGroups,statusFor,currentRows,historicalRows,meetings,scoreSeries} from './bhl-centre-matchs-model.mjs?v=1';
+import {finite,gameKey,periodList,matchGroups,statusFor,currentRows,historicalRows,meetings,scoreSeries} from './bhl-centre-matchs-model.mjs?v=2';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>finite(v)?v.toLocaleString('fr-CA',{maximumFractionDigits:2}):'—';
@@ -80,8 +80,10 @@ function note(type){
  if(type==='current')return '<p class="gc-alert">Pointages officiels Fantrax ci-dessus. Les FPTS et PJ individuels sont provisoires, reconstitués à partir des matchs LNH; ils peuvent différer du pointage officiel. Les données manquantes restent vides.</p>';
  return '<p class="gc-alert">Alignements et statistiques issus des archives BHL reconstituées, non des pointages officiels Fantrax. Les lignes annotées peuvent nécessiter une vérification.</p>';
 }
-function comparison(label,a,b){return '<div class="gc-compare"><strong>'+num(a)+'</strong><span>'+esc(label)+'</span><strong>'+num(b)+'</strong></div>'}
-function teamTotals(rows,g){const r=rows.filter(p=>p.positionGroup===g);return r.length&&r.every(x=>finite(x.fpts))?Math.round(r.reduce((s,x)=>s+x.fpts,0)*100)/100:null}
+function metric(v){return v&&typeof v==='object'?num(v.value)+(v.partial?' <abbr title="Total partiel : '+v.known+' sur '+v.total+' joueurs">✱</abbr>':''):num(v)}
+function comparison(label,a,b){return '<div class="gc-compare"><strong>'+metric(a)+'</strong><span>'+esc(label)+'</span><strong>'+metric(b)+'</strong></div>'}
+function sumKnown(rows,getValue){const known=rows.map(getValue).filter(finite);return known.length?{value:Math.round(known.reduce((s,x)=>s+x,0)*100)/100,partial:known.length<rows.length,known:known.length,total:rows.length}:null}
+function teamTotals(rows,g){return sumKnown(rows.filter(p=>p.positionGroup===g),x=>x.fpts)}
 function chart(history,match,p){
  const series=scoreSeries(history,match,p);
  if(series.length<2)return '<p class="gc-note">'+(series.length===1?'Un premier pointage a été enregistré.':'Aucun pointage intermédiaire enregistré pour cette période.')+' Le graphique apparaîtra dès que deux relevés distincts seront disponibles.</p>';
@@ -99,12 +101,12 @@ function table(rows){
 function lineup(d,m){return note(d.type)+'<div class="gc-grid">'+[m.away,m.home].map((t,i)=>'<section class="gc-box"><h2>'+esc(t.teamName)+'</h2>'+groups.map(([g,label])=>'<div class="gc-group"><h3>'+label+'</h3>'+table(d.rows[i].filter(x=>x.positionGroup===g))+'</div>').join('')+'</section>').join('')+'</div>'}
 function categories(rows,k,goalie=false){
  const eligible=rows.filter(r=>(r.positionGroup==='goalie')===goalie);
- return eligible.length&&eligible.every(r=>finite(r.stats?.[k]))?eligible.reduce((s,r)=>s+r.stats[k],0):null;
+ return sumKnown(eligible,r=>r.stats?.[k]);
 }
 function stats(d,m){
  const [a,b]=d.rows;
  const metrics=[['Buts','G'],['Passes','A'],['Tirs','SOG'],['Mises en échec','Hit'],['Tirs bloqués','Blk'],['Revirements provoqués','Tk'],['Mises en jeu gagnées','FOW'],['Victoires gardiens','W',true],['Buts accordés','GA',true],['Arrêts','SV',true],['Blanchissages','SHO',true]];
- return note(d.type)+'<div class="gc-grid"><section class="gc-box"><h2>Production par position</h2>'+comparison('Équipes',null,null).replace('—</strong><span>Équipes</span><strong>—',esc(short(m.away.teamName))+'</strong><span>FPTS</span><strong>'+esc(short(m.home.teamName)))+groups.map(([g,label])=>comparison(label,teamTotals(a,g),teamTotals(b,g))).join('')+'</section><section class="gc-box"><h2>Catégories statistiques</h2><div class="gc-compare"><strong>'+esc(short(m.away.teamName))+'</strong><span>Catégorie</span><strong>'+esc(short(m.home.teamName))+'</strong></div>'+metrics.map(([label,k,g])=>comparison(label,categories(a,k,!!g),categories(b,k,!!g))).join('')+'<p class="gc-note">Catégories affichées uniquement si toutes les lignes concernées disposent de la statistique. Les données actuelles ne comprennent pas encore les catégories individuelles.</p></section></div>';
+ return note(d.type)+'<div class="gc-grid"><section class="gc-box"><h2>Production par position</h2>'+'<div class="gc-compare"><strong>'+esc(short(m.away.teamName))+'</strong><span>FPTS</span><strong>'+esc(short(m.home.teamName))+'</strong></div>'+groups.map(([g,label])=>comparison(label,teamTotals(a,g),teamTotals(b,g))).join('')+'<p class="gc-note">✱ Total partiel : production des joueurs identifiés seulement.</p></section><section class="gc-box"><h2>Catégories statistiques</h2><div class="gc-compare"><strong>'+esc(short(m.away.teamName))+'</strong><span>Catégorie</span><strong>'+esc(short(m.home.teamName))+'</strong></div>'+metrics.map(([label,k,g])=>comparison(label,categories(a,k,!!g),categories(b,k,!!g))).join('')+'<p class="gc-note">✱ Total partiel : au moins un joueur n’a pas de donnée pour cette catégorie. Les tirets signalent une donnée indisponible, pas un zéro. Les statistiques LNH de la période sont provisoires.</p></section></div>';
 }
 function past(m,p){
  const list=meetings(periods,m,p,snap.scoringPeriod),id=m.away.teamId;
