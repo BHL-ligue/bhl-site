@@ -1,0 +1,154 @@
+import {finite,gameKey,periodList,matchGroups,statusFor,currentRows,historicalRows,meetings,scoreSeries} from './bhl-centre-matchs-model.mjs?v=1';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>finite(v)?v.toLocaleString('fr-CA',{maximumFractionDigits:2}):'—';
+const key=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const CLUBS={
+ 'anaheim mighty ducks':['Anaheim','anaheim-mightyducks.png','#532a44','#173c4b'],
+ 'atlanta thrashers':['Atlanta','atlanta-thrashers.png','#5c88da','#172c4b'],
+ 'boston bruins':['Boston','boston-bruins.png','#ffb81c','#171717'],
+ 'california golden seals':['Californie','california-goldenseals.png','#007f00','#665010'],
+ 'chicago blackhawks':['Chicago','chicago-blackhawks.png','#cf0a2c','#171717'],
+ 'colorado avalanche':['Colorado','colorado-avalanche.png','#6f263d','#236192'],
+ 'detroit red wings':['Detroit','detroit-redwings.png','#ce1126','#881426'],
+ 'florida panthers':['Floride','florida-panthers.png','#c8102e','#041e42'],
+ 'hartford whalers':['Hartford','hartford-whalers.png','#046a38','#12418d'],
+ 'minnesota north stars':['Minnesota','minnesota-northstars.png','#009639','#65511b'],
+ 'montreal canadiens':['Montréal','montreal-canadiens.png','#af1e2d','#192f6b'],
+ 'nashville predators':['Nashville','nashville-predators.png','#ffb81c','#041e42'],
+ 'new york rangers':['New York','newyork-rangers.png','#0038a8','#ce1126'],
+ 'ottawa senators':['Ottawa','ottawa-senators.png','#da1a32','#181818'],
+ 'quebec nordiques':['Québec','quebec-nordiques.png','#005eb8','#173c68'],
+ 'toronto maple leafs':['Toronto','toronto-mapleleafs.png','#00205b','#092347']
+};
+const club=n=>CLUBS[key(n)]||[n,'BHLlogo.png','#667382','#172c45'];
+const style=n=>'--club:'+club(n)[2]+';--secondary:'+club(n)[3];
+const logo=n=>'<img class="gc-logo" src="logos/'+club(n)[1]+'" alt="" loading="lazy">';
+const fmtDate=v=>Number.isFinite(Date.parse(v))?new Date(v).toLocaleDateString('fr-CA',{month:'short',day:'numeric',timeZone:'America/Toronto'}):'';
+const fmtTime=v=>new Date(v).toLocaleString('fr-CA',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'America/Toronto'});
+const get=async(path,optional=false)=>{try{const res=await fetch(path,{cache:'no-cache'});if(!res.ok)throw Error('HTTP '+res.status);return await res.json()}catch(e){if(optional)return null;throw e}};
+let snap,production,periods=[],period,round=0,filter='',selected=null,tab='summary',archivePromise=null,historyCache=new Map(),token=0;
+const groups=[['forward','Attaquants'],['defense','Défenseurs'],['goalie','Gardiens']];
+const season=()=>snap.season+'-'+String(snap.season+1).slice(-2);
+const dataPeriod=()=>periods.find(p=>p.period===period);
+const currentStatus=()=>statusFor(period,snap);
+function short(n){return club(n)[0]}
+function score(t){return currentStatus()==='À venir'?'—':num(t.score)}
+function matchups(){return dataPeriod()?.matchups||[]}
+function visibleMatches(){
+ const all=matchups();
+ if(filter)return all.filter(m=>[m.away.teamId,m.home.teamId].includes(filter));
+ const sets=matchGroups(all,snap.teams.length);
+ return sets[round]||sets[0]||[];
+}
+function setPeriod(n){if(!periods.some(p=>p.period===n))return;period=n;round=0;selected=null;draw()}
+function card(m){
+ const id=gameKey(m),status=currentStatus(), scores=finite(m.away.score)&&finite(m.home.score)&&status!=='À venir';
+ return '<button type="button" class="gc-card" aria-pressed="'+(selected&&gameKey(selected)===id?'true':'false')+'" data-game="'+esc(id)+'"><div class="gc-card-top"><span>'+esc(status)+'</span><span>FPTS</span></div>'+[m.away,m.home].map((t,i)=>'<div class="gc-row '+(scores&&t.score>[m.home,m.away][i].score?'gc-leading':'')+'" style="'+style(t.teamName)+'">'+logo(t.teamName)+'<span class="gc-team-name" title="'+esc(t.teamName)+'">'+esc(short(t.teamName))+'</span><strong class="gc-number">'+score(t)+'</strong></div>').join('')+'</button>';
+}
+function draw(){
+ const p=dataPeriod(),idx=periods.findIndex(x=>x.period===period);
+ $('gc-period').value=String(period);$('gc-prev').disabled=idx<=0;$('gc-next').disabled=idx>=periods.length-1;
+ $('gc-dates').textContent=[fmtDate(p?.startDate),fmtDate(p?.endDate)].filter(Boolean).join(' – ');
+ const sets=matchGroups(matchups(),snap.teams.length);
+ $('gc-rounds').innerHTML=!filter&&sets.length>1?sets.map((g,i)=>'<button data-round="'+i+'" aria-pressed="'+(i===round)+'">Série '+(i+1)+' · '+g.length+' matchs</button>').join(''):filter?'<span class="gc-note">'+visibleMatches().length+' affrontement(s)</span>':'';
+ const games=visibleMatches();if(!selected||!games.some(m=>gameKey(m)===gameKey(selected)))selected=games[0]||null;else selected=games.find(m=>gameKey(m)===gameKey(selected));
+ $('gc-games').innerHTML=games.length?games.map(card).join(''):'<p class="gc-empty">Aucun affrontement publié pour cette période.</p>';
+ $('gc-detail').hidden=!selected;if(selected)renderDetail();else ++token;
+}
+function hero(){
+ const a=selected.away,b=selected.home;
+ const ready=currentStatus()!=='À venir'&&finite(a.score)&&finite(b.score);
+ const diff=ready?Math.abs(a.score-b.score):null;
+ const middle=ready?(diff===0?'Égalité':'Écart : '+num(diff)):'Pointages à venir';
+ return '<div class="gc-hero">'+[a,b].map((t,i)=>(i===1?'<div class="gc-hero-center"><span>Période '+period+'</span><strong>'+esc(currentStatus())+'</strong><span>'+middle+'</span></div>':'')+'<div class="gc-hero-team" style="'+style(t.teamName)+'">'+logo(t.teamName)+'<h2>'+esc(t.teamName)+'</h2><div class="gc-score">'+score(t)+'</div><small>'+((currentStatus()!=='À venir'&&finite(t.gamesPlayed))?num(t.gamesPlayed)+' PJ · ':'')+'FPTS</small></div>').join('')+'</div>';
+}
+async function details(){
+ const a=selected.away,b=selected.home,p=period;
+ if(p>snap.scoringPeriod)return {rows:[[],[]],type:'future'};
+ if(p===snap.scoringPeriod){
+  const rows=[a,b].map(t=>{const team=snap.teams.find(x=>x.id===t.teamId);return team?currentRows(snap,production,p,team):[]});
+  return {rows,type:'current'};
+ }
+ // The archive is read only, loaded lazily and never rewritten by this page.
+ archivePromise??=get('data/production/starts.json',true);
+ const archive=await archivePromise;
+ return {rows:[a,b].map(t=>historicalRows(archive,season(),p,t.teamName)),type:'archive'};
+}
+function note(type){
+ if(type==='future')return '<p class="gc-alert">Les alignements et statistiques de cette période ne sont pas encore publiés.</p>';
+ if(type==='current')return '<p class="gc-alert">Pointages officiels Fantrax ci-dessus. Les FPTS et PJ individuels sont provisoires, reconstitués à partir des matchs LNH; ils peuvent différer du pointage officiel. Les données manquantes restent vides.</p>';
+ return '<p class="gc-alert">Alignements et statistiques issus des archives BHL reconstituées, non des pointages officiels Fantrax. Les lignes annotées peuvent nécessiter une vérification.</p>';
+}
+function comparison(label,a,b){return '<div class="gc-compare"><strong>'+num(a)+'</strong><span>'+esc(label)+'</span><strong>'+num(b)+'</strong></div>'}
+function teamTotals(rows,g){const r=rows.filter(p=>p.positionGroup===g);return r.length&&r.every(x=>finite(x.fpts))?Math.round(r.reduce((s,x)=>s+x.fpts,0)*100)/100:null}
+function chart(history,match,p){
+ const series=scoreSeries(history,match,p);
+ if(series.length<2)return '<p class="gc-note">'+(series.length===1?'Un premier pointage a été enregistré.':'Aucun pointage intermédiaire enregistré pour cette période.')+' Le graphique apparaîtra dès que deux relevés distincts seront disponibles.</p>';
+ const w=620,h=220,pad=36,low=Math.min(0,...series.flatMap(s=>[s.a,s.b])),high=Math.max(1,...series.flatMap(s=>[s.a,s.b])),min=Date.parse(series[0].at),max=Date.parse(series.at(-1).at);
+ const x=s=>pad+(Date.parse(s.at)-min)/(max-min||1)*(w-2*pad),y=v=>h-pad-(v-low)/(high-low)*(h-2*pad);
+ const lines=[['a',match.away.teamName],['b',match.home.teamName]].map(([k,n],i)=>'<polyline fill="none" stroke="'+club(n)[2]+'" stroke-width="3" '+(i?'stroke-dasharray="7 3"':'')+' points="'+series.map(s=>x(s).toFixed(2)+','+y(s[k]).toFixed(2)).join(' ')+'"/>').join('');
+ const grid=[0,.25,.5,.75,1].map(f=>{let v=low+(high-low)*f,yy=y(v);return '<line x1="'+pad+'" y1="'+yy+'" x2="'+(w-pad)+'" y2="'+yy+'" stroke="#e1e6eb"/><text x="'+(pad-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="#667382">'+Math.round(v)+'</text>'}).join('');
+ return '<svg class="gc-chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Évolution des FPTS enregistrés pour les deux équipes">'+grid+lines+'</svg><div class="gc-chart-legend">'+[match.away,match.home].map(t=>'<span style="'+style(t.teamName)+'">'+esc(short(t.teamName))+'</span>').join('')+'</div><p class="gc-note">'+series.length+' relevés réels · '+esc(fmtTime(series[0].at))+' → '+esc(fmtTime(series.at(-1).at))+'</p>';
+}
+async function historyFor(p){if(!historyCache.has(p))historyCache.set(p, get('data/gamecenter/'+season()+'/period-'+p+'.json',true));return historyCache.get(p)}
+function table(rows){
+ if(!rows.length)return '<p class="gc-note">Aucune donnée disponible.</p>';
+ return '<div class="gc-table-wrap"><table class="gc-table"><thead><tr><th>Pos.</th><th>Joueur</th><th class="num">PJ</th><th class="num">FPTS</th></tr></thead><tbody>'+rows.slice().sort((a,b)=>(b.fpts??-Infinity)-(a.fpts??-Infinity)||String(a.name).localeCompare(String(b.name),'fr')).map(p=>'<tr><td class="gc-pos">'+esc(p.position||'—')+'</td><td>'+esc(p.name)+(p.review?' *':'')+'</td><td class="num">'+num(p.gp)+'</td><td class="num">'+num(p.fpts)+'</td></tr>').join('')+'</tbody></table></div>';
+}
+function lineup(d,m){return note(d.type)+'<div class="gc-grid">'+[m.away,m.home].map((t,i)=>'<section class="gc-box"><h2>'+esc(t.teamName)+'</h2>'+groups.map(([g,label])=>'<div class="gc-group"><h3>'+label+'</h3>'+table(d.rows[i].filter(x=>x.positionGroup===g))+'</div>').join('')+'</section>').join('')+'</div>'}
+function categories(rows,k,goalie=false){
+ const eligible=rows.filter(r=>(r.positionGroup==='goalie')===goalie);
+ return eligible.length&&eligible.every(r=>finite(r.stats?.[k]))?eligible.reduce((s,r)=>s+r.stats[k],0):null;
+}
+function stats(d,m){
+ const [a,b]=d.rows;
+ const metrics=[['Buts','G'],['Passes','A'],['Tirs','SOG'],['Mises en échec','Hit'],['Tirs bloqués','Blk'],['Revirements provoqués','Tk'],['Mises en jeu gagnées','FOW'],['Victoires gardiens','W',true],['Buts accordés','GA',true],['Arrêts','SV',true],['Blanchissages','SHO',true]];
+ return note(d.type)+'<div class="gc-grid"><section class="gc-box"><h2>Production par position</h2>'+comparison('Équipes',null,null).replace('—</strong><span>Équipes</span><strong>—',esc(short(m.away.teamName))+'</strong><span>FPTS</span><strong>'+esc(short(m.home.teamName)))+groups.map(([g,label])=>comparison(label,teamTotals(a,g),teamTotals(b,g))).join('')+'</section><section class="gc-box"><h2>Catégories statistiques</h2><div class="gc-compare"><strong>'+esc(short(m.away.teamName))+'</strong><span>Catégorie</span><strong>'+esc(short(m.home.teamName))+'</strong></div>'+metrics.map(([label,k,g])=>comparison(label,categories(a,k,!!g),categories(b,k,!!g))).join('')+'<p class="gc-note">Catégories affichées uniquement si toutes les lignes concernées disposent de la statistique. Les données actuelles ne comprennent pas encore les catégories individuelles.</p></section></div>';
+}
+function past(m,p){
+ const list=meetings(periods,m,p,snap.scoringPeriod),id=m.away.teamId;
+ let wins=0,losses=0,ties=0;
+ for(const g of list){let [a,b]=g.away.teamId===id?[g.away,g.home]:[g.home,g.away];if(a.score>b.score)wins++;else if(a.score<b.score)losses++;else ties++}
+ return '<section class="gc-box"><h2>Face à face · '+esc(season())+'</h2><p>'+esc(short(m.away.teamName))+' : <strong>'+wins+' V · '+losses+' D · '+ties+' N</strong></p>'+(list.length?'<div class="gc-table-wrap"><table class="gc-table"><thead><tr><th>Période</th><th>'+esc(short(m.away.teamName))+'</th><th>'+esc(short(m.home.teamName))+'</th></tr></thead><tbody>'+list.map(g=>{let [a,b]=g.away.teamId===id?[g.away,g.home]:[g.home,g.away];return '<tr><td>'+g.period+'</td><td>'+num(a.score)+'</td><td>'+num(b.score)+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="gc-note">Aucun autre affrontement terminé publié cette saison.</p>')+'<p class="gc-note">Saison actuelle seulement; les saisons antérieures n’ont pas été importées dans le Centre des matchs.</p></section>';
+}
+async function renderDetail(){
+ const request=++token,m=selected,p=period,t=tab;
+ $('gc-match').innerHTML=hero();document.querySelectorAll('#gc-tabs button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.tab===t)));
+ $('gc-content').innerHTML='<p class="gc-note">Chargement…</p>';
+ try{
+  if(t==='history'){ $('gc-content').innerHTML=past(m,p);return }
+  const [d,h]=await Promise.all([details(),t==='summary'?historyFor(p):null]);if(request!==token)return;
+  if(t==='lineups')$('gc-content').innerHTML=lineup(d,m);
+  else if(t==='stats')$('gc-content').innerHTML=stats(d,m);
+  else{
+   const stars=d.rows.flatMap((rows,i)=>rows.filter(r=>finite(r.fpts)).map(r=>({...r,team:[m.away,m.home][i].teamName}))).sort((a,b)=>b.fpts-a.fpts||String(a.name).localeCompare(String(b.name),'fr')).slice(0,3);
+   $('gc-content').innerHTML=note(d.type)+'<div class="gc-grid"><section class="gc-box"><h2>Évolution du pointage</h2>'+chart(h,m,p)+'</section><section class="gc-box"><h2>Trois étoiles provisoires</h2>'+(stars.length?'<ol class="gc-stars">'+stars.map((r,i)=>'<li><strong>'+(i+1)+'</strong><div><strong>'+esc(r.name)+'</strong><small>'+esc(r.team)+'</small></div><strong>'+num(r.fpts)+'</strong></li>').join('')+'</ol>':'<p class="gc-note">Production individuelle indisponible.</p>')+'</section><section class="gc-box"><h2>Comparaison officielle</h2><div class="gc-compare"><strong>'+esc(short(m.away.teamName))+'</strong><span></span><strong>'+esc(short(m.home.teamName))+'</strong></div>'+comparison('FPTS',p>snap.scoringPeriod?null:m.away.score,p>snap.scoringPeriod?null:m.home.score)+comparison('PJ',p>snap.scoringPeriod?null:m.away.gamesPlayed,p>snap.scoringPeriod?null:m.home.gamesPlayed)+'</section>'+past(m,p)+'</div>';
+  }
+ }catch(e){if(request===token)$('gc-content').innerHTML='<p class="gc-alert">Certaines données ne sont pas disponibles. Réessayez plus tard.</p>'}
+}
+async function init(refresh=false){
+ try{
+  const [s,pr]=await Promise.all([get('data/fantrax.json'),get('data/production/current-period.json',true)]);
+  if(!Array.isArray(s.teams)||!Number.isInteger(s.scoringPeriod))throw Error('snapshot invalide');
+  snap=s;production=pr;periods=periodList(s);historyCache.clear();
+  if(!refresh||!periods.some(p=>p.period===period))period=s.scoringPeriod;
+  $('gc-season').textContent='Saison '+season();
+  $('gc-period').innerHTML=periods.map(p=>'<option value="'+p.period+'">Période '+p.period+'</option>').join('');
+  $('gc-filter').innerHTML='<option value="">Toutes les équipes</option>'+s.teams.slice().sort((a,b)=>short(a.name).localeCompare(short(b.name),'fr')).map(t=>'<option value="'+esc(t.id)+'">'+esc(t.name)+'</option>').join('');
+  $('gc-filter').value=filter;
+  const stale=Date.now()-Date.parse(s.updatedAt)>60*60000;
+  $('gc-update').classList.toggle('stale',stale);
+  $('gc-update').textContent='Fantrax · '+fmtTime(s.updatedAt)+(stale?' · Dernier relevé disponible':'');
+  draw();
+ }catch(e){$('gc-update').textContent='Données temporairement indisponibles';if(!snap)$('gc-games').innerHTML='<p class="gc-empty">Impossible de charger le calendrier. Réessayez plus tard.</p>'}
+}
+$('gc-period').addEventListener('change',e=>setPeriod(Number(e.target.value)));
+$('gc-prev').addEventListener('click',()=>setPeriod(periods[periods.findIndex(p=>p.period===period)-1]?.period));
+$('gc-next').addEventListener('click',()=>setPeriod(periods[periods.findIndex(p=>p.period===period)+1]?.period));
+$('gc-today').addEventListener('click',()=>{if(snap)setPeriod(snap.scoringPeriod)});
+$('gc-filter').addEventListener('change',e=>{filter=e.target.value;round=0;selected=null;draw()});
+$('gc-rounds').addEventListener('click',e=>{const b=e.target.closest('[data-round]');if(b){round=Number(b.dataset.round);selected=null;draw()}});
+$('gc-games').addEventListener('click',e=>{const b=e.target.closest('[data-game]');if(!b)return;selected=visibleMatches().find(m=>gameKey(m)===b.dataset.game);draw();$('gc-detail').scrollIntoView({block:'start',behavior:'smooth'})});
+$('gc-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b&&selected){tab=b.dataset.tab;renderDetail()}});
+init();setInterval(()=>init(true),15*60*1000);

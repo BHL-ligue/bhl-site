@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BHL — Centre des matchs</title>
+<link rel="icon" href="logos/BHLlogo.png"><link rel="stylesheet" href="bhl-navigation.css?v=logo-shadow-20261114">
+<link rel="stylesheet" href="bhl-centre-matchs.css?v=1">
+<script defer src="bhl-navigation.js?v=logo-shadow-20261114"></script>
+<script type="module" src="bhl-centre-matchs.mjs?v=1"></script>
+</head>
+<body><header id="bhl-global-nav"></header>
+<main class="gc">
+  <header class="gc-heading"><div><p class="gc-kicker">BÉLIVEAU HOCKEY LEAGUE</p><h1>Centre des matchs</h1><p id="gc-season">Saison 2026-27</p></div><div class="gc-update" id="gc-update" role="status">Chargement des données…</div></header>
+  <section class="gc-board" aria-label="Affrontements">
+    <div class="gc-toolbar"><div class="gc-period"><button id="gc-prev" aria-label="Période précédente">‹</button><label><span class="sr">Période</span><select id="gc-period"></select></label><button id="gc-next" aria-label="Période suivante">›</button><button id="gc-today" class="gc-current">Période actuelle</button></div><div id="gc-dates"></div><label class="gc-filter"><span class="sr">Filtrer par équipe</span><select id="gc-filter"><option value="">Toutes les équipes</option></select></label></div>
+    <div id="gc-rounds" class="gc-rounds"></div><div id="gc-games" class="gc-games"><p>Récupération des affrontements…</p></div>
+  </section>
+  <section id="gc-detail" class="gc-detail" aria-label="Détail de l’affrontement" hidden>
+    <div id="gc-match"></div>
+    <nav class="gc-tabs" aria-label="Détail du match" id="gc-tabs">
+      <button data-tab="summary" aria-current="true">Sommaire</button><button data-tab="lineups">Alignements</button><button data-tab="stats">Statistiques</button><button data-tab="history">Historique</button>
+    </nav>
+    <div id="gc-content" class="gc-content" aria-live="polite"></div>
+  </section>
+  <footer class="gc-footer">Pointages et calendrier : Fantrax. Production individuelle : données BHL reconstituées à partir de la LNH, lorsque disponibles.</footer>
+</main></body>
+</html>

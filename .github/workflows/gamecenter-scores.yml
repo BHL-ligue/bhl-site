@@ -1,0 +1,39 @@
+name: Centre des matchs — Collecte des pointages
+on:
+  schedule:
+    - cron: '8,23,38,53 * * * *'
+  workflow_run:
+    workflows: ['Synchronisation Fantrax et publication']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bhl-gamecenter-scores
+  cancel-in-progress: false
+jobs:
+  record:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Enregistrer les scores officiels déjà synchronisés
+        run: |
+          set -euo pipefail
+          git config user.name "BHL GameCenter"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 scripts/collect-gamecenter.py
+            git add -- data/gamecenter/
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Centre des matchs : relevé Fantrax"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          exit 1
