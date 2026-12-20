@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {finite,periodList,matchGroups,statusFor,currentRows,meetings,scoreSeries} from '../bhl-centre-matchs-model.mjs';
+import {finite,periodList,matchGroups,statusFor,currentRows,meetings,scoreSeries,lineupColumns,lineupValue} from '../bhl-centre-matchs-model.mjs';
 const teams=Array.from({length:16},(_,i)=>({id:String(i),name:'T'+i}));
 const round=shift=>Array.from({length:8},(_,i)=>({away:{teamId:String(i),score:i},home:{teamId:String(8+(i+shift)%8),score:i+1}}));
 const games=[...round(0),...round(1),...round(2)];
@@ -16,4 +16,11 @@ assert.equal(currentRows(snapshot,{period:12,players:[{id:'x',team:'T0',fpts:0,g
 assert.equal(currentRows(snapshot,null,11,team).length,0);
 assert.equal(meetings(periodList(snapshot),games[0],12,12).length,1);
 assert.equal(scoreSeries({period:12,samples:[{at:'2026-12-20T15:00:00Z',scores:{0:0,8:1}},{at:'2026-12-20T15:15:00Z',scores:{0:5}}]},games[0],12).length,1);
+assert.equal(lineupValue({stats:{G:2,A:3}},'PTS'),5);
+assert.equal(lineupValue({stats:{G:0,A:0}},'PTS'),0);
+assert.equal(lineupValue({stats:{G:2}},'PTS'),null);
+assert.equal(lineupValue({stats:{W:0}},'W'),0);
+assert.equal(lineupValue({},'W'),null);
+assert.equal(lineupColumns('goalie').length,4);
+assert.equal(lineupColumns('forward').length,8);
 console.log('GameCenter model tests passed');

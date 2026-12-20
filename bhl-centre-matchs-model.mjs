@@ -46,3 +46,11 @@ export function scoreSeries(history,match,period){
  if(history?.period!==period)return [];
  return (history.samples||[]).map(s=>({at:s.at,a:s.scores?.[match.away.teamId],b:s.scores?.[match.home.teamId]})).filter(s=>finite(s.a)&&finite(s.b)&&Number.isFinite(Date.parse(s.at))).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
 }
+
+export const lineupColumns = group => group==='goalie' ?
+ [['W','V','Victoires'],['GA','BA','Buts accordés'],['SV','ARR','Arrêts'],['SHO','BL','Blanchissages']] :
+ [['G','B','Buts'],['A','A','Passes'],['PTS','PTS','Points LNH (buts et passes)'],['SOG','TIR','Tirs au but'],['Hit','ME','Mises en échec'],['Blk','TB','Tirs bloqués'],['Tk','RP','Rondelles récupérées (takeaways)'],['FOW','MJG','Mises en jeu gagnées']];
+export function lineupValue(row,key){
+ if(key==='PTS')return finite(row.stats?.G)&&finite(row.stats?.A)?row.stats.G+row.stats.A:null;
+ const v=row.stats?.[key];return finite(v)?v:null;
+}

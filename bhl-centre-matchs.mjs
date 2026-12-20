@@ -1,4 +1,4 @@
-import {finite,gameKey,periodList,matchGroups,statusFor,currentRows,historicalRows,meetings,scoreSeries} from './bhl-centre-matchs-model.mjs?v=2';
+import {finite,gameKey,periodList,matchGroups,statusFor,currentRows,historicalRows,meetings,scoreSeries,lineupColumns,lineupValue} from './bhl-centre-matchs-model.mjs?v=3';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>finite(v)?v.toLocaleString('fr-CA',{maximumFractionDigits:2}):'—';
@@ -94,11 +94,14 @@ function chart(history,match,p){
  return '<svg class="gc-chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Évolution des FPTS enregistrés pour les deux équipes">'+grid+lines+'</svg><div class="gc-chart-legend">'+[match.away,match.home].map(t=>'<span style="'+style(t.teamName)+'">'+esc(short(t.teamName))+'</span>').join('')+'</div><p class="gc-note">'+series.length+' relevés réels · '+esc(fmtTime(series[0].at))+' → '+esc(fmtTime(series.at(-1).at))+'</p>';
 }
 async function historyFor(p){if(!historyCache.has(p))historyCache.set(p, get('data/gamecenter/'+season()+'/period-'+p+'.json',true));return historyCache.get(p)}
-function table(rows){
+function table(rows,group,label){
  if(!rows.length)return '<p class="gc-note">Aucune donnée disponible.</p>';
- return '<div class="gc-table-wrap"><table class="gc-table"><thead><tr><th>Pos.</th><th>Joueur</th><th class="num">PJ</th><th class="num">FPTS</th></tr></thead><tbody>'+rows.slice().sort((a,b)=>(b.fpts??-Infinity)-(a.fpts??-Infinity)||String(a.name).localeCompare(String(b.name),'fr')).map(p=>'<tr><td class="gc-pos">'+esc(p.position||'—')+'</td><td>'+esc(p.name)+(p.review?' *':'')+'</td><td class="num">'+num(p.gp)+'</td><td class="num">'+num(p.fpts)+'</td></tr>').join('')+'</tbody></table></div>';
+ const cols=lineupColumns(group);
+ const head=cols.map(([,short,full])=>'<th scope="col" class="num"><abbr title="'+esc(full)+'">'+esc(short)+'</abbr></th>').join('');
+ const body=rows.slice().sort((a,b)=>(b.fpts??-Infinity)-(a.fpts??-Infinity)||String(a.name).localeCompare(String(b.name),'fr')).map(p=>'<tr><td class="gc-pos">'+esc(p.position||'—')+'</td><td class="gc-player">'+esc(p.name)+(p.review?' *':'')+'</td><td class="num">'+num(p.gp)+'</td>'+cols.map(([k])=>'<td class="num">'+num(lineupValue(p,k))+'</td>').join('')+'<td class="num gc-fpts">'+num(p.fpts)+'</td></tr>').join('');
+ return '<div class="gc-table-wrap gc-lineup-scroll" tabindex="0" role="region" aria-label="'+esc(label)+' — statistiques des joueurs"><table class="gc-table gc-lineup-table '+(group==='goalie'?'gc-goalie-table':'gc-skater-table')+'" data-bhl-table-skip><thead><tr><th scope="col">Pos.</th><th scope="col">Joueur</th><th scope="col" class="num">PJ</th>'+head+'<th scope="col" class="num gc-fpts">FPTS</th></tr></thead><tbody>'+body+'</tbody></table></div>';
 }
-function lineup(d,m){return note(d.type)+'<div class="gc-grid">'+[m.away,m.home].map((t,i)=>'<section class="gc-box"><h2>'+esc(t.teamName)+'</h2>'+groups.map(([g,label])=>'<div class="gc-group"><h3>'+label+'</h3>'+table(d.rows[i].filter(x=>x.positionGroup===g))+'</div>').join('')+'</section>').join('')+'</div>'}
+function lineup(d,m){return note(d.type)+'<p class="gc-note gc-lineup-legend"><strong>Patineurs :</strong> B = buts, A = passes, PTS = points LNH, TIR = tirs au but, ME = mises en échec, TB = tirs bloqués, RP = rondelles récupérées, MJG = mises en jeu gagnées. <strong>Gardiens :</strong> V = victoires, BA = buts accordés, ARR = arrêts, BL = blanchissages. — = donnée indisponible.</p><div class="gc-grid gc-lineups">'+[m.away,m.home].map((t,i)=>'<section class="gc-box"><h2>'+esc(t.teamName)+'</h2>'+groups.map(([g,label])=>'<div class="gc-group"><h3>'+label+'</h3>'+table(d.rows[i].filter(x=>x.positionGroup===g),g,t.teamName+' · '+label)+'</div>').join('')+'</section>').join('')+'</div>'}
 function categories(rows,k,goalie=false){
  const eligible=rows.filter(r=>(r.positionGroup==='goalie')===goalie);
  return sumKnown(eligible,r=>r.stats?.[k]);
