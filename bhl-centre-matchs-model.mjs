@@ -76,7 +76,7 @@ const normalizeFranchise=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u03
 const franchiseMap=new Map(Object.entries(franchiseNames).flatMap(([code,names])=>names.map(n=>[normalizeFranchise(n),code])));
 export const franchiseKey=name=>franchiseMap.get(normalizeFranchise(name))||null;
 export const franchiseAliases=name=>(franchiseNames[franchiseKey(name)]||[]).filter(n=>n.includes(' '));
-export function historicalMeetings(periods,match,currentPeriod,currentSeason,playoffs){
+export function historicalMeetings(periods,match,currentPeriod,currentSeason,playoffs,regularArchive){
  const aId=franchiseKey(match.away.teamName),bId=franchiseKey(match.home.teamName);
  if(!aId||!bId||aId===bId)return [];
  const result=new Map(),conflicts=new Set();
@@ -94,6 +94,10 @@ export function historicalMeetings(periods,match,currentPeriod,currentSeason,pla
  }
  for(const p of periods||[])if(p.period<currentPeriod){
   for(const g of p.matchups||[])add(currentSeason,p.period,'regular',null,{id:g.away.teamId,name:g.away.teamName,score:g.away.score},{id:g.home.teamId,name:g.home.teamName,score:g.home.score});
+ }
+ for(const s of regularArchive?.seasons||[]){
+  if(s.season>=currentSeason)continue;
+  for(const p of s.periods||[])for(const g of p.matchups||[])add(s.season,p.period,'regular',null,{id:g.away.teamId,name:g.away.teamName,score:g.away.score},{id:g.home.teamId,name:g.home.teamName,score:g.home.score});
  }
  for(const s of playoffs?.seasons||[])for(const r of s.rounds||[]){
   if(r.interrupted)continue;
