@@ -143,6 +143,7 @@ def main():
     player_categories = defaultdict(dict)
     seen = set()
     checked = 0
+    daily_scores = []
     date = start
     while date <= today:
         schedule = get(f"{API}/score/{date.isoformat()}")
@@ -163,6 +164,17 @@ def main():
                     player_games[(team_name, fantrax_id, player_name, group)] += 1
                     add_categories(player_categories[(team_name, fantrax_id, player_name, group)], categories.get(nhl_id, {}))
             checked += 1
+        # End-of-day cumulative points, using the same current starting roster
+        # and completed NHL games as the existing provisional production.
+        # On the current day, only games completed at collection time count.
+        daily_scores.append({
+            "date": date.isoformat(),
+            "at": (dt.datetime.now(dt.timezone.utc) if date == today else
+                   dt.datetime.combine(date + dt.timedelta(days=1), dt.time.min, TZ)
+                   .astimezone(dt.timezone.utc) - dt.timedelta(seconds=1)).isoformat(),
+            "scores": {team["id"]: round(sum(totals[team["name"]].values()) + 1e-8, 2)
+                       for team in snapshot["teams"]}
+        })
         date += dt.timedelta(days=1)
     # Include all active starters, even those with zero NHL games this period.
     for entries in active.values():
@@ -179,6 +191,7 @@ def main():
         "updatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "period": period, "startDate": start.isoformat(), "throughDate": today.isoformat(),
         "gamesChecked": checked, "unresolved": unresolved,
+        "dailyScores": daily_scores,
         "teams": {team: {group: round(value + 1e-8, 2) for group, value in groups.items()} for team, groups in totals.items()},
         "players": [{"team": team, "id": pid, "name": name, "positionGroup": group, "fpts": round(value + 1e-8, 2), "gp": player_games[(team, pid, name, group)], "starts": 1, "stats": player_categories[(team, pid, name, group)]}
                     for (team, pid, name, group), value in players.items()]
@@ -190,4 +203,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
