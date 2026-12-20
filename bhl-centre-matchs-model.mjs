@@ -54,3 +54,6 @@ export function lineupValue(row,key){
  if(key==='PTS')return finite(row.stats?.G)&&finite(row.stats?.A)?row.stats.G+row.stats.A:null;
  const v=row.stats?.[key];return finite(v)?v:null;
 }
+
+// Per-game production is meaningful only when a positive GP count is known.
+export function fpPerGame(row){return finite(row?.fpts)&&finite(row?.gp)&&row.gp>0?row.fpts/row.gp:null;}

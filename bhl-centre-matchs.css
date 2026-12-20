@@ -24,8 +24,10 @@
 @media(max-width:620px){.gc-lineup-table th,.gc-lineup-table td{padding:8px 5px;font-size:11px}.gc-lineup-table th{font-size:10px}.gc-lineup-table th:nth-child(2),.gc-lineup-table td:nth-child(2){min-width:112px;max-width:130px}}
 
 /* Keep the primary FPTS column visible at common desktop widths. */
-.gc-skater-table{min-width:540px;table-layout:fixed}
+.gc-skater-table{min-width:580px;table-layout:fixed}
 .gc-lineup-table th:nth-child(2),.gc-lineup-table td:nth-child(2){width:138px;min-width:0}
-.gc-lineup-table th:last-child,.gc-lineup-table td:last-child{width:53px}
+.gc-lineup-table .gc-fpts{width:53px}
+.gc-lineup-table .gc-fpgp{width:50px}
+.gc-lineup-table td.gc-fpgp{font-weight:700;color:#34445b}
 .gc-lineup-table .gc-player{overflow-wrap:anywhere}
 @media(max-width:620px){.gc-lineup-table th:nth-child(2),.gc-lineup-table td:nth-child(2){width:120px}}
