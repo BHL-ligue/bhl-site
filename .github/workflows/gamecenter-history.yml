@@ -1,0 +1,40 @@
+name: Archive historique des matchs BHL
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/gamecenter-history.yml'
+      - 'scripts/archive-gamecenter-results.py'
+permissions:
+  contents: write
+concurrency:
+  group: gamecenter-historical-results
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collecte officielle des saisons terminées
+        env:
+          FANTRAX_API_KEY: ${{ secrets.FANTRAX_API_KEY }}
+        run: python scripts/archive-gamecenter-results.py
+      - name: Sauvegarder uniquement la nouvelle archive
+        run: |
+          archive=data/gamecenter/historical-regular.json
+          cp "$archive" /tmp/bhl-historical-regular.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            mkdir -p data/gamecenter
+            cp /tmp/bhl-historical-regular.json "$archive"
+            git add "$archive"
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'Archiver les pointages historiques officiels BHL'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
