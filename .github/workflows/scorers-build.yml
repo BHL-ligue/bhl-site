@@ -53,12 +53,20 @@ jobs:
         continue-on-error: true
         run: python scripts/check-bhl-player-games.py
       - name: Actualiser les alignements de la saison courante
+        env:
+          FANTRAX_API_KEY: ${{ secrets.FANTRAX_API_KEY }}
         run: python scripts/archive-fantrax-ownership.py --current
       - name: Conserver le relevé précédent pour contrôler la couverture
         run: cp data/production/scorers.json /tmp/bhl-scorers-before.json
       - name: Actualiser les contributions des partants (archives conservées)
+        env:
+          FANTRAX_API_KEY: ${{ secrets.FANTRAX_API_KEY }}
         run: |
           if [ "${{ inputs.full_rebuild }}" = "true" ]; then
+            if [ -n "$FANTRAX_API_KEY" ]; then
+              echo "::error::Historical full rebuild is disabled with the current-season API key."
+              exit 1
+            fi
             python scripts/build-bhl-scorers.py
           else
             python scripts/build-bhl-scorers.py --current
@@ -116,7 +124,16 @@ jobs:
                 'of',sum(r['starts'] for r in current_rows))
           print('Provisional standings validated:', len(data['rows']), 'rows')
           PY
+      - name: Vérifier les saisons terminées avant publication API
+        env:
+          BHL_API_CONFIGURED: ${{ secrets.FANTRAX_API_KEY != '' }}
+        run: |
+          if [ "$BHL_API_CONFIGURED" = "true" ]; then
+            python tests/verify-fantrax-history.py . tests/fantrax-history-baseline.json
+          fi
       - name: Publier les données provisoires pour la page historique
+        env:
+          BHL_API_CONFIGURED: ${{ secrets.FANTRAX_API_KEY != '' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -131,6 +148,7 @@ jobs:
               git fetch origin main
               git reset --hard origin/main
               tar -xf /tmp/bhl-generated.tar
+              if [ "$BHL_API_CONFIGURED" = "true" ]; then python tests/verify-fantrax-history.py . tests/fantrax-history-baseline.json; fi
               git add data/ownership data/production/starts.json data/production/scorers.json data/production/summary.json data/production/diagnostics.json data/production/hit-investigation-2023-24.json data/production/hit-player-evidence-2023-24.json data/production/hit-reconciliation-2023-24.csv data/production/fantrax-hit-source-check-2023-24.json data/home-top-scorers.json data/player-profile-index.json
               if git diff --cached --quiet; then
                 echo "Les données calculées sont déjà publiées." >> "$GITHUB_STEP_SUMMARY"

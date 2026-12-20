@@ -33,12 +33,22 @@ jobs:
       - name: Récupérer les données Fantrax
         env:
           FANTRAX_COOKIE: ${{ secrets.FANTRAX_COOKIE }}
+          FANTRAX_API_KEY: ${{ secrets.FANTRAX_API_KEY }}
         run: python scripts/sync-fantrax.py
       - name: Vérifier les identités LNH
         run: python scripts/resolve-nhl-identities.py
       - name: Calculer les FPTS provisoires des partants
         run: python scripts/sync-current-period-production.py
+      - name: Vérifier les saisons terminées avant publication API
+        env:
+          BHL_API_CONFIGURED: ${{ secrets.FANTRAX_API_KEY != '' }}
+        run: |
+          if [ "$BHL_API_CONFIGURED" = "true" ]; then
+            python tests/verify-fantrax-history.py . tests/fantrax-history-baseline.json
+          fi
       - name: Conserver le dernier instantané
+        env:
+          BHL_API_CONFIGURED: ${{ secrets.FANTRAX_API_KEY != '' }}
         run: |
           git config user.name "BHL Fantrax Sync"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -55,6 +65,7 @@ jobs:
             for attempt in 1 2 3 4 5; do
               git fetch origin main
               git reset --hard origin/main
+              if [ "$BHL_API_CONFIGURED" = "true" ]; then python tests/verify-fantrax-history.py . tests/fantrax-history-baseline.json; fi
               cp /tmp/bhl-fantrax-latest.json data/fantrax.json
               cp /tmp/bhl-identities-latest.json data/player-identity-map.json
               if [ -f /tmp/bhl-current-period-latest.json ]; then cp /tmp/bhl-current-period-latest.json data/production/current-period.json; fi

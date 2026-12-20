@@ -28,10 +28,21 @@ jobs:
         with:
           python-version: '3.12'
       - name: Actualiser les effectifs archivés de la saison en cours
+        env:
+          FANTRAX_API_KEY: ${{ secrets.FANTRAX_API_KEY }}
         run: python scripts/archive-fantrax-ownership.py --current
       - name: Vérifier les archives et les identités
         run: python tests/test-ownership-data.py
+      - name: Vérifier les saisons terminées avant publication API
+        env:
+          BHL_API_CONFIGURED: ${{ secrets.FANTRAX_API_KEY != '' }}
+        run: |
+          if [ "$BHL_API_CONFIGURED" = "true" ]; then
+            python tests/verify-fantrax-history.py . tests/fantrax-history-baseline.json
+          fi
       - name: Conserver les archives publiques
+        env:
+          BHL_API_CONFIGURED: ${{ secrets.FANTRAX_API_KEY != '' }}
         run: |
           git config user.name "BHL Fantrax Sync"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -39,6 +50,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Actualiser l’historique d’appartenance BHL"
             git pull --rebase origin main
+            if [ "$BHL_API_CONFIGURED" = "true" ]; then python tests/verify-fantrax-history.py . tests/fantrax-history-baseline.json; fi
             git push origin HEAD:main
           fi
       - uses: actions/configure-pages@v5

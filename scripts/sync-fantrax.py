@@ -6,17 +6,13 @@ import os
 from pathlib import Path
 import urllib.parse
 import urllib.request
+from fantrax_api_client import read_json
 
 LEAGUE = "32q8rjpomo2tig1z"
 
 def fetch(method, **params):
     query = urllib.parse.urlencode(({"sport": "NHL", **params} if method == "getPlayerIds" else {"leagueId": LEAGUE, **params}))
-    request = urllib.request.Request(
-        "https://www.fantrax.com/fxea/general/" + method + "?" + query,
-        headers={"User-Agent": "BHL-Sync/1.0", "Accept": "application/json"},
-    )
-    with urllib.request.urlopen(request, timeout=45) as response:
-        result = json.load(response)
+    result = read_json("https://www.fantrax.com/fxea/general/" + method + "?" + query, timeout=45)
     if not isinstance(result, (dict, list)) or (isinstance(result, dict) and ("error" in result or "errors" in result)):
         if isinstance(result, dict):
             error = result.get("error") or result.get("errors")
@@ -144,6 +140,8 @@ def period_at(periods, now):
 def build_snapshot(now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     info = fetch("getLeagueInfo")
+    if info.get("seasonYear") != 2026:
+        raise ValueError("Expected the current 2026-27 season; refusing publication")
 
     player_info = info.get("playerInfo", {})
     print("PLAYER INFO TYPE:", type(player_info).__name__)
@@ -189,7 +187,7 @@ def build_snapshot(now=None):
             scoring_period = following["number"]
     scores = fetch("getMatchupScores", period=scoring_period)
     print("Fantrax getStandings fields:", sorted(standings[0].keys()) if standings else [])
-    if len(rosters.get("rosters", {})) != 16 or len(standings) != 16:
+    if len(rosters.get("rosters", {})) != 16 or len(current_rosters.get("rosters", {})) != 16 or len(standings) != 16:
         raise ValueError("Expected 16 teams")
     if rosters.get("period") != roster_period or scores.get("period") != scoring_period:
         raise ValueError("Fantrax returned an unexpected period")

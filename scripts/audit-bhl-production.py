@@ -11,6 +11,7 @@ from pathlib import Path
 import unicodedata
 import urllib.parse
 import urllib.request
+from fantrax_api_client import read_json
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'data/ownership/production-pilot.json'
 FIELDS={'G':['goals'],'A':['assists'],'SOG':['shots','shotsOnGoal'],'Hit':['hits'],'Blk':['blockedShotAttempts','blockedShots'],'Tk':['takeaways'],'FOW':['faceoffWins','faceoffsWon','totalFaceoffWins','faceoffsWonTotal','totalFaceoffsWon'],'W':['wins'],'GA':['goalsAgainst'],'SV':['saves'],'SHO':['shutouts']}
@@ -19,6 +20,8 @@ HISTORICAL_NHL_IDS={'06iml':'8484958'} # Maxim Tsyplakov; NHL ID independently v
 NHL_SEASON_ID='20252026'
 REPORTS=[('skater','summary'),('skater','realtime'),('skater','faceoffwins'),('goalie','summary')]
 def get(url):
+ if url.startswith('https://www.fantrax.com/fxea/general/'):
+  return read_json(url,timeout=35)
  request=urllib.request.Request(url,headers={'User-Agent':'BHL-Sync/1.0','Accept':'application/json'})
  with urllib.request.urlopen(request,timeout=35) as response:return json.load(response)
 def key(name):return ''.join(c for c in unicodedata.normalize('NFD',str(name or '')).lower() if c.isalnum() and not unicodedata.combining(c))

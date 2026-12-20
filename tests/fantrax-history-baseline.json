@@ -1,0 +1,293 @@
+{
+  "closed_seasons": [
+    "2018-19",
+    "2019-20",
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26"
+  ],
+  "current_season": "2026-27",
+  "sections": {
+    "data/ownership/2018-19.json": {
+      "sha256": "8f9c3227181cbeb6664f2674cc98d4de78904c1d5b7af77e76996c06dc67f4c3"
+    },
+    "data/ownership/2019-20.json": {
+      "sha256": "724bc033cde4aa34c06b21ca93180cc3f8e02319809bd4edade1ce574812eabd"
+    },
+    "data/ownership/2020-21.json": {
+      "sha256": "8a334eb96d3cfebd7a2c1386330255bbdab9d58999200bdecee75382a8445cbb"
+    },
+    "data/ownership/2021-22.json": {
+      "sha256": "9d0156e7b21fddde98ad83146535f128f4d108ae8047b29e65139d05d5433cc1"
+    },
+    "data/ownership/2022-23.json": {
+      "sha256": "5ba9dcef0641febb51ef509c58016cd795c73383e9a459e9558bf4ec27e462fb"
+    },
+    "data/ownership/2023-24.json": {
+      "sha256": "9169f2b64356f01167f7ad2eea363d8bc8644581888b9c864609ad91486d2da5"
+    },
+    "data/ownership/2024-25.json": {
+      "sha256": "f28f268cb72c43863193cc1ab3998f6f8f8049b3fe3afddfb57a090479265d90"
+    },
+    "data/ownership/2025-26.json": {
+      "sha256": "9b680e264928536c6d49bd28a7eba2331c64964ab84e39cd9bee5ece3fcb90bf"
+    },
+    "data/historical-player-identities.json": {
+      "sha256": "a775b2bae4b534670a601ebc43760531eeaaf1a81652ea6433fb3f896032968c"
+    },
+    "data/ownership/production-audit-2025-26.json": {
+      "sha256": "c2649678b6f72627ee6cda92b15a2e87a6597701decc869d7c096414b81437b2"
+    },
+    "data/production/starts.json:rows:2018-19": {
+      "count": 7257,
+      "sha256": "adcd47750f1c031ec7a07fc6dea6a01cba7a5ae9a9c7906cd046cb6fd6a8942f"
+    },
+    "data/production/starts.json:rows:2019-20": {
+      "count": 6612,
+      "sha256": "04ccfa007301c0057adb69ae5befa3b71825712877fbca52ca7c312cf060fdef"
+    },
+    "data/production/starts.json:rows:2020-21": {
+      "count": 4218,
+      "sha256": "6be475474f6d8bdd7287435bec57c3fdfbb630245b1c27e41d225dfc14668692"
+    },
+    "data/production/starts.json:rows:2021-22": {
+      "count": 6650,
+      "sha256": "222d596405e438a9b99936cea091779322549e61f957caee8f02597010b7a7af"
+    },
+    "data/production/starts.json:rows:2022-23": {
+      "count": 6954,
+      "sha256": "ff4d47b3cd2853b9acf3979066c1a9efe8b66d3362067b9af33799b41a5a2a0a"
+    },
+    "data/production/starts.json:rows:2023-24": {
+      "count": 7258,
+      "sha256": "50934ac516c3983592f49624ad51a1398ed703995587a0094d8600894bafa688"
+    },
+    "data/production/starts.json:rows:2024-25": {
+      "count": 6953,
+      "sha256": "772a6b20a113f12539870a881bc206fc1e6e71ae2adecd9daa41ba0bcaefb668"
+    },
+    "data/production/starts.json:rows:2025-26": {
+      "count": 6650,
+      "sha256": "0db24886b1fee3db59c0d1855556bff74b4328d3eac82f3b4c36a1585587ca94"
+    },
+    "data/production/scorers.json:rows:2018-19": {
+      "count": 852,
+      "sha256": "225369f1bc7a7e99a653fd30518736c129527306b66ccc251d26c69a78a390f4"
+    },
+    "data/production/scorers.json:rows:2019-20": {
+      "count": 754,
+      "sha256": "fecd5823a697c1605711589b4151c0865b44fab333ba250b3dfa334ff8b4eea4"
+    },
+    "data/production/scorers.json:rows:2020-21": {
+      "count": 741,
+      "sha256": "81f685f58dc3a6c9af3107f3f65e48080b23b0f6dbaad23aa86aa26d6a6c290b"
+    },
+    "data/production/scorers.json:rows:2021-22": {
+      "count": 800,
+      "sha256": "cf823576631a09fe0d0f0d764fc8af8b77145b6dedbd56769038b9b74776c971"
+    },
+    "data/production/scorers.json:rows:2022-23": {
+      "count": 817,
+      "sha256": "92641d87bdb3c128a099d9db798dd17380388f08d4def3478f8f14b0fd13c4df"
+    },
+    "data/production/scorers.json:rows:2023-24": {
+      "count": 875,
+      "sha256": "ec4ec8f70b55408f7f170aa5fa5c4799779023e24868c522c00a46a411ef29ad"
+    },
+    "data/production/scorers.json:rows:2024-25": {
+      "count": 837,
+      "sha256": "23a24a41976c60816b73075828974ae565b980ffd98d8a40bbf67134b01b5153"
+    },
+    "data/production/scorers.json:rows:2025-26": {
+      "count": 790,
+      "sha256": "b7203bd009cbf769d59e4dbb411e9cadf4ee6341ed26ad4b980737e92a6aee96"
+    },
+    "data/production/scorers.json:coverage:2018-19": {
+      "count": 2,
+      "sha256": "f4436fb104dae32fe3e16dce9bce142cba59f9e7e5976470673ae722464bfbcc"
+    },
+    "data/production/scorers.json:coverage:2019-20": {
+      "count": 2,
+      "sha256": "81eb8456d6734cd819353c891fd044f0e5ccde9d834f8b647cc9867eb4c55129"
+    },
+    "data/production/scorers.json:coverage:2020-21": {
+      "count": 2,
+      "sha256": "eb9c967110fe80cc943cbf4f339d488a8e547030102487a44dcc6e8e9d5dc663"
+    },
+    "data/production/scorers.json:coverage:2021-22": {
+      "count": 2,
+      "sha256": "ab65ae9ec8751f08fa742db63280ff1c35bf8f0e85b427a66f3ca8958d9a541a"
+    },
+    "data/production/scorers.json:coverage:2022-23": {
+      "count": 2,
+      "sha256": "f6e949100c6367f5bdc7112a736a1a2a96ab59406ecf78f6545d70b83ee4e9b6"
+    },
+    "data/production/scorers.json:coverage:2023-24": {
+      "count": 2,
+      "sha256": "a65da58e0a87a061dbafd54b539ec7393dc0449e72a5ec13d7d42ab6f7cd1829"
+    },
+    "data/production/scorers.json:coverage:2024-25": {
+      "count": 2,
+      "sha256": "21b2f62ac4ec0f235d134e776b3ba51010e8e1ff20f5ae3fb9cf1e6f8d283623"
+    },
+    "data/production/scorers.json:coverage:2025-26": {
+      "count": 2,
+      "sha256": "46db5cf1316d4730b68ec345c5b6b6b2e91f8c45db9b1bd44f8c59688b2670b2"
+    },
+    "data/production/diagnostics.json:seasons:2018-19": {
+      "count": 1,
+      "sha256": "3cb1c7bcdceffcff89c908905bcef9bf1865c7d64e21f4ec38611974c2352d9c"
+    },
+    "data/production/diagnostics.json:seasons:2019-20": {
+      "count": 1,
+      "sha256": "84e15e9a229693277d7c7e5c79dc8b8d76a0f7d5ee8d3b431a441a2154731a02"
+    },
+    "data/production/diagnostics.json:seasons:2020-21": {
+      "count": 1,
+      "sha256": "c580729b7f36d273e97f6241c30deb3185dc9e6b0dabe3ea1f96d0242b839279"
+    },
+    "data/production/diagnostics.json:seasons:2021-22": {
+      "count": 1,
+      "sha256": "b421dd9c72ac846527b4f5d5df59f85bdf6ce40f8d5444a8ae4da49b0fd5ba9b"
+    },
+    "data/production/diagnostics.json:seasons:2022-23": {
+      "count": 1,
+      "sha256": "473ff1ba32c701e2f7694ee776fb1baf798c84c7178f630eb407e58b99928264"
+    },
+    "data/production/diagnostics.json:seasons:2023-24": {
+      "count": 1,
+      "sha256": "ad47025ad28a757101247354c0204cc34b353ee1cb6d8a892b07baff214f139c"
+    },
+    "data/production/diagnostics.json:seasons:2024-25": {
+      "count": 1,
+      "sha256": "e9c6c5e16d5ea4f2e24bb6bd2ee5e0251cc4f496ffcfd2d41cd2bcdd1033c176"
+    },
+    "data/production/diagnostics.json:seasons:2025-26": {
+      "count": 1,
+      "sha256": "3bd496cbb0fb7d36af5e47f753fed1df46968e218e6032705a669eaf5b69dedd"
+    },
+    "data/production/diagnostics.json:mismatches:2018-19": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "data/production/diagnostics.json:mismatches:2019-20": {
+      "count": 3,
+      "sha256": "bd3e917c7b0a2b1331cda74b1a9c39ed187cc917b7cfe76b1857f96e45416b84"
+    },
+    "data/production/diagnostics.json:mismatches:2020-21": {
+      "count": 7,
+      "sha256": "54b5ba83a0deafe69ee777cc65f87bffe85d7dbe1cebdb095c5b84540bbd63f9"
+    },
+    "data/production/diagnostics.json:mismatches:2021-22": {
+      "count": 30,
+      "sha256": "f0b7fea501cd51c8d9134cb24f2d1b2386d8e44900b621628ac2b83faf8f3aef"
+    },
+    "data/production/diagnostics.json:mismatches:2022-23": {
+      "count": 5,
+      "sha256": "726c43a36668b5637b75f3b242de58dbb1339324a1651353126bd516f29b037d"
+    },
+    "data/production/diagnostics.json:mismatches:2023-24": {
+      "count": 281,
+      "sha256": "10e6a793c57d4c09d0524fda769679e91fa68daae5df69ef98dafc2fd496534e"
+    },
+    "data/production/diagnostics.json:mismatches:2024-25": {
+      "count": 18,
+      "sha256": "8fa8576700c6eb05d75df511745424e9dfac1799c9002925f6cfbd5896ffaa01"
+    },
+    "data/production/diagnostics.json:mismatches:2025-26": {
+      "count": 13,
+      "sha256": "78f5ef08f5df5d5f7f8660ac7159bed6ee777fcd946ec02490869335931338b6"
+    },
+    "data/ownership/index.json:seasons:2018-19": {
+      "count": 1,
+      "sha256": "daac223e8705fa3144a448c708f3525d379dafb2f31279944b6e0bc836cbbe65"
+    },
+    "data/ownership/index.json:seasons:2019-20": {
+      "count": 1,
+      "sha256": "a670e03be7bd4a6859059367f4ec487fc77206d8568cb965b6e5560cff6d923c"
+    },
+    "data/ownership/index.json:seasons:2020-21": {
+      "count": 1,
+      "sha256": "fec6aa982af08ae72715631de025eb245b32f4b2fb5cf7fc73755c3ab05e647c"
+    },
+    "data/ownership/index.json:seasons:2021-22": {
+      "count": 1,
+      "sha256": "73942c21e9f8275b94864bb3bb08ca09ba4b1e965aa6e68915d3ff3abdb0c363"
+    },
+    "data/ownership/index.json:seasons:2022-23": {
+      "count": 1,
+      "sha256": "7d0107ddd7254a5b8fce69b630cb6fe55cc4dbc10793c75769769ef502b359c0"
+    },
+    "data/ownership/index.json:seasons:2023-24": {
+      "count": 1,
+      "sha256": "72ed50f3924b99e10e6f8d1bb028f9688093dac1a8479ea0f1f4ec43ca22aad0"
+    },
+    "data/ownership/index.json:seasons:2024-25": {
+      "count": 1,
+      "sha256": "97b8de8b840271f35a39786f67b6c69d04f3be5303ec457fad40661530fa0a25"
+    },
+    "data/ownership/index.json:seasons:2025-26": {
+      "count": 1,
+      "sha256": "5158412772446fbcf839e83697e84954d2fae0e4c7831cb65695cd8ef712fab2"
+    },
+    "data/playoffs.json:seasons:2018-19": {
+      "count": 1,
+      "sha256": "e921fd31156f7f1f7ba0ebcb5a576a9cb84d7ae185b6762ed28da2631aea30a3"
+    },
+    "data/playoffs.json:seasons:2019-20": {
+      "count": 1,
+      "sha256": "427178e48c8e3ad849959a83154f8fd59c1902b8a4a982d2df3b9a1ce8734777"
+    },
+    "data/playoffs.json:seasons:2020-21": {
+      "count": 1,
+      "sha256": "a2515fe6c276c92454befa7a08ae41bd0fd9664023bae84bb49b03d301ac28f2"
+    },
+    "data/playoffs.json:seasons:2021-22": {
+      "count": 1,
+      "sha256": "ed7ba8a723210b19cb2efb276364d94e498299367ae7effa3cdb1eedc579f5ca"
+    },
+    "data/playoffs.json:seasons:2022-23": {
+      "count": 1,
+      "sha256": "a3c53e729d08af82e2915afa18651e151defe6ba4312932ec899d0d2f7c33165"
+    },
+    "data/playoffs.json:seasons:2023-24": {
+      "count": 1,
+      "sha256": "b4141d51bf6bfaab570eecfa22dde5c1c0165e49c5bb480a02d5a8a5d1a15412"
+    },
+    "data/playoffs.json:seasons:2024-25": {
+      "count": 1,
+      "sha256": "48422822c65e7b9ec24e5dabed08a971de514b3bc90bfa290a7777bd79eedbc9"
+    },
+    "data/playoffs.json:seasons:2025-26": {
+      "count": 1,
+      "sha256": "eee3332ec520194ad548c4504bb99d6a8d864125518850c5b26b391cdf789938"
+    },
+    "data/production/period-durations.json:2018-19": {
+      "sha256": "4acc788fab411a425dd0cf50f27edbc8f5c73eda7924d6d6e9f53577ba8ce3b6"
+    },
+    "data/production/period-durations.json:2019-20": {
+      "sha256": "d18c0ddde7eb527d3cbfbde89291bfe6d4aca4335be3572a61c48929a5a1e868"
+    },
+    "data/production/period-durations.json:2020-21": {
+      "sha256": "a5495318b00c6abad5ab102a4149dfa6fb51a17f2038cdf466602c465890c7fe"
+    },
+    "data/production/period-durations.json:2021-22": {
+      "sha256": "cefdfa01f1f285e77ba3958e698c5b7b5ba49020d597fc2a0f9644fe7cca1d66"
+    },
+    "data/production/period-durations.json:2022-23": {
+      "sha256": "90b619ae7b5227f4d5be2181091101a186a88e749a6b894e3702f7fa32618094"
+    },
+    "data/production/period-durations.json:2023-24": {
+      "sha256": "10c09d7872fa1cd9ef450875fb8ae7211d8dd67359602f0081333c29ac7e7e3b"
+    },
+    "data/production/period-durations.json:2024-25": {
+      "sha256": "e087d2d030e81f7fb7a9a8b5d0269d6cd27b4ff119f6edfe7fdd85ec56887e35"
+    },
+    "data/production/period-durations.json:2025-26": {
+      "sha256": "815a6b39905edb516f4012db4b0ab4b2138f15c9ed809b2c4862e0b82af71867"
+    }
+  }
+}

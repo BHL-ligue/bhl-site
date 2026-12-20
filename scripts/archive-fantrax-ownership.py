@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import time
 import urllib.request
+from fantrax_api_client import read_json
 
 ROOT=Path(__file__).resolve().parents[1]
 CACHE=Path('/tmp/bhl-ownership')
@@ -15,10 +16,9 @@ LEAGUES={2018:'vwa89uoajhz15dxv',2019:'2uolurhgjv9p9ryl',2020:'x84a2ac9kb7zbs0w'
 
 def fetch(method,league,period=None):
  url=('https://www.fantrax.com/fxea/general/getPlayerIds?sport=NHL' if method=='getPlayerIds' else f'https://www.fantrax.com/fxea/general/{method}?leagueId={league}'+(f'&period={period}' if period is not None else ''))
- request=urllib.request.Request(url,headers={'User-Agent':'BHL-Sync/1.0','Accept':'application/json'})
  for attempt in range(2):
   try:
-   with urllib.request.urlopen(request,timeout=22) as response:data=json.load(response)
+   data=read_json(url,timeout=22)
    if not isinstance(data,dict) or data.get('error') or data.get('errors'):raise ValueError('Invalid Fantrax response')
    return data
   except Exception:
