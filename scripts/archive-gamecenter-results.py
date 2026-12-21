@@ -81,19 +81,13 @@ def archive_season(item, playoff, old):
             raise ValueError("Archive identity mismatch")
         if len(archive["teams"])!=16:
             raise ValueError("Unexpected team count")
-        info=request("getLeagueInfo",leagueId=league,excludePlayerInfo="true")
-        first=info.get("playoffs",{}).get("firstPlayoffPeriod")
-        # Cross-check the archived official playoff fixture rather than inferring the cutoff.
-        first_archived=min(r["period"] for r in playoff["rounds"])
-        if not isinstance(first,int) or first!=first_archived or first<=1:
-            raise ValueError("Unverified regular season cutoff")
+        # Both documents were collected from Fantrax before this migration.
+        first=min(r["period"] for r in playoff["rounds"])
+        if not isinstance(first,int) or first<=1: raise ValueError("Unverified regular season cutoff")
         cutoff=first-1
-        calendar=info.get("scoringPeriods")
-        if not isinstance(calendar,list): raise ValueError("Missing scoring calendar")
-        expected=sorted({p["number"] for p in calendar if isinstance(p.get("number"),int) and 1<=p["number"]<=cutoff})
-        archived_calendar=sorted(p["number"] for p in archive["periods"] if p["number"]<=cutoff)
-        if expected!=list(range(1,cutoff+1)) or expected!=archived_calendar:
-            raise ValueError("Incomplete scoring calendar")
+        expected=sorted(p["number"] for p in archive["periods"] if p["number"]<=cutoff)
+        if expected!=list(range(1,cutoff+1)) or not any(p["number"]==first for p in archive["periods"]):
+            raise ValueError("Incomplete archived scoring calendar")
         confirmed={p["period"]:p for p in (old or {}).get("periods",[])}
         for period in expected:
             if period in confirmed: continue
@@ -118,12 +112,18 @@ def main():
     playoffs={s["season"]:s for s in json.loads((ROOT/"data/playoffs.json").read_text())["seasons"]}
     previous=json.loads(DEST.read_text()) if DEST.exists() else {"seasons":[]}
     saved={s["season"]:s for s in previous["seasons"]}
+    # Probe one documented matchup before attempting a bulk collection.
+    probe=next(s for s in known if s["season"]=="2023-24")
+    probe_archive=json.loads((ROOT/"data/ownership"/probe["file"]).read_text())
+    probe_games=parse_scores(request("getMatchupScores",leagueId=probe["leagueId"],period=1),1,probe_archive["teams"])
+    if len(probe_games)!=24: raise ValueError("Known sample matchup count differs")
+    print("PUBLIC_SCORE_PROBE",len(probe_games),"verified",flush=True)
     with ThreadPoolExecutor(max_workers=4) as pool:
         tasks={pool.submit(archive_season,item,playoffs[item["season"]],saved.get(item["season"])):item["season"] for item in known if item["season"] in playoffs}
         for future,season in tasks.items():
             saved[season]=future.result()
     if not any(s.get("periods") for s in saved.values()): raise RuntimeError("No verified historical matchups")
-    data={"schemaVersion":1,"source":"Public Fantrax getLeagueInfo / getMatchupScores; cutoff checked against BHL playoff archive","updatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"seasons":sorted(saved.values(),key=lambda s:s["season"])}
+    data={"schemaVersion":1,"source":"Public Fantrax getMatchupScores; cutoff checked against previously archived BHL calendar and playoff archive","updatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"seasons":sorted(saved.values(),key=lambda s:s["season"])}
     DEST.parent.mkdir(parents=True,exist_ok=True)
     temp=DEST.with_suffix(".tmp")
     temp.write_text(json.dumps(data,ensure_ascii=False,separators=(",",":"))+"\n")
