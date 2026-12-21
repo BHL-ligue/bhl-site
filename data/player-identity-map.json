@@ -4,7 +4,7 @@
   "source": {
     "roster": "data/fantrax.json",
     "details": "data/fantrax-player-details.json",
-    "rosterUpdatedAt": "2026-12-21T19:28:33.526514+00:00"
+    "rosterUpdatedAt": "2026-12-21T21:59:35.495250+00:00"
   },
   "players": {
     "02un4": {
@@ -4252,7 +4252,7 @@
       "nhlName": "Jaccob Slavin",
       "aliases": [],
       "status": "confirmed",
-      "rosterStatus": "RESERVE",
+      "rosterStatus": "ACTIVE",
       "onCurrentRoster": true
     },
     "05r2z": {
@@ -6470,7 +6470,7 @@
       "fantraxName": "Elias Salomonsson",
       "bhlTeam": "Atlanta Thrashers",
       "position": "D",
-      "rosterStatus": "ACTIVE",
+      "rosterStatus": "RESERVE",
       "onCurrentRoster": true
     },
     "03c9z": {
