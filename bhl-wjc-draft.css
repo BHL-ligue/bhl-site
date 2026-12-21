@@ -345,3 +345,23 @@
 .wjc-release-buttons button{box-sizing:border-box;min-height:44px;flex:1;padding:10px 12px;font:700 14px Arial,sans-serif;border:1px solid #d7dfe6;border-radius:7px;background:#eef2f5;color:#26384a;cursor:pointer}
 .wjc-release-buttons .wjc-release-confirm{background:#c00;color:white;border-color:#c00}
 .wjc-release-buttons button:focus-visible{outline:2px solid #003e69;outline-offset:3px}
+
+/* Live draft administration — hidden from DGs; only rendered for the admin. */
+#wjc-room .wjc-room-admin{margin:16px 0;border:1px solid #c8d3df;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 3px 12px #172b4010}
+#wjc-room .wjc-room-admin>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#172b40;color:#fff;border-bottom:3px solid #c00}
+#wjc-room .wjc-room-admin>header strong{display:block;color:#fff;font-size:17px}
+#wjc-room .wjc-room-admin>header small{display:block;color:#e0e9f1;font-size:12px;margin-top:4px}
+#wjc-room .wjc-room-admin>header>span{flex:none;font-size:12px;border:1px solid #ffffff60;border-radius:5px;padding:6px 9px;font-weight:700}
+#wjc-room .wjc-room-admin-body{padding:14px;display:grid;gap:12px}
+#wjc-room .wjc-room-admin-actions{display:flex;flex-wrap:wrap;gap:8px}
+#wjc-room .wjc-room-admin-actions button{min-height:40px}
+#wjc-room .wjc-room-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#wjc-room .wjc-room-admin-box{min-width:0;display:grid;gap:8px;align-content:start;border:1px solid #dde4ec;border-radius:8px;padding:14px;background:#f4f7fa}
+#wjc-room .wjc-room-admin-box h3{color:#172b40;margin:0;font-size:16px}
+#wjc-room .wjc-room-admin-box p{margin:0;color:#263c51}
+#wjc-room .wjc-room-admin-box label{display:grid;gap:5px;color:#253a50;font-size:13px;font-weight:700;margin:0}
+#wjc-room .wjc-room-admin-box select{max-width:100%;min-width:0;width:100%;color:#172b40;background:#fff;border:1px solid #c4ced9;border-radius:5px;padding:8px;min-height:42px}
+#wjc-room .wjc-room-admin-box button{justify-self:start;min-height:40px}
+#wjc-room .wjc-room-admin-box small{color:#536475;font-size:12px;line-height:1.4}
+#wjc-room .wjc-room-admin-simulation{padding:12px;margin:12px 0;border:2px solid #c00;border-radius:8px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+@media(max-width:650px){#wjc-room .wjc-room-admin>header{padding:12px}#wjc-room .wjc-room-admin>header strong{font-size:15px}#wjc-room .wjc-room-admin-grid{grid-template-columns:1fr}#wjc-room .wjc-room-admin-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#wjc-room .wjc-room-admin-actions button{white-space:normal;font-size:13px;padding:9px 5px}#wjc-room .wjc-room-admin-body{padding:10px}#wjc-room .wjc-room-admin-box button{justify-self:stretch}}
