@@ -1,4 +1,4 @@
-import {finite,gameKey,periodList,matchGroups,statusFor,currentRows,historicalRows,historicalMeetings,closestMeetings,meetingRecord,franchiseKey,franchiseAliases,parseFranchiseRecord,scoreSeries,chartSeries,lineupColumns,lineupValue,fpPerGame} from './bhl-centre-matchs-model.mjs?v=8';
+import {finite,gameKey,periodList,matchGroups,statusFor,currentRows,historicalRows,historicalMeetings,closestMeetings,meetingRecord,rivalryStats,franchiseKey,franchiseAliases,parseFranchiseRecord,scoreSeries,chartSeries,lineupColumns,lineupValue,fpPerGame} from './bhl-centre-matchs-model.mjs?v=9';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>finite(v)?v.toLocaleString('fr-CA',{maximumFractionDigits:2}):'—';
@@ -220,12 +220,60 @@ function historicalCoverage(archive){
  return 'Sources : Fantrax et registre historique BHL. Saison régulière '+season()+' (périodes terminées), séries 2018-19 à 2025-26'+(complete.length===8?' et toutes les saisons régulières de 2018-19 à 2025-26':complete.length?' et saisons régulières complètes : '+complete.join(', '):'')+'. '+(partial.length?'Archives partielles : '+partial.join(', ')+'. ':'')+(complete.length<8?'Les duels sans pointage officiel ne figurent pas au classement des écarts. ':'')+'Ronde 2019-20 interrompue exclue.';
 }
 function past(m,list,archive){
- const top=closestMeetings(list);
- return '<section class="gc-box gc-history-box"><h2>Face à face · Duels les plus serrés</h2><div class="gc-h2h-summary"><span>Top 5 des duels documentés · '+top.length+'/5</span><button type="button" class="gc-history-link" data-open-history>Voir l’historique ›</button></div>'+((archive?.seasons||[]).filter(s=>s.status==='complete').length<8?'<p id="gc-h2h-summary-record" class="gc-note" role="status">Chargement du bilan historique BHL…</p>':'')+(top.length?'<div class="gc-h2h-list">'+top.map((g,i)=>historicalCard(g,i,true)).join('')+'</div>':'<p class="gc-note">Aucun duel terminé avec pointage disponible.</p>')+'<p class="gc-note">'+esc(historicalCoverage(archive))+'</p></section>';
+ const top=closestMeetings(list),r=rivalryStats(list);
+ return '<section class="gc-box gc-history-box"><h2>Face à face · Duels les plus serrés</h2><div class="gc-h2h-summary"><span>Top 5 des duels documentés · '+top.length+'/5</span><button type="button" class="gc-history-link" data-open-history>Voir l’historique ›</button></div>'+(r.record.games?'<div class="gc-rival-quick"><div>'+logo(m.away.teamName)+'<strong>'+r.record.wins+' V</strong></div><span>'+r.record.ties+' N</span><div><strong>'+r.record.losses+' V</strong>'+logo(m.home.teamName)+'</div></div><p class="gc-rival-quick-streak">'+esc(rivalStreak(m,r))+' · '+r.closeCount+' duel'+(r.closeCount!==1?'s':'')+' à 5 FPTS ou moins</p>':'')+((archive?.seasons||[]).filter(s=>s.status==='complete').length<8?'<p id="gc-h2h-summary-record" class="gc-note" role="status">Chargement du bilan historique BHL…</p>':'')+(top.length?'<div class="gc-h2h-list">'+top.map((g,i)=>historicalCard(g,i,true)).join('')+'</div>':'<p class="gc-note">Aucun duel terminé avec pointage disponible.</p>')+'<p class="gc-note">'+esc(historicalCoverage(archive))+'</p></section>';
 }
+
+const rivalSide=(m,side)=>side==='a'?m.away.teamName:side==='b'?m.home.teamName:null;
+function rivalStreak(m,r){
+ const side=r.currentStreak.side,count=r.currentStreak.count;
+ return side&&count?short(rivalSide(m,side))+' · '+count+' victoire'+(count>1?'s':'')+' de suite':r.record.games?'Aucune série de victoires':'—';
+}
+function rivalBalance(m,r,label){
+ const pct=n=>r.games?100*n/r.games:0;
+ const bar=r.games?'<div class="gc-rival-bar" aria-hidden="true"><i style="width:'+pct(r.wins)+'%;background:'+club(m.away.teamName)[2]+'"></i><i class="gc-rival-tie" style="width:'+pct(r.ties)+'%"></i><i style="width:'+pct(r.losses)+'%;background:'+club(m.home.teamName)[2]+'"></i></div>':'';
+ return '<div class="gc-rival-balance"><div class="gc-rival-balance-label"><strong>'+esc(label)+'</strong><small>'+r.games+' duel'+(r.games!==1?'s':'')+'</small></div><div class="gc-rival-balance-score"><strong>'+r.wins+' V</strong><span>'+r.ties+' N</span><strong>'+r.losses+' V</strong></div>'+bar+'</div>';
+}
+function rivalRecent(m,r){
+ return '<div class="gc-rival-recent">'+r.recent.map(g=>{
+  const winner=rivalSide(m,g.winner);
+  return '<div class="gc-rival-recent-game" style="--rival-color:'+(winner?club(winner)[2]:'#758292')+'"><small>'+esc(g.season)+' · '+esc(gameLabel(g))+'</small><div>'+ (winner?logo(winner):'<span class="gc-rival-draw">N</span>')+'<strong>'+esc(winner?short(winner):'Nul')+'</strong></div><span>'+num(g.a.score)+' – '+num(g.b.score)+'</span></div>';
+ }).join('')+'</div>';
+}
+function rivalOverview(m,r){
+ if(!r.record.games)return '';
+ const tile=(value,label,detail='')=>'<div class="gc-rival-stat"><strong>'+esc(value)+'</strong><span>'+esc(label)+'</span>'+(detail?'<small>'+esc(detail)+'</small>':'')+'</div>';
+ return '<section class="gc-box gc-rival-overview"><h2>Les chiffres de la rivalité</h2><div class="gc-rival-stats">'+tile(r.record.games,'Affrontements documentés')+tile(r.closeCount,'Duels serrés','Écart de 5 FPTS ou moins')+tile(num(r.avgDiff),'FPTS d’écart moyen')+tile(r.phases.playoff.games,'Duels en séries',r.finals+' finale'+(r.finals!==1?'s':''))+'</div><div class="gc-rival-context"><div><h3>Domination historique</h3><div class="gc-rival-team-labels"><span>'+logo(m.away.teamName)+esc(short(m.away.teamName))+'</span><span>'+logo(m.home.teamName)+esc(short(m.home.teamName))+'</span></div>'+rivalBalance(m,r.phases.regular,'Saison régulière')+rivalBalance(m,r.phases.playoff,'Séries éliminatoires')+'</div><div><h3>Séries de victoires</h3><div class="gc-rival-current"><small>Série actuelle</small><strong>'+esc(rivalStreak(m,r))+'</strong></div><div class="gc-rival-streaks">'+['a','b'].map(side=>'<div style="--rival-color:'+club(rivalSide(m,side))[2]+'">'+logo(rivalSide(m,side))+'<span>'+esc(short(rivalSide(m,side)))+'<small>Record consécutif</small></span><strong>'+r.longest[side]+' V</strong></div>').join('')+'</div></div></div><h3>Cinq derniers affrontements</h3><p class="gc-note">Pointages dans l’ordre '+esc(short(m.away.teamName))+' – '+esc(short(m.home.teamName))+'.</p>'+rivalRecent(m,r)+'</section>';
+}
+function rivalHighlights(m,r){
+ if(!r.record.games)return '';
+ const biggest=['a','b'].map(side=>'<div><h3>'+logo(rivalSide(m,side))+' '+esc(short(rivalSide(m,side)))+'</h3>'+(r.largest[side]?historicalCard(r.largest[side],0):'<p class="gc-note">Aucune victoire documentée.</p>')+'</div>').join('');
+ const playoff=r.playoffs.length?'<div class="gc-h2h-list gc-h2h-full">'+r.playoffs.map((g,i)=>historicalCard(g,i)).join('')+'</div>':'<p class="gc-note">Aucun affrontement en séries éliminatoires documenté.</p>';
+ return '<div class="gc-rival-section-grid"><section class="gc-box gc-rival-highlights"><h2>Plus grandes victoires</h2><div class="gc-rival-biggest">'+biggest+'</div></section><section class="gc-box gc-rival-season"><h2>Bilan par saison</h2><div class="gc-rival-team-labels"><span>'+logo(m.away.teamName)+esc(short(m.away.teamName))+'</span><span>'+logo(m.home.teamName)+esc(short(m.home.teamName))+'</span></div><div class="gc-rival-seasons">'+r.seasons.map(row=>rivalBalance(m,row,row.season)).join('')+'</div></section></div><section class="gc-box gc-rival-playoff"><h2>Historique en séries éliminatoires · '+r.playoffs.length+'</h2>'+playoff+'</section>';
+}
+let activeHistoryList=[],activeHistoryKey='';
+const historySelections=new Map();
+function historyFilters(list){
+ const seasons=[...new Set(list.map(g=>g.season))].sort().reverse();
+ return '<div class="gc-rival-filters"><label>Saison<select id="gc-history-season"><option value="">Toutes les saisons</option>'+seasons.map(year=>'<option value="'+esc(year)+'">'+esc(year)+'</option>').join('')+'</select></label><label>Phase<select id="gc-history-phase"><option value="">Toutes les phases</option><option value="regular">Saison régulière</option><option value="playoff">Séries éliminatoires</option></select></label><label>Trier par<select id="gc-history-sort"><option value="recent">Les plus récents</option><option value="close">Les plus serrés</option><option value="wide">Les plus grands écarts</option></select></label><p id="gc-history-count" class="gc-note" role="status">'+list.length+' affrontements</p></div>';
+}
+function historyListCards(list){
+ return list.length?'<div class="gc-h2h-list gc-h2h-full">'+list.map((g,i)=>historicalCard(g,i)).join('')+'</div>':'<p class="gc-note">Aucun duel terminé avec pointage disponible pour ces filtres.</p>';
+}
+function updateHistoryList(){
+ const container=$('gc-history-results');if(!container)return;
+ const yr=$('gc-history-season').value,phase=$('gc-history-phase').value,sort=$('gc-history-sort').value;
+ historySelections.set(activeHistoryKey,{yr,phase,sort});
+ const rows=activeHistoryList.filter(g=>(!yr||g.season===yr)&&(!phase||g.phase===phase));
+ if(sort==='close')rows.sort((a,b)=>a.diff-b.diff);
+ if(sort==='wide')rows.sort((a,b)=>b.diff-a.diff);
+ $('gc-history-count').textContent=rows.length+' affrontement'+(rows.length===1?'':'s');
+ container.innerHTML=historyListCards(rows);
+}
+
 function historyDetail(m,list,archive){
- const r=meetingRecord(list);
- return '<section class="gc-box gc-history-box gc-h2h-profile"><h2>Historique des franchises</h2>'+((archive?.seasons||[]).filter(s=>s.status==='complete').length<8?'<div id="gc-h2h-official" aria-live="polite"><p class="gc-note">Chargement du bilan historique BHL…</p></div>':'')+h2hTeamCards(m,r,'Bilan des '+list.length+' duels dont les pointages sont disponibles')+'<p class="gc-note">'+esc(historicalCoverage(archive))+'</p>'+'</section><section class="gc-box gc-history-box gc-h2h-detail"><h2>Liste des affrontements documentés · '+list.length+'</h2>'+(list.length?'<div class="gc-h2h-list gc-h2h-full">'+list.map((g,i)=>historicalCard(g,i)).join('')+'</div>':'<p class="gc-note">Aucun duel terminé avec pointage disponible.</p>')+'</section>';
+ const r=rivalryStats(list);activeHistoryList=list;activeHistoryKey=gameKey(m);
+ return '<section class="gc-box gc-history-box gc-h2h-profile"><h2>Historique des franchises</h2>'+((archive?.seasons||[]).filter(s=>s.status==='complete').length<8?'<div id="gc-h2h-official" aria-live="polite"><p class="gc-note">Chargement du bilan historique BHL…</p></div>':'')+h2hTeamCards(m,r.record,'Bilan des '+list.length+' duels dont les pointages sont disponibles')+'<p class="gc-note">'+esc(historicalCoverage(archive))+'</p></section>'+rivalOverview(m,r)+rivalHighlights(m,r)+'<section class="gc-box gc-history-box gc-h2h-detail"><h2>Liste des affrontements documentés · '+list.length+'</h2>'+historyFilters(list)+'<div id="gc-history-results">'+historyListCards(list)+'</div></section>';
 }
 async function renderDetail(){
  const request=++token,m=selected,p=period,t=tab;
@@ -236,6 +284,7 @@ async function renderDetail(){
    const [playoffs,archive]=await Promise.all([archivedPlayoffs(),archivedRegular()]);if(request!==token)return;
    const list=historicalMeetings(periods,m,snap.scoringPeriod,season(),playoffs,archive);
    $('gc-content').innerHTML=historyDetail(m,list,archive);
+   const saved=historySelections.get(activeHistoryKey);if(saved){$('gc-history-season').value=saved.yr;$('gc-history-phase').value=saved.phase;$('gc-history-sort').value=saved.sort;updateHistoryList()}
    // Historical aggregate remains distinct: its cutoff and regular/playoff scope are not inferred.
    if($('gc-h2h-official'))franchiseRecord(m).then(r=>{if(request!==token)return;const target=$('gc-h2h-official');if(target)target.innerHTML=r?h2hTeamCards(m,r,'Bilan historique officiel du site BHL · '+r.games+' matchs')+'<p class="gc-note">Source : classeur des affrontements BHL; bilan agrégé, sans pointages individuels ni date de couverture confirmée.</p>':'<p class="gc-note">Bilan historique agrégé temporairement indisponible.</p>';});
    return;
@@ -275,6 +324,7 @@ $('gc-filter').addEventListener('change',e=>{filter=e.target.value;round=0;selec
 $('gc-rounds').addEventListener('click',e=>{const b=e.target.closest('[data-round]');if(b){round=Number(b.dataset.round);selected=null;draw()}});
 $('gc-games').addEventListener('click',e=>{const b=e.target.closest('[data-game]');if(!b)return;selected=visibleMatches().find(m=>gameKey(m)===b.dataset.game);draw();$('gc-detail').scrollIntoView({block:'start',behavior:'smooth'})});
 $('gc-content').addEventListener('click',e=>{if(e.target.closest('[data-open-history]')&&selected){tab='history';renderDetail();$('gc-detail').scrollIntoView({block:'start',behavior:'smooth'})}});
+$('gc-content').addEventListener('change',e=>{if(['gc-history-season','gc-history-phase','gc-history-sort'].includes(e.target.id))updateHistoryList()});
 $('gc-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b&&selected){tab=b.dataset.tab;renderDetail()}});
 document.addEventListener('error',e=>{const img=e.target;if(img instanceof HTMLImageElement&&img.classList.contains('gc-headshot'))img.hidden=true},true);
 init();setInterval(()=>init(true),15*60*1000);

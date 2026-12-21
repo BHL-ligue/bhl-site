@@ -135,6 +135,30 @@ export function meetingRecord(list){
  for(const m of list){if(m.winner==='a')wins++;else if(m.winner==='b')losses++;else ties++;aPoints+=m.a.score;bPoints+=m.b.score}
  return {wins,losses,ties,games:list.length,aAvg:list.length?aPoints/list.length:null,bAvg:list.length?bPoints/list.length:null};
 }
+
+/** Descriptive rivalry metrics for documented completed games only. Ties
+ * break winning streaks, and a missing matchup never becomes a zero score. */
+export function rivalryStats(games,closeThreshold=5){
+ const list=[...games].sort((a,b)=>b.season.localeCompare(a.season)||b.period-a.period||(a.phase===b.phase?0:a.phase==='playoff'?-1:1));
+ const phases={regular:meetingRecord(list.filter(g=>g.phase==='regular')),playoff:meetingRecord(list.filter(g=>g.phase==='playoff'))};
+ const bySeason=new Map(),longest={a:0,b:0};
+ let streakSide=null,streakLength=0;
+ for(const g of [...list].reverse()){
+  if(g.winner==='a'||g.winner==='b'){
+   streakLength=g.winner===streakSide?streakLength+1:1;streakSide=g.winner;
+   longest[streakSide]=Math.max(longest[streakSide],streakLength);
+  }else{streakSide=null;streakLength=0}
+ }
+ for(const g of list){if(!bySeason.has(g.season))bySeason.set(g.season,[]);bySeason.get(g.season).push(g)}
+ const maxWin=side=>list.filter(g=>g.winner===side).sort((a,b)=>b.diff-a.diff)[0]||null;
+ return {record:meetingRecord(list),phases,closeThreshold,closeCount:list.filter(g=>g.diff<=closeThreshold).length,
+  avgDiff:list.length?list.reduce((n,g)=>n+g.diff,0)/list.length:null,
+  currentStreak:{side:streakSide,count:streakLength},longest,largest:{a:maxWin('a'),b:maxWin('b')},
+  recent:list.slice(0,5),closest:closestMeetings(list),playoffs:list.filter(g=>g.phase==='playoff'),
+  finals:list.filter(g=>g.phase==='playoff'&&g.round===3).length,
+  seasons:[...bySeason].map(([season,rows])=>({season,...meetingRecord(rows)}))};
+}
+
 export function parseFranchiseRecord(payload,opponent){
  if(!payload?.ok||!Array.isArray(payload.data?.rows))return null;
  const target=franchiseKey(opponent);

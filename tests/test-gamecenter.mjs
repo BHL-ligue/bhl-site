@@ -67,3 +67,21 @@ assert.equal(chartOfficial.length,3);
 console.log('Single chronological chart: overlapping snapshots removed');
 
 assert.equal(chartSeries(chartOfficial,[],{a:148,b:143,at:'2026-12-21T04:59:59Z'},false).length,4);
+
+const {rivalryStats}=await import('../bhl-centre-matchs-model.mjs');
+const sampleRival=[
+ {season:'2026-27',period:3,phase:'regular',a:{score:100},b:{score:97},winner:'a',diff:3},
+ {season:'2026-27',period:2,phase:'regular',a:{score:90},b:{score:90},winner:null,diff:0},
+ {season:'2026-27',period:1,phase:'regular',a:{score:80},b:{score:10},winner:'a',diff:70},
+ {season:'2025-26',period:25,phase:'playoff',round:3,a:{score:80},b:{score:90},winner:'b',diff:10},
+ {season:'2025-26',period:4,phase:'regular',a:{score:80},b:{score:90},winner:'b',diff:10}
+];
+const rr=rivalryStats(sampleRival);
+assert.equal(rr.record.games,5);assert.equal(rr.closeCount,2);assert.equal(rr.finals,1);
+assert.deepEqual(rr.longest,{a:1,b:2});assert.deepEqual(rr.currentStreak,{side:'a',count:1});
+assert.equal(rr.largest.a.diff,70);assert.equal(rr.phases.playoff.losses,1);
+assert.equal(rr.seasons[0].games,3);
+assert.deepEqual(rivalryStats([]).currentStreak,{side:null,count:0});
+assert.equal(rivalryStats([]).avgDiff,null);
+assert.equal(rivalryStats(sampleRival.slice().reverse()).recent[0].period,3);
+console.log('Historical rivalry statistics passed');

@@ -327,3 +327,71 @@ body{background:#edf1f5}
 .gc-heading h1 span{color:#cc0000}
 .gc-heading .gc-update{flex-shrink:0}
 @media(max-width:620px){.gc-heading h1{margin:9px 0}}
+
+/* Rivalités : statistics and records reuse the existing franchise colors. */
+.gc-rival-overview,.gc-rival-playoff,.gc-rival-section-grid{margin-bottom:16px}
+.gc-rival-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.gc-rival-stat{min-width:0;border:1px solid #dce5ed;border-radius:8px;padding:14px;background:linear-gradient(140deg,#f0f5f9,#fff);display:flex;flex-direction:column;gap:5px}
+.gc-rival-stat>strong{font-size:30px;line-height:1.05;letter-spacing:-.05em;font-weight:900;color:#17324b;font-variant-numeric:tabular-nums}
+.gc-rival-stat>span{font-size:12px;font-weight:800;color:#344d65}
+.gc-rival-stat>small{font-size:10px;color:#63778b}
+.gc-rival-context{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.gc-rival-context>div{min-width:0;border:1px solid #e0e6ec;border-radius:9px;padding:13px}
+.gc-rival-team-labels{display:flex;justify-content:space-between;align-items:center;gap:9px;margin:0 0 9px}
+.gc-rival-team-labels>span{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#334b62;min-width:0;overflow-wrap:anywhere}
+.gc-rival-team-labels .gc-logo{width:25px;height:25px;flex:none}
+.gc-rival-balance{padding:8px 0;border-bottom:1px solid #e8edf2}
+.gc-rival-balance:last-child{border:0;padding-bottom:2px}
+.gc-rival-balance-label,.gc-rival-balance-score{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.gc-rival-balance-label strong{font-size:12px;color:#17324b}
+.gc-rival-balance-label small{font-size:10px;color:#62768a}
+.gc-rival-balance-score{margin:5px 0}
+.gc-rival-balance-score strong{font-size:15px;color:#17324b;font-variant-numeric:tabular-nums}
+.gc-rival-balance-score span{font-size:11px;color:#66788b}
+.gc-rival-bar{display:flex;height:7px;overflow:hidden;border-radius:10px;background:#e1e8ee}
+.gc-rival-bar i{display:block;min-width:0}
+.gc-rival-bar .gc-rival-tie{background:#a0aab6}
+.gc-rival-current{border-left:3px solid #c00;padding:8px 10px;border-radius:5px;background:#f6f8fb;margin:0 0 10px}
+.gc-rival-current small,.gc-rival-streaks small{display:block;font-size:10px;color:#63758a}
+.gc-rival-current strong{font-size:16px;color:#17324b}
+.gc-rival-streaks{display:grid;gap:6px}
+.gc-rival-streaks>div{display:flex;align-items:center;gap:8px;padding:7px 8px;background:#f8fafc;border:1px solid #e5ebf0;border-left:3px solid var(--rival-color);border-radius:5px}
+.gc-rival-streaks .gc-logo{width:27px;height:27px;flex:none}
+.gc-rival-streaks>div>span{font-weight:750;font-size:12px;min-width:0}
+.gc-rival-streaks>div>strong{font-size:19px;margin-left:auto;white-space:nowrap;color:#17324b}
+.gc-rival-recent{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.gc-rival-recent-game{min-width:0;display:flex;flex-direction:column;gap:5px;border:1px solid #dfe6ed;border-top:3px solid var(--rival-color);border-radius:7px;padding:9px 10px;background:#f8fafc}
+.gc-rival-recent-game>small{font-size:10px;color:#64778c;line-height:1.25}
+.gc-rival-recent-game>div{display:flex;align-items:center;gap:7px;min-width:0}
+.gc-rival-recent-game .gc-logo{width:25px;height:25px;flex:none}
+.gc-rival-recent-game strong{font-size:12px;color:#213950;overflow-wrap:anywhere}
+.gc-rival-recent-game>span{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;color:#31506d}
+.gc-rival-draw{background:#e3e9ef;border-radius:50%;width:25px;height:25px;display:grid;place-items:center;color:#56697c;font-weight:bold}
+.gc-rival-section-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.gc-rival-biggest{display:grid;gap:14px}
+.gc-rival-biggest h3{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.gc-rival-biggest h3 .gc-logo{width:27px;height:27px}
+.gc-rival-seasons{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.gc-rival-seasons .gc-rival-balance{border:1px solid #e6ebf0;border-radius:6px;padding:9px}
+.gc-rival-filters{display:flex;align-items:end;gap:10px;margin-bottom:13px;flex-wrap:wrap}
+.gc-rival-filters label{display:grid;gap:5px;flex:1;min-width:130px;font-size:12px;font-weight:800;color:#39536b}
+.gc-rival-filters select{width:100%;min-height:38px;border:1px solid #cfd9e3;border-radius:7px;background:#fff;color:#1a3047;padding:8px;font-size:12px}
+.gc-rival-filters .gc-note{flex-basis:100%;margin:0!important}
+.gc-rival-quick{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;border:1px solid #dfe7ef;border-radius:7px;background:#f5f8fb;padding:9px 12px}
+.gc-rival-quick>div{display:flex;align-items:center;gap:8px}
+.gc-rival-quick>div:last-child{justify-content:flex-end}
+.gc-rival-quick .gc-logo{width:28px;height:28px}
+.gc-rival-quick strong{font-size:19px;font-weight:900;color:#17324b}
+.gc-rival-quick>span{font-weight:700;font-size:11px;color:#667a90}
+.gc-rival-quick-streak{margin:7px 0 12px!important;font-size:11px;color:#52677e;font-weight:700;text-align:center}
+@media(max-width:900px){.gc-rival-section-grid,.gc-rival-context{grid-template-columns:1fr}.gc-rival-recent{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){
+ .gc-rival-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .gc-rival-stat{padding:10px}.gc-rival-stat>strong{font-size:25px}
+ .gc-rival-context{gap:10px}.gc-rival-context>div{padding:10px}
+ .gc-rival-recent{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .gc-rival-recent-game{padding:7px 8px}
+ .gc-rival-seasons{grid-template-columns:1fr 1fr;gap:7px}
+ .gc-rival-filters label{min-width:125px}
+ .gc-rival-quick{padding:7px 8px}.gc-rival-quick .gc-logo{width:23px;height:23px}
+}
