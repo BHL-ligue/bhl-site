@@ -97,7 +97,7 @@ export function historicalMeetings(periods,match,currentPeriod,currentSeason,pla
  }
  for(const s of regularArchive?.seasons||[]){
   if(s.season>=currentSeason)continue;
-  for(const p of s.periods||[])for(const g of p.matchups||[])add(s.season,p.period,'regular',null,{id:g.away.teamId,name:g.away.teamName,score:g.away.score},{id:g.home.teamId,name:g.home.teamName,score:g.home.score});
+  for(const p of s.periods||[])for(const g of p.matchups||[])add(s.season,p.period,'regular',null,{id:g.away.teamId,name:g.away.teamName,score:g.away.score},{id:g.home.teamId,name:g.home.teamName,score:g.home.score},g.winner??null);
  }
  for(const s of playoffs?.seasons||[])for(const r of s.rounds||[]){
   if(r.interrupted)continue;
