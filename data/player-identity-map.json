@@ -6606,16 +6606,20 @@
       "onCurrentRoster": true
     },
     "06mb8": {
-      "nhlId": null,
-      "nhlName": null,
-      "nhlTeam": null,
-      "aliases": [],
-      "status": "unresolved",
+      "nhlId": 8484805,
+      "nhlName": "Ben Danford",
+      "nhlTeam": "TOR",
+      "aliases": [
+        "Danford, Ben"
+      ],
+      "status": "confirmed",
       "fantraxName": "Ben Danford",
       "bhlTeam": "Atlanta Thrashers",
       "position": "D",
       "rosterStatus": "ACTIVE",
-      "onCurrentRoster": true
+      "onCurrentRoster": true,
+      "verification": "Existing verified Fantrax ID in data/historical-player-identities.json; official NHL player profile",
+      "verifiedAt": "2026-12-21"
     },
     "04amw": {
       "nhlId": 8480068,
