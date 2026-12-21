@@ -80,7 +80,7 @@ def archive_production(root, snap):
     data = {**production, "season": SEASON, "rosterUpdatedAt": snap["updatedAt"], "players": rows}
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\\n")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
     tmp.replace(path)
     print(f"Archived period {period} production: {len(rows)} starters.")
     return True
