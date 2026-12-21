@@ -1,4 +1,4 @@
-import {finite,gameKey,periodList,matchGroups,statusFor,currentRows,historicalRows,historicalMeetings,closestMeetings,meetingRecord,franchiseKey,franchiseAliases,parseFranchiseRecord,scoreSeries,lineupColumns,lineupValue,fpPerGame} from './bhl-centre-matchs-model.mjs?v=7';
+import {finite,gameKey,periodList,matchGroups,statusFor,currentRows,historicalRows,historicalMeetings,closestMeetings,meetingRecord,franchiseKey,franchiseAliases,parseFranchiseRecord,scoreSeries,chartSeries,lineupColumns,lineupValue,fpPerGame} from './bhl-centre-matchs-model.mjs?v=8';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>finite(v)?v.toLocaleString('fr-CA',{maximumFractionDigits:2}):'—';
@@ -123,7 +123,9 @@ function chart(history,match,p,periodProduction){
  const series=scoreSeries(history,match,p);
  const daily=periodProduction?.period===p?scoreSeries({period:p,samples:periodProduction.dailyScores||[]},match,p):[];
  if(!series.length&&!daily.length)return '<p class="gc-note">Aucun pointage intermédiaire enregistré pour cette période.</p>';
- const all=[...series,...daily].sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
+ const final=p<snap.scoringPeriod&&finite(match.away.score)&&finite(match.home.score);
+ const finalScore=final?{a:match.away.score,b:match.home.score,at:periods.find(row=>row.period===p)?.endDate}:null;
+ const all=chartSeries(series,daily,finalScore,periodProduction?.complete===true);
  // A readable scale, always including zero and allowing negative totals.
  const rawMin=Math.min(0,...all.flatMap(s=>[s.a,s.b])),rawMax=Math.max(1,...all.flatMap(s=>[s.a,s.b]));
  const rough=(rawMax-rawMin)/4,mag=10**Math.floor(Math.log10(rough));
@@ -140,14 +142,21 @@ function chart(history,match,p,periodProduction){
  const readable=c=>{const [r,g,b]=rgb(c);return .2126*r+.7152*g+.0722*b>188?'#'+[r,g,b].map(v=>Math.round(v*.68).toString(16).padStart(2,'0')).join(''):c};
  const colors=teams.map(([,n],i)=>readable(i&&similarity(club(n)[2],club(teams[0][1])[2])<65?club(n)[3]:club(n)[2]));
  const defs='<defs>'+colors.map((color,i)=>'<linearGradient id="gc-area-'+i+'" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="'+color+'" stop-opacity=".13"/><stop offset="100%" stop-color="'+color+'" stop-opacity=".015"/></linearGradient>').join('')+'</defs>';
- // The pale area represents the reconstructed daily series only; no official gaps are filled.
- const areas=teams.map(([k],i)=>daily.length>1&&low>=0?'<polygon fill="url(#gc-area-'+i+')" points="'+x(daily[0]).toFixed(2)+','+y(0).toFixed(2)+' '+daily.map(s=>coords(s,k)).join(' ')+' '+x(daily.at(-1)).toFixed(2)+','+y(0).toFixed(2)+'"/>':'').join('');
+ // Render a single chronological path per team. The source determines the
+ // line style, never a second overlapping curve.
+ const areas=teams.map(([k],i)=>daily.length&&all.length>1&&low>=0?'<polygon fill="url(#gc-area-'+i+')" points="'+x(all[0]).toFixed(2)+','+y(0).toFixed(2)+' '+all.map(s=>coords(s,k)).join(' ')+' '+x(all.at(-1)).toFixed(2)+','+y(0).toFixed(2)+'"/>':'').join('');
  const lines=teams.map(([k,n],i)=>{
   const color=colors[i];
-  const reconstructed=daily.length>1?'<polyline class="gc-chart-reconstructed" fill="none" stroke="'+color+'" stroke-width="2.7" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round" points="'+daily.map(s=>coords(s,k)).join(' ')+'"/>':'';
-  const segments=series.slice(1).map((s,j)=>Date.parse(s.at)-Date.parse(series[j].at)<=36*3600000?'<polyline class="gc-chart-official" fill="none" stroke="'+color+'" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" points="'+coords(series[j],k)+' '+coords(s,k)+'"/>':'').join('');
-  const point=(s,official,j)=>'<circle class="gc-chart-point '+(official?'gc-point-official':'gc-point-daily')+'" cx="'+x(s).toFixed(2)+'" cy="'+y(s[k]).toFixed(2)+'" r="'+(official?(j===series.length-1?4.8:3.4):3.7)+'" fill="'+(official?color:'white')+'" stroke="'+(official?'white':color)+'" stroke-width="'+(official?'1.2':'1.8')+'"><title>'+esc(short(n)+' · '+(official?fmtTime(s.at):fmtDate(s.at))+' : '+num(s[k])+(official?' FPTS (Fantrax)':' FPTS provisoires LNH'))+'</title></circle>';
-  return reconstructed+segments+daily.map((s,j)=>point(s,false,j)).join('')+series.map((s,j)=>point(s,true,j)).join('');
+  const segments=all.slice(1).map((s,j)=>{
+   const prev=all[j],reconstructed=s.source==='daily'||prev.source==='daily';
+   if(Date.parse(s.at)-Date.parse(prev.at)>36*3600000&&!reconstructed)return '';
+   return '<polyline class="'+(reconstructed?'gc-chart-reconstructed':'gc-chart-official')+'" fill="none" stroke="'+color+'" stroke-width="'+(reconstructed?'2.7':'3.6')+'" '+(reconstructed?'stroke-dasharray="6 5" ':'')+'stroke-linecap="round" stroke-linejoin="round" points="'+coords(prev,k)+' '+coords(s,k)+'"/>';
+  }).join('');
+  const point=(s,j)=>{
+   const official=s.source!=='daily',last=s.source==='final';
+   return '<circle class="gc-chart-point '+(official?'gc-point-official':'gc-point-daily')+'" cx="'+x(s).toFixed(2)+'" cy="'+y(s[k]).toFixed(2)+'" r="'+(official?(j===all.length-1?4.8:3.4):3.7)+'" fill="'+(official?color:'white')+'" stroke="'+(official?'white':color)+'" stroke-width="'+(official?'1.2':'1.8')+'"><title>'+esc(short(n)+' · '+(last?'Résultat final officiel Fantrax':official?fmtTime(s.at):fmtDate(s.at))+' : '+num(s[k])+(last?' FPTS':official?' FPTS (Fantrax)':' FPTS provisoires LNH'))+'</title></circle>';
+  };
+  return segments+all.map(point).join('');
  }).join('');
  const grid=Array.from({length:Math.round((high-low)/step)+1},(_,i)=>low+i*step).map(v=>{const yy=y(v);return '<line x1="'+left+'" y1="'+yy+'" x2="'+(w-right)+'" y2="'+yy+'" stroke="'+(v===0?'#a9b8c8':'#e3e9f0')+'" stroke-width="'+(v===0?'1.3':'1')+'"/><text x="'+(left-10)+'" y="'+(yy+4)+'" text-anchor="end" font-size="12" fill="#596b80">'+num(Math.round(v*100)/100)+'</text>'}).join('');
  const tickCount=span>24*3600000?Math.min(7,Math.ceil(span/(24*3600000))+1):span>0?3:1;
@@ -155,10 +164,9 @@ function chart(history,match,p,periodProduction){
  const ticks=tickData.map((t,i)=>'<g class="gc-chart-tick"><line x1="'+x(t).toFixed(2)+'" y1="'+top+'" x2="'+x(t).toFixed(2)+'" y2="'+(h-bottom)+'" stroke="#e7ecf2"/><text x="'+x(t).toFixed(2)+'" y="'+(h-bottom+22)+'" text-anchor="'+(i===0&&tickData.length>1?'start':i===tickData.length-1&&tickData.length>1?'end':'middle')+'" font-size="12" fill="#596b80">'+esc(t.label)+'</text></g>').join('');
  const official=series.length?series.length+' relevés officiels Fantrax · '+esc(fmtTime(series[0].at))+' → '+esc(fmtTime(series.at(-1).at)):'Aucun relevé officiel.';
  const partial=(periodProduction?.unresolved||[]).filter(r=>[match.away.teamName,match.home.teamName].includes(r.team));
- const final=p<snap.scoringPeriod&&finite(match.away.score)&&finite(match.home.score);
  const last=final?{a:match.away.score,b:match.home.score}:series.at(-1)||daily.at(-1);
  const legend='<p class="gc-chart-last">'+(final?'Pointage final officiel Fantrax':series.length?'Dernier relevé Fantrax':'Dernier total provisoire LNH')+'</p><div class="gc-chart-teams">'+teams.map(([k,n],i)=>'<div class="gc-chart-team" style="--chart-team:'+colors[i]+'">'+logo(n)+'<strong>'+esc(short(n))+'</strong><span>'+num(last[k])+' <small>'+ (final||series.length?'FPTS':'FPTS prov.')+'</small></span></div>').join('')+'</div>';
- return legend+'<div class="gc-chart-frame"><svg class="gc-chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Évolution des FPTS : relevés officiels et reconstitution quotidienne si disponible">'+defs+'<rect x="'+left+'" y="'+top+'" width="'+width+'" height="'+height+'" rx="4" fill="#fbfcfe"/>'+ticks+grid+areas+lines+'</svg></div><div class="gc-chart-keys"><span><i class="gc-key-official"></i> Relevé Fantrax</span>'+(daily.length?'<span><i class="gc-key-daily"></i> Reconstitution LNH</span>':'')+'</div><p class="gc-note">'+official+'. Les jours sans relevé officiel ne sont pas interpolés.</p>'+(daily.length?'<p class="gc-note">Pointillés'+(low>=0&&daily.length>1?' et zones ombrées':'')+' : reconstitution quotidienne provisoire LNH, selon l’alignement enregistré pour cette période et les matchs terminés.'+(partial.length?' Joueurs non identifiés : '+esc(partial.map(r=>r.player).join(', '))+'.':'')+' Elle peut différer de Fantrax.</p>':'');
+ return legend+'<div class="gc-chart-frame"><svg class="gc-chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Évolution des FPTS : relevés officiels et reconstitution quotidienne si disponible">'+defs+'<rect x="'+left+'" y="'+top+'" width="'+width+'" height="'+height+'" rx="4" fill="#fbfcfe"/>'+ticks+grid+areas+lines+'</svg></div><div class="gc-chart-keys"><span><i class="gc-key-official"></i> Relevé Fantrax</span>'+(daily.length?'<span><i class="gc-key-daily"></i> Reconstitution LNH</span>':'')+'</div><p class="gc-note">'+official+'. Les relevés qui chevauchent la reconstruction ne sont pas tracés en double.</p>'+(daily.length?'<p class="gc-note">Pointillés : reconstitution quotidienne provisoire LNH, selon l’alignement enregistré pour cette période et les matchs terminés. Le point final d’une période terminée est le résultat officiel Fantrax.'+(partial.length?' Joueurs non identifiés : '+esc(partial.map(r=>r.player).join(', '))+'.':'')+' Elle peut différer de Fantrax.</p>':'');
 }
 async function historyFor(p){if(!historyCache.has(p))historyCache.set(p, get('data/gamecenter/'+season()+'/period-'+p+'.json',true));return historyCache.get(p)}
 function table(rows,group,label){

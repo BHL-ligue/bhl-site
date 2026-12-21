@@ -10,6 +10,10 @@ on:
       - 'scripts/sync-current-period-production.py'
       - 'scripts/bhl_period_production.py'
       - 'bhl-fantrax.html'
+      - 'bhl-centre-matchs.html'
+      - 'bhl-centre-matchs.mjs'
+      - 'bhl-centre-matchs-model.mjs'
+      - 'tests/test-gamecenter.mjs'
       - '.github/workflows/fantrax.yml'
 permissions:
   contents: write

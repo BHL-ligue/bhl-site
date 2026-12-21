@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {finite,periodList,matchGroups,statusFor,currentRows,meetings,scoreSeries,lineupColumns,lineupValue,fpPerGame} from '../bhl-centre-matchs-model.mjs';
+import {finite,periodList,matchGroups,statusFor,currentRows,meetings,scoreSeries,chartSeries,lineupColumns,lineupValue,fpPerGame} from '../bhl-centre-matchs-model.mjs';
 const teams=Array.from({length:16},(_,i)=>({id:String(i),name:'T'+i}));
 const round=shift=>Array.from({length:8},(_,i)=>({away:{teamId:String(i),score:i},home:{teamId:String(8+(i+shift)%8),score:i+1}}));
 const games=[...round(0),...round(1),...round(2)];
@@ -54,3 +54,16 @@ assert.equal(meetingRecord(h2h).wins,1);
 assert.equal(meetingRecord(h2h).losses,1);
 assert.deepEqual(parseFranchiseRecord({ok:true,data:{rows:[['','','BOSTON','22','6','0.786','28']]}},'Cleveland Barons'),{wins:22,losses:6,games:28,ties:0});
 console.log('Franchise history tests passed');
+
+// Overlapping Fantrax snapshots never produce a second line.
+const chartOfficial=[{at:'2026-12-14T12:00:00Z',a:0,b:0},{at:'2026-12-19T18:00:00Z',a:99,b:98},{at:'2026-12-20T23:00:00Z',a:145,b:140}];
+const chartDaily=[{at:'2026-12-15T04:59:59Z',a:12,b:13},{at:'2026-12-20T04:59:59Z',a:110,b:108},{at:'2026-12-21T04:59:59Z',a:149,b:142}];
+const chartFinal=chartSeries(chartOfficial,chartDaily,{a:148,b:143},true);
+assert.deepEqual(chartFinal.map(x=>x.source),['official','daily','daily','final']);
+assert.deepEqual(chartFinal.at(-1),{at:chartDaily.at(-1).at,a:148,b:143,source:'final'});
+assert.equal(chartSeries(chartOfficial,[],null).length,3);
+assert.deepEqual(chartSeries(chartOfficial,chartDaily.slice(0,2),null,false).map(x=>x.source),['official','daily','daily','official']);
+assert.equal(chartOfficial.length,3);
+console.log('Single chronological chart: overlapping snapshots removed');
+
+assert.equal(chartSeries(chartOfficial,[],{a:148,b:143,at:'2026-12-21T04:59:59Z'},false).length,4);

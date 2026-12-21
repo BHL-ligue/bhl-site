@@ -47,6 +47,30 @@ export function scoreSeries(history,match,period){
  return (history.samples||[]).map(s=>({at:s.at,a:s.scores?.[match.away.teamId],b:s.scores?.[match.home.teamId]})).filter(s=>finite(s.a)&&finite(s.b)&&Number.isFinite(Date.parse(s.at))).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
 }
 
+
+// One chronological series: official samples outside the daily coverage only,
+// and the official final result at the last day of a completed period.
+export function chartSeries(official,daily,final=null,complete=false){
+ const clean=(rows,source)=>rows.map(p=>({...p,source})).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
+ let points=clean(official,'official'),days=clean(daily,'daily');
+ if(days.length){
+  const first=Date.parse(days[0].at),last=Date.parse(days.at(-1).at);
+  const before=points.filter(p=>Date.parse(p.at)<first);
+  const after=points.filter(p=>Date.parse(p.at)>last);
+  points=[...before,...days,...(!complete&&after.length?[after.at(-1)]:[])];
+ }
+ if(final&&points.length){
+  // The final result belongs to the end of the period, not a timestamped
+  // Fantrax sample. Do not display the provisional and official final twice.
+  const last=points.at(-1);
+  const at=!(days.length&&complete)&&Date.parse(final.at)>Date.parse(last.at)?final.at:last.at;
+  const point={at,a:final.a,b:final.b,source:'final'};
+  if(at===last.at)points[points.length-1]=point;
+  else points.push(point);
+ }
+ return points;
+}
+
 export const lineupColumns = group => group==='goalie' ?
  [['W','V','Victoires'],['GA','BA','Buts accordés'],['SV','ARR','Arrêts'],['SHO','BL','Blanchissages']] :
  [['G','B','Buts'],['A','A','Passes'],['PTS','PTS','Points LNH (buts et passes)'],['SOG','TIR','Tirs au but'],['Hit','ME','Mises en échec'],['Blk','TB','Tirs bloqués'],['Tk','RP','Rondelles récupérées (takeaways)'],['FOW','MJG','Mises en jeu gagnées']];
