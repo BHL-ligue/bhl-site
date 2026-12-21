@@ -13,17 +13,18 @@ async function liveLeaders(data){
   const response=await fetch('data/production/current-period.json',{cache:'no-store'});
   if(!response.ok)return data;
   const live=await response.json();
+  if(!Number.isInteger(data.completedThroughPeriod)||Number(live.period)!==data.completedThroughPeriod+1)return data;
   const leaders={forward:[],defense:[],goalie:[]};
   const byId=new Map();
-  for(const [group] of groups)for(const p of data.leaders?.[group]||[]){
-   const copy={...p,_group:group};byId.set(String(p.id),copy);
+  for(const p of data.players||groups.flatMap(([g])=>data.leaders?.[g]||[])){
+   const group=groupFor(p);const copy={...p,_group:group};byId.set(String(p.id)+"|"+group,copy);
   }
   for(const p of live.players||[]){
    const id=String(p.id||'');if(!id)continue;
-   let player=byId.get(id);
+   const key=id+"|"+groupFor(p);let player=byId.get(key);
    if(!player){
-    player={id:p.id,name:p.name,fpts:0,positionGroup:p.positionGroup};
-    byId.set(id,player);
+    player={id:p.id,name:p.name,fpts:0,positionGroup:p.positionGroup,nhlId:p.nhlId};
+    byId.set(key,player);
    }
    player.fpts=Number(player.fpts||0)+Number(p.fpts||0);
    player._group=player._group||groupFor(p);

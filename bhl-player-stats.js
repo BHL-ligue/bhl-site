@@ -705,7 +705,7 @@ const bhlHistoricalScorersCache={promise:null};
 async function bhlHistoricalScorers(name,target,fantraxId){
  target.textContent='Chargement des statistiques BHL par saison et équipe…';
  try{
-  if(!bhlHistoricalScorersCache.promise)bhlHistoricalScorersCache.promise=fetch('data/production/scorers.json').then(r=>{if(!r.ok)throw Error('Données non disponibles');return r.json()}).catch(e=>{bhlHistoricalScorersCache.promise=null;throw e});
+  if(!bhlHistoricalScorersCache.promise)bhlHistoricalScorersCache.promise=fetch('data/production/scorers.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Données non disponibles');return r.json()}).catch(e=>{bhlHistoricalScorersCache.promise=null;throw e});
   const data=await bhlHistoricalScorersCache.promise;
   if(!target.isConnected)return;
   let allRows=(data.rows||[]).map((row,index)=>({...row,_index:index}));
@@ -713,7 +713,7 @@ async function bhlHistoricalScorers(name,target,fantraxId){
    const response=await fetch('data/production/current-period.json',{cache:'no-store'});
    if(response.ok){
     const live=await response.json();
-    for(const p of live.players||[])allRows.push({season:'2026-27',phase:'regular',id:p.id,name:p.name,team:p.team,kind:p.positionGroup==='goalie'?'goalie':'skater',positionGroup:p.positionGroup,fpts:Number(p.fpts)||0,starts:Number(p.starts)||1,gp:Number(p.gp)||0,_current:true,_index:allRows.length});
+    if(Number.isInteger(data.completedThroughPeriod)&&Number(live.period)===data.completedThroughPeriod+1)for(const p of live.players||[])allRows.push({season:'2026-27',phase:'regular',id:p.id,name:p.name,team:p.team,kind:p.positionGroup==='goalie'?'goalie':'skater',positionGroup:p.positionGroup,fpts:Number(p.fpts)||0,starts:Number(p.starts)||1,gp:Number(p.gp)||0,_current:true,_index:allRows.length});
    }
   }catch(e){console.warn('Production BHL courante indisponible',e)}
   const grouped=new Map();

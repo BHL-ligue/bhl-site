@@ -250,12 +250,13 @@ async function start(){
   const teamPeriodStats=new Map();
   for(const period of completed){const seen=new Set();for(const game of period.matchups)for(const side of [game.away,game.home]){const id=String(side?.teamId||'');if(!id||seen.has(id))continue;seen.add(id);const stat=teamPeriodStats.get(id)||{periods:0,gp:0,hasGp:true};stat.periods++;if(side.gamesPlayed==null||!Number.isFinite(Number(side.gamesPlayed)))stat.hasGp=false;else stat.gp+=Number(side.gamesPlayed);teamPeriodStats.set(id,stat);}}
   const positionTotals=new Map();
-  let positionPeriods=0;
+  let positionPeriods=0;let canonicalThrough=null;
   try{
    const response=await fetch('data/production/scorers.json',{cache:'no-store'});
    if(!response.ok)throw Error('Archive indisponible');
    const archive=await response.json();
    if(!Array.isArray(archive.rows))throw Error('Archive invalide');
+   canonicalThrough=archive.completedThroughPeriod;
    positionPeriods=Number(archive.coverage?.find(c=>c.season==='2026-27'&&c.phase==='regular')?.periods)||0;
    for(const p of archive.rows){
     if(p.season!=='2026-27'||p.phase!=='regular')continue;
@@ -277,7 +278,7 @@ async function start(){
     const current=await response.json();
     if(Number(current.period)===Number(data.rosterPeriod)&&current.teams&&Array.isArray(current.players)){
      livePeriod=current;
-     for(const [name, groups] of Object.entries(current.teams)){
+     if(Number.isInteger(canonicalThrough)&&Number(current.period)===canonicalThrough+1)for(const [name, groups] of Object.entries(current.teams)){
       const key=String(name).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().trim();
       const total=positionTotals.get(key)||{forward:0,defense:0,goalie:0};
       for(const group of ['forward','defense','goalie'])total[group]+=Number(groups[group])||0;

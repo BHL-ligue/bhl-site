@@ -84,7 +84,7 @@ function hero(){
 }
 async function productionFor(p){
  if(production?.period===p&&p===snap.scoringPeriod)return production;
- if(!productionCache.has(p))productionCache.set(p,get('data/gamecenter/'+season()+'/production-'+p+'.json',true));
+ if(!productionCache.has(p))productionCache.set(p,get('data/production/periods/'+season()+'/period-'+p+'.json',true).then(d=>d||get('data/gamecenter/'+season()+'/production-'+p+'.json',true)));
  const archived=await productionCache.get(p);
  return archived?.season===snap.season&&archived.period===p&&Array.isArray(archived.players)?archived:null;
 }
