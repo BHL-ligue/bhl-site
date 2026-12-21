@@ -196,7 +196,7 @@ function h2hTeamCards(m,r,label){
 }
 function historicalCoverage(archive){
  const complete=(archive?.seasons||[]).filter(s=>s.status==='complete').map(s=>s.season),partial=(archive?.seasons||[]).filter(s=>s.status==='partial'&&s.periods?.length).map(s=>s.season+' ('+s.periods.length+'/'+s.expectedPeriods+' périodes)');
- return 'Pointages officiels Fantrax : saison régulière '+season()+' (périodes terminées), séries 2018-19 à 2025-26'+(complete.length?' et saisons régulières complètes : '+complete.join(', '):'')+'. '+(partial.length?'Archives partielles : '+partial.join(', ')+'. ':'')+(complete.length<8?'Les duels sans pointage officiel ne figurent pas au classement des écarts. ':'')+'Ronde 2019-20 interrompue exclue.';
+ return 'Sources : Fantrax et registre historique BHL. Saison régulière '+season()+' (périodes terminées), séries 2018-19 à 2025-26'+(complete.length===8?' et toutes les saisons régulières de 2018-19 à 2025-26':complete.length?' et saisons régulières complètes : '+complete.join(', '):'')+'. '+(partial.length?'Archives partielles : '+partial.join(', ')+'. ':'')+(complete.length<8?'Les duels sans pointage officiel ne figurent pas au classement des écarts. ':'')+'Ronde 2019-20 interrompue exclue.';
 }
 function past(m,list,archive){
  const top=closestMeetings(list);
