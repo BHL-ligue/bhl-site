@@ -1,0 +1,34 @@
+name: Audit BHL semaine 11 (lecture seule)
+on:
+  push:
+    branches: [audit/week-11-stars]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recalculer exclusivement les partants semaine 11
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import datetime as dt, runpy, json
+          from pathlib import Path
+          m=runpy.run_path("scripts/sync-weekly-stars.py")
+          start,end=dt.date(2026,12,7),dt.date(2026,12,13)
+          roster=m["period_roster"](2026,11,start,end)
+          owners=m["ownership"](roster,m["read"](Path("data/player-identity-map.json"))["players"],m["read"](Path("data/historical-player-identities.json"))["players"])
+          candidates,games=m["collect"](start,end,owners)
+          result={"games":games,"starters":len(owners),"candidates":len(candidates),"selected":m["choose"](candidates)}
+          print("AUDIT_RESULT:"+json.dumps(result,ensure_ascii=False))
+          print("AUDIT_PLAYERS:"+json.dumps([p for p in candidates if p["name"] in {"Timo Meier","Luke Hughes","Nico Hischier","Luke Evangelista","Cole Hutson","Lane Hutson","Alex Laferriere","Jacob Markstrom"}],ensure_ascii=False))
+          for pos in ("LW","C","RW","D","G"):
+              pool=[p for p in candidates if pos in p["eligible"] and p["gp"] >= (1 if pos=="G" else 2)]
+              mp=max(p["fpts"] for p in pool); mr=max(p["fpg"] for p in pool)
+              ranked=sorted([dict(p,rankScore=.6*p["fpts"]/mp+.4*p["fpg"]/mr) for p in pool],key=lambda p:(-p["rankScore"],-p["fpts"],-p["fpg"],p["nhlId"]))
+              print("AUDIT_RANK_"+pos+":"+json.dumps(ranked[:5],ensure_ascii=False))
+          PY
