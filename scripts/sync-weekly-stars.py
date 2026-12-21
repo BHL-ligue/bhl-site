@@ -72,13 +72,20 @@ def merge(latest, proposal):
         new["updatedAt"] = dt.datetime.now(dt.timezone.utc).isoformat()
     return new
 
-def ownership(snapshot, identities):
+def ownership(snapshot, identities, historical=None):
+    historical = historical or {}
     owners = {}
     unresolved = []
     for team in snapshot["teams"]:
         for p in team["players"]:
             fid = str(p["id"]).replace("*", "")
             ident = identities.get(fid, {})
+            if ident.get("status") != "confirmed" or not ident.get("nhlId"):
+                prior = historical.get(fid, {})
+                if (prior.get("status") == "confirmed" and prior.get("nhlId") and
+                    prior.get("fantraxName", "").casefold() == p["name"].casefold() and
+                    (not ident.get("nhlId") or ident["nhlId"] == prior["nhlId"])):
+                    ident = prior  # previously verified exact Fantrax ID and name
             if ident.get("status") != "confirmed" or not ident.get("nhlId"):
                 if p.get("status") == "ACTIVE":
                     unresolved.append(p["name"])
@@ -192,7 +199,8 @@ def main():
             snapshot_at = dt.datetime.fromisoformat(snapshot["updatedAt"].replace("Z","+00:00"))
             if now-snapshot_at > dt.timedelta(hours=36):
                 raise ValueError("Fantrax roster snapshot is stale")
-            owners = ownership(snapshot,read(DATA/"player-identity-map.json")["players"])
+            owners = ownership(snapshot,read(DATA/"player-identity-map.json")["players"],
+                               read(DATA/"historical-player-identities.json")["players"])
             candidates, games = collect(start,end,owners)
             p = {"period":k[0],"start":k[1],"end":k[2],"players":choose(candidates),
                  "candidates":len(candidates),"gamesChecked":games,"complete":True,
