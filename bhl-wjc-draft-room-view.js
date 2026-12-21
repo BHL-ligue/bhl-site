@@ -3,7 +3,7 @@ import {YEAR,available,summary,slug} from './bhl-wjc-draft-model.mjs?v=1';
 export function initWjcDraftRoom(db,root){
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state=null,user=null,admin=false,channel=null,loading=false,busy=false,pending=null,view=location.hash==='#alignements'?'lineups':'available',query='',position='',country='',targetGroup='all',watchGroup='all',rosterId='',message='',messageError=false,bootId=0;
-let simulation=false,liveSnapshot=null;
+let simulation=false,liveSnapshot=null,adminMode=false;
 let archive=null,watchIds=[],watchVersion=null,watchSaving=false,watchDirty=false,watchNotice='';
 const watchNation=()=>state?.config?.teams?.find(t=>t.dgIds.includes(user?.id))?.id;
 const watchKey=()=>user?'bhl-wjc-watchlist-'+YEAR+'-'+(watchNation()||user.id):'';
@@ -60,10 +60,10 @@ root.addEventListener('click',e=>{const a=e.target.closest('a.wjc-draft-ep-name,
 root.addEventListener('touchend',e=>{const a=e.target.closest('a.wjc-draft-ep-name,a.wjc-direct-ep');if(!a||!root.contains(a))return;e.stopPropagation();},true);
 
 const mine=t=>t?.dgIds.includes(user.id);
-const myTurn=()=>state?.status==='open'&&current()&&(admin||mine(current()));
+const myTurn=()=>!!(state&&current()&&((state.status==='open'&&(mine(current())||(admin&&(adminMode||simulation))))||(state.status==='paused'&&admin&&adminMode&&!simulation)));
 function stopChannel(){if(channel){db.removeChannel(channel);channel=null;}}
 function tell(text,error=false){message=text;messageError=error;const el=root.querySelector('#wjc-room-status');if(el){el.textContent=text;el.className='wjc-status '+(error?'error':'ok');}}
-async function boot(){const id=++bootId;stopChannel();state=null;user=null;pending=null;rosterId='';lineups={};lineupEdit=null;lineupError='';lineupLoaded=false;
+async function boot(){const id=++bootId;stopChannel();state=null;user=null;adminMode=false;pending=null;rosterId='';lineups={};lineupEdit=null;lineupError='';lineupLoaded=false;
  const {data:{user:me}}=await db.auth.getUser();if(id!==bootId)return;
  if(!me){root.innerHTML='<section class="wjc-card wjc-login"><h2>Connexion au portail DG</h2><p>Utilise ton compte BHL ou Invité CMJ.</p><form id="wjc-login"><label>Courriel<input name="email" type="email" autocomplete="email" required></label><label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label><button>Se connecter</button></form><p id="wjc-room-status" class="wjc-status" role="status"></p><a href="bhl-espace-dg.html">Compte ou mot de passe oublié →</a></section>';root.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=e.currentTarget.querySelector('button');b.disabled=true;const f=new FormData(e.currentTarget);const {error}=await db.auth.signInWithPassword({email:String(f.get('email')).trim(),password:f.get('password')});if(error){tell(error.message,true);b.disabled=false;}else await boot();};return;}
  const {data:p,error}=await db.from('bhl_profiles').select('role').eq('user_id',me.id).maybeSingle();if(id!==bootId)return;
@@ -105,7 +105,6 @@ function renderDashboard(){
  return '<div class="wjc-draft-progress"><div><b>'+completed+' / '+state.config.order.length+' choix</b><span>'+percent+' %</span></div><progress value="'+completed+'" max="'+(state.config.order.length||1)+'" aria-label="Progression du repêchage"></progress></div>'+
  '<div class="wjc-room-dashboard wjc-live-panels">'+'<section class="wjc-queue"><h3>Prochains choix</h3><ol>'+ (queue||'<li>Ordre complété ou en préparation.</li>')+'</ol></section><section class="wjc-recent"><h3>Dernières sélections</h3><ol>'+(last||'<li>La première sélection apparaîtra ici.</li>')+'</ol></section></div>';
 }
-let adminCorrectionPick='',adminReplacement='',adminNextPlayer='';
 function adminLimit(p,t,excluding=''){
  if(!t||!p)return 'Choix introuvable';
  const g=positionGroup(p),max={F:6,D:3,G:1}[g];
@@ -119,47 +118,63 @@ function adminPlayers(t,excluding){
 function adminOptions(players,selected){
  return '<option value="">Choisir un joueur…</option>'+players.map(p=>'<option value="'+esc(p.id)+'" '+(p.id===selected?'selected':'')+'>'+esc(p.name+' · '+p.position+(p.country?' · '+p.country:''))+'</option>').join('');
 }
+function adminToggle(id){
+ return admin&&!simulation?'<label class="wjc-admin-toggle" for="'+id+'"><input type="checkbox" id="'+id+'" data-admin-mode '+(adminMode?'checked':'')+(busy?' disabled':'')+'> <span>Mode admin</span></label>':'';
+}
 function adminPanel(){
  if(!admin||simulation)return '';
- const status=state.status,next=current(),n=state.selections.length,canCorrect=['paused','complete'].includes(status),canPick=['open','paused'].includes(status)&&next;
- const open=['setup','paused'].includes(status)&&!!next;
- if(!state.selections.some(s=>String(s.pick)===adminCorrectionPick))adminCorrectionPick=String(state.selections.at(-1)?.pick||'');
- const previous=state.selections.find(s=>String(s.pick)===adminCorrectionPick);
- const replacements=previous?adminPlayers(team(previous.teamId),previous.playerId):[];
- const candidates=canPick?adminPlayers(next,''):[];
- if(!replacements.some(p=>p.id===adminReplacement))adminReplacement='';
- if(!candidates.some(p=>p.id===adminNextPlayer))adminNextPlayer='';
- const disabled=busy?' disabled':'';
+ const status=state.status,next=current(),n=state.selections.length,canCorrect=['paused','complete'].includes(status);
  const button=(id,label,enabled,primary=false)=>'<button type="button" id="'+id+'" class="'+(primary?'':'secondary')+'"'+(!enabled||busy?' disabled':'')+'>'+label+'</button>';
- return '<section class="wjc-room-admin" aria-label="Administration du repêchage"><header><div><strong>Administration du repêchage</strong><small>Commandes officielles · réservées à l’admin</small></div><span>'+esc({setup:'En préparation',open:'En cours',paused:'En pause',complete:'Terminé'}[status])+'</span></header><div class="wjc-room-admin-body"><div class="wjc-room-admin-actions">'+button('wjc-admin-open',status==='paused'?'Reprendre le repêchage':'Démarrer le repêchage',open,true)+button('wjc-admin-pause','Mettre en pause',status==='open')+button('wjc-admin-undo','Annuler le dernier choix',canCorrect&&n>0)+button('wjc-sim-start','Simuler le repêchage',true)+'</div><div class="wjc-room-admin-grid"><div class="wjc-room-admin-box"><h3>Choisir pour une équipe</h3><p>'+ (next?'Choix '+(n+1)+' · <b>'+esc(next.name)+'</b>':'Aucun choix restant')+'</p><label>Joueur disponible<select id="wjc-admin-player"'+(!canPick||busy?' disabled':'')+'>'+adminOptions(candidates,adminNextPlayer)+'</select></label>'+button('wjc-admin-pick','Confirmer la sélection',canPick&&!!adminNextPlayer,true)+'<small>Respecte l’ordre officiel; en pause, seul l’admin peut sélectionner.</small></div><div class="wjc-room-admin-box"><h3>Corriger une sélection</h3><label>Choix à modifier<select id="wjc-admin-choice"'+(!canCorrect||!n||busy?' disabled':'')+'><option value="">Aucun choix</option>'+state.selections.map(s=>'<option value="'+s.pick+'" '+(String(s.pick)===adminCorrectionPick?'selected':'')+'>'+esc('#'+s.pick+' · '+(team(s.teamId)?.name||'')+' · '+(player(s.playerId)?.name||''))+'</option>').join('')+'</select></label><label>Nouveau joueur<select id="wjc-admin-replacement"'+(!canCorrect||!previous||busy?' disabled':'')+'>'+adminOptions(replacements,adminReplacement)+'</select></label>'+button('wjc-admin-replace','Remplacer le joueur',canCorrect&&!!previous&&!!adminReplacement,true)+'<small>'+ (status==='open'?'Mets le repêchage en pause pour corriger.':'Le joueur remplacé redevient disponible; le choix conserve son numéro et son équipe.')+'</small></div></div></div></section>';
+ return '<section class="wjc-admin-strip'+(adminMode?' is-active':'')+'" aria-label="Administration du repêchage">'+adminToggle('wjc-admin-mode')+(adminMode?'<div class="wjc-room-admin-actions">'+(['setup','paused'].includes(status)?button('wjc-admin-open',status==='paused'?'Reprendre':'Démarrer le repêchage',!!next,true):status==='open'?button('wjc-admin-pause','Mettre en pause',true,true):'')+button('wjc-admin-undo','Annuler le dernier choix',canCorrect&&n>0)+button('wjc-sim-start','Simuler',true)+'</div><small class="wjc-admin-hint">'+(next&&['open','paused'].includes(status)?'Le + rouge sélectionne pour '+esc(next.name)+' · choix '+(n+1):status==='setup'?'Démarre le repêchage pour sélectionner.':'Repêchage terminé.')+'</small>':'')+'</section>';
 }
-async function adminAction(action,payload,question){
- if(!admin||simulation||busy||loading||!state)return;
- const revision=state.revision,uid=user?.id;
- if(!window.confirm(question))return;
- if(!admin||simulation||busy||user?.id!==uid||state.revision!==revision)return;
+async function adminAction(action,payload,question,expectedRevision=state?.revision){
+ if(!admin||!adminMode||simulation||busy||loading||!state)return;
+ const revision=expectedRevision,uid=user?.id;
+ if(state.revision!==revision){tell('Le repêchage a changé. Réessaie avec les données actualisées.',true);return;}
+ if(question&&!window.confirm(question))return;
+ if(!admin||!adminMode||simulation||busy||user?.id!==uid||state.revision!==revision)return;
  busy=true;pending=null;render();
  try{
   const {error}=await db.rpc('bhl_wjc_action',{p_year:YEAR,p_action:action,p_payload:payload,p_revision:revision});if(error)throw error;
-  adminNextPlayer='';adminReplacement='';
-  tell({open:'Repêchage ouvert.',pause:'Repêchage mis en pause.',undo:'Dernier choix annulé.',pick:'Sélection enregistrée.',admin_pick:'Sélection enregistrée.',replace_pick:'Sélection corrigée.'}[action]||'Action enregistrée.');
+  tell({open:'Repêchage ouvert.',pause:'Repêchage mis en pause.',undo:'Dernier choix annulé.',replace_pick:'Sélection corrigée.'}[action]||'Action enregistrée.');
  }catch(error){tell('Action impossible : '+error.message,true);}
  finally{while(loading)await new Promise(resolve=>setTimeout(resolve,50));await refresh(true);busy=false;if(state)render();}
 }
 function bindAdminPanel(){
  if(!admin||simulation)return;
  const set=(id,fn)=>{const el=root.querySelector('#'+id);if(el)el.onclick=fn;};
- const change=(id,fn)=>{const el=root.querySelector('#'+id);if(el)el.onchange=()=>{fn(el.value);render();};};
- change('wjc-admin-player',v=>{adminNextPlayer=v;});
- change('wjc-admin-choice',v=>{adminCorrectionPick=v;adminReplacement='';});
- change('wjc-admin-replacement',v=>{adminReplacement=v;});
  set('wjc-admin-open',()=>adminAction('open',{},state.status==='paused'?'Reprendre le repêchage officiel ?':'Démarrer le repêchage officiel pour tous les DG ?'));
  set('wjc-admin-pause',()=>adminAction('pause',{},'Mettre le repêchage officiel en pause ?'));
  set('wjc-admin-undo',()=>{const s=state.selections.at(-1);if(s)adminAction('undo',{},'Annuler le dernier choix (#'+s.pick+' · '+player(s.playerId)?.name+') ? Le joueur redeviendra disponible.');});
- set('wjc-admin-pick',()=>{const p=player(adminNextPlayer),t=current();if(p&&t&&['open','paused'].includes(state.status)&&!adminLimit(p,t)&&available(state.config,state.selections).some(x=>x.id===p.id))adminAction(state.status==='paused'?'admin_pick':'pick',{playerId:p.id},'Confirmer la sélection de '+p.name+' pour '+t.name+' (choix '+(state.selections.length+1)+') ?');});
- set('wjc-admin-replace',()=>{const s=state.selections.find(x=>String(x.pick)===adminCorrectionPick),p=player(adminReplacement);if(s&&p&&['paused','complete'].includes(state.status)&&!adminLimit(p,team(s.teamId),s.playerId)&&available(state.config,state.selections).some(x=>x.id===p.id))adminAction('replace_pick',{pick:s.pick,oldPlayerId:s.playerId,playerId:p.id},'Remplacer '+player(s.playerId)?.name+' par '+p.name+' au choix #'+s.pick+' de '+team(s.teamId)?.name+' ?');});
 }
-
+root.addEventListener('change',e=>{
+ if(!e.target.matches('[data-admin-mode]')||!admin||simulation||busy)return;
+ adminMode=e.target.checked;pending=null;render();
+});
+root.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-admin-replace-pick]');
+ if(!btn||!root.contains(btn)||!admin||!adminMode||simulation||busy||loading||!['paused','complete'].includes(state.status))return;
+ const s=state.selections.find(x=>String(x.pick)===btn.dataset.adminReplacePick);
+ if(!s)return;
+ const t=team(s.teamId),old=player(s.playerId),revision=state.revision,uid=user?.id;
+ if(!t||!old)return;
+ const candidates=adminPlayers(t,s.playerId),dialog=document.createElement('dialog');
+ dialog.className='wjc-release-dialog wjc-admin-correction-dialog';
+ dialog.setAttribute('aria-labelledby','wjc-correction-title');
+ dialog.innerHTML='<form method="dialog"><h2 id="wjc-correction-title">Modifier le choix #'+esc(s.pick)+'</h2><p><b>'+esc(t.name)+'</b><br>Joueur actuel : '+esc(old.name)+'</p><label for="wjc-correction-search">Rechercher un joueur</label><input id="wjc-correction-search" type="search" placeholder="Nom du joueur" autocomplete="off"><label for="wjc-correction-player">Nouveau joueur</label><select id="wjc-correction-player">'+adminOptions(candidates,'')+'</select><p class="wjc-correction-note">Le joueur remplacé redeviendra disponible.</p><div class="wjc-release-buttons"><button type="submit" value="cancel">Annuler</button><button type="submit" value="confirm" class="wjc-release-confirm" disabled>Confirmer le remplacement</button></div></form>';
+ const search=dialog.querySelector('input'),select=dialog.querySelector('select'),confirm=dialog.querySelector('[value="confirm"]');
+ search.oninput=()=>{const selected=select.value;select.innerHTML=adminOptions(candidates.filter(p=>norm(p.name).includes(norm(search.value))),selected);confirm.disabled=!select.value;};
+ select.onchange=()=>{confirm.disabled=!select.value;};
+ dialog.addEventListener('close',()=>{
+  const p=player(select.value),confirmed=dialog.returnValue==='confirm';dialog.remove();
+  if(btn.isConnected)btn.focus({preventScroll:true});
+  if(!confirmed)return;
+  if(!admin||!adminMode||simulation||busy||loading||user?.id!==uid||state.revision!==revision||!['paused','complete'].includes(state.status)){tell('Le repêchage a changé. Réessaie avec les données actualisées.',true);return;}
+  if(!p||adminLimit(p,t,s.playerId)||!available(state.config,state.selections).some(x=>x.id===p.id))return;
+  void adminAction('replace_pick',{pick:s.pick,oldPlayerId:s.playerId,playerId:p.id},null,revision);
+ },{once:true});
+ document.body.append(dialog);dialog.showModal();search.focus();
+});
 function render(){
  const active=document.activeElement;
  const focusedId=root.contains(active)?active.id:'';
@@ -176,7 +191,7 @@ function render(){
    bar.querySelector('#wjc-sim-exit').onclick=()=>{if(busy)return;simulation=false;state=liveSnapshot;liveSnapshot=null;pending=null;message='';watchIds=loadWatchLocal();render();void refresh(true);};
   }else{
    bindAdminPanel();
-   root.querySelector('#wjc-sim-start').onclick=()=>{if(busy||loading||watchSaving||watchDirty)return;liveSnapshot=structuredClone(state);simulation=true;reset();};
+   const simStart=root.querySelector('#wjc-sim-start');if(simStart)simStart.onclick=()=>{if(!adminMode||busy||loading||watchSaving||watchDirty)return;liveSnapshot=structuredClone(state);simulation=true;adminMode=false;reset();};
   }
  }
  root.querySelector('#wjc-refresh').onclick=()=>refresh(true);root.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{if(b.dataset.view==='rosters'&&view!=='rosters')rosterId='';view=b.dataset.view;render();});renderContent();renderConfirm();syncStamp();
@@ -205,7 +220,7 @@ async function loadLineups(){
 function beginPick(id){
  if(!myTurn()||busy||!available(state.config,state.selections).some(p=>p.id===id))return;
  const limit=positionLimit(player(id));if(limit){window.alert(limit);return;}
- pending={playerId:id,revision:state.revision};renderConfirm();root.querySelector('#wjc-confirm').focus({preventScroll:true});
+ pending={playerId:id,revision:state.revision,action:state.status==='paused'?'admin_pick':'pick'};renderConfirm();root.querySelector('#wjc-confirm').focus({preventScroll:true});
 }
 function renderLineups(el){
  const countries=lineupCountries();if(!countries.includes(lineupCountry))lineupCountry=countries[0]||'';
@@ -252,7 +267,7 @@ function renderContent(){const el=root.querySelector('#wjc-room-content'),c=stat
  }else if(view==='targets'){
   const targets=(c.targets||[]).filter(p=>targetGroup==='all'||positionGroup(p)===targetGroup);
   el.innerHTML='<h3>Cibles potentielles</h3><p class="muted">Liste préliminaire fournie par l’administration. Ces joueurs ne sont pas encore disponibles pour une sélection.</p>'+groupFilter('targets',targetGroup)+(targets.length?'<div class="wjc-scroll"><table><thead><tr><th>Joueur</th><th>Position</th><th>Naissance</th><th>Pays</th><th>Statut</th><th>Ma liste</th></tr></thead><tbody>'+targets.map(p=>'<tr><td>'+directEpName(p)+'</td><td>'+esc(p.position||'—')+'</td><td>'+esc(p.birthYear||'—')+'</td><td>'+esc(p.country||'—')+'</td><td><span class="wjc-probable-badge">Présence à confirmer</span></td><td>'+watchButton(p)+'</td></tr>').join('')+'</tbody></table></div>':'<p class="wjc-empty">Aucun joueur pour ce filtre.</p>');
- }else if(view==='order')el.innerHTML='<style>.wjc-order-board{border-radius:10px;overflow:auto}.wjc-order-board table{border-collapse:separate;border-spacing:0;width:100%;min-width:540px}.wjc-order-board th{background:#172b40!important;color:white!important;position:sticky;top:0;z-index:2;padding:12px!important}.wjc-order-board td{padding:8px 12px!important;border-bottom:3px solid white!important;color:#172b40!important;background:var(--row-tint)!important}.wjc-order-board td:first-child{border-left:4px solid var(--nation-dark);width:65px;text-align:center}.wjc-order-board .order-number{display:inline-grid;place-items:center;min-width:34px;height:32px;background:var(--nation-dark);color:white;border-radius:5px;font-size:16px;font-weight:800}.wjc-order-board .wjc-team-identity{font-weight:750;gap:9px}.wjc-order-board .wjc-team-identity img{width:42px;height:26px;object-fit:contain}.wjc-order-board .order-player a,.wjc-order-board .order-player span.wjc-draft-name-static{font-weight:750!important;color:#172b40!important;text-decoration:none!important;font-size:15px!important}.wjc-order-board .order-player a:hover{text-decoration:underline!important}.wjc-order-board .wjc-country-flag{width:22px;vertical-align:middle;margin-right:6px}.wjc-order-board .order-current td{background:var(--nation-dark)!important;color:white!important}.wjc-order-board .order-current .order-number{background:#ffffff25}.wjc-order-board .order-current .wjc-team-identity{color:white!important}.wjc-order-board .order-status{font-size:12px;font-weight:700;opacity:.8}.wjc-order-board .order-current .order-status{opacity:1;text-transform:uppercase}@media(max-width:600px){.wjc-order-board td{padding:7px!important}.wjc-order-board .wjc-team-identity img{width:30px}.wjc-order-board .order-player a,.wjc-order-board .order-player span.wjc-draft-name-static{font-size:13px!important}}</style><h3>Ordre du repêchage</h3><div class="wjc-scroll wjc-order-board"><table><thead><tr><th>Choix</th><th>Équipe</th><th>Joueur</th><th>Position</th><th>Pays</th></tr></thead><tbody>'+c.order.map((id,i)=>{const p=player(state.selections[i]?.playerId),t=team(id),[dark,light]=nationColors(t),active=i===state.selections.length&&state.status==='open';return `<tr class="${active?'order-current':''}" style="--nation-dark:${dark};--row-tint:${light}16"><td><span class="order-number">${i+1}</span></td><td><span class="wjc-team-identity">${teamIdentity(t)}</span></td><td class="order-player">${p?profileName(p):'<span class="order-status">'+(active?'● Au tour actuel':'À venir')+'</span>'}</td><td>${esc(p?.position||'—')}</td><td>${p?draftFlag(p.country)+esc(p.country||'—'):'—'}</td></tr>`;}).join('')+'</tbody></table></div>';
+ }else if(view==='order')el.innerHTML='<style>.wjc-order-board{border-radius:10px;overflow:auto}.wjc-order-board table{border-collapse:separate;border-spacing:0;width:100%;min-width:540px}.wjc-order-board th{background:#172b40!important;color:white!important;position:sticky;top:0;z-index:2;padding:12px!important}.wjc-order-board td{padding:8px 12px!important;border-bottom:3px solid white!important;color:#172b40!important;background:var(--row-tint)!important}.wjc-order-board td:first-child{border-left:4px solid var(--nation-dark);width:65px;text-align:center}.wjc-order-board .order-number{display:inline-grid;place-items:center;min-width:34px;height:32px;background:var(--nation-dark);color:white;border-radius:5px;font-size:16px;font-weight:800}.wjc-order-board .wjc-team-identity{font-weight:750;gap:9px}.wjc-order-board .wjc-team-identity img{width:42px;height:26px;object-fit:contain}.wjc-order-board .order-player a,.wjc-order-board .order-player span.wjc-draft-name-static{font-weight:750!important;color:#172b40!important;text-decoration:none!important;font-size:15px!important}.wjc-order-board .order-player a:hover{text-decoration:underline!important}.wjc-order-board .wjc-country-flag{width:22px;vertical-align:middle;margin-right:6px}.wjc-order-board .order-current td{background:var(--nation-dark)!important;color:white!important}.wjc-order-board .order-current .order-number{background:#ffffff25}.wjc-order-board .order-current .wjc-team-identity{color:white!important}.wjc-order-board .order-status{font-size:12px;font-weight:700;opacity:.8}.wjc-order-board .order-current .order-status{opacity:1;text-transform:uppercase}@media(max-width:600px){.wjc-order-board td{padding:7px!important}.wjc-order-board .wjc-team-identity img{width:30px}.wjc-order-board .order-player a,.wjc-order-board .order-player span.wjc-draft-name-static{font-size:13px!important}}</style><div class="wjc-order-header"><h3>Ordre du repêchage</h3>'+adminToggle('wjc-admin-order-mode')+'</div>'+(admin&&adminMode&&!simulation&&state.status==='open'?'<p class="wjc-admin-order-note">Mets le repêchage en pause pour modifier une sélection.</p>':'')+'<div class="wjc-scroll wjc-order-board"><table><thead><tr><th>Choix</th><th>Équipe</th><th>Joueur</th><th>Position</th><th>Pays</th></tr></thead><tbody>'+c.order.map((id,i)=>{const p=player(state.selections[i]?.playerId),t=team(id),[dark,light]=nationColors(t),active=i===state.selections.length&&state.status==='open';return `<tr class="${active?'order-current':''}" style="--nation-dark:${dark};--row-tint:${light}16"><td><span class="order-number">${i+1}</span></td><td><span class="wjc-team-identity">${teamIdentity(t)}</span></td><td class="order-player">${p?profileName(p)+(admin&&adminMode&&!simulation?'<button type="button" class="wjc-admin-edit-pick secondary" data-admin-replace-pick="'+(i+1)+'" '+(!['paused','complete'].includes(state.status)||busy?'disabled':'')+'>Modifier</button>':''):'<span class="order-status">'+(active?'● Au tour actuel':'À venir')+'</span>'}</td><td>${esc(p?.position||'—')}</td><td>${p?draftFlag(p.country)+esc(p.country||'—'):'—'}</td></tr>`;}).join('')+'</tbody></table></div>';
  else{
   const rosterTeams=[...c.teams].sort((a,b)=>a.name.localeCompare(b.name,'fr'));
   if(!rosterTeams.some(t=>t.id===rosterId))rosterId=rosterTeams.find(mine)?.id||rosterTeams[0]?.id||'';
@@ -294,8 +309,8 @@ function renderAvailable(resetTop=false,saved=null){
  el.querySelectorAll('[data-player]').forEach(b=>b.onclick=()=>beginPick(b.dataset.player));
 }
 function renderConfirm(){const el=root.querySelector('#wjc-confirm-area');if(!pending){el.replaceChildren();return;}const p=player(pending.playerId);el.innerHTML=`<div style="position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px"><div class="wjc-confirm" role="dialog" aria-modal="true" aria-labelledby="wjc-confirm-title" style="background:#fff;color:#222;width:min(100%,440px);max-height:90vh;overflow:auto;padding:24px;border-radius:12px;box-shadow:0 12px 40px #0005"><h3 id="wjc-confirm-title">Confirmer la sélection</h3><p>Êtes-vous certain de vouloir repêcher <b>${esc(p.name)}</b> ?</p><p> · ${esc(p.position)} · ${esc(p.country||'Pays non indiqué')}<br>Choix ${state.selections.length+1} pour <b>${esc(current()?.name)}</b>.</p><div class="wjc-row"><button id="wjc-confirm" style="background:#cc0000;color:white" ${busy?'disabled':''}>Confirmer la sélection</button><button id="wjc-cancel" class="secondary" ${busy?'disabled':''}>Annuler</button></div></div></div>`;
- el.querySelector('#wjc-cancel').onclick=()=>{pending=null;renderConfirm();};el.querySelector('#wjc-confirm').onclick=async()=>{if(busy||!pending)return;const limit=positionLimit(player(pending.playerId));if(limit){pending=null;renderConfirm();window.alert(limit);return;}busy=true;const choice={...pending};renderConfirm();
-  try{if(simulation){if(!myTurn()||!available(state.config,state.selections).some(x=>x.id===choice.playerId))throw Error('Choix indisponible');state.selections.push({playerId:choice.playerId,teamId:current().id,pick:state.selections.length+1});state.revision++;if(state.selections.length>=state.config.order.length)state.status='complete';pending=null;tell('Sélection simulée : '+p.name+'.');return;}const {error}=await db.rpc('bhl_wjc_action',{p_year:YEAR,p_action:'pick',p_payload:{playerId:choice.playerId},p_revision:choice.revision});if(error)throw error;pending=null;tell('Sélection enregistrée : '+p.name+'.');await refresh(true);}
+ el.querySelector('#wjc-cancel').onclick=()=>{pending=null;renderConfirm();};el.querySelector('#wjc-confirm').onclick=async()=>{if(busy||!pending||!myTurn()||state.revision!==pending.revision)return;const limit=positionLimit(player(pending.playerId));if(limit){pending=null;renderConfirm();window.alert(limit);return;}busy=true;const choice={...pending};renderConfirm();
+  try{if(simulation){if(!myTurn()||!available(state.config,state.selections).some(x=>x.id===choice.playerId))throw Error('Choix indisponible');state.selections.push({playerId:choice.playerId,teamId:current().id,pick:state.selections.length+1});state.revision++;if(state.selections.length>=state.config.order.length)state.status='complete';pending=null;tell('Sélection simulée : '+p.name+'.');return;}const {error}=await db.rpc('bhl_wjc_action',{p_year:YEAR,p_action:choice.action,p_payload:{playerId:choice.playerId},p_revision:choice.revision});if(error)throw error;pending=null;tell('Sélection enregistrée : '+p.name+'.');await refresh(true);}
   catch(error){pending=null;tell('Sélection non confirmée : '+error.message,true);await refresh(true);}
   finally{busy=false;if(state)render();}
  };
