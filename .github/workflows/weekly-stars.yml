@@ -13,6 +13,7 @@ on:
       - 'tests/test-bhl-periods.py'
       - 'tests/test-weekly-stars-lock.py'
       - 'scripts/sync-weekly-stars.py'
+      - 'data/bhl-weekly-stars.json'
       - '.github/workflows/weekly-stars.yml'
 permissions:
   contents: write
