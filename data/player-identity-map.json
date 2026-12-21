@@ -912,12 +912,17 @@
       "bhlTeam": "Ottawa Senators",
       "position": "RW",
       "nhlTeam": "PIT",
-      "nhlId": null,
-      "nhlName": null,
-      "aliases": [],
-      "status": "unresolved",
+      "nhlId": 8485414,
+      "nhlName": "Ben Kindel",
+      "aliases": [
+        "Benjamin Kindel",
+        "Ben Kindel"
+      ],
+      "status": "confirmed",
       "rosterStatus": "ACTIVE",
-      "onCurrentRoster": true
+      "onCurrentRoster": true,
+      "verification": "Existing verified Fantrax ID in data/historical-player-identities.json; official NHL player profile",
+      "verifiedAt": "2026-12-21"
     },
     "02yjl": {
       "fantraxName": "Leon Draisaitl",
@@ -4650,13 +4655,19 @@
       "fantraxName": "Phillip Tomasino",
       "bhlTeam": "Florida Panthers",
       "position": "RW",
-      "nhlTeam": null,
-      "nhlId": null,
-      "nhlName": null,
-      "aliases": [],
-      "status": "unresolved",
+      "nhlTeam": "OTT",
+      "nhlId": 8481577,
+      "nhlName": "Philip Tomasino",
+      "aliases": [
+        "Phillip Tomasino",
+        "Philip Tomasino",
+        "Phil Tomasino"
+      ],
+      "status": "confirmed",
       "rosterStatus": "RESERVE",
-      "onCurrentRoster": true
+      "onCurrentRoster": true,
+      "verification": "Existing verified Fantrax ID in data/historical-player-identities.json; official NHL player profile",
+      "verifiedAt": "2026-12-21"
     },
     "05tpa": {
       "fantraxName": "Ville Koivunen",
@@ -6063,16 +6074,20 @@
       "onCurrentRoster": true
     },
     "02nqk": {
-      "nhlId": null,
-      "nhlName": null,
-      "nhlTeam": null,
-      "aliases": [],
-      "status": "unresolved",
+      "nhlId": 8476979,
+      "nhlName": "Erik Gustafsson",
+      "nhlTeam": "LAK",
+      "aliases": [
+        "Gustafsson, Erik"
+      ],
+      "status": "confirmed",
       "fantraxName": "Erik Gustafsson",
       "bhlTeam": "Detroit Red Wings",
       "position": "D",
       "rosterStatus": "ACTIVE",
-      "onCurrentRoster": true
+      "onCurrentRoster": true,
+      "verification": "Existing verified Fantrax ID in data/historical-player-identities.json; official NHL player profile",
+      "verifiedAt": "2026-12-21"
     },
     "068a6": {
       "nhlId": 8484421,
@@ -6710,7 +6725,10 @@
     "confirmedNhlIds": [
       "03rgk",
       "048x9",
-      "060v8"
+      "060v8",
+      "06snb",
+      "04zb8",
+      "02nqk"
     ]
   }
 }
