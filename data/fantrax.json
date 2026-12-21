@@ -2,7 +2,7 @@
   "leagueId": "32q8rjpomo2tig1z",
   "leagueName": "BHL Béliveau Hockey League",
   "season": 2026,
-  "updatedAt": "2026-12-21T09:42:30.246736+00:00",
+  "updatedAt": "2026-12-21T19:28:33.526514+00:00",
   "currentOwnership": {
     "02un4": {
       "teamId": "adfljh3wmo2tig2e",
@@ -248,10 +248,6 @@
       "teamId": "4fmu58uhmo2tig2f",
       "teamName": "Toronto Maple Leafs"
     },
-    "02np6": {
-      "teamId": "4fmu58uhmo2tig2f",
-      "teamName": "Toronto Maple Leafs"
-    },
     "05j3d": {
       "teamId": "4fmu58uhmo2tig2f",
       "teamName": "Toronto Maple Leafs"
@@ -412,10 +408,6 @@
       "teamId": "1bn2dvarmo2tig2f",
       "teamName": "Minnesota North Stars"
     },
-    "0222k": {
-      "teamId": "1bn2dvarmo2tig2f",
-      "teamName": "Minnesota North Stars"
-    },
     "02nq2": {
       "teamId": "1bn2dvarmo2tig2f",
       "teamName": "Minnesota North Stars"
@@ -429,6 +421,10 @@
       "teamName": "Minnesota North Stars"
     },
     "074v8": {
+      "teamId": "1bn2dvarmo2tig2f",
+      "teamName": "Minnesota North Stars"
+    },
+    "02np7": {
       "teamId": "1bn2dvarmo2tig2f",
       "teamName": "Minnesota North Stars"
     },
@@ -577,6 +573,10 @@
       "teamName": "Detroit Red Wings"
     },
     "03d12": {
+      "teamId": "fdy3gp6lmo2tig2e",
+      "teamName": "Detroit Red Wings"
+    },
+    "042w1": {
       "teamId": "fdy3gp6lmo2tig2e",
       "teamName": "Detroit Red Wings"
     },
@@ -1104,6 +1104,10 @@
       "teamId": "l9ssazuemo2tig2e",
       "teamName": "New York Rangers"
     },
+    "06pyz": {
+      "teamId": "l9ssazuemo2tig2e",
+      "teamName": "New York Rangers"
+    },
     "03mqg": {
       "teamId": "l9ssazuemo2tig2e",
       "teamName": "New York Rangers"
@@ -1208,10 +1212,6 @@
       "teamId": "69yb2d10mo2tig2e",
       "teamName": "Québec Nordiques"
     },
-    "064mz": {
-      "teamId": "69yb2d10mo2tig2e",
-      "teamName": "Québec Nordiques"
-    },
     "03rjq": {
       "teamId": "69yb2d10mo2tig2e",
       "teamName": "Québec Nordiques"
@@ -1233,6 +1233,10 @@
       "teamName": "Québec Nordiques"
     },
     "01sio": {
+      "teamId": "69yb2d10mo2tig2e",
+      "teamName": "Québec Nordiques"
+    },
+    "05xct": {
       "teamId": "69yb2d10mo2tig2e",
       "teamName": "Québec Nordiques"
     },
@@ -1472,10 +1476,6 @@
       "teamId": "p7f42l5emo2tig2e",
       "teamName": "Atlanta Thrashers"
     },
-    "05lud": {
-      "teamId": "p7f42l5emo2tig2e",
-      "teamName": "Atlanta Thrashers"
-    },
     "05oxs": {
       "teamId": "p7f42l5emo2tig2e",
       "teamName": "Atlanta Thrashers"
@@ -1501,6 +1501,10 @@
       "teamName": "Atlanta Thrashers"
     },
     "039ch": {
+      "teamId": "p7f42l5emo2tig2e",
+      "teamName": "Atlanta Thrashers"
+    },
+    "06s4g": {
       "teamId": "p7f42l5emo2tig2e",
       "teamName": "Atlanta Thrashers"
     },
@@ -1928,10 +1932,6 @@
       "teamId": "bvm8qt4omo2tig2f",
       "teamName": "Anaheim Mighty Ducks"
     },
-    "03wpn": {
-      "teamId": "bvm8qt4omo2tig2f",
-      "teamName": "Anaheim Mighty Ducks"
-    },
     "04f17": {
       "teamId": "bvm8qt4omo2tig2f",
       "teamName": "Anaheim Mighty Ducks"
@@ -1961,6 +1961,10 @@
       "teamName": "Anaheim Mighty Ducks"
     },
     "016g3": {
+      "teamId": "bvm8qt4omo2tig2f",
+      "teamName": "Anaheim Mighty Ducks"
+    },
+    "04ld9": {
       "teamId": "bvm8qt4omo2tig2f",
       "teamName": "Anaheim Mighty Ducks"
     },
@@ -2351,7 +2355,7 @@
           "eligiblePositions": [
             "G"
           ],
-          "status": "RESERVE"
+          "status": "INJURED_RESERVE"
         },
         {
           "id": "05ril",
@@ -2378,7 +2382,7 @@
           "eligiblePositions": [
             "D"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "05yms",
@@ -2516,7 +2520,7 @@
           "eligiblePositions": [
             "D"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "0457b",
@@ -2588,12 +2592,12 @@
         {
           "id": "06axe",
           "name": "Gabe Perreault",
-          "position": "RW",
+          "position": "LW",
           "eligiblePositions": [
             "LW",
             "RW"
           ],
-          "status": "INJURED_RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "06rus",
@@ -2615,22 +2619,13 @@
           "status": "ACTIVE"
         },
         {
-          "id": "02np6",
-          "name": "Jake McCabe",
-          "position": "D",
-          "eligiblePositions": [
-            "D"
-          ],
-          "status": "RESERVE"
-        },
-        {
           "id": "05j3d",
           "name": "Bobby McMann",
           "position": "LW",
           "eligiblePositions": [
             "LW"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "05ui4",
@@ -3011,15 +3006,6 @@
           "status": "RESERVE"
         },
         {
-          "id": "0222k",
-          "name": "Darcy Kuemper",
-          "position": "G",
-          "eligiblePositions": [
-            "G"
-          ],
-          "status": "ACTIVE"
-        },
-        {
           "id": "02nq2",
           "name": "Chandler Stephenson",
           "position": "C",
@@ -3054,6 +3040,15 @@
             "D"
           ],
           "status": "INJURED_RESERVE"
+        },
+        {
+          "id": "02np7",
+          "name": "Anthony Stolarz",
+          "position": "G",
+          "eligiblePositions": [
+            "G"
+          ],
+          "status": "ACTIVE"
         },
         {
           "id": "070fm",
@@ -3246,7 +3241,7 @@
           "eligiblePositions": [
             "LW"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "06fzw",
@@ -3275,7 +3270,7 @@
             "LW",
             "RW"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "05rjy",
@@ -3401,6 +3396,15 @@
           "position": "RW",
           "eligiblePositions": [
             "RW"
+          ],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "042w1",
+          "name": "Joseph Woll",
+          "position": "G",
+          "eligiblePositions": [
+            "G"
           ],
           "status": "ACTIVE"
         },
@@ -4583,7 +4587,7 @@
           "eligiblePositions": [
             "C"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "04ymu",
@@ -4601,7 +4605,7 @@
           "eligiblePositions": [
             "RW"
           ],
-          "status": "RESERVE"
+          "status": "INJURED_RESERVE"
         },
         {
           "id": "02noe",
@@ -4644,13 +4648,22 @@
         {
           "id": "03nfr",
           "name": "Evan Rodrigues",
-          "position": "LW",
+          "position": "RW",
           "eligiblePositions": [
             "LW",
             "RW",
             "C"
           ],
-          "status": "INJURED_RESERVE"
+          "status": "RESERVE"
+        },
+        {
+          "id": "06pyz",
+          "name": "Bill Zonnon",
+          "position": "LW",
+          "eligiblePositions": [
+            "LW"
+          ],
+          "status": "MINORS"
         },
         {
           "id": "03mqg",
@@ -4690,7 +4703,7 @@
             "RW",
             "C"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "04xjf",
@@ -4769,7 +4782,7 @@
             "LW",
             "C"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "071wj",
@@ -4796,7 +4809,7 @@
           "eligiblePositions": [
             "RW"
           ],
-          "status": "RESERVE"
+          "status": "MINORS"
         },
         {
           "id": "02f9l",
@@ -4814,7 +4827,7 @@
           "eligiblePositions": [
             "G"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "051z1",
@@ -4901,15 +4914,6 @@
           "status": "ACTIVE"
         },
         {
-          "id": "064mz",
-          "name": "Charlie Stramel",
-          "position": "RW",
-          "eligiblePositions": [
-            "RW"
-          ],
-          "status": "MINORS"
-        },
-        {
           "id": "03rjq",
           "name": "Matt Roy",
           "position": "D",
@@ -4948,7 +4952,7 @@
         {
           "id": "06bdr",
           "name": "Roman Kantserov",
-          "position": "RW",
+          "position": "LW",
           "eligiblePositions": [
             "LW",
             "RW",
@@ -4962,6 +4966,15 @@
           "position": "RW",
           "eligiblePositions": [
             "RW"
+          ],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "05xct",
+          "name": "Jet Greaves",
+          "position": "G",
+          "eligiblePositions": [
+            "G"
           ],
           "status": "ACTIVE"
         },
@@ -4991,7 +5004,7 @@
           "eligiblePositions": [
             "RW"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "03rfx",
@@ -5528,22 +5541,13 @@
           "status": "RESERVE"
         },
         {
-          "id": "05lud",
-          "name": "Dylan Garand",
-          "position": "G",
-          "eligiblePositions": [
-            "G"
-          ],
-          "status": "RESERVE"
-        },
-        {
           "id": "05oxs",
           "name": "Jakub Dobes",
           "position": "G",
           "eligiblePositions": [
             "G"
           ],
-          "status": "MINORS"
+          "status": "RESERVE"
         },
         {
           "id": "03mkm",
@@ -5600,6 +5604,15 @@
             "RW"
           ],
           "status": "RESERVE"
+        },
+        {
+          "id": "06s4g",
+          "name": "Michal Postava",
+          "position": "G",
+          "eligiblePositions": [
+            "G"
+          ],
+          "status": "MINORS"
         },
         {
           "id": "03as9",
@@ -5972,7 +5985,7 @@
             "LW",
             "C"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "06hcy",
@@ -6019,7 +6032,7 @@
             "LW",
             "C"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "01c13",
@@ -6113,7 +6126,7 @@
             "LW",
             "RW"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "06sqp",
@@ -6150,7 +6163,7 @@
           "eligiblePositions": [
             "C"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "0457f",
@@ -6610,16 +6623,6 @@
           "status": "MINORS"
         },
         {
-          "id": "03wpn",
-          "name": "Brett Howden",
-          "position": "C",
-          "eligiblePositions": [
-            "LW",
-            "C"
-          ],
-          "status": "RESERVE"
-        },
-        {
           "id": "04f17",
           "name": "Fabian Zetterlund",
           "position": "LW",
@@ -6651,7 +6654,7 @@
         {
           "id": "02ybl",
           "name": "Valeri Nichushkin",
-          "position": "RW",
+          "position": "LW",
           "eligiblePositions": [
             "LW",
             "RW"
@@ -6693,6 +6696,16 @@
           "position": "D",
           "eligiblePositions": [
             "D"
+          ],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "04ld9",
+          "name": "Kirby Dach",
+          "position": "RW",
+          "eligiblePositions": [
+            "RW",
+            "C"
           ],
           "status": "ACTIVE"
         },
@@ -6741,7 +6754,7 @@
           "eligiblePositions": [
             "C"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "06imm",
@@ -6802,7 +6815,7 @@
         {
           "id": "051z0",
           "name": "Tim Stutzle",
-          "position": "LW",
+          "position": "C",
           "eligiblePositions": [
             "LW",
             "C"
@@ -37262,10 +37275,22 @@
         "G"
       ]
     },
+    "07azd": {
+      "name": "Nikolai Skryabin",
+      "eligiblePositions": [
+        "G"
+      ]
+    },
     "06oxt": {
       "name": "Matthew Van Blaricom",
       "eligiblePositions": [
         "RW"
+      ]
+    },
+    "07aze": {
+      "name": "Philippe Blais-Savoie",
+      "eligiblePositions": [
+        "D"
       ]
     },
     "06oxq": {
@@ -37278,6 +37303,12 @@
       "name": "Oscar Tellstrom",
       "eligiblePositions": [
         "RW"
+      ]
+    },
+    "07azc": {
+      "name": "Masi Harkonen",
+      "eligiblePositions": [
+        "G"
       ]
     },
     "06oxr": {
@@ -54194,6 +54225,7 @@
     "060jk": {
       "name": "Aleksanteri Kaskimaki",
       "eligiblePositions": [
+        "RW",
         "C"
       ]
     },
@@ -62716,8 +62748,7 @@
         "round": 9,
         "pick": 137,
         "playerId": "03wpn",
-        "teamId": "bvm8qt4omo2tig2f",
-        "playerName": "Brett Howden"
+        "teamId": "bvm8qt4omo2tig2f"
       },
       {
         "round": 9,
@@ -62848,8 +62879,7 @@
         "round": 10,
         "pick": 157,
         "playerId": "02np6",
-        "teamId": "fdy3gp6lmo2tig2e",
-        "playerName": "Jake McCabe"
+        "teamId": "fdy3gp6lmo2tig2e"
       },
       {
         "round": 10,
@@ -62915,8 +62945,7 @@
         "round": 11,
         "pick": 167,
         "playerId": "064mz",
-        "teamId": "69yb2d10mo2tig2e",
-        "playerName": "Charlie Stramel"
+        "teamId": "69yb2d10mo2tig2e"
       },
       {
         "round": 11,
@@ -63007,7 +63036,8 @@
         "round": 12,
         "pick": 181,
         "playerId": "05xct",
-        "teamId": "1bn2dvarmo2tig2f"
+        "teamId": "1bn2dvarmo2tig2f",
+        "playerName": "Jet Greaves"
       },
       {
         "round": 12,
@@ -63248,7 +63278,8 @@
         "round": 14,
         "pick": 218,
         "playerId": "04ld9",
-        "teamId": "p7f42l5emo2tig2e"
+        "teamId": "p7f42l5emo2tig2e",
+        "playerName": "Kirby Dach"
       },
       {
         "round": 14,
@@ -65558,7 +65589,7 @@
       "home": {
         "teamId": "3fyp69fcmo2tig2f",
         "teamName": "Florida Panthers",
-        "score": 129.5
+        "score": 129.4
       }
     },
     {
@@ -65571,7 +65602,7 @@
       "home": {
         "teamId": "gqpb7szpmo2tig2e",
         "teamName": "California Golden Seals",
-        "score": 133.1
+        "score": 133.2
       }
     },
     {
@@ -65605,7 +65636,7 @@
       "away": {
         "teamId": "jbmeb32tmo2tig2e",
         "teamName": "Montréal Canadiens",
-        "score": 168.3
+        "score": 168.1
       },
       "home": {
         "teamId": "b2lquor7mo2tig2e",
@@ -65649,7 +65680,7 @@
       "home": {
         "teamId": "4fmu58uhmo2tig2f",
         "teamName": "Toronto Maple Leafs",
-        "score": 193.25
+        "score": 193.35
       }
     },
     {
@@ -65657,12 +65688,12 @@
       "away": {
         "teamId": "3fyp69fcmo2tig2f",
         "teamName": "Florida Panthers",
-        "score": 129.5
+        "score": 129.4
       },
       "home": {
         "teamId": "gqpb7szpmo2tig2e",
         "teamName": "California Golden Seals",
-        "score": 133.1
+        "score": 133.2
       }
     },
     {
@@ -65722,7 +65753,7 @@
       "away": {
         "teamId": "jbmeb32tmo2tig2e",
         "teamName": "Montréal Canadiens",
-        "score": 168.3
+        "score": 168.1
       },
       "home": {
         "teamId": "p7f42l5emo2tig2e",
@@ -65740,7 +65771,7 @@
       "home": {
         "teamId": "4fmu58uhmo2tig2f",
         "teamName": "Toronto Maple Leafs",
-        "score": 193.25
+        "score": 193.35
       }
     },
     {
@@ -65761,7 +65792,7 @@
       "away": {
         "teamId": "gqpb7szpmo2tig2e",
         "teamName": "California Golden Seals",
-        "score": 133.1
+        "score": 133.2
       },
       "home": {
         "teamId": "uzhvniysmo2tig2e",
@@ -65774,7 +65805,7 @@
       "away": {
         "teamId": "3fyp69fcmo2tig2f",
         "teamName": "Florida Panthers",
-        "score": 129.5
+        "score": 129.4
       },
       "home": {
         "teamId": "1bn2dvarmo2tig2f",
@@ -65831,7 +65862,7 @@
       "home": {
         "teamId": "4fmu58uhmo2tig2f",
         "teamName": "Toronto Maple Leafs",
-        "score": 193.25
+        "score": 193.35
       }
     },
     {
@@ -65839,7 +65870,7 @@
       "away": {
         "teamId": "jbmeb32tmo2tig2e",
         "teamName": "Montréal Canadiens",
-        "score": 168.3
+        "score": 168.1
       },
       "home": {
         "teamId": "pelw39b7mo2tig2f",
@@ -69658,7 +69689,7 @@
           "away": {
             "teamId": "jbmeb32tmo2tig2e",
             "teamName": "Montréal Canadiens",
-            "score": 168.3,
+            "score": 168.1,
             "gamesPlayed": 58
           },
           "home": {
@@ -69678,7 +69709,7 @@
           "home": {
             "teamId": "4fmu58uhmo2tig2f",
             "teamName": "Toronto Maple Leafs",
-            "score": 193.25,
+            "score": 193.35,
             "gamesPlayed": 60
           }
         },
@@ -69728,7 +69759,7 @@
           "away": {
             "teamId": "3fyp69fcmo2tig2f",
             "teamName": "Florida Panthers",
-            "score": 129.5,
+            "score": 129.4,
             "gamesPlayed": 58
           },
           "home": {
@@ -69742,7 +69773,7 @@
           "away": {
             "teamId": "gqpb7szpmo2tig2e",
             "teamName": "California Golden Seals",
-            "score": 133.1,
+            "score": 133.2,
             "gamesPlayed": 54
           },
           "home": {
@@ -69776,7 +69807,7 @@
           "home": {
             "teamId": "4fmu58uhmo2tig2f",
             "teamName": "Toronto Maple Leafs",
-            "score": 193.25,
+            "score": 193.35,
             "gamesPlayed": 60
           }
         },
@@ -69784,7 +69815,7 @@
           "away": {
             "teamId": "jbmeb32tmo2tig2e",
             "teamName": "Montréal Canadiens",
-            "score": 168.3,
+            "score": 168.1,
             "gamesPlayed": 58
           },
           "home": {
@@ -69854,13 +69885,13 @@
           "away": {
             "teamId": "3fyp69fcmo2tig2f",
             "teamName": "Florida Panthers",
-            "score": 129.5,
+            "score": 129.4,
             "gamesPlayed": 58
           },
           "home": {
             "teamId": "gqpb7szpmo2tig2e",
             "teamName": "California Golden Seals",
-            "score": 133.1,
+            "score": 133.2,
             "gamesPlayed": 54
           }
         },
@@ -69874,7 +69905,7 @@
           "home": {
             "teamId": "4fmu58uhmo2tig2f",
             "teamName": "Toronto Maple Leafs",
-            "score": 193.25,
+            "score": 193.35,
             "gamesPlayed": 60
           }
         },
@@ -69910,7 +69941,7 @@
           "away": {
             "teamId": "jbmeb32tmo2tig2e",
             "teamName": "Montréal Canadiens",
-            "score": 168.3,
+            "score": 168.1,
             "gamesPlayed": 58
           },
           "home": {
@@ -69958,7 +69989,7 @@
           "home": {
             "teamId": "gqpb7szpmo2tig2e",
             "teamName": "California Golden Seals",
-            "score": 133.1,
+            "score": 133.2,
             "gamesPlayed": 54
           }
         },
@@ -69972,7 +70003,7 @@
           "home": {
             "teamId": "3fyp69fcmo2tig2f",
             "teamName": "Florida Panthers",
-            "score": 129.5,
+            "score": 129.4,
             "gamesPlayed": 58
           }
         }
@@ -69987,14 +70018,14 @@
           "away": {
             "teamId": "p7f42l5emo2tig2e",
             "teamName": "Atlanta Thrashers",
-            "score": 0.0,
-            "gamesPlayed": 0
+            "score": 0.35,
+            "gamesPlayed": 2
           },
           "home": {
             "teamId": "mmvzhj4amo2tig2e",
             "teamName": "Chicago Blackhawks",
-            "score": 0.0,
-            "gamesPlayed": 0
+            "score": 1.55,
+            "gamesPlayed": 3
           }
         },
         {
@@ -70015,14 +70046,14 @@
           "away": {
             "teamId": "b2lquor7mo2tig2e",
             "teamName": "Colorado Avalanche",
-            "score": 0.0,
-            "gamesPlayed": 0
+            "score": 0.1,
+            "gamesPlayed": 5
           },
           "home": {
             "teamId": "pelw39b7mo2tig2f",
             "teamName": "Ottawa Senators",
-            "score": 0.0,
-            "gamesPlayed": 0
+            "score": 0.6,
+            "gamesPlayed": 2
           }
         },
         {
@@ -70035,8 +70066,8 @@
           "home": {
             "teamId": "bvm8qt4omo2tig2f",
             "teamName": "Anaheim Mighty Ducks",
-            "score": 0.0,
-            "gamesPlayed": 0
+            "score": 0.1,
+            "gamesPlayed": 1
           }
         },
         {
@@ -70050,7 +70081,7 @@
             "teamId": "jbmeb32tmo2tig2e",
             "teamName": "Montréal Canadiens",
             "score": 0.0,
-            "gamesPlayed": 0
+            "gamesPlayed": 3
           }
         },
         {
@@ -70071,22 +70102,22 @@
           "away": {
             "teamId": "3fyp69fcmo2tig2f",
             "teamName": "Florida Panthers",
-            "score": 0.0,
-            "gamesPlayed": 0
+            "score": 0.1,
+            "gamesPlayed": 2
           },
           "home": {
             "teamId": "adfljh3wmo2tig2e",
             "teamName": "Nashville Predators",
             "score": 0.0,
-            "gamesPlayed": 0
+            "gamesPlayed": 1
           }
         },
         {
           "away": {
             "teamId": "l9ssazuemo2tig2e",
             "teamName": "New York Rangers",
-            "score": 0.0,
-            "gamesPlayed": 0
+            "score": 0.2,
+            "gamesPlayed": 1
           },
           "home": {
             "teamId": "69yb2d10mo2tig2e",
@@ -70105,22 +70136,22 @@
           "home": {
             "teamId": "mmvzhj4amo2tig2e",
             "teamName": "Chicago Blackhawks",
-            "score": 0.0,
-            "gamesPlayed": 0
+            "score": 1.55,
+            "gamesPlayed": 3
           }
         },
         {
           "away": {
             "teamId": "b2lquor7mo2tig2e",
             "teamName": "Colorado Avalanche",
-            "score": 0.0,
-            "gamesPlayed": 0
+            "score": 0.1,
+            "gamesPlayed": 5
           },
           "home": {
             "teamId": "p7f42l5emo2tig2e",
             "teamName": "Atlanta Thrashers",
-            "score": 0.0,
-            "gamesPlayed": 0
+            "score": 0.35,
+            "gamesPlayed": 2
           }
         },
         {
@@ -70147,8 +70178,8 @@
           "home": {
             "teamId": "pelw39b7mo2tig2f",
             "teamName": "Ottawa Senators",
-            "score": 0.0,
-            "gamesPlayed": 0
+            "score": 0.6,
+            "gamesPlayed": 2
           }
         },
         {
@@ -70161,30 +70192,30 @@
           "home": {
             "teamId": "bvm8qt4omo2tig2f",
             "teamName": "Anaheim Mighty Ducks",
-            "score": 0.0,
-            "gamesPlayed": 0
+            "score": 0.1,
+            "gamesPlayed": 1
           }
         },
         {
           "away": {
             "teamId": "3fyp69fcmo2tig2f",
             "teamName": "Florida Panthers",
-            "score": 0.0,
-            "gamesPlayed": 0
+            "score": 0.1,
+            "gamesPlayed": 2
           },
           "home": {
             "teamId": "jbmeb32tmo2tig2e",
             "teamName": "Montréal Canadiens",
             "score": 0.0,
-            "gamesPlayed": 0
+            "gamesPlayed": 3
           }
         },
         {
           "away": {
             "teamId": "l9ssazuemo2tig2e",
             "teamName": "New York Rangers",
-            "score": 0.0,
-            "gamesPlayed": 0
+            "score": 0.2,
+            "gamesPlayed": 1
           },
           "home": {
             "teamId": "fdy3gp6lmo2tig2e",
@@ -70204,21 +70235,21 @@
             "teamId": "adfljh3wmo2tig2e",
             "teamName": "Nashville Predators",
             "score": 0.0,
-            "gamesPlayed": 0
+            "gamesPlayed": 1
           }
         },
         {
           "away": {
             "teamId": "b2lquor7mo2tig2e",
             "teamName": "Colorado Avalanche",
-            "score": 0.0,
-            "gamesPlayed": 0
+            "score": 0.1,
+            "gamesPlayed": 5
           },
           "home": {
             "teamId": "mmvzhj4amo2tig2e",
             "teamName": "Chicago Blackhawks",
-            "score": 0.0,
-            "gamesPlayed": 0
+            "score": 1.55,
+            "gamesPlayed": 3
           }
         },
         {
@@ -70245,8 +70276,8 @@
           "home": {
             "teamId": "p7f42l5emo2tig2e",
             "teamName": "Atlanta Thrashers",
-            "score": 0.0,
-            "gamesPlayed": 0
+            "score": 0.35,
+            "gamesPlayed": 2
           }
         },
         {
@@ -70267,28 +70298,28 @@
           "away": {
             "teamId": "3fyp69fcmo2tig2f",
             "teamName": "Florida Panthers",
-            "score": 0.0,
-            "gamesPlayed": 0
+            "score": 0.1,
+            "gamesPlayed": 2
           },
           "home": {
             "teamId": "pelw39b7mo2tig2f",
             "teamName": "Ottawa Senators",
-            "score": 0.0,
-            "gamesPlayed": 0
+            "score": 0.6,
+            "gamesPlayed": 2
           }
         },
         {
           "away": {
             "teamId": "l9ssazuemo2tig2e",
             "teamName": "New York Rangers",
-            "score": 0.0,
-            "gamesPlayed": 0
+            "score": 0.2,
+            "gamesPlayed": 1
           },
           "home": {
             "teamId": "bvm8qt4omo2tig2f",
             "teamName": "Anaheim Mighty Ducks",
-            "score": 0.0,
-            "gamesPlayed": 0
+            "score": 0.1,
+            "gamesPlayed": 1
           }
         },
         {
@@ -70302,7 +70333,7 @@
             "teamId": "jbmeb32tmo2tig2e",
             "teamName": "Montréal Canadiens",
             "score": 0.0,
-            "gamesPlayed": 0
+            "gamesPlayed": 3
           }
         },
         {
@@ -70310,7 +70341,7 @@
             "teamId": "adfljh3wmo2tig2e",
             "teamName": "Nashville Predators",
             "score": 0.0,
-            "gamesPlayed": 0
+            "gamesPlayed": 1
           },
           "home": {
             "teamId": "fdy3gp6lmo2tig2e",
@@ -73776,17 +73807,17 @@
       "teamName": "Colorado Avalanche",
       "rank": 1,
       "points": "33-3-0",
-      "totalPointsFor": 6558.45,
+      "totalPointsFor": 6558.75,
       "winPercentage": 0.917,
       "gamesBack": 0.0,
-      "totalPointsAgainst": 5324.65
+      "totalPointsAgainst": 5326.95
     },
     {
       "teamId": "pelw39b7mo2tig2f",
       "teamName": "Ottawa Senators",
       "rank": 2,
       "points": "28-8-0",
-      "totalPointsFor": 6539.4,
+      "totalPointsFor": 6541.2,
       "winPercentage": 0.778,
       "gamesBack": 5.0,
       "totalPointsAgainst": 5475.1
@@ -73799,17 +73830,17 @@
       "totalPointsFor": 6183.9,
       "winPercentage": 0.75,
       "gamesBack": 6.0,
-      "totalPointsAgainst": 5395.95
+      "totalPointsAgainst": 5397.5
     },
     {
       "teamId": "jbmeb32tmo2tig2e",
       "teamName": "Montréal Canadiens",
       "rank": 4,
       "points": "26-10-0",
-      "totalPointsFor": 6057.75,
+      "totalPointsFor": 6057.15,
       "winPercentage": 0.722,
       "gamesBack": 7.0,
-      "totalPointsAgainst": 5649.75
+      "totalPointsAgainst": 5649.85
     },
     {
       "teamId": "fdy3gp6lmo2tig2e",
@@ -73819,7 +73850,7 @@
       "totalPointsFor": 5948.1,
       "winPercentage": 0.667,
       "gamesBack": 9.0,
-      "totalPointsAgainst": 5438.25
+      "totalPointsAgainst": 5438.55
     },
     {
       "teamId": "69yb2d10mo2tig2e",
@@ -73829,14 +73860,14 @@
       "totalPointsFor": 5747.85,
       "winPercentage": 0.583,
       "gamesBack": 12.0,
-      "totalPointsAgainst": 5451.85
+      "totalPointsAgainst": 5452.15
     },
     {
       "teamId": "4fmu58uhmo2tig2f",
       "teamName": "Toronto Maple Leafs",
       "rank": 7,
       "points": "19-17-0",
-      "totalPointsFor": 5479.05,
+      "totalPointsFor": 5479.35,
       "winPercentage": 0.528,
       "gamesBack": 14.0,
       "totalPointsAgainst": 5513.0
@@ -73846,7 +73877,7 @@
       "teamName": "New York Rangers",
       "rank": 8,
       "points": "18-18-0",
-      "totalPointsFor": 5661.45,
+      "totalPointsFor": 5662.05,
       "winPercentage": 0.5,
       "gamesBack": 15.0,
       "totalPointsAgainst": 5581.5
@@ -73859,7 +73890,7 @@
       "totalPointsFor": 5551.95,
       "winPercentage": 0.444,
       "gamesBack": 17.0,
-      "totalPointsAgainst": 5602.8
+      "totalPointsAgainst": 5602.9
     },
     {
       "teamId": "1bn2dvarmo2tig2f",
@@ -73876,27 +73907,27 @@
       "teamName": "Anaheim Mighty Ducks",
       "rank": 11,
       "points": "11-25-0",
-      "totalPointsFor": 5356.05,
+      "totalPointsFor": 5356.35,
       "winPercentage": 0.306,
       "gamesBack": 22.0,
-      "totalPointsAgainst": 5592.5
+      "totalPointsAgainst": 5592.8
     },
     {
       "teamId": "mmvzhj4amo2tig2e",
       "teamName": "Chicago Blackhawks",
       "rank": 12,
       "points": "11-25-0",
-      "totalPointsFor": 5230.35,
+      "totalPointsFor": 5232.45,
       "winPercentage": 0.306,
       "gamesBack": 22.0,
-      "totalPointsAgainst": 5806.65
+      "totalPointsAgainst": 5807.2
     },
     {
       "teamId": "gqpb7szpmo2tig2e",
       "teamName": "California Golden Seals",
       "rank": 13,
       "points": "11-25-0",
-      "totalPointsFor": 4716.0,
+      "totalPointsFor": 4716.3,
       "winPercentage": 0.306,
       "gamesBack": 22.0,
       "totalPointsAgainst": 5459.8
@@ -73909,7 +73940,7 @@
       "totalPointsFor": 4848.9,
       "winPercentage": 0.278,
       "gamesBack": 23.0,
-      "totalPointsAgainst": 5434.2
+      "totalPointsAgainst": 5435.25
     },
     {
       "teamId": "p7f42l5emo2tig2e",
@@ -73919,7 +73950,7 @@
       "totalPointsFor": 4586.55,
       "winPercentage": 0.25,
       "gamesBack": 24.0,
-      "totalPointsAgainst": 5596.65
+      "totalPointsAgainst": 5598.1
     },
     {
       "teamId": "3fyp69fcmo2tig2f",
@@ -73929,7 +73960,7 @@
       "totalPointsFor": 4657.95,
       "winPercentage": 0.222,
       "gamesBack": 25.0,
-      "totalPointsAgainst": 5416.3
+      "totalPointsAgainst": 5417.0
     }
   ],
   "matchups": [
@@ -73937,14 +73968,14 @@
       "away": {
         "teamId": "p7f42l5emo2tig2e",
         "teamName": "Atlanta Thrashers",
-        "score": 0.0,
-        "gamesPlayed": 0
+        "score": 0.35,
+        "gamesPlayed": 2
       },
       "home": {
         "teamId": "mmvzhj4amo2tig2e",
         "teamName": "Chicago Blackhawks",
-        "score": 0.0,
-        "gamesPlayed": 0
+        "score": 1.55,
+        "gamesPlayed": 3
       }
     },
     {
@@ -73965,14 +73996,14 @@
       "away": {
         "teamId": "b2lquor7mo2tig2e",
         "teamName": "Colorado Avalanche",
-        "score": 0.0,
-        "gamesPlayed": 0
+        "score": 0.1,
+        "gamesPlayed": 5
       },
       "home": {
         "teamId": "pelw39b7mo2tig2f",
         "teamName": "Ottawa Senators",
-        "score": 0.0,
-        "gamesPlayed": 0
+        "score": 0.6,
+        "gamesPlayed": 2
       }
     },
     {
@@ -73985,8 +74016,8 @@
       "home": {
         "teamId": "bvm8qt4omo2tig2f",
         "teamName": "Anaheim Mighty Ducks",
-        "score": 0.0,
-        "gamesPlayed": 0
+        "score": 0.1,
+        "gamesPlayed": 1
       }
     },
     {
@@ -74000,7 +74031,7 @@
         "teamId": "jbmeb32tmo2tig2e",
         "teamName": "Montréal Canadiens",
         "score": 0.0,
-        "gamesPlayed": 0
+        "gamesPlayed": 3
       }
     },
     {
@@ -74021,22 +74052,22 @@
       "away": {
         "teamId": "3fyp69fcmo2tig2f",
         "teamName": "Florida Panthers",
-        "score": 0.0,
-        "gamesPlayed": 0
+        "score": 0.1,
+        "gamesPlayed": 2
       },
       "home": {
         "teamId": "adfljh3wmo2tig2e",
         "teamName": "Nashville Predators",
         "score": 0.0,
-        "gamesPlayed": 0
+        "gamesPlayed": 1
       }
     },
     {
       "away": {
         "teamId": "l9ssazuemo2tig2e",
         "teamName": "New York Rangers",
-        "score": 0.0,
-        "gamesPlayed": 0
+        "score": 0.2,
+        "gamesPlayed": 1
       },
       "home": {
         "teamId": "69yb2d10mo2tig2e",
@@ -74055,22 +74086,22 @@
       "home": {
         "teamId": "mmvzhj4amo2tig2e",
         "teamName": "Chicago Blackhawks",
-        "score": 0.0,
-        "gamesPlayed": 0
+        "score": 1.55,
+        "gamesPlayed": 3
       }
     },
     {
       "away": {
         "teamId": "b2lquor7mo2tig2e",
         "teamName": "Colorado Avalanche",
-        "score": 0.0,
-        "gamesPlayed": 0
+        "score": 0.1,
+        "gamesPlayed": 5
       },
       "home": {
         "teamId": "p7f42l5emo2tig2e",
         "teamName": "Atlanta Thrashers",
-        "score": 0.0,
-        "gamesPlayed": 0
+        "score": 0.35,
+        "gamesPlayed": 2
       }
     },
     {
@@ -74097,8 +74128,8 @@
       "home": {
         "teamId": "pelw39b7mo2tig2f",
         "teamName": "Ottawa Senators",
-        "score": 0.0,
-        "gamesPlayed": 0
+        "score": 0.6,
+        "gamesPlayed": 2
       }
     },
     {
@@ -74111,30 +74142,30 @@
       "home": {
         "teamId": "bvm8qt4omo2tig2f",
         "teamName": "Anaheim Mighty Ducks",
-        "score": 0.0,
-        "gamesPlayed": 0
+        "score": 0.1,
+        "gamesPlayed": 1
       }
     },
     {
       "away": {
         "teamId": "3fyp69fcmo2tig2f",
         "teamName": "Florida Panthers",
-        "score": 0.0,
-        "gamesPlayed": 0
+        "score": 0.1,
+        "gamesPlayed": 2
       },
       "home": {
         "teamId": "jbmeb32tmo2tig2e",
         "teamName": "Montréal Canadiens",
         "score": 0.0,
-        "gamesPlayed": 0
+        "gamesPlayed": 3
       }
     },
     {
       "away": {
         "teamId": "l9ssazuemo2tig2e",
         "teamName": "New York Rangers",
-        "score": 0.0,
-        "gamesPlayed": 0
+        "score": 0.2,
+        "gamesPlayed": 1
       },
       "home": {
         "teamId": "fdy3gp6lmo2tig2e",
@@ -74154,21 +74185,21 @@
         "teamId": "adfljh3wmo2tig2e",
         "teamName": "Nashville Predators",
         "score": 0.0,
-        "gamesPlayed": 0
+        "gamesPlayed": 1
       }
     },
     {
       "away": {
         "teamId": "b2lquor7mo2tig2e",
         "teamName": "Colorado Avalanche",
-        "score": 0.0,
-        "gamesPlayed": 0
+        "score": 0.1,
+        "gamesPlayed": 5
       },
       "home": {
         "teamId": "mmvzhj4amo2tig2e",
         "teamName": "Chicago Blackhawks",
-        "score": 0.0,
-        "gamesPlayed": 0
+        "score": 1.55,
+        "gamesPlayed": 3
       }
     },
     {
@@ -74195,8 +74226,8 @@
       "home": {
         "teamId": "p7f42l5emo2tig2e",
         "teamName": "Atlanta Thrashers",
-        "score": 0.0,
-        "gamesPlayed": 0
+        "score": 0.35,
+        "gamesPlayed": 2
       }
     },
     {
@@ -74217,28 +74248,28 @@
       "away": {
         "teamId": "3fyp69fcmo2tig2f",
         "teamName": "Florida Panthers",
-        "score": 0.0,
-        "gamesPlayed": 0
+        "score": 0.1,
+        "gamesPlayed": 2
       },
       "home": {
         "teamId": "pelw39b7mo2tig2f",
         "teamName": "Ottawa Senators",
-        "score": 0.0,
-        "gamesPlayed": 0
+        "score": 0.6,
+        "gamesPlayed": 2
       }
     },
     {
       "away": {
         "teamId": "l9ssazuemo2tig2e",
         "teamName": "New York Rangers",
-        "score": 0.0,
-        "gamesPlayed": 0
+        "score": 0.2,
+        "gamesPlayed": 1
       },
       "home": {
         "teamId": "bvm8qt4omo2tig2f",
         "teamName": "Anaheim Mighty Ducks",
-        "score": 0.0,
-        "gamesPlayed": 0
+        "score": 0.1,
+        "gamesPlayed": 1
       }
     },
     {
@@ -74252,7 +74283,7 @@
         "teamId": "jbmeb32tmo2tig2e",
         "teamName": "Montréal Canadiens",
         "score": 0.0,
-        "gamesPlayed": 0
+        "gamesPlayed": 3
       }
     },
     {
@@ -74260,7 +74291,7 @@
         "teamId": "adfljh3wmo2tig2e",
         "teamName": "Nashville Predators",
         "score": 0.0,
-        "gamesPlayed": 0
+        "gamesPlayed": 1
       },
       "home": {
         "teamId": "fdy3gp6lmo2tig2e",
