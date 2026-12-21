@@ -29,7 +29,8 @@ const CLUBS={
 };
 const club=n=>CLUBS[key(n)]||[n,'BHLlogo.png','#667382','#172c45'];
 const style=n=>'--club:'+club(n)[2]+';--secondary:'+club(n)[3];
-const logo=n=>'<img class="gc-logo" src="logos/'+club(n)[1]+'" alt="" loading="lazy">';
+const heroLogo=n=>key(n)==='toronto maple leafs'?'toronto-maple-leafs-white.png':club(n)[1];
+const logo=(n,darkBanner=false)=>'<img class="gc-logo" src="logos/'+(darkBanner?heroLogo(n):club(n)[1])+'" alt="" loading="lazy">';
 const statusClass=s=>s==='En cours'?'live':s==='Terminé'?'final':'upcoming';
 const statusLabel=s=>'<span class="gc-status gc-status-'+statusClass(s)+'"><i aria-hidden="true"></i>'+esc(s)+'</span>';
 const teamHeading=t=>'<div class="gc-team-heading" style="'+style(t.teamName)+'">'+logo(t.teamName)+'<h2>'+esc(t.teamName)+'</h2></div>';
@@ -80,7 +81,7 @@ function hero(){
  const diff=ready?Math.abs(a.score-b.score):null;
  const leader=ready&&diff>0?(a.score>b.score?a:b):null;
  const middle=ready?(diff===0?'Égalité':num(diff)+' FPTS d’écart'):'Pointages à venir';
- return '<div class="gc-hero">'+[a,b].map((t,i)=>(i===1?'<div class="gc-hero-center">'+statusLabel(status)+'<span class="gc-hero-period">Période '+period+'</span><span class="gc-hero-versus">VS</span><strong class="gc-gap">'+esc(middle)+'</strong></div>':'')+'<div class="gc-hero-team '+(i?'gc-home':'gc-away')+'" style="'+style(t.teamName)+'"><img class="gc-watermark" src="logos/'+club(t.teamName)[1]+'" alt="" aria-hidden="true">'+logo(t.teamName)+'<div class="gc-hero-info"><h2>'+esc(t.teamName)+'</h2><div class="gc-score">'+score(t)+'</div><small>'+((status!=='À venir'&&finite(t.gamesPlayed))?num(t.gamesPlayed)+' PJ · ':'')+'FPTS</small>'+(leader===t?'<span class="gc-lead">'+(status==='Terminé'?'Gagnant':'En tête')+'</span>':'')+'</div></div>').join('')+'</div>';
+ return '<div class="gc-hero">'+[a,b].map((t,i)=>(i===1?'<div class="gc-hero-center">'+statusLabel(status)+'<span class="gc-hero-period">Période '+period+'</span><span class="gc-hero-versus">VS</span><strong class="gc-gap">'+esc(middle)+'</strong></div>':'')+'<div class="gc-hero-team '+(i?'gc-home':'gc-away')+'" style="'+style(t.teamName)+'"><img class="gc-watermark" src="logos/'+heroLogo(t.teamName)+'" alt="" aria-hidden="true">'+logo(t.teamName,true)+'<div class="gc-hero-info"><h2>'+esc(t.teamName)+'</h2><div class="gc-score">'+score(t)+'</div><small>'+((status!=='À venir'&&finite(t.gamesPlayed))?num(t.gamesPlayed)+' PJ · ':'')+'FPTS</small>'+(leader===t?'<span class="gc-lead">'+(status==='Terminé'?'Gagnant':'En tête')+'</span>':'')+'</div></div>').join('')+'</div>';
 }
 async function productionFor(p){
  if(production?.period===p&&p===snap.scoringPeriod)return production;
