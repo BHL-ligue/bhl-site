@@ -52,7 +52,9 @@ jobs:
         run: |
           git config user.name "BHL Fantrax Sync"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          python scripts/sync-weekly-stars.py --archive-roster || echo "Weekly roster archive unavailable; honours will wait for verified roster"
           git add data/fantrax.json data/player-identity-map.json
+          if [ -d data/weekly-starters ]; then git add data/weekly-starters; fi
           if [ -f data/production/current-period.json ]; then git add data/production/current-period.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Actualiser les données Fantrax"
@@ -69,7 +71,9 @@ jobs:
               cp /tmp/bhl-fantrax-latest.json data/fantrax.json
               cp /tmp/bhl-identities-latest.json data/player-identity-map.json
               if [ -f /tmp/bhl-current-period-latest.json ]; then cp /tmp/bhl-current-period-latest.json data/production/current-period.json; fi
+              python scripts/sync-weekly-stars.py --archive-roster || echo "Weekly roster archive unavailable; honours will wait for verified roster"
               git add data/fantrax.json data/player-identity-map.json
+              if [ -d data/weekly-starters ]; then git add data/weekly-starters; fi
               if [ -f data/production/current-period.json ]; then git add data/production/current-period.json; fi
               if git diff --cached --quiet; then
                 break

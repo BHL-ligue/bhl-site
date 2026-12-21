@@ -17,7 +17,10 @@ DEST = DATA / "bhl-weekly-stars.json"
 SLOTS = ("LW", "C", "RW", "D", "D", "G")
 WEIGHTS = {"G": 3, "A": 2.5, "SOG": .3, "Hit": .1, "Blk": .2, "Tk": .1, "FOW": .05}
 GOALIE = {"W": 4, "GA": -1, "SV": .2, "SHO": 4}
-SOURCE = "NHL completed game boxscores and play-by-play; BHL roster ownership at publication"
+SOURCE = "NHL completed game boxscores and play-by-play; archived ACTIVE Fantrax roster for the selected period"
+OLD_SOURCE = "NHL completed game boxscores and play-by-play; BHL roster ownership at publication"
+# Explicit, one-time administrator-authorized correction of the erroneous period 12.
+CORRECTION_AT = "2026-12-21T22:01:19.071243+00:00"
 SCORING = "60% normalized weekly FPTS + 40% normalized weekly FP/G"
 nhl = runpy.run_path(str(ROOT / "scripts/sync-current-period-production.py"))
 get = nhl["get"]
@@ -32,6 +35,53 @@ def write(path, data):
     tmp = Path(path).with_suffix(".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     tmp.replace(path)
+
+def roster_path(season, period):
+    return DATA / "weekly-starters" / str(season) / f"period-{period}.json"
+
+def starter_snapshot(snapshot):
+    period = snapshot["rosterPeriod"]
+    if period != snapshot["scoringPeriod"]:
+        raise ValueError("Roster and scoring period do not match")
+    teams = [{"id": t["id"], "name": t["name"],
+              "players": [p for p in t["players"] if p.get("status") == "ACTIVE"]}
+             for t in snapshot["teams"]]
+    if len(teams) != 16 or len({t["id"] for t in teams}) != 16 or any(not t["players"] for t in teams):
+        raise ValueError("Incomplete Fantrax roster")
+    ids = [p["id"] for t in teams for p in t["players"]]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Duplicate starter")
+    calendar = next(p for p in snapshot["schedule"] if p["period"] == period)
+    start, end = bhl_periods.window(calendar)
+    at = dt.datetime.fromisoformat(snapshot["updatedAt"].replace("Z", "+00:00"))
+    if at.tzinfo is None or not start <= at.astimezone(bhl_periods.EASTERN).date() <= end + dt.timedelta(days=1):
+        raise ValueError("Roster snapshot outside its period")
+    return {"season":snapshot["season"],"rosterPeriod":period,"scoringPeriod":period,
+            "updatedAt":snapshot["updatedAt"],"start":start.isoformat(),"end":end.isoformat(),"teams":teams}
+
+def archive_roster(snapshot):
+    row = starter_snapshot(snapshot)
+    path = roster_path(row["season"],row["rosterPeriod"])
+    if path.exists():
+        old = read(path)
+        if dt.datetime.fromisoformat(old["updatedAt"].replace("Z","+00:00")) >= dt.datetime.fromisoformat(row["updatedAt"].replace("Z","+00:00")):
+            return
+    path.parent.mkdir(parents=True,exist_ok=True)
+    write(path,row)
+
+def period_roster(season, period, start, end):
+    row = read(roster_path(season,period))
+    if (row["season"],row["rosterPeriod"],row["scoringPeriod"],row["start"],row["end"]) != (season,period,period,start.isoformat(),end.isoformat()):
+        raise ValueError("Archived roster does not match period")
+    at = dt.datetime.fromisoformat(row["updatedAt"].replace("Z","+00:00"))
+    if not end <= at.astimezone(bhl_periods.EASTERN).date() <= end+dt.timedelta(days=1):
+        raise ValueError("No end-of-period roster; publication deferred")
+    if len(row["teams"]) != 16 or any(not t["players"] or any(p.get("status") != "ACTIVE" for p in t["players"]) for t in row["teams"]):
+        raise ValueError("Invalid archived active roster")
+    return row
+
+def correctable(row):
+    return row.get("period")==12 and row.get("publishedAt")==CORRECTION_AT and row.get("source")==OLD_SOURCE
 
 def key(p):
     return (p["period"], p["start"], p["end"])
@@ -64,7 +114,7 @@ def merge(latest, proposal):
         validate(p)
         if any(x["period"] == p["period"] and key(x) != key(p) for x in rows.values()):
             raise ValueError("Period dates disagree; refusing to overwrite")
-        if key(p) not in rows:
+        if key(p) not in rows or (correctable(rows[key(p)]) and p.get("replacesPublishedAt")==CORRECTION_AT and p.get("source")==SOURCE):
             rows[key(p)] = {**p, "locked": True}
     new = {**latest, "season": proposal["season"], "source": SOURCE, "scoring": SCORING,
            "periods": sorted(rows.values(), key=lambda p: p["period"])}
@@ -78,6 +128,8 @@ def ownership(snapshot, identities, historical=None):
     unresolved = []
     for team in snapshot["teams"]:
         for p in team["players"]:
+            if p.get("status") != "ACTIVE":
+                continue
             fid = str(p["id"]).replace("*", "")
             ident = identities.get(fid, {})
             if ident.get("status") != "confirmed" or not ident.get("nhlId"):
@@ -187,7 +239,8 @@ def main():
     calendar = {(p["period"], *(v.isoformat() for v in bhl_periods.window(p))) for p in periods}
     if any(key(p) not in calendar for p in latest["periods"]):
         raise ValueError("Existing honour dates do not match current season")
-    existing = {key(p) for p in latest["periods"]}
+    existing = {key(p) for p in latest["periods"] if not correctable(p)}
+    corrections = {key(p) for p in latest["periods"] if correctable(p)}
     result = {"season":season,"periods":[]}
     now = dt.datetime.now(dt.timezone.utc)
     for period in periods:
@@ -196,16 +249,17 @@ def main():
         if k in existing or not bhl_periods.complete(period, now):
             continue
         try:
-            snapshot_at = dt.datetime.fromisoformat(snapshot["updatedAt"].replace("Z","+00:00"))
-            if now-snapshot_at > dt.timedelta(hours=36):
-                raise ValueError("Fantrax roster snapshot is stale")
-            owners = ownership(snapshot,read(DATA/"player-identity-map.json")["players"],
+            roster = period_roster(season,k[0],start,end)
+            owners = ownership(roster,read(DATA/"player-identity-map.json")["players"],
                                read(DATA/"historical-player-identities.json")["players"])
             candidates, games = collect(start,end,owners)
             p = {"period":k[0],"start":k[1],"end":k[2],"players":choose(candidates),
                  "candidates":len(candidates),"gamesChecked":games,"complete":True,
-                 "publishedAt":now.isoformat(),"rosterUpdatedAt":snapshot["updatedAt"],
+                 "publishedAt":now.isoformat(),"rosterUpdatedAt":roster["updatedAt"],"starterCount":len(owners),
                  "source":SOURCE,"locked":True}
+            if k in corrections:
+                p["replacesPublishedAt"] = CORRECTION_AT
+                p["correctionReason"] = "Restrict to period 12 Fantrax active starters"
             result["periods"].append(validate(p))
             print(f"Official selection {k[0]}: {games} completed NHL games, {len(candidates)} candidates.")
         except (OSError, ValueError, KeyError, TypeError) as exc:
@@ -218,5 +272,7 @@ def main():
 if __name__ == "__main__":
     if len(sys.argv)==3 and sys.argv[1]=="--merge":
         write(DEST,merge(read(DEST),read(sys.argv[2])))
+    elif len(sys.argv)==2 and sys.argv[1]=="--archive-roster":
+        archive_roster(read(DATA/"fantrax.json"))
     else:
         main()

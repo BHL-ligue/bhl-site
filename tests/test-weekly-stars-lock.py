@@ -37,3 +37,19 @@ try: mod["collect"](dt.date(2026,12,20),dt.date(2026,12,20),{})
 except ValueError: pass
 else: raise AssertionError("Should reject unfinished game")
 print("Weekly honours: immutable publication, conflict protection, unfinished-game guard OK.")
+
+# Only ACTIVE players in the archived period may qualify.
+snapshot={"teams":[{"name":"Team","players":[{"id":"a","name":"Starter","status":"ACTIVE","position":"G"},
+    {"id":"b","name":"Backup","status":"RESERVE","position":"G"}]}]}
+identities={"a":{"status":"confirmed","nhlId":1},"b":{"status":"confirmed","nhlId":2}}
+assert set(mod["ownership"](snapshot,identities))=={"1"}
+old12=copy.deepcopy(new)
+old12.update(publishedAt=mod["CORRECTION_AT"],source=mod["OLD_SOURCE"])
+fixed=copy.deepcopy(new)
+fixed.update(publishedAt="new",source=mod["SOURCE"],replacesPublishedAt=mod["CORRECTION_AT"])
+base={"season":2026,"periods":[old12]}
+corrected=merge(base,{"season":2026,"periods":[fixed]})
+assert corrected["periods"][0]["publishedAt"]=="new"
+assert merge(corrected,{"season":2026,"periods":[fixed]})==corrected
+assert merge({"season":2026,"periods":[dict(old12,publishedAt="manual")]},{"season":2026,"periods":[fixed]})["periods"][0]["publishedAt"]=="manual"
+print("Starter-only eligibility and one-time period 12 correction OK.")
