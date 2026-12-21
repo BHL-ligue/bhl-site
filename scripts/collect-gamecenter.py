@@ -43,6 +43,49 @@ def prepare(snapshot):
         raise ValueError("Incomplete score snapshot")
     return period, {"at": at.astimezone(dt.timezone.utc).isoformat(), "scores": scores}
 
+def archive_production(root, snap):
+    # Preserve each period independently of the rolling current-period file.
+    if snap.get("season") != SEASON or snap.get("leagueId") != LEAGUE:
+        return False
+    period = snap.get("scoringPeriod")
+    source = root / "data/production/current-period.json"
+    if snap.get("rosterPeriod") != period or not source.exists():
+        return False
+    production = json.loads(source.read_text())
+    if production.get("period") != period or not production.get("players"):
+        return False
+    updated = dt.datetime.fromisoformat(production["updatedAt"])
+    path = root / f"data/gamecenter/{SEASON}-{str(SEASON+1)[-2:]}/production-{period}.json"
+    if path.exists():
+        old = json.loads(path.read_text())
+        if old.get("season") != SEASON or old.get("period") != period:
+            raise ValueError("Unexpected production destination")
+        if dt.datetime.fromisoformat(old["updatedAt"]) >= updated or old.get("gamesChecked", 0) > production.get("gamesChecked", 0):
+            return False
+    stats = {(r["team"], r["id"]): r for r in production["players"]}
+    rows = []
+    for team in snap["teams"]:
+        for player in team["players"]:
+            if player.get("status") != "ACTIVE":
+                continue
+            row = stats.get((team["name"], player["id"]), {})
+            position = player["position"]
+            rows.append({**row, "team": team["name"], "id": player["id"], "name": player["name"],
+                         "position": position, "positionGroup": row.get("positionGroup") or
+                         ("goalie" if position == "G" else "defense" if position == "D" else "forward"),
+                         "fpts": row.get("fpts"), "gp": row.get("gp"), "stats": row.get("stats")})
+    if not rows or not stats.keys() <= {(r["team"], r["id"]) for r in rows}:
+        print("Production not archived: roster and production do not match.")
+        return False
+    data = {**production, "season": SEASON, "rosterUpdatedAt": snap["updatedAt"], "players": rows}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\\n")
+    tmp.replace(path)
+    print(f"Archived period {period} production: {len(rows)} starters.")
+    return True
+
+
 def collect(root):
     snap = json.loads((root / "data/fantrax.json").read_text())
     result = prepare(snap)
@@ -50,6 +93,7 @@ def collect(root):
         print("No collection: league or season not configured.")
         return False
     period, sample = result
+    archived = archive_production(root, snap)
     path = root / f"data/gamecenter/{SEASON}-{str(SEASON+1)[-2:]}/period-{period}.json"
     data = json.loads(path.read_text()) if path.exists() else {
         "schemaVersion": 1, "season": SEASON, "period": period,
@@ -59,10 +103,10 @@ def collect(root):
         raise ValueError("Unexpected destination")
     if any(s["at"] == sample["at"] for s in data["samples"]):
         print("Snapshot already recorded.")
-        return False
+        return archived
     if data["samples"] and sample["at"] < max(s["at"] for s in data["samples"]):
         print("Older snapshot ignored.")
-        return False
+        return archived
     data["samples"].append(sample)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
