@@ -1,3 +1,4 @@
+# Recalcul après validation du format JSON.
 name: Centre des matchs — Recalcul ponctuel période 12
 on:
   push:
