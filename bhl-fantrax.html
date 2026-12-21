@@ -154,7 +154,7 @@
  const previous=selector.value,followLatest=!periods.length||previous===String(periods[0]?.period);
  return fetch('data/bhl-weekly-stars.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('not published');return r.json()}).then(data=>{
   periods=(data.periods||[]).filter(p=>p.complete===true&&Array.isArray(p.players)&&p.players.length>0).sort((a,b)=>b.period-a.period);
-  selector.replaceChildren(...periods.map(p=>new Option('Période '+p.period+' · '+p.start+' au '+p.end+(p.complete?'':' (en cours)'),String(p.period))));
+  selector.replaceChildren(...periods.map(p=>new Option('Période '+p.period+' · '+p.start+' au '+p.end+(p.locked?' · Officiel':p.complete?'':' (en cours)'),String(p.period))));
   if(!followLatest&&periods.some(p=>String(p.period)===previous))selector.value=previous;
   render();
  }).catch(()=>{if(!periods.length){body.className='bhl-stars-empty';body.textContent='Les sélections hebdomadaires seront disponibles après la première synchronisation officielle.';}}).finally(()=>{starsLoading=false;});

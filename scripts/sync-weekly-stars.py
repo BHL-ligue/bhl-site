@@ -1,132 +1,214 @@
-"""Generate BHL weekly stars using official NHL regular-season reports.
-No fabricated stats: a period is published only when every required NHL report succeeds.
+"""Publish BHL weekly honours once, using completed NHL game boxscores.
+Existing published selections are immutable during automatic runs.
+A deliberate, reviewed repository edit is the route for official corrections.
 """
 import datetime as dt
-import bhl_periods
 import json
-import urllib.parse
-import urllib.request
+import math
+import runpy
+import sys
+from collections import defaultdict
 from pathlib import Path
+import bhl_periods
 
-ROOT=Path(__file__).resolve().parents[1]
-DATA=ROOT/"data"
-WEIGHTS={"goals":3,"assists":2.5,"shots":.3,"hits":.1,"blockedShotAttempts":.2,"takeaways":.1,"faceoffWins":.05}
-def fetch(url):
-    req=urllib.request.Request(url,headers={"User-Agent":"BHL-weekly-stars/1.0","Accept":"application/json"})
-    with urllib.request.urlopen(req,timeout=35) as response:return json.load(response)
-def report(kind,report_name,season,start,end):
-    expression=f'gameDate>="{start}" and gameDate<="{end} 23:59:59" and gameTypeId=2'
-    base=f"https://api.nhle.com/stats/rest/en/{kind}/{report_name}"
-    rows=[];offset=0
-    while True:
-        query=urllib.parse.urlencode({"cayenneExp":expression,"isAggregate":"true","isGame":"true","start":offset,"limit":500})
-        result=fetch(base+"?"+query)
-        batch=result.get("data",[])
-        rows.extend(batch)
-        if not batch or len(rows)>=int(result.get("total",len(rows))):break
-        offset+=len(batch)
-        if offset>3000:raise RuntimeError("NHL report pagination exceeded")
-    return {str(row["playerId"]):row for row in rows if row.get("playerId")}
-def number(row,*names):
-    for name in names:
-        value=row.get(name)
-        if value is not None:
-            try:return float(value)
-            except (ValueError,TypeError):pass
-    return None
-def score(skater,rt,fo):
-    # NHL reports can omit a category when its value is zero or when
-    # faceoff statistics are embedded in the skater summary.
-    values=[
-        number(skater,"goals"),
-        number(skater,"assists"),
-        number(skater,"shots","shotsOnGoal"),
-        number(rt,"hits"),
-        number(rt,"blockedShotAttempts","blockedShots"),
-        number(rt,"takeaways"),
-        number(fo,"faceoffWins","faceoffsWon")
-    ]
-    if values[0] is None or values[1] is None or values[2] is None:
-        return None
-    values=[v if v is not None else 0 for v in values]
-    return round(sum(v*w for v,w in zip(values,[3,2.5,.3,.1,.2,.1,.05])),2)
-def goalie_score(row):
-    values=[number(row,"wins"),number(row,"goalsAgainst"),number(row,"saves"),number(row,"shutouts")]
-    if any(v is None for v in values):return None
-    return round(sum(v*w for v,w in zip(values,[4,-1,.2,4])),2)
-def date_only(s):return dt.datetime.fromisoformat(s).date()
-def main():
-    fantrax=json.loads((DATA/"fantrax.json").read_text())
-    identities=json.loads((DATA/"player-identity-map.json").read_text()).get("players",{})
-    period_list=fantrax.get("schedule",[])
-    if not period_list:raise RuntimeError("No Fantrax scoring schedule")
-    season=f"{fantrax['season']}{fantrax['season']+1}"
-    owners={}
-    for team in fantrax["teams"]:
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+DEST = DATA / "bhl-weekly-stars.json"
+SLOTS = ("LW", "C", "RW", "D", "D", "G")
+WEIGHTS = {"G": 3, "A": 2.5, "SOG": .3, "Hit": .1, "Blk": .2, "Tk": .1, "FOW": .05}
+GOALIE = {"W": 4, "GA": -1, "SV": .2, "SHO": 4}
+SOURCE = "NHL completed game boxscores and play-by-play; BHL roster ownership at publication"
+SCORING = "60% normalized weekly FPTS + 40% normalized weekly FP/G"
+nhl = runpy.run_path(str(ROOT / "scripts/sync-current-period-production.py"))
+get = nhl["get"]
+API = nhl["API"]
+faceoff_wins = nhl["faceoff_wins"]
+game_categories = nhl["game_categories"]
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+def write(path, data):
+    tmp = Path(path).with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+def key(p):
+    return (p["period"], p["start"], p["end"])
+
+def validate(p):
+    players = p["players"]
+    if p.get("complete") is not True or [x["slot"] for x in players] != list(SLOTS):
+        raise ValueError(f"Incomplete published stars: {key(p)}")
+    if len({x["nhlId"] for x in players}) != 6 or len({x["id"] for x in players}) != 6:
+        raise ValueError("Duplicate player in selection")
+    for x in players:
+        if not all(type(x[k]) in (int, float) and math.isfinite(x[k]) for k in ("gp","fpts","fpg")):
+            raise ValueError("Invalid player production")
+        if x["gp"] < (1 if x["slot"] == "G" else 2) or x["slot"] not in x["eligible"]:
+            raise ValueError("Ineligible selection")
+    return p
+
+def merge(latest, proposal):
+    # First published selection wins, even if a newer run calculated something else.
+    # An explicit change already on main must never be undone by an overlapping run.
+    if latest.get("season") not in (None, proposal["season"]):
+        raise ValueError("Archive previous season before publishing a new season")
+    rows = {}
+    for p in latest["periods"]:
+        validate(p)
+        if key(p) in rows or any(x["period"] == p["period"] for x in rows.values()):
+            raise ValueError("Duplicate historical period")
+        rows[key(p)] = {**p, "locked": True}
+    for p in proposal["periods"]:
+        validate(p)
+        if any(x["period"] == p["period"] and key(x) != key(p) for x in rows.values()):
+            raise ValueError("Period dates disagree; refusing to overwrite")
+        if key(p) not in rows:
+            rows[key(p)] = {**p, "locked": True}
+    new = {**latest, "season": proposal["season"], "source": SOURCE, "scoring": SCORING,
+           "periods": sorted(rows.values(), key=lambda p: p["period"])}
+    if new != latest:
+        new["updatedAt"] = dt.datetime.now(dt.timezone.utc).isoformat()
+    return new
+
+def ownership(snapshot, identities):
+    owners = {}
+    unresolved = []
+    for team in snapshot["teams"]:
         for p in team["players"]:
-            ident=identities.get(str(p["id"]).replace("*",""),{})
-            nhl=ident.get("nhlId")
-            if ident.get("status")=="confirmed" and nhl:
-                owners[str(nhl)]={"id":str(p["id"]).replace("*",""),"name":p["name"],
-                    "team":team["name"],"position":p.get("position",""),
-                    "eligible":p.get("eligiblePositions") or [p.get("position","")]}
-    output=[]
-    # NHL reports have calendar-date boundaries, while Fantrax periods use
-    # a local timezone offset. Convert to the NHL's Eastern date.
-    for period in period_list:
-        start,end=bhl_periods.window(period)
-        # Keep the opening date: Fantrax periods begin before NHL evening games.
-        first=start.isoformat()
-        last=end.isoformat()
-        if not bhl_periods.complete(period):continue
-        try:
-            sk=report("skater","summary",season,first,last)
-            try:
-                rt=report("skater","realtime",season,first,last)
-            except (OSError,ValueError,KeyError) as exc:
-                print(f"Period {period['period']}: realtime report unavailable ({exc}); using zero for missing values")
-                rt={}
-            try:
-                fo=report("skater","faceoffwins",season,first,last)
-            except (OSError,ValueError,KeyError) as exc:
-                print(f"Period {period['period']}: faceoff report unavailable ({exc}); using zero for missing values")
-                fo={}
-            go=report("goalie","summary",season,first,last)
-        except (OSError,ValueError,KeyError) as exc:
-            print(f"Period {period['period']}: skipped due to NHL data error: {exc}")
+            fid = str(p["id"]).replace("*", "")
+            ident = identities.get(fid, {})
+            if ident.get("status") != "confirmed" or not ident.get("nhlId"):
+                if p.get("status") == "ACTIVE":
+                    unresolved.append(p["name"])
+                continue
+            nid = str(ident["nhlId"])
+            if nid in owners:
+                raise ValueError("Duplicate NHL ID in current BHL ownership")
+            owners[nid] = {"id": fid, "name": p["name"], "team": team["name"],
+                           "position": p.get("position", ""),
+                           "eligible": p.get("eligiblePositions") or [p.get("position", "")]}
+    if unresolved:
+        raise ValueError("Unverified active BHL players: " + ", ".join(unresolved))
+    return owners
+
+def collect(start, end, owners):
+    totals = defaultdict(float)
+    gp = defaultdict(int)
+    seen = set()
+    for i in range((end-start).days+1):
+        day = (start+dt.timedelta(days=i)).isoformat()
+        schedule = get(f"{API}/score/{day}")
+        games = schedule.get("games")
+        if not isinstance(games, list):
+            raise ValueError(f"No NHL game list for {day}")
+        for game in games:
+            if game.get("gameType") not in (1, 2, 3, 4):
+                raise ValueError(f"Missing or invalid game type for {day}")
+            if game["gameType"] != 2:
+                continue
+            if game.get("gameDate") not in (None, day):
+                raise ValueError(f"Unexpected game date {game.get('gameDate')}")
+            gid = game.get("id")
+            if not gid or gid in seen or game.get("gameState") not in ("OFF", "FINAL"):
+                raise ValueError(f"Game {gid} missing, duplicated or unfinished")
+            seen.add(gid)
+            box = get(f"{API}/gamecenter/{gid}/boxscore")
+            play = get(f"{API}/gamecenter/{gid}/play-by-play")
+            if box.get("gameState") not in ("OFF", "FINAL") or not play.get("plays"):
+                raise ValueError(f"Incomplete boxscore or play-by-play for {gid}")
+            plays = play["plays"]
+            faceoffs = [x for x in plays if x.get("typeDescKey") == "faceoff"]
+            if not faceoffs or any(not (x.get("details") or {}).get("winningPlayerId") for x in faceoffs):
+                raise ValueError(f"Incomplete faceoff data for {gid}")
+            stats = game_categories(box, faceoff_wins(plays))
+            sides = box.get("playerByGameStats") or {}
+            for side in ("awayTeam", "homeTeam"):
+                roster = sides.get(side) or {}
+                if not all(isinstance(roster.get(group), list) and roster[group] for group in ("forwards", "defense", "goalies")):
+                    raise ValueError(f"Incomplete roster for {gid} {side}")
+                for group in ("forwards", "defense", "goalies"):
+                    for p in roster[group]:
+                        pid = str(p.get("playerId"))
+                        if pid not in owners:
+                            continue
+                        isgoalie = group == "goalies"
+                        if isgoalie:
+                            toi = p.get("toi")
+                            if toi in ("00:00", "0:00"):
+                                continue   # dressed backup who did not play
+                            if not toi:
+                                raise ValueError(f"Missing goalie TOI: {gid}/{pid}")
+                        if isgoalie != (owners[pid]["position"] == "G"):
+                            raise ValueError(f"Position disagreement: {pid}")
+                        categories = stats.get(pid, {})
+                        weights = GOALIE if isgoalie else WEIGHTS
+                        if any(categories.get(k) is None for k in weights):
+                            raise ValueError(f"Missing statistical category: {gid}/{pid}")
+                        totals[pid] += sum(categories[k]*w for k,w in weights.items())
+                        gp[pid] += 1
+    candidates = [{**owners[nid], "nhlId":int(nid), "gp":n,
+                   "fpts":round(totals[nid],2), "fpg":round(round(totals[nid],2)/n,2)}
+                  for nid,n in gp.items()]
+    return candidates, len(seen)
+
+def choose(candidates):
+    ranked = {}
+    for pos in set(SLOTS):
+        pool = [p for p in candidates if pos in p["eligible"] and p["gp"] >= (1 if pos=="G" else 2)]
+        mp = max((p["fpts"] for p in pool), default=0)
+        mr = max((p["fpg"] for p in pool), default=0)
+        rank = lambda p: (.6*p["fpts"]/mp if mp>0 else 0)+(.4*p["fpg"]/mr if mr>0 else 0)
+        ranked[pos] = sorted(pool, key=lambda p: (-rank(p),-p["fpts"],-p["fpg"],p["nhlId"]))
+    chosen, used = [], set()
+    for pos in SLOTS:
+        p = next((p for p in ranked[pos] if p["nhlId"] not in used), None)
+        if p is None:
+            raise ValueError("No complete six-player selection")
+        chosen.append({**p, "slot":pos})
+        used.add(p["nhlId"])
+    return chosen
+
+def main():
+    snapshot = read(DATA/"fantrax.json")
+    season = snapshot["season"]
+    latest = read(DEST)
+    if latest.get("season") not in (None, season):
+        raise ValueError("Archive previous season before publishing a new season")
+    periods = snapshot["schedule"]
+    calendar = {(p["period"], *(v.isoformat() for v in bhl_periods.window(p))) for p in periods}
+    if any(key(p) not in calendar for p in latest["periods"]):
+        raise ValueError("Existing honour dates do not match current season")
+    existing = {key(p) for p in latest["periods"]}
+    result = {"season":season,"periods":[]}
+    now = dt.datetime.now(dt.timezone.utc)
+    for period in periods:
+        start,end = bhl_periods.window(period)
+        k=(period["period"],start.isoformat(),end.isoformat())
+        if k in existing or not bhl_periods.complete(period, now):
             continue
-        candidates=[]
-        for nhl,owner in owners.items():
-            is_goalie=owner["position"]=="G"
-            main_row=(go if is_goalie else sk).get(nhl)
-            if not main_row:continue
-            gp=number(main_row,"gamesPlayed")
-            if not gp or gp<1:continue
-            pts=goalie_score(main_row) if is_goalie else score(main_row,rt.get(nhl,{}),fo.get(nhl,{}))
-            if pts is None:continue
-            candidates.append({**owner,"nhlId":int(nhl),"gp":int(gp),"fpts":pts,"fpg":round(pts/gp,2)})
-        # Rank per position with normalized FPTS + FP/G (60/40).
-        # A minimum of two games applies to skaters; one for goalies.
-        def eligible(pos):
-            return [p for p in candidates if pos in p["eligible"] and p["gp"]>=(1 if pos=="G" else 2)]
-        pools={pos:eligible(pos) for pos in ("LW","C","RW","D","G")}
-        ranked={}
-        for pos,pool in pools.items():
-            max_pts=max((p["fpts"] for p in pool),default=0)
-            max_rate=max((p["fpg"] for p in pool),default=0)
-            ranked[pos]=sorted(pool,key=lambda p:(.6*p["fpts"]/max_pts if max_pts>0 else 0)+(.4*p["fpg"]/max_rate if max_rate>0 else 0),reverse=True)
-        chosen=[];used=set()
-        for pos in ("LW","C","RW","D","D","G"):
-            p=next((p for p in ranked[pos] if p["nhlId"] not in used),None)
-            if p:
-                used.add(p["nhlId"]);chosen.append({**p,"slot":pos})
-        output.append({"period":period["period"],"start":first,"end":last,"players":chosen,
-                       "candidates":len(candidates),"complete":True})
-    if not output:raise RuntimeError("No weekly periods with complete official NHL reports")
-    dest=DATA/"bhl-weekly-stars.json"
-    dest.write_text(json.dumps({"updatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
-        "source":"NHL official statistics; current BHL roster ownership",
-        "scoring":"60% normalized weekly FPTS + 40% normalized weekly FP/G",
-        "periods":output},ensure_ascii=False,separators=(",",":"))+"\n")
-    print(f"Published {len(output)} weekly periods")
-if __name__=="__main__":main()
+        try:
+            snapshot_at = dt.datetime.fromisoformat(snapshot["updatedAt"].replace("Z","+00:00"))
+            if now-snapshot_at > dt.timedelta(hours=36):
+                raise ValueError("Fantrax roster snapshot is stale")
+            owners = ownership(snapshot,read(DATA/"player-identity-map.json")["players"])
+            candidates, games = collect(start,end,owners)
+            p = {"period":k[0],"start":k[1],"end":k[2],"players":choose(candidates),
+                 "candidates":len(candidates),"gamesChecked":games,"complete":True,
+                 "publishedAt":now.isoformat(),"rosterUpdatedAt":snapshot["updatedAt"],
+                 "source":SOURCE,"locked":True}
+            result["periods"].append(validate(p))
+            print(f"Official selection {k[0]}: {games} completed NHL games, {len(candidates)} candidates.")
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            print(f"Period {k[0]}: publication deferred: {exc}")
+    updated = merge(latest,result)
+    if updated != latest:
+        write(DEST,updated)
+    print(f"{len(updated['periods'])} locked periods; {len(result['periods'])} new selections.")
+
+if __name__ == "__main__":
+    if len(sys.argv)==3 and sys.argv[1]=="--merge":
+        write(DEST,merge(read(DEST),read(sys.argv[2])))
+    else:
+        main()
