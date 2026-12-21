@@ -1,0 +1,42 @@
+name: Audit historique BHL périodes 1 à 10 (lecture seule)
+on:
+  push:
+    branches: [audit/weeks-1-10-stars]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        period: [1,2,3,4,5,6,7,8,9,10]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recalcul indépendant des partants
+        env:
+          PERIOD: ${{ matrix.period }}
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import datetime as dt, runpy, json, os, copy
+          from pathlib import Path
+          m=runpy.run_path("scripts/sync-weekly-stars.py")
+          period=int(os.environ["PERIOD"])
+          roster=m["read"](Path("audit-weekly-inputs.json"))[period-1]
+          start,end=map(dt.date.fromisoformat,[roster["start"],roster["end"]])
+          owners=m["ownership"](roster,m["read"](Path("data/player-identity-map.json"))["players"],m["read"](Path("data/historical-player-identities.json"))["players"])
+          assert len(owners)==304
+          candidates,games=m["collect"](start,end,owners)
+          old=next(p for p in m["read"](Path("data/bhl-weekly-stars.json"))["periods"] if p["period"]==period)
+          selected=m["choose"](candidates)
+          strict=m["choose"]([dict(p,eligible=[p["position"]]) for p in candidates]) if not roster["eligibilityExactPeriod"] else None
+          actual={p["id"]:p for p in candidates}
+          starters={p["id"] for p in owners.values()}
+          oldAudit=[dict(slot=p["slot"],name=p["name"],id=p["id"],active=p["id"] in starters,oldFpts=p["fpts"],oldGp=p["gp"],newStats=actual.get(p["id"])) for p in old["players"]]
+          print("AUDIT_RESULT:"+json.dumps(dict(period=period,games=games,starters=len(owners),candidates=len(candidates),selected=selected,strict=strict,oldAudit=oldAudit,eligibilityExactPeriod=roster["eligibilityExactPeriod"],fallbackAssignedPositionOnly=roster["fallbackAssignedPositionOnly"]),ensure_ascii=False))
+          PY
