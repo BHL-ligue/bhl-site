@@ -252,7 +252,19 @@ def main():
             roster = period_roster(season,k[0],start,end)
             owners = ownership(roster,read(DATA/"player-identity-map.json")["players"],
                                read(DATA/"historical-player-identities.json")["players"])
-            candidates, games = collect(start,end,owners)
+            # Use the canonical completed BHL contribution, never recalculate a second version.
+            from bhl_period_production import period_path, SOURCE as production_source
+            production = read(period_path(k[0]))
+            if (production["source"] != production_source or production["complete"] is not True
+                or production["period"] != k[0] or production["season"] != season
+                or production["startDate"] != k[1] or production["throughDate"] != k[2]
+                or production["unresolved"]):
+                raise ValueError("Canonical completed period is not ready")
+            recorded = {str(p["nhlId"]):p for p in production["players"]}
+            if set(recorded) != set(owners) or any(recorded[n]["id"] != v["id"] or recorded[n]["team"] != v["team"] or recorded[n]["position"] != v["position"] for n,v in owners.items()):
+                raise ValueError("Canonical period roster differs from archived roster")
+            candidates = [{**owners[n],"nhlId":int(n),"gp":p["gp"],"fpts":p["fpts"],"fpg":p["fpg"]} for n,p in recorded.items() if p["gp"]>0]
+            games = production["gamesChecked"]
             p = {"period":k[0],"start":k[1],"end":k[2],"players":choose(candidates),
                  "candidates":len(candidates),"gamesChecked":games,"complete":True,
                  "publishedAt":now.isoformat(),"rosterUpdatedAt":roster["updatedAt"],"starterCount":len(owners),

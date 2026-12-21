@@ -41,6 +41,8 @@ for position in ('forward', 'defense', 'goalie'):
     'season': season,
     'phase': 'regular',
     'updatedAt': production.get('updatedAt'),
+    'completedThroughPeriod': production.get('completedThroughPeriod'),
+    'players': [{**item, 'fpts':round(item['fpts'],2),'nhlId':(identity.get(item['id']) or {}).get('nhlId'),'nhlTeam':(identity.get(item['id']) or {}).get('nhlTeam')} for item in totals.values()],
     'metric': 'FPTS produites pendant les présences dans un alignement BHL',
     'leaders': leaders,
 }, ensure_ascii=False, separators=(',', ':')) + '\n')

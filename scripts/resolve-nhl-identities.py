@@ -11,6 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PATH = ROOT / "data/player-identity-map.json"
+# Reviewed exact Fantrax ID + full name (NHL profile 8481030).
+REVIEWED = {"04qzh": ("John St. Ivany", 8481030, "Jack St. Ivany")}
 
 def normalized(value):
     text = unicodedata.normalize("NFKD", str(value or ""))
@@ -34,6 +36,11 @@ def main():
             continue
         name = entry.get("fantraxName")
         if not name:
+            continue
+        reviewed = REVIEWED.get(fid)
+        if reviewed and normalized(name)==normalized(reviewed[0]):
+            entry.update(nhlId=reviewed[1],nhlName=reviewed[2],status="confirmed")
+            resolved += 1
             continue
         try:
             results = search(name)

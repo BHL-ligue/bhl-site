@@ -8,6 +8,7 @@ on:
     paths:
       - 'scripts/sync-fantrax.py'
       - 'scripts/sync-current-period-production.py'
+      - 'scripts/bhl_period_production.py'
       - 'bhl-fantrax.html'
       - '.github/workflows/fantrax.yml'
 permissions:
@@ -38,6 +39,7 @@ jobs:
       - name: Vérifier les identités LNH
         run: python scripts/resolve-nhl-identities.py
       - name: Calculer les FPTS provisoires des partants
+        continue-on-error: true
         run: python scripts/sync-current-period-production.py
       - name: Vérifier les saisons terminées avant publication API
         env:

@@ -114,94 +114,9 @@ def add_categories(total, stats):
             total[key] += value
 
 def main():
-    snapshot = json.loads((ROOT / "data/fantrax.json").read_text())
-    identities = json.loads((ROOT / "data/player-identity-map.json").read_text()).get("players", {})
-    period = int(snapshot["rosterPeriod"])
-    if period != int(snapshot["scoringPeriod"]):
-        raise RuntimeError("Roster and scoring periods differ: refuse to mix alignments")
-    start = dt.datetime.fromisoformat(snapshot["periodDates"]["startDate"]).astimezone(TZ).date()
-    today = dt.datetime.now(TZ).date()
-    if today < start or (today - start).days > 10:
-        raise RuntimeError("Period dates are stale or inconsistent")
-    active = defaultdict(list)
-    unresolved = []
-    for team in snapshot["teams"]:
-        for player in team["players"]:
-            if player.get("status") != "ACTIVE":
-                continue
-            identity = identities.get(player["id"]) or {}
-            nhl_id = identity.get("nhlId")
-            if not nhl_id:
-                unresolved.append({"team": team["name"], "player": player["name"]})
-                continue
-            group = "goalie" if player.get("position") == "G" else ("defense" if player.get("position") == "D" else "forward")
-            active[str(nhl_id)].append((team["name"], player["id"], player["name"], group))
-    # Use game dates in Montreal; never include future games or unfinished boxscores.
-    totals = defaultdict(lambda: {"forward": 0.0, "defense": 0.0, "goalie": 0.0})
-    players = defaultdict(float)
-    player_games = defaultdict(int)
-    player_categories = defaultdict(dict)
-    seen = set()
-    checked = 0
-    daily_scores = []
-    date = start
-    while date <= today:
-        schedule = get(f"{API}/score/{date.isoformat()}")
-        for game in schedule.get("games") or []:
-            game_id = game.get("id")
-            if not game_id or game_id in seen or game.get("gameState") not in ("OFF", "FINAL"):
-                continue
-            seen.add(game_id)
-            box = get(f"{API}/gamecenter/{game_id}/boxscore")
-            play = get(f"{API}/gamecenter/{game_id}/play-by-play")
-            wins = faceoff_wins(play.get("plays") or [])
-            points = game_points(box, wins)
-            categories = game_categories(box, wins)
-            for nhl_id, fpts in points.items():
-                for team_name, fantrax_id, player_name, group in active.get(nhl_id, []):
-                    totals[team_name][group] += fpts
-                    players[(team_name, fantrax_id, player_name, group)] += fpts
-                    player_games[(team_name, fantrax_id, player_name, group)] += 1
-                    add_categories(player_categories[(team_name, fantrax_id, player_name, group)], categories.get(nhl_id, {}))
-            checked += 1
-        # End-of-day cumulative points, using the same current starting roster
-        # and completed NHL games as the existing provisional production.
-        # On the current day, only games completed at collection time count.
-        daily_scores.append({
-            "date": date.isoformat(),
-            "at": (dt.datetime.now(dt.timezone.utc) if date == today else
-                   dt.datetime.combine(date + dt.timedelta(days=1), dt.time.min, TZ)
-                   .astimezone(dt.timezone.utc) - dt.timedelta(seconds=1)).isoformat(),
-            "scores": {team["id"]: round(sum(totals[team["name"]].values()) + 1e-8, 2)
-                       for team in snapshot["teams"]}
-        })
-        date += dt.timedelta(days=1)
-    # Include all active starters, even those with zero NHL games this period.
-    for entries in active.values():
-        for team_name, fantrax_id, player_name, group in entries:
-            player_key = (team_name, fantrax_id, player_name, group)
-            players[player_key] += 0.0
-            player_games[player_key] += 0
-            if not player_games[player_key]:
-                player_categories[player_key] = dict.fromkeys(GOALIE_KEYS if group == "goalie" else SKATER_KEYS, 0)
-
-    # A new period may have no completed games yet; publish zero provisional FPTS.
-    output = {
-        "source": "NHL public boxscores and play-by-play; provisional BHL calculation",
-        "updatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "period": period, "startDate": start.isoformat(), "throughDate": today.isoformat(),
-        "gamesChecked": checked, "unresolved": unresolved,
-        "dailyScores": daily_scores,
-        "teams": {team: {group: round(value + 1e-8, 2) for group, value in groups.items()} for team, groups in totals.items()},
-        "players": [{"team": team, "id": pid, "name": name, "positionGroup": group, "fpts": round(value + 1e-8, 2), "gp": player_games[(team, pid, name, group)], "starts": 1, "stats": player_categories[(team, pid, name, group)]}
-                    for (team, pid, name, group), value in players.items()]
-    }
-    target = ROOT / "data/production/current-period.json"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(output, ensure_ascii=False, separators=(",", ":")) + "\n")
-    print(f"Computed period {period}: {checked} completed NHL games, {len(players)} BHL starters, {len(unresolved)} unresolved IDs")
+    # The same verified calculation is used for live and completed periods.
+    from bhl_period_production import live
+    live()
 
 if __name__ == "__main__":
     main()
-
-

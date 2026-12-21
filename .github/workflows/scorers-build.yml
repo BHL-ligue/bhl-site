@@ -1,31 +1,21 @@
 name: Reconstituer les pointeurs BHL
 on:
   workflow_dispatch:
-    inputs:
-      full_rebuild:
-        description: 'Recalculer aussi les anciennes saisons (maintenance)'
-        type: boolean
-        default: false
   schedule:
-    # 03:00 America/Toronto in both EST and EDT; the extra run retries safely.
     - cron: '0 7,8 * * 1'
     - cron: '17 10 * * 1'
     - cron: '43 * * * *'
   push:
     branches: [main]
     paths:
-      - 'scripts/bhl_periods.py'
-      - 'tests/test-bhl-periods.py'
-      - 'tests/test-scorer-current.py'
-      - 'scripts/build-bhl-scorers.py'
+      - 'scripts/bhl_period_production.py'
+      - 'scripts/build-canonical-production.py'
       - 'scripts/build-home-leaders.py'
-      - 'scripts/analyze-hit-discrepancies.py'
-      - 'scripts/check-fantrax-hit-source.py'
+      - 'tests/test-canonical-production.py'
       - '.github/workflows/scorers-build.yml'
-      - 'scripts/audit-bhl-production.py'
-      - 'scripts/check-bhl-player-games.py'
 permissions:
   contents: write
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -43,138 +33,48 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Vérifier les clôtures de période BHL et les changements d’heure
-        run: python tests/test-bhl-periods.py
-      - name: Vérifier la conservation des saisons archivées
-        run: python tests/test-scorer-current.py
-      - name: Vérifier le calcul
-        run: python tests/test-production-audit.py
-      - name: Diagnostiquer les matchs LNH de McDavid et Bouchard
-        continue-on-error: true
-        run: python scripts/check-bhl-player-games.py
-      - name: Actualiser les alignements de la saison courante
-        env:
-          FANTRAX_API_KEY: ${{ secrets.FANTRAX_API_KEY }}
-        run: python scripts/archive-fantrax-ownership.py --current
-      - name: Conserver le relevé précédent pour contrôler la couverture
-        run: cp data/production/scorers.json /tmp/bhl-scorers-before.json
-      - name: Actualiser les contributions des partants (archives conservées)
-        env:
-          FANTRAX_API_KEY: ${{ secrets.FANTRAX_API_KEY }}
+      - name: Vérifier les règles et les archives
         run: |
-          if [ "${{ inputs.full_rebuild }}" = "true" ]; then
-            if [ -n "$FANTRAX_API_KEY" ]; then
-              echo "::error::Historical full rebuild is disabled with the current-season API key."
-              exit 1
-            fi
-            python scripts/build-bhl-scorers.py
-          else
-            python scripts/build-bhl-scorers.py --current
-          fi
-      - name: Préparer les meneurs de l’accueil et les liens de profils
-        run: python scripts/build-home-leaders.py
-      - name: Analyser les écarts de mises en échec 2023-24
-        continue-on-error: true
-        run: python scripts/analyze-hit-discrepancies.py
-      - name: Comparer les catégories HIT de Fantrax aux valeurs brutes des matchups
-        continue-on-error: true
-        run: python scripts/check-fantrax-hit-source.py
-      - name: Publier un résumé de couverture
-        if: always()
+          python tests/test-canonical-production.py
+          python tests/test-bhl-periods.py
+          python tests/test-scorer-current.py
+          python tests/verify-fantrax-history.py . tests/fantrax-history-baseline.json
+      - name: Reconstituer les périodes BHL terminées
+        run: python scripts/build-canonical-production.py
+      - name: Actualiser le classement et les profils
         run: |
-          if [ -f data/production/summary.json ]; then
-            echo "## Reconstitution historique BHL" >> "$GITHUB_STEP_SUMMARY"
-            echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
-            cat data/production/summary.json >> "$GITHUB_STEP_SUMMARY"
-            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "La reconstitution n'a pas produit de résumé. Consulter les logs." >> "$GITHUB_STEP_SUMMARY"
-          fi
-      - name: Valider le fichier des pointeurs avant publication
+          python scripts/build-home-leaders.py
+          python tests/verify-fantrax-history.py . tests/fantrax-history-baseline.json
+      - name: Publier uniquement les données de production vérifiées
         run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          data=json.loads(Path('data/production/scorers.json').read_text())
-          summary=json.loads(Path('data/production/summary.json').read_text())
-          assert data.get('careerRankingOfficial') is False
-          assert data.get('status') == 'reconstructed'
-          assert len(data.get('seasons',[])) >= 8
-          assert len(data.get('rows',[])) > 0
-          assert summary.get('records',0) == len(data['rows'])
-          previous=json.loads(Path('/tmp/bhl-scorers-before.json').read_text())
-          key=lambda r:(r['season'],r['phase'],r['id'],r['team'],r['positionGroup'])
-          old={key(r):r for r in previous['rows']}
-          new={key(r):r for r in data['rows']}
-          for k,r in old.items():
-            assert k in new and new[k]['starts'] >= r['starts'], ('Lost archived starts',k)
-          # Newly completed periods can introduce genuinely unresolved players.
-          # Never block every refresh solely because the absolute number grows.
-          # Protect archived seasons and previously resolved player-starts instead.
-          for k,r in old.items():
-            if k[0] != max(data['seasons']) and new[k]['missingStarts'] > r['missingStarts']:
-              raise AssertionError(('Archived missing statistics increased', k))
-            if new[k]['missingStarts'] > new[k]['starts']:
-              raise AssertionError(('Missing statistics exceed starts', k))
-          for k,r in new.items():
-            assert 0 <= r['missingStarts'] <= r['starts'], ('Invalid missing starts', k)
-          current=max(data['seasons'])
-          current_rows=[r for r in new.values() if r['season']==current]
-          print('Current season unresolved starts:', sum(r['missingStarts'] for r in current_rows),
-                'of',sum(r['starts'] for r in current_rows))
-          print('Provisional standings validated:', len(data['rows']), 'rows')
-          PY
-      - name: Vérifier les saisons terminées avant publication API
-        env:
-          BHL_API_CONFIGURED: ${{ secrets.FANTRAX_API_KEY != '' }}
-        run: |
-          if [ "$BHL_API_CONFIGURED" = "true" ]; then
+          git config user.name "BHL Canonical Production"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          paths=(data/production/periods/2026-27 data/production/starts.json data/production/scorers.json data/production/summary.json data/production/diagnostics.json data/home-top-scorers.json data/player-profile-index.json)
+          tar -cf /tmp/bhl-canonical.tar "${paths[@]}"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            tar -xf /tmp/bhl-canonical.tar
             python tests/verify-fantrax-history.py . tests/fantrax-history-baseline.json
-          fi
-      - name: Publier les données provisoires pour la page historique
-        env:
-          BHL_API_CONFIGURED: ${{ secrets.FANTRAX_API_KEY != '' }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ownership data/production/starts.json data/production/scorers.json data/production/summary.json data/production/diagnostics.json data/production/hit-investigation-2023-24.json data/production/hit-player-evidence-2023-24.json data/production/hit-reconciliation-2023-24.csv data/production/fantrax-hit-source-check-2023-24.json data/home-top-scorers.json data/player-profile-index.json
-          if ! git diff --cached --quiet; then
-            # Save only the generated files, then replay them on the latest
-            # main. A rebase of generated JSON frequently conflicts with the
-            # parallel Fantrax and scorer workflows.
-            mkdir -p /tmp/bhl-generated
-            git diff --cached --name-only -z | tar --null -T - -cf /tmp/bhl-generated.tar
-            for attempt in 1 2 3 4 5; do
-              git fetch origin main
-              git reset --hard origin/main
-              tar -xf /tmp/bhl-generated.tar
-              if [ "$BHL_API_CONFIGURED" = "true" ]; then python tests/verify-fantrax-history.py . tests/fantrax-history-baseline.json; fi
-              git add data/ownership data/production/starts.json data/production/scorers.json data/production/summary.json data/production/diagnostics.json data/production/hit-investigation-2023-24.json data/production/hit-player-evidence-2023-24.json data/production/hit-reconciliation-2023-24.csv data/production/fantrax-hit-source-check-2023-24.json data/home-top-scorers.json data/player-profile-index.json
-              if git diff --cached --quiet; then
-                echo "Les données calculées sont déjà publiées." >> "$GITHUB_STEP_SUMMARY"
-                break
-              fi
-              git commit -m "Publier le classement historique BHL provisoire"
-              if git push origin HEAD:main; then
-                echo "Données BHL publiées avec succès (tentative $attempt)." >> "$GITHUB_STEP_SUMMARY"
-                break
-              fi
-              if [ "$attempt" -eq 5 ]; then
-                echo "Publication GitHub refusée après 5 tentatives." >&2
-                exit 1
-              fi
-              sleep 2
-            done
-          fi
-      - uses: actions/upload-artifact@v4
-        with:
-          name: bhl-scorers-data
-          path: data/production
-          retention-days: 7
-
+            git add "${paths[@]}"
+            if git diff --cached --quiet; then break; fi
+            git commit -m "Publier la production BHL canonique des périodes terminées"
+            if git push origin HEAD:main; then break; fi
+            if [ "$attempt" -eq 5 ]; then exit 1; fi
+            sleep 2
+          done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      - name: Attendre la disponibilité de l'artifact Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 20); do
+            if gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id' | grep -q '[0-9]'; then exit 0; fi
+            sleep 5
+          done
+          exit 1
       - uses: actions/deploy-pages@v4
         id: deploy
