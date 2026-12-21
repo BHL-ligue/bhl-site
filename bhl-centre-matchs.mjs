@@ -106,7 +106,7 @@ async function details(){
 }
 function note(type,periodProduction=null){
  if(type==='future')return '<p class="gc-alert">Les alignements et statistiques de cette période ne sont pas encore publiés.</p>';
- if(type==='period-archive')return '<p class="gc-alert">Pointage final officiel Fantrax. Production individuelle et évolution quotidienne reconstituées à partir des matchs LNH terminés au '+esc(fmtTime(periodProduction.updatedAt))+' ('+num(periodProduction.gamesChecked)+' matchs LNH traités). Le relevé peut précéder la fin de la période; les FPTS individuels restent provisoires.</p>';
+ if(type==='period-archive')return '<p class="gc-alert">Pointage final officiel Fantrax. Production individuelle et évolution quotidienne reconstituées à partir des matchs LNH terminés au '+esc(fmtTime(periodProduction.updatedAt))+' ('+num(periodProduction.gamesChecked)+' matchs LNH traités). '+(periodProduction.recalculatedThroughPeriodEnd?'Recalcul jusqu’au '+esc(periodProduction.throughDate)+' inclus.':'Le relevé peut précéder la fin de la période.')+' Les FPTS individuels restent provisoires.</p>';
  if(type==='current')return '<p class="gc-alert">Pointages officiels Fantrax ci-dessus. Les FPTS et PJ individuels sont provisoires, reconstitués à partir des matchs LNH; ils peuvent différer du pointage officiel. Les données manquantes restent vides.</p>';
  return '<p class="gc-alert">Alignements et statistiques issus des archives BHL reconstituées, non des pointages officiels Fantrax. Les lignes annotées peuvent nécessiter une vérification.</p>';
 }
