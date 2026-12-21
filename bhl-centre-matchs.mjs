@@ -42,7 +42,7 @@ function playerPhoto(r){
 const fmtDate=v=>Number.isFinite(Date.parse(v))?new Date(v).toLocaleDateString('fr-CA',{month:'short',day:'numeric',timeZone:'America/Toronto'}):'';
 const fmtTime=v=>new Date(v).toLocaleString('fr-CA',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'America/Toronto'});
 const get=async(path,optional=false)=>{try{const res=await fetch(path,{cache:'no-cache'});if(!res.ok)throw Error('HTTP '+res.status);return await res.json()}catch(e){if(optional)return null;throw e}};
-let snap,production,identities={},playoffPromise=null,regularHistoryPromise=null,recordCache=new Map(),periods=[],period,round=0,filter='',selected=null,tab='summary',archivePromise=null,historyCache=new Map(),token=0;
+let snap,production,identities={},playoffPromise=null,regularHistoryPromise=null,recordCache=new Map(),periods=[],period,round=0,filter='',selected=null,tab='summary',archivePromise=null,historyCache=new Map(),productionCache=new Map(),token=0;
 const groups=[['forward','Attaquants'],['defense','Défenseurs'],['goalie','Gardiens']];
 const season=()=>snap.season+'-'+String(snap.season+1).slice(-2);
 const dataPeriod=()=>periods.find(p=>p.period===period);
@@ -82,6 +82,12 @@ function hero(){
  const middle=ready?(diff===0?'Égalité':num(diff)+' FPTS d’écart'):'Pointages à venir';
  return '<div class="gc-hero">'+[a,b].map((t,i)=>(i===1?'<div class="gc-hero-center">'+statusLabel(status)+'<span class="gc-hero-period">Période '+period+'</span><span class="gc-hero-versus">VS</span><strong class="gc-gap">'+esc(middle)+'</strong></div>':'')+'<div class="gc-hero-team '+(i?'gc-home':'gc-away')+'" style="'+style(t.teamName)+'"><img class="gc-watermark" src="logos/'+club(t.teamName)[1]+'" alt="" aria-hidden="true">'+logo(t.teamName)+'<div class="gc-hero-info"><h2>'+esc(t.teamName)+'</h2><div class="gc-score">'+score(t)+'</div><small>'+((status!=='À venir'&&finite(t.gamesPlayed))?num(t.gamesPlayed)+' PJ · ':'')+'FPTS</small>'+(leader===t?'<span class="gc-lead">'+(status==='Terminé'?'Gagnant':'En tête')+'</span>':'')+'</div></div>').join('')+'</div>';
 }
+async function productionFor(p){
+ if(production?.period===p&&p===snap.scoringPeriod)return production;
+ if(!productionCache.has(p))productionCache.set(p,get('data/gamecenter/'+season()+'/production-'+p+'.json',true));
+ const archived=await productionCache.get(p);
+ return archived?.season===snap.season&&archived.period===p&&Array.isArray(archived.players)?archived:null;
+}
 async function details(){
  const a=selected.away,b=selected.home,p=period;
  if(p>snap.scoringPeriod)return {rows:[[],[]],type:'future'};
@@ -89,13 +95,18 @@ async function details(){
   const rows=[a,b].map(t=>{const team=snap.teams.find(x=>x.id===t.teamId);return team?currentRows(snap,production,p,team):[]});
   return {rows,type:'current'};
  }
+ const archivedProduction=await productionFor(p);
+ if(archivedProduction?.players.length){
+  return {rows:[a,b].map(t=>archivedProduction.players.filter(r=>r.team===t.teamName)),type:'period-archive',production:archivedProduction};
+ }
  // The archive is read only, loaded lazily and never rewritten by this page.
  archivePromise??=get('data/production/starts.json',true);
  const archive=await archivePromise;
  return {rows:[a,b].map(t=>historicalRows(archive,season(),p,t.teamName)),type:'archive'};
 }
-function note(type){
+function note(type,periodProduction=null){
  if(type==='future')return '<p class="gc-alert">Les alignements et statistiques de cette période ne sont pas encore publiés.</p>';
+ if(type==='period-archive')return '<p class="gc-alert">Pointage final officiel Fantrax. Production individuelle et évolution quotidienne reconstituées à partir des matchs LNH terminés au '+esc(fmtTime(periodProduction.updatedAt))+' ('+num(periodProduction.gamesChecked)+' matchs LNH traités). Le relevé peut précéder la fin de la période; les FPTS individuels restent provisoires.</p>';
  if(type==='current')return '<p class="gc-alert">Pointages officiels Fantrax ci-dessus. Les FPTS et PJ individuels sont provisoires, reconstitués à partir des matchs LNH; ils peuvent différer du pointage officiel. Les données manquantes restent vides.</p>';
  return '<p class="gc-alert">Alignements et statistiques issus des archives BHL reconstituées, non des pointages officiels Fantrax. Les lignes annotées peuvent nécessiter une vérification.</p>';
 }
@@ -108,9 +119,9 @@ function comparison(label,a,b){
 }
 function sumKnown(rows,getValue){const known=rows.map(getValue).filter(finite);return known.length?{value:Math.round(known.reduce((s,x)=>s+x,0)*100)/100,partial:known.length<rows.length,known:known.length,total:rows.length}:null}
 function teamTotals(rows,g){return sumKnown(rows.filter(p=>p.positionGroup===g),x=>x.fpts)}
-function chart(history,match,p){
+function chart(history,match,p,periodProduction){
  const series=scoreSeries(history,match,p);
- const daily=production?.period===p?scoreSeries({period:p,samples:production.dailyScores||[]},match,p):[];
+ const daily=periodProduction?.period===p?scoreSeries({period:p,samples:periodProduction.dailyScores||[]},match,p):[];
  if(!series.length&&!daily.length)return '<p class="gc-note">Aucun pointage intermédiaire enregistré pour cette période.</p>';
  const all=[...series,...daily].sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
  // A readable scale, always including zero and allowing negative totals.
@@ -143,10 +154,11 @@ function chart(history,match,p){
  const tickData=Array.from({length:tickCount},(_,i)=>{const t=min+span*i/Math.max(1,tickCount-1);return {at:new Date(t).toISOString(),label:span>24*3600000?fmtDate(new Date(t).toISOString()):new Date(t).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit',timeZone:'America/Toronto'})}}).filter((t,i,arr)=>i===0||t.label!==arr[i-1].label);
  const ticks=tickData.map((t,i)=>'<g class="gc-chart-tick"><line x1="'+x(t).toFixed(2)+'" y1="'+top+'" x2="'+x(t).toFixed(2)+'" y2="'+(h-bottom)+'" stroke="#e7ecf2"/><text x="'+x(t).toFixed(2)+'" y="'+(h-bottom+22)+'" text-anchor="'+(i===0&&tickData.length>1?'start':i===tickData.length-1&&tickData.length>1?'end':'middle')+'" font-size="12" fill="#596b80">'+esc(t.label)+'</text></g>').join('');
  const official=series.length?series.length+' relevés officiels Fantrax · '+esc(fmtTime(series[0].at))+' → '+esc(fmtTime(series.at(-1).at)):'Aucun relevé officiel.';
- const partial=(production?.unresolved||[]).filter(r=>[match.away.teamName,match.home.teamName].includes(r.team));
- const last=series.at(-1)||daily.at(-1);
- const legend='<p class="gc-chart-last">'+(series.length?'Dernier relevé Fantrax':'Dernier total provisoire LNH')+'</p><div class="gc-chart-teams">'+teams.map(([k,n],i)=>'<div class="gc-chart-team" style="--chart-team:'+colors[i]+'">'+logo(n)+'<strong>'+esc(short(n))+'</strong><span>'+num(last[k])+' <small>'+ (series.length?'FPTS':'FPTS prov.')+'</small></span></div>').join('')+'</div>';
- return legend+'<div class="gc-chart-frame"><svg class="gc-chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Évolution des FPTS : relevés officiels et reconstitution quotidienne si disponible">'+defs+'<rect x="'+left+'" y="'+top+'" width="'+width+'" height="'+height+'" rx="4" fill="#fbfcfe"/>'+ticks+grid+areas+lines+'</svg></div><div class="gc-chart-keys"><span><i class="gc-key-official"></i> Relevé Fantrax</span>'+(daily.length?'<span><i class="gc-key-daily"></i> Reconstitution LNH</span>':'')+'</div><p class="gc-note">'+official+'. Les jours sans relevé officiel ne sont pas interpolés.</p>'+(daily.length?'<p class="gc-note">Pointillés'+(low>=0&&daily.length>1?' et zones ombrées':'')+' : reconstitution quotidienne provisoire LNH, selon l’alignement actuel et les matchs terminés.'+(partial.length?' Joueurs non identifiés : '+esc(partial.map(r=>r.player).join(', '))+'.':'')+' Elle peut différer de Fantrax.</p>':'');
+ const partial=(periodProduction?.unresolved||[]).filter(r=>[match.away.teamName,match.home.teamName].includes(r.team));
+ const final=p<snap.scoringPeriod&&finite(match.away.score)&&finite(match.home.score);
+ const last=final?{a:match.away.score,b:match.home.score}:series.at(-1)||daily.at(-1);
+ const legend='<p class="gc-chart-last">'+(final?'Pointage final officiel Fantrax':series.length?'Dernier relevé Fantrax':'Dernier total provisoire LNH')+'</p><div class="gc-chart-teams">'+teams.map(([k,n],i)=>'<div class="gc-chart-team" style="--chart-team:'+colors[i]+'">'+logo(n)+'<strong>'+esc(short(n))+'</strong><span>'+num(last[k])+' <small>'+ (final||series.length?'FPTS':'FPTS prov.')+'</small></span></div>').join('')+'</div>';
+ return legend+'<div class="gc-chart-frame"><svg class="gc-chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Évolution des FPTS : relevés officiels et reconstitution quotidienne si disponible">'+defs+'<rect x="'+left+'" y="'+top+'" width="'+width+'" height="'+height+'" rx="4" fill="#fbfcfe"/>'+ticks+grid+areas+lines+'</svg></div><div class="gc-chart-keys"><span><i class="gc-key-official"></i> Relevé Fantrax</span>'+(daily.length?'<span><i class="gc-key-daily"></i> Reconstitution LNH</span>':'')+'</div><p class="gc-note">'+official+'. Les jours sans relevé officiel ne sont pas interpolés.</p>'+(daily.length?'<p class="gc-note">Pointillés'+(low>=0&&daily.length>1?' et zones ombrées':'')+' : reconstitution quotidienne provisoire LNH, selon l’alignement enregistré pour cette période et les matchs terminés.'+(partial.length?' Joueurs non identifiés : '+esc(partial.map(r=>r.player).join(', '))+'.':'')+' Elle peut différer de Fantrax.</p>':'');
 }
 async function historyFor(p){if(!historyCache.has(p))historyCache.set(p, get('data/gamecenter/'+season()+'/period-'+p+'.json',true));return historyCache.get(p)}
 function table(rows,group,label){
@@ -156,7 +168,7 @@ function table(rows,group,label){
  const body=rows.slice().sort((a,b)=>(b.fpts??-Infinity)-(a.fpts??-Infinity)||String(a.name).localeCompare(String(b.name),'fr')).map(p=>'<tr><td class="gc-pos">'+esc(p.position||'—')+'</td><td class="gc-player">'+esc(p.name)+(p.review?' *':'')+'</td><td class="num gc-fpts">'+num(p.fpts)+'</td><td class="num gc-fpgp">'+num(fpPerGame(p))+'</td><td class="num">'+num(p.gp)+'</td>'+cols.map(([k])=>'<td class="num">'+num(lineupValue(p,k))+'</td>').join('')+'</tr>').join('');
  return '<div class="gc-table-wrap gc-lineup-scroll" tabindex="0" role="region" aria-label="'+esc(label)+' — statistiques des joueurs"><table class="gc-table gc-lineup-table '+(group==='goalie'?'gc-goalie-table':'gc-skater-table')+'" data-bhl-table-skip><thead><tr><th scope="col">Pos.</th><th scope="col">Joueur</th><th scope="col" class="num gc-fpts">FPTS</th><th scope="col" class="num gc-fpgp"><abbr title="Points BHL par match joué">FP/GP</abbr></th><th scope="col" class="num">PJ</th>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div>';
 }
-function lineup(d,m){return note(d.type)+'<p class="gc-note gc-lineup-legend"><strong>Patineurs :</strong> B = buts, A = passes, PTS = points LNH, TIR = tirs au but, ME = mises en échec, TB = tirs bloqués, RP = rondelles récupérées, MJG = mises en jeu gagnées. <strong>Gardiens :</strong> V = victoires, BA = buts accordés, ARR = arrêts, BL = blanchissages. — = donnée indisponible.</p><div class="gc-grid gc-lineups">'+[m.away,m.home].map((t,i)=>'<section class="gc-box gc-lineup-box" style="'+style(t.teamName)+'">'+teamHeading(t)+groups.map(([g,label])=>'<div class="gc-group"><h3>'+label+' <span>'+d.rows[i].filter(x=>x.positionGroup===g).length+'</span></h3>'+table(d.rows[i].filter(x=>x.positionGroup===g),g,t.teamName+' · '+label)+'</div>').join('')+'</section>').join('')+'</div>'}
+function lineup(d,m){return note(d.type,d.production)+'<p class="gc-note gc-lineup-legend"><strong>Patineurs :</strong> B = buts, A = passes, PTS = points LNH, TIR = tirs au but, ME = mises en échec, TB = tirs bloqués, RP = rondelles récupérées, MJG = mises en jeu gagnées. <strong>Gardiens :</strong> V = victoires, BA = buts accordés, ARR = arrêts, BL = blanchissages. — = donnée indisponible.</p><div class="gc-grid gc-lineups">'+[m.away,m.home].map((t,i)=>'<section class="gc-box gc-lineup-box" style="'+style(t.teamName)+'">'+teamHeading(t)+groups.map(([g,label])=>'<div class="gc-group"><h3>'+label+' <span>'+d.rows[i].filter(x=>x.positionGroup===g).length+'</span></h3>'+table(d.rows[i].filter(x=>x.positionGroup===g),g,t.teamName+' · '+label)+'</div>').join('')+'</section>').join('')+'</div>'}
 function categories(rows,k,goalie=false){
  const eligible=rows.filter(r=>(r.positionGroup==='goalie')===goalie);
  return sumKnown(eligible,r=>r.stats?.[k]);
@@ -164,7 +176,7 @@ function categories(rows,k,goalie=false){
 function stats(d,m){
  const [a,b]=d.rows;
  const metrics=[['Buts','G'],['Passes','A'],['Tirs','SOG'],['Mises en échec','Hit'],['Tirs bloqués','Blk'],['Revirements provoqués','Tk'],['Mises en jeu gagnées','FOW'],['Victoires gardiens','W',true],['Buts accordés','GA',true],['Arrêts','SV',true],['Blanchissages','SHO',true]];
- return note(d.type)+'<div class="gc-grid"><section class="gc-box gc-stat-box"><h2>Production par position</h2>'+'<div class="gc-compare"><strong>'+esc(short(m.away.teamName))+'</strong><span>FPTS</span><strong>'+esc(short(m.home.teamName))+'</strong></div>'+groups.map(([g,label])=>comparison(label,teamTotals(a,g),teamTotals(b,g))).join('')+'<p class="gc-note">✱ Total partiel : production des joueurs identifiés seulement.</p></section><section class="gc-box gc-stat-box gc-category-box"><h2>Catégories statistiques</h2><div class="gc-compare"><strong>'+esc(short(m.away.teamName))+'</strong><span>Catégorie</span><strong>'+esc(short(m.home.teamName))+'</strong></div>'+metrics.map(([label,k,g])=>comparison(label,categories(a,k,!!g),categories(b,k,!!g))).join('')+'<p class="gc-note">✱ Total partiel : au moins un joueur n’a pas de donnée pour cette catégorie. Les tirets signalent une donnée indisponible, pas un zéro. Les statistiques LNH de la période sont provisoires.</p></section></div>';
+ return note(d.type,d.production)+'<div class="gc-grid"><section class="gc-box gc-stat-box"><h2>Production par position</h2>'+'<div class="gc-compare"><strong>'+esc(short(m.away.teamName))+'</strong><span>FPTS</span><strong>'+esc(short(m.home.teamName))+'</strong></div>'+groups.map(([g,label])=>comparison(label,teamTotals(a,g),teamTotals(b,g))).join('')+'<p class="gc-note">✱ Total partiel : production des joueurs identifiés seulement.</p></section><section class="gc-box gc-stat-box gc-category-box"><h2>Catégories statistiques</h2><div class="gc-compare"><strong>'+esc(short(m.away.teamName))+'</strong><span>Catégorie</span><strong>'+esc(short(m.home.teamName))+'</strong></div>'+metrics.map(([label,k,g])=>comparison(label,categories(a,k,!!g),categories(b,k,!!g))).join('')+'<p class="gc-note">✱ Total partiel : au moins un joueur n’a pas de donnée pour cette catégorie. Les tirets signalent une donnée indisponible, pas un zéro. Les statistiques LNH de la période sont provisoires.</p></section></div>';
 }
 const MATCHUP_RECORD_API='https://script.google.com/macros/s/AKfycbxPZkzRtbhtS3l-p52_40Qk2KhaRPQh9c52KXlmgONZDt73KNTIGupa7kHSffEuiNH5Nw/exec';
 function archivedPlayoffs(){return playoffPromise??=get('data/playoffs.json',true)}
@@ -224,7 +236,7 @@ async function renderDetail(){
   else if(t==='stats')$('gc-content').innerHTML=stats(d,m);
   else{
    const stars=d.rows.flatMap((rows,i)=>rows.filter(r=>finite(r.fpts)).map(r=>({...r,team:[m.away,m.home][i].teamName}))).sort((a,b)=>b.fpts-a.fpts||String(a.name).localeCompare(String(b.name),'fr')).slice(0,3);
-   $('gc-content').innerHTML=note(d.type)+'<div class="gc-grid"><section class="gc-box gc-trend-box"><h2>Évolution du pointage</h2>'+chart(h,m,p)+'</section><section class="gc-box gc-stars-box"><h2>Trois étoiles provisoires</h2>'+(stars.length?'<ol class="gc-stars">'+stars.map((r,i)=>'<li style="'+style(r.team)+'"><span class="gc-star-rank" aria-label="Étoile '+(i+1)+'">'+(i+1)+'</span>'+playerPhoto(r)+'<div class="gc-star-info"><strong>'+esc(r.name)+'</strong><small>'+esc(short(r.team))+' · '+esc(r.position||'')+'</small></div><div class="gc-star-points"><strong>'+num(r.fpts)+'</strong><small>FPTS</small></div></li>').join('')+'</ol>':'<p class="gc-note">Production individuelle indisponible.</p>')+'</section><section class="gc-box gc-comparison-box"><h2>Comparaison officielle</h2><div class="gc-compare"><strong>'+esc(short(m.away.teamName))+'</strong><span></span><strong>'+esc(short(m.home.teamName))+'</strong></div>'+comparison('FPTS',p>snap.scoringPeriod?null:m.away.score,p>snap.scoringPeriod?null:m.home.score)+comparison('PJ',p>snap.scoringPeriod?null:m.away.gamesPlayed,p>snap.scoringPeriod?null:m.home.gamesPlayed)+'</section>'+past(m,historicalMeetings(periods,m,snap.scoringPeriod,season(),playoffs,archive),archive)+'</div>';
+   $('gc-content').innerHTML=note(d.type,d.production)+'<div class="gc-grid"><section class="gc-box gc-trend-box"><h2>Évolution du pointage</h2>'+chart(h,m,p,d.production|| (production?.period===p?production:null))+'</section><section class="gc-box gc-stars-box"><h2>Trois étoiles provisoires</h2>'+(stars.length?'<ol class="gc-stars">'+stars.map((r,i)=>'<li style="'+style(r.team)+'"><span class="gc-star-rank" aria-label="Étoile '+(i+1)+'">'+(i+1)+'</span>'+playerPhoto(r)+'<div class="gc-star-info"><strong>'+esc(r.name)+'</strong><small>'+esc(short(r.team))+' · '+esc(r.position||'')+'</small></div><div class="gc-star-points"><strong>'+num(r.fpts)+'</strong><small>FPTS</small></div></li>').join('')+'</ol>':'<p class="gc-note">Production individuelle indisponible.</p>')+'</section><section class="gc-box gc-comparison-box"><h2>Comparaison officielle</h2><div class="gc-compare"><strong>'+esc(short(m.away.teamName))+'</strong><span></span><strong>'+esc(short(m.home.teamName))+'</strong></div>'+comparison('FPTS',p>snap.scoringPeriod?null:m.away.score,p>snap.scoringPeriod?null:m.home.score)+comparison('PJ',p>snap.scoringPeriod?null:m.away.gamesPlayed,p>snap.scoringPeriod?null:m.home.gamesPlayed)+'</section>'+past(m,historicalMeetings(periods,m,snap.scoringPeriod,season(),playoffs,archive),archive)+'</div>';
    if($('gc-h2h-summary-record'))franchiseRecord(m).then(r=>{if(request!==token)return;const target=$('gc-h2h-summary-record');if(target)target.innerHTML=r?'<strong>Bilan historique BHL · '+r.games+' matchs</strong> — '+esc(short(m.away.teamName))+' '+r.wins+' V · '+esc(short(m.home.teamName))+' '+r.losses+' V'+(r.ties?' · '+r.ties+' N':'')+'. Pointages individuels incomplets.':'Bilan historique BHL temporairement indisponible.';});
   }
  }catch(e){if(request===token)$('gc-content').innerHTML='<p class="gc-alert">Certaines données ne sont pas disponibles. Réessayez plus tard.</p>'}
@@ -234,7 +246,7 @@ async function init(refresh=false){
   const [s,pr,ids]=await Promise.all([get('data/fantrax.json'),get('data/production/current-period.json',true),get('data/player-identity-map.json',true)]);
   identities=ids?.players||{};
   if(!Array.isArray(s.teams)||!Number.isInteger(s.scoringPeriod))throw Error('snapshot invalide');
-  snap=s;production=pr;periods=periodList(s);historyCache.clear();regularHistoryPromise=null;
+  snap=s;production=pr;periods=periodList(s);historyCache.clear();productionCache.clear();archivePromise=null;regularHistoryPromise=null;
   if(!refresh||!periods.some(p=>p.period===period))period=s.scoringPeriod;
   $('gc-season').textContent='Saison '+season();
   $('gc-period').innerHTML=periods.map(p=>'<option value="'+p.period+'">Période '+p.period+'</option>').join('');
