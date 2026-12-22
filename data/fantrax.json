@@ -2,7 +2,7 @@
   "leagueId": "32q8rjpomo2tig1z",
   "leagueName": "BHL Béliveau Hockey League",
   "season": 2026,
-  "updatedAt": "2026-12-22T15:37:15.335960+00:00",
+  "updatedAt": "2026-12-22T21:03:17.260507+00:00",
   "currentOwnership": {
     "02un4": {
       "teamId": "adfljh3wmo2tig2e",
@@ -131,6 +131,10 @@
     "042yb": {
       "teamId": "adfljh3wmo2tig2e",
       "teamName": "Nashville Predators"
+    },
+    "051wf": {
+      "teamId": "4fmu58uhmo2tig2f",
+      "teamName": "Toronto Maple Leafs"
     },
     "04bii": {
       "teamId": "4fmu58uhmo2tig2f",
@@ -2349,6 +2353,15 @@
       "name": "Toronto Maple Leafs",
       "players": [
         {
+          "id": "051wf",
+          "name": "Dustin Wolf",
+          "position": "G",
+          "eligiblePositions": [
+            "G"
+          ],
+          "status": "ACTIVE"
+        },
+        {
           "id": "04bii",
           "name": "Spencer Knight",
           "position": "G",
@@ -2409,7 +2422,7 @@
           "eligiblePositions": [
             "G"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "004p4",
@@ -2716,7 +2729,7 @@
           "eligiblePositions": [
             "LW"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "064om",
@@ -2921,7 +2934,7 @@
           "eligiblePositions": [
             "LW"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         }
       ]
     },
@@ -2951,12 +2964,12 @@
         {
           "id": "03dms",
           "name": "Kevin Fiala",
-          "position": "RW",
+          "position": "LW",
           "eligiblePositions": [
             "LW",
             "RW"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "038vb",
@@ -3164,12 +3177,12 @@
         {
           "id": "06pyw",
           "name": "Victor Eklund",
-          "position": "LW",
+          "position": "RW",
           "eligiblePositions": [
             "LW",
             "RW"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "070fr",
@@ -5092,7 +5105,7 @@
           "eligiblePositions": [
             "LW"
           ],
-          "status": "INJURED_RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "02422",
@@ -5102,7 +5115,7 @@
             "LW",
             "C"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "04ln4",
@@ -5308,7 +5321,7 @@
           "eligiblePositions": [
             "D"
           ],
-          "status": "RESERVE"
+          "status": "INJURED_RESERVE"
         },
         {
           "id": "04y8g",
@@ -70046,7 +70059,7 @@
           "away": {
             "teamId": "p7f42l5emo2tig2e",
             "teamName": "Atlanta Thrashers",
-            "score": 13.9,
+            "score": 14.1,
             "gamesPlayed": 7
           },
           "home": {
@@ -70108,7 +70121,7 @@
           "home": {
             "teamId": "jbmeb32tmo2tig2e",
             "teamName": "Montréal Canadiens",
-            "score": 32.05,
+            "score": 32.25,
             "gamesPlayed": 10
           }
         },
@@ -70178,7 +70191,7 @@
           "home": {
             "teamId": "p7f42l5emo2tig2e",
             "teamName": "Atlanta Thrashers",
-            "score": 13.9,
+            "score": 14.1,
             "gamesPlayed": 7
           }
         },
@@ -70234,7 +70247,7 @@
           "home": {
             "teamId": "jbmeb32tmo2tig2e",
             "teamName": "Montréal Canadiens",
-            "score": 32.05,
+            "score": 32.25,
             "gamesPlayed": 10
           }
         },
@@ -70304,7 +70317,7 @@
           "home": {
             "teamId": "p7f42l5emo2tig2e",
             "teamName": "Atlanta Thrashers",
-            "score": 13.9,
+            "score": 14.1,
             "gamesPlayed": 7
           }
         },
@@ -70360,7 +70373,7 @@
           "home": {
             "teamId": "jbmeb32tmo2tig2e",
             "teamName": "Montréal Canadiens",
-            "score": 32.05,
+            "score": 32.25,
             "gamesPlayed": 10
           }
         },
@@ -73838,7 +73851,7 @@
       "totalPointsFor": 6583.2,
       "winPercentage": 0.917,
       "gamesBack": 0.0,
-      "totalPointsAgainst": 5398.05
+      "totalPointsAgainst": 5398.25
     },
     {
       "teamId": "pelw39b7mo2tig2f",
@@ -73865,7 +73878,7 @@
       "teamName": "Montréal Canadiens",
       "rank": 4,
       "points": "26-10-0",
-      "totalPointsFor": 6153.3,
+      "totalPointsFor": 6153.9,
       "winPercentage": 0.722,
       "gamesBack": 7.0,
       "totalPointsAgainst": 5702.05
@@ -73888,7 +73901,7 @@
       "totalPointsFor": 5761.65,
       "winPercentage": 0.583,
       "gamesBack": 12.0,
-      "totalPointsAgainst": 5519.8
+      "totalPointsAgainst": 5520.0
     },
     {
       "teamId": "4fmu58uhmo2tig2f",
@@ -73948,7 +73961,7 @@
       "totalPointsFor": 5345.55,
       "winPercentage": 0.306,
       "gamesBack": 22.0,
-      "totalPointsAgainst": 5845.45
+      "totalPointsAgainst": 5845.65
     },
     {
       "teamId": "gqpb7szpmo2tig2e",
@@ -73968,14 +73981,14 @@
       "totalPointsFor": 4885.5,
       "winPercentage": 0.278,
       "gamesBack": 23.0,
-      "totalPointsAgainst": 5501.55
+      "totalPointsAgainst": 5501.95
     },
     {
       "teamId": "p7f42l5emo2tig2e",
       "teamName": "Atlanta Thrashers",
       "rank": 15,
       "points": "9-27-0",
-      "totalPointsFor": 4628.25,
+      "totalPointsFor": 4628.85,
       "winPercentage": 0.25,
       "gamesBack": 24.0,
       "totalPointsAgainst": 5655.3
@@ -73988,7 +74001,7 @@
       "totalPointsFor": 4765.95,
       "winPercentage": 0.222,
       "gamesBack": 25.0,
-      "totalPointsAgainst": 5483.85
+      "totalPointsAgainst": 5484.05
     }
   ],
   "matchups": [
@@ -73996,7 +74009,7 @@
       "away": {
         "teamId": "p7f42l5emo2tig2e",
         "teamName": "Atlanta Thrashers",
-        "score": 13.9,
+        "score": 14.1,
         "gamesPlayed": 7
       },
       "home": {
@@ -74058,7 +74071,7 @@
       "home": {
         "teamId": "jbmeb32tmo2tig2e",
         "teamName": "Montréal Canadiens",
-        "score": 32.05,
+        "score": 32.25,
         "gamesPlayed": 10
       }
     },
@@ -74128,7 +74141,7 @@
       "home": {
         "teamId": "p7f42l5emo2tig2e",
         "teamName": "Atlanta Thrashers",
-        "score": 13.9,
+        "score": 14.1,
         "gamesPlayed": 7
       }
     },
@@ -74184,7 +74197,7 @@
       "home": {
         "teamId": "jbmeb32tmo2tig2e",
         "teamName": "Montréal Canadiens",
-        "score": 32.05,
+        "score": 32.25,
         "gamesPlayed": 10
       }
     },
@@ -74254,7 +74267,7 @@
       "home": {
         "teamId": "p7f42l5emo2tig2e",
         "teamName": "Atlanta Thrashers",
-        "score": 13.9,
+        "score": 14.1,
         "gamesPlayed": 7
       }
     },
@@ -74310,7 +74323,7 @@
       "home": {
         "teamId": "jbmeb32tmo2tig2e",
         "teamName": "Montréal Canadiens",
-        "score": 32.05,
+        "score": 32.25,
         "gamesPlayed": 10
       }
     },
