@@ -2,7 +2,7 @@
   "leagueId": "32q8rjpomo2tig1z",
   "leagueName": "BHL Béliveau Hockey League",
   "season": 2026,
-  "updatedAt": "2026-12-22T07:58:45.080640+00:00",
+  "updatedAt": "2026-12-22T15:37:15.335960+00:00",
   "currentOwnership": {
     "02un4": {
       "teamId": "adfljh3wmo2tig2e",
@@ -65625,7 +65625,7 @@
       "away": {
         "teamId": "69yb2d10mo2tig2e",
         "teamName": "Québec Nordiques",
-        "score": 164.2
+        "score": 164.8
       },
       "home": {
         "teamId": "gqpb7szpmo2tig2e",
@@ -65742,7 +65742,7 @@
       "away": {
         "teamId": "69yb2d10mo2tig2e",
         "teamName": "Québec Nordiques",
-        "score": 164.2
+        "score": 164.8
       },
       "home": {
         "teamId": "1bn2dvarmo2tig2f",
@@ -65859,7 +65859,7 @@
       "away": {
         "teamId": "69yb2d10mo2tig2e",
         "teamName": "Québec Nordiques",
-        "score": 164.2
+        "score": 164.8
       },
       "home": {
         "teamId": "kplo9zwcmo2tig2f",
@@ -69759,7 +69759,7 @@
           "away": {
             "teamId": "69yb2d10mo2tig2e",
             "teamName": "Québec Nordiques",
-            "score": 164.2,
+            "score": 164.8,
             "gamesPlayed": 57
           },
           "home": {
@@ -69885,7 +69885,7 @@
           "away": {
             "teamId": "69yb2d10mo2tig2e",
             "teamName": "Québec Nordiques",
-            "score": 164.2,
+            "score": 164.8,
             "gamesPlayed": 57
           },
           "home": {
@@ -70011,7 +70011,7 @@
           "away": {
             "teamId": "69yb2d10mo2tig2e",
             "teamName": "Québec Nordiques",
-            "score": 164.2,
+            "score": 164.8,
             "gamesPlayed": 57
           },
           "home": {
@@ -70088,7 +70088,7 @@
           "away": {
             "teamId": "1bn2dvarmo2tig2f",
             "teamName": "Minnesota North Stars",
-            "score": 23.75,
+            "score": 23.7,
             "gamesPlayed": 8
           },
           "home": {
@@ -70102,7 +70102,7 @@
           "away": {
             "teamId": "uzhvniysmo2tig2e",
             "teamName": "Boston Bruins",
-            "score": 12.15,
+            "score": 12.2,
             "gamesPlayed": 8
           },
           "home": {
@@ -70186,7 +70186,7 @@
           "away": {
             "teamId": "1bn2dvarmo2tig2f",
             "teamName": "Minnesota North Stars",
-            "score": 23.75,
+            "score": 23.7,
             "gamesPlayed": 8
           },
           "home": {
@@ -70200,7 +70200,7 @@
           "away": {
             "teamId": "uzhvniysmo2tig2e",
             "teamName": "Boston Bruins",
-            "score": 12.15,
+            "score": 12.2,
             "gamesPlayed": 8
           },
           "home": {
@@ -70284,7 +70284,7 @@
           "away": {
             "teamId": "1bn2dvarmo2tig2f",
             "teamName": "Minnesota North Stars",
-            "score": 23.75,
+            "score": 23.7,
             "gamesPlayed": 8
           },
           "home": {
@@ -70298,7 +70298,7 @@
           "away": {
             "teamId": "uzhvniysmo2tig2e",
             "teamName": "Boston Bruins",
-            "score": 12.15,
+            "score": 12.2,
             "gamesPlayed": 8
           },
           "home": {
@@ -73848,7 +73848,7 @@
       "totalPointsFor": 6603.3,
       "winPercentage": 0.778,
       "gamesBack": 5.0,
-      "totalPointsAgainst": 5531.4
+      "totalPointsAgainst": 5531.45
     },
     {
       "teamId": "kplo9zwcmo2tig2f",
@@ -73858,7 +73858,7 @@
       "totalPointsFor": 6232.95,
       "winPercentage": 0.75,
       "gamesBack": 6.0,
-      "totalPointsAgainst": 5470.55
+      "totalPointsAgainst": 5471.1
     },
     {
       "teamId": "jbmeb32tmo2tig2e",
@@ -73868,7 +73868,7 @@
       "totalPointsFor": 6153.3,
       "winPercentage": 0.722,
       "gamesBack": 7.0,
-      "totalPointsAgainst": 5702.0
+      "totalPointsAgainst": 5702.05
     },
     {
       "teamId": "fdy3gp6lmo2tig2e",
@@ -73885,7 +73885,7 @@
       "teamName": "Québec Nordiques",
       "rank": 6,
       "points": "21-15-0",
-      "totalPointsFor": 5759.85,
+      "totalPointsFor": 5761.65,
       "winPercentage": 0.583,
       "gamesBack": 12.0,
       "totalPointsAgainst": 5519.8
@@ -73898,7 +73898,7 @@
       "totalPointsFor": 5516.1,
       "winPercentage": 0.528,
       "gamesBack": 14.0,
-      "totalPointsAgainst": 5564.4
+      "totalPointsAgainst": 5564.35
     },
     {
       "teamId": "l9ssazuemo2tig2e",
@@ -73925,10 +73925,10 @@
       "teamName": "Minnesota North Stars",
       "rank": 10,
       "points": "16-20-0",
-      "totalPointsFor": 5160.45,
+      "totalPointsFor": 5160.3,
       "winPercentage": 0.444,
       "gamesBack": 17.0,
-      "totalPointsAgainst": 5511.2
+      "totalPointsAgainst": 5511.8
     },
     {
       "teamId": "bvm8qt4omo2tig2f",
@@ -73938,7 +73938,7 @@
       "totalPointsFor": 5382.9,
       "winPercentage": 0.306,
       "gamesBack": 22.0,
-      "totalPointsAgainst": 5649.15
+      "totalPointsAgainst": 5649.1
     },
     {
       "teamId": "mmvzhj4amo2tig2e",
@@ -73958,14 +73958,14 @@
       "totalPointsFor": 4749.6,
       "winPercentage": 0.306,
       "gamesBack": 22.0,
-      "totalPointsAgainst": 5483.75
+      "totalPointsAgainst": 5484.35
     },
     {
       "teamId": "uzhvniysmo2tig2e",
       "teamName": "Boston Bruins",
       "rank": 14,
       "points": "10-26-0",
-      "totalPointsFor": 4885.35,
+      "totalPointsFor": 4885.5,
       "winPercentage": 0.278,
       "gamesBack": 23.0,
       "totalPointsAgainst": 5501.55
@@ -73978,7 +73978,7 @@
       "totalPointsFor": 4628.25,
       "winPercentage": 0.25,
       "gamesBack": 24.0,
-      "totalPointsAgainst": 5655.25
+      "totalPointsAgainst": 5655.3
     },
     {
       "teamId": "3fyp69fcmo2tig2f",
@@ -74038,7 +74038,7 @@
       "away": {
         "teamId": "1bn2dvarmo2tig2f",
         "teamName": "Minnesota North Stars",
-        "score": 23.75,
+        "score": 23.7,
         "gamesPlayed": 8
       },
       "home": {
@@ -74052,7 +74052,7 @@
       "away": {
         "teamId": "uzhvniysmo2tig2e",
         "teamName": "Boston Bruins",
-        "score": 12.15,
+        "score": 12.2,
         "gamesPlayed": 8
       },
       "home": {
@@ -74136,7 +74136,7 @@
       "away": {
         "teamId": "1bn2dvarmo2tig2f",
         "teamName": "Minnesota North Stars",
-        "score": 23.75,
+        "score": 23.7,
         "gamesPlayed": 8
       },
       "home": {
@@ -74150,7 +74150,7 @@
       "away": {
         "teamId": "uzhvniysmo2tig2e",
         "teamName": "Boston Bruins",
-        "score": 12.15,
+        "score": 12.2,
         "gamesPlayed": 8
       },
       "home": {
@@ -74234,7 +74234,7 @@
       "away": {
         "teamId": "1bn2dvarmo2tig2f",
         "teamName": "Minnesota North Stars",
-        "score": 23.75,
+        "score": 23.7,
         "gamesPlayed": 8
       },
       "home": {
@@ -74248,7 +74248,7 @@
       "away": {
         "teamId": "uzhvniysmo2tig2e",
         "teamName": "Boston Bruins",
-        "score": 12.15,
+        "score": 12.2,
         "gamesPlayed": 8
       },
       "home": {
