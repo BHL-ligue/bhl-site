@@ -38,3 +38,16 @@ assert.equal(grouped.filter(e=>e.key==='t172').length,1);
 assert(!Object.keys(linkData.links).some(k=>k.startsWith('origin:2019:1:')));
 const old=selectionFor(ix,{asset:'2019 Draft Pick, Round 1 Pick 1',position:''});assert.equal(old.round,2);assert.equal(old.fantraxRound,1);
 console.log('Example #160 verified',selectionFor(ix,pick),grouped.map(e=>e.key));
+
+
+const {layoutFlow}=await import('./bhl-trade-tree-model.mjs');
+for(const t of trades)for(const org of new Set(t.moves.map(m=>m.toOrg))){
+ const events=groupFlow(buildTree(ix,t,org,7),t),layout=layoutFlow(events);
+ assert.equal(layout.rows.flat().length,events.length);
+ assert.equal(new Set(layout.rows.flat().map(e=>e.key)).size,events.length);
+ for(const edge of layout.edges)assert(layout.levels.get(edge.target)>layout.levels.get(edge.source),'dependency must proceed to later layer');
+}
+const merged=layoutFlow([{key:'a',type:'trade',inputs:[{source:'root'},{source:'root'}]},{key:'b',type:'trade',inputs:[{source:'root'}]},{key:'c',type:'draft',inputs:[{source:'a'},{source:'b'}]}]);
+assert.equal(merged.rows.length,2);
+assert.equal(merged.edges.length,4);
+console.log('Visual DAG: all dependency layers and merged edges validated.');

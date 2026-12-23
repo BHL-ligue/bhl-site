@@ -84,3 +84,33 @@ export function groupFlow(graph,root){
  walk(graph.roots,'root');
  return [...events.values()].sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.type==='trade'&&b.type==='trade'?Number(a.trade.id)-Number(b.trade.id):0));
 }
+
+
+// Layer the transaction DAG by its longest documented dependency path.
+// One card per exchange; multiple preceding assets share a single connection.
+export function layoutFlow(events){
+ const index=new Map(events.map(e=>[e.key,e]));
+ const levels=new Map([['root',0]]),visiting=new Set();
+ function level(key){
+  if(levels.has(key))return levels.get(key);
+  if(!index.has(key)||visiting.has(key))return 0;
+  visiting.add(key);
+  const n=1+Math.max(0,...index.get(key).inputs.map(i=>level(i.source)));
+  visiting.delete(key);levels.set(key,n);return n;
+ }
+ const rows=[],edges=[];
+ for(const e of events){
+  const n=level(e.key);(rows[n-1]??=[]).push(e);
+  for(const source of new Set(e.inputs.map(i=>i.source))){
+   if(source==='root'||index.has(source))edges.push({source,target:e.key,type:e.type});
+  }
+ }
+ const order=new Map([['root',0]]);
+ for(const row of rows){
+  if(!row)continue;
+  const rank=e=>{const parents=[...new Set(e.inputs.map(i=>i.source))].map(k=>order.get(k)??0);return parents.reduce((a,b)=>a+b,0)/Math.max(1,parents.length);};
+  row.sort((a,b)=>rank(a)-rank(b)||(a.date||'9999').localeCompare(b.date||'9999')||a.key.localeCompare(b.key,undefined,{numeric:true}));
+  row.forEach((e,i)=>order.set(e.key,i));
+ }
+ return {rows:rows.filter(Boolean),edges,levels};
+}
