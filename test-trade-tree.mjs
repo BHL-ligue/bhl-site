@@ -51,3 +51,12 @@ const merged=layoutFlow([{key:'a',type:'trade',inputs:[{source:'root'},{source:'
 assert.equal(merged.rows.length,2);
 assert.equal(merged.edges.length,4);
 console.log('Visual DAG: all dependency layers and merged edges validated.');
+
+const {focusFlow}=await import('./bhl-trade-tree-model.mjs');
+const focus=focusFlow(merged.edges,'root','a');
+assert.deepEqual([...focus.nodes].sort(),['a','c','root']);
+assert.equal(focus.edges.size,2);
+const secondary=focusFlow(merged.edges,'a','c');
+assert.deepEqual([...secondary.nodes].sort(),['a','c','root']);
+assert.equal(secondary.edges.size,2);
+console.log('Branch focus excludes unrelated sibling paths, preserves shared transactions.');

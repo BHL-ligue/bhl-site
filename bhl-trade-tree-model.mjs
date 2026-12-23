@@ -114,3 +114,19 @@ export function layoutFlow(events){
  }
  return {rows:rows.filter(Boolean),edges,levels};
 }
+
+// Highlight the documented path into an event and all its downstream branches.
+// A selected connection restricts the upstream path to its own source.
+export function focusFlow(edges,source,target){
+ const nodes=new Set([source,target]),active=new Set();
+ function walk(key,reverse,visited){
+  if(visited.has(key))return;visited.add(key);
+  for(const e of edges){
+   if(reverse?e.target!==key:e.source!==key)continue;
+   active.add(e);const next=reverse?e.source:e.target;nodes.add(next);walk(next,reverse,visited);
+  }
+ }
+ for(const e of edges)if(e.source===source&&e.target===target)active.add(e);
+ walk(source,true,new Set());walk(target,false,new Set());
+ return {nodes,edges:active};
+}
