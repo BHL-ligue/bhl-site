@@ -99,13 +99,11 @@ function mergeTrades(...sources){
 function load(){
  if(cache)return Promise.resolve(cache);
  if(!loading)loading=Promise.all([
-  fetchTradeFile('bhl-trades-data-canonical.json').catch(()=>null),
-  fetchTradeFile('bhl-trades-additions.json').catch(e=>{console.warn(e.message);return []}),
-  liveTrades().catch(()=>[])
- ]).then(([archive,additions,live])=>{
-  if(!archive&&!live.length)throw Error('Historique officiel indisponible');
-  // The manually curated archive and approved append-only imports always win.
-  cache=reconcileOrganizations(mergeTrades(archive||[],additions,live));
+  fetchTradeFile('bhl-trades-data-canonical.json'),
+  fetchTradeFile('bhl-trades-additions.json')
+ ]).then(([archive,additions])=>{
+  // Les archives validées sont la source de référence, sans appel Google à l'ouverture.
+  cache=reconcileOrganizations(mergeTrades(archive,additions));
   return cache;
  }).catch(e=>{loading=null;throw e});
  return loading;
@@ -161,9 +159,9 @@ const orgColors={ANAHEIM:'#532a65',ATLANTA:'#245b8e',CLEVELAND:'#222222',CALIFOR
 function colorFor(name,id){return historicColors[normalize(name)]||orgColors[id]||'#cc0000'}
 function logo(id){const t=teamById[id];return t?`<img class="tr-team-logo" src="logos/${escape(t[2])}" alt="" loading="lazy" onerror="this.style.display='none'">`:''}
 function teamName(id){return teamById[id]?.[1]||id}
-function card(t){
+function card(t,withTree=false){
  const ids=participants(t);
- return `<article class="tr-card"><div class="tr-card-head"><div><span class="tr-number">TRANSACTION Nº ${escape(t.id)}</span><span class="tr-date" style="display:block;margin:3px 0 0">${escape(date(t))} · ${escape(t.season||'')}</span></div>${ids.length>2?'<span class="tr-three">Échange à '+ids.length+' équipes</span>':''}</div><div class="tr-columns">${ids.map(id=>{
+ return `<article class="tr-card"><div class="tr-card-head"><div><span class="tr-number">TRANSACTION Nº ${escape(t.id)}</span><span class="tr-date" style="display:block;margin:3px 0 0">${escape(date(t))} · ${escape(t.season||'')}</span></div>${ids.length>2?'<span class="tr-three">Échange à '+ids.length+' équipes</span>':''}${withTree?'<button type="button" class="tt-open" data-tree-id="'+escape(t.id)+'">Voir l’arbre ›</button>':''}</div><div class="tr-columns">${ids.map(id=>{
   const received=t.moves.filter(m=>m.toOrg===id);
   const historicName=received[0]?.to||t.moves.find(m=>m.fromOrg===id)?.from||teamName(id);
   return `<section class="tr-side" style="--tr-side-color:#bfc4ca"><div class="tr-side-title" style="background:#bfc4ca!important;color:#20252b!important"><div class="tr-side-name">${historicalLogo(historicName,id)}<span>${escape(historicName)}</span></div><span class="tr-received">REÇOIT</span></div><div class="tr-side-body">${received.length?`<ul>${received.map(m=>`<li>${m.position?`<img class="tr-trade-thumb" hidden data-trade-portrait="${escape(m.asset)}" alt=""><button type="button" class="tr-player-link" data-player="${escape(m.asset)}" aria-label="Voir les transactions de ${escape(m.asset)}">${escape(m.asset)}</button>`:`<strong>${escape(m.asset)}</strong>`}${m.position?` <small>(${escape(m.position)})</small>`:''}<span class="tr-from">de ${escape(m.from)}</span></li>`).join('')}</ul>`:'<p class="tr-empty">Aucun élément reçu indiqué</p>'}</div></section>`
@@ -382,8 +380,8 @@ function mount(el,options={}){if(!el)return;let page=1,perPage=20,data=[],query=
    wait();
   }
  });
- const $=s=>el.querySelector(s);function draw(){let list=data.filter(t=>(!season||t.season===season)&&(!team||participants(t).includes(team))&&(!query||[t.id,t.season,...t.moves.flatMap(m=>[m.asset,m.from,m.to,m.position])].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(query)));const max=Math.max(1,Math.ceil(list.length/perPage));page=Math.min(page,max);$('.tr-count').textContent=`${list.length} transaction${list.length>1?'s':''}${team?' pour cette organisation':''}`;$('.tr-results').innerHTML=list.slice((page-1)*perPage,page*perPage).map(card).join('')||'<div class="tr-noresults">Aucune transaction trouvée.</div>';trPortraitFill($('.tr-results'));$('.tr-pages').innerHTML=max>1?`<button type="button" data-dir="-1" ${page===1?'disabled':''}>Précédent</button><span>Page ${page} sur ${max}</span><button type="button" data-dir="1" ${page===max?'disabled':''}>Suivant</button>`:'';$('.tr-pages').querySelectorAll('button').forEach(b=>b.onclick=()=>{page+=Number(b.dataset.dir);draw();el.scrollIntoView({block:'start',behavior:'smooth'})})}
+ const $=s=>el.querySelector(s);function draw(){let list=data.filter(t=>(!season||t.season===season)&&(!team||participants(t).includes(team))&&(!query||[t.id,t.season,...t.moves.flatMap(m=>[m.asset,m.from,m.to,m.position])].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(query)));const max=Math.max(1,Math.ceil(list.length/perPage));page=Math.min(page,max);$('.tr-count').textContent=`${list.length} transaction${list.length>1?'s':''}${team?' pour cette organisation':''}`;$('.tr-results').innerHTML=list.slice((page-1)*perPage,page*perPage).map(t=>card(t,!!options.tree)).join('')||'<div class="tr-noresults">Aucune transaction trouvée.</div>';trPortraitFill($('.tr-results'));$('.tr-pages').innerHTML=max>1?`<button type="button" data-dir="-1" ${page===1?'disabled':''}>Précédent</button><span>Page ${page} sur ${max}</span><button type="button" data-dir="1" ${page===max?'disabled':''}>Suivant</button>`:'';$('.tr-pages').querySelectorAll('button').forEach(b=>b.onclick=()=>{page+=Number(b.dataset.dir);draw();el.scrollIntoView({block:'start',behavior:'smooth'})})}
  $('.tr-search').oninput=e=>{query=e.target.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();page=1;draw()};$('.tr-season').onchange=e=>{season=e.target.value;page=1;draw()};if(!compact)$('.tr-team').onchange=e=>{team=e.target.value;page=1;draw()};
  load().then(t=>{if(!el.isConnected)return;data=t;initStats(el,data,compact,team);const seasons=[...new Set(t.map(x=>x.season).filter(Boolean))].sort().reverse();$('.tr-season').insertAdjacentHTML('beforeend',seasons.map(s=>`<option value="${escape(s)}">${escape(s)}</option>`).join(''));draw()}).catch(e=>{$('.tr-count').textContent='Impossible de charger les transactions : '+e.message});}
-window.BHLTrades={mount,load,teams,showPlayerHistory};
+window.BHLTrades={mount,load,teams,showPlayerHistory,identity};
 })();
