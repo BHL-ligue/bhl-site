@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {projectionFor} from '../bhl-gamecenter-projections.mjs';
+const now=Date.parse('2026-12-23T13:00Z');
+const a={teamId:'a',score:40},b={teamId:'b',score:35},m={away:a,home:b};
+const s={season:2026,scoringPeriod:13,rosterPeriod:13,updatedAt:'2026-12-23T12:55Z',teams:[{id:'a',players:[{id:'1',status:'ACTIVE',position:'C'},{id:'5',status:'RESERVE',position:'D'}]},{id:'b',players:[{id:'2',status:'ACTIVE',position:'G'}]}]};
+const p={schemaVersion:1,season:2026,period:13,generatedAt:'2026-12-23T12:50Z',validUntil:'2026-12-23T14:00Z',teams:{a:{players:[{id:'1',position:'C'}],complete:true,remaining:20},b:{players:[{id:'2',position:'G'}],complete:true,remaining:25}},matchups:{'a|b':{first:'a',histogram:[[-20,1],[-10,1],[0,2]]}}};
+const d=projectionFor(s,m,p,now);assert.deepEqual(d.finals,[60,60]);assert.deepEqual(d.odds,[.625,.375]);assert.deepEqual(projectionFor(s,{away:b,home:a},p,now).odds,[.375,.625]);
+assert.equal(projectionFor(s,m,p,now+3600000),null);assert.equal(projectionFor({...s,rosterPeriod:14},m,p,now),null);assert.equal(projectionFor(s,m,{...p,period:12},now),null);assert.equal(projectionFor(s,m,{...p,teams:{...p.teams,a:{...p.teams.a,players:[{id:'1',position:'RW'}]}}},now),null);
+const partial={...p,teams:{...p.teams,a:{...p.teams.a,complete:false}}};assert.deepEqual(projectionFor(s,m,partial,now).finals,[null,60]);assert.equal(projectionFor(s,m,partial,now).odds,null);
+console.log('Projection model: all assertions passed');

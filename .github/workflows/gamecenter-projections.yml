@@ -1,0 +1,44 @@
+name: Projection BHL — Résultats des matchs
+on:
+  schedule:
+    - cron: '12 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build-gamecenter-projections.py'
+      - '.github/workflows/gamecenter-projections.yml'
+permissions:
+  contents: write
+concurrency:
+  group: bhl-gamecenter-projections
+  cancel-in-progress: false
+jobs:
+  projections:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installer les dépendances analytiques
+        run: python -m pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' 'pyarrow>=16,<24'
+      - name: Calculer et publier uniquement la projection courante
+        run: |
+          set -euo pipefail
+          git config user.name 'BHL Projection'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/build-gamecenter-projections.py
+            git add -- data/gamecenter/projections.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'Actualiser la projection BHL'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
