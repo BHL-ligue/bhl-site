@@ -2,7 +2,7 @@
   "leagueId": "32q8rjpomo2tig1z",
   "leagueName": "BHL Béliveau Hockey League",
   "season": 2026,
-  "updatedAt": "2026-12-23T14:57:46.490972+00:00",
+  "updatedAt": "2026-12-23T18:37:15.980360+00:00",
   "currentOwnership": {
     "02un4": {
       "teamId": "adfljh3wmo2tig2e",
@@ -65651,12 +65651,12 @@
       "away": {
         "teamId": "adfljh3wmo2tig2e",
         "teamName": "Nashville Predators",
-        "score": 167.75
+        "score": 167.55
       },
       "home": {
         "teamId": "uzhvniysmo2tig2e",
         "teamName": "Boston Bruins",
-        "score": 155.05
+        "score": 155.25
       }
     },
     {
@@ -65677,12 +65677,12 @@
       "away": {
         "teamId": "jbmeb32tmo2tig2e",
         "teamName": "Montréal Canadiens",
-        "score": 168.1
+        "score": 167.9
       },
       "home": {
         "teamId": "b2lquor7mo2tig2e",
         "teamName": "Colorado Avalanche",
-        "score": 198.1
+        "score": 197.6
       }
     },
     {
@@ -65703,7 +65703,7 @@
       "away": {
         "teamId": "pelw39b7mo2tig2f",
         "teamName": "Ottawa Senators",
-        "score": 200.95
+        "score": 201.45
       },
       "home": {
         "teamId": "p7f42l5emo2tig2e",
@@ -65747,7 +65747,7 @@
       "home": {
         "teamId": "uzhvniysmo2tig2e",
         "teamName": "Boston Bruins",
-        "score": 155.05
+        "score": 155.25
       }
     },
     {
@@ -65768,12 +65768,12 @@
       "away": {
         "teamId": "adfljh3wmo2tig2e",
         "teamName": "Nashville Predators",
-        "score": 167.75
+        "score": 167.55
       },
       "home": {
         "teamId": "b2lquor7mo2tig2e",
         "teamName": "Colorado Avalanche",
-        "score": 198.1
+        "score": 197.6
       }
     },
     {
@@ -65794,7 +65794,7 @@
       "away": {
         "teamId": "jbmeb32tmo2tig2e",
         "teamName": "Montréal Canadiens",
-        "score": 168.1
+        "score": 167.9
       },
       "home": {
         "teamId": "p7f42l5emo2tig2e",
@@ -65825,7 +65825,7 @@
       "home": {
         "teamId": "pelw39b7mo2tig2f",
         "teamName": "Ottawa Senators",
-        "score": 200.95
+        "score": 201.45
       }
     },
     {
@@ -65838,7 +65838,7 @@
       "home": {
         "teamId": "uzhvniysmo2tig2e",
         "teamName": "Boston Bruins",
-        "score": 155.05
+        "score": 155.25
       }
     },
     {
@@ -65864,7 +65864,7 @@
       "home": {
         "teamId": "b2lquor7mo2tig2e",
         "teamName": "Colorado Avalanche",
-        "score": 198.1
+        "score": 197.6
       }
     },
     {
@@ -65885,7 +65885,7 @@
       "away": {
         "teamId": "adfljh3wmo2tig2e",
         "teamName": "Nashville Predators",
-        "score": 167.75
+        "score": 167.55
       },
       "home": {
         "teamId": "p7f42l5emo2tig2e",
@@ -65911,12 +65911,12 @@
       "away": {
         "teamId": "jbmeb32tmo2tig2e",
         "teamName": "Montréal Canadiens",
-        "score": 168.1
+        "score": 167.9
       },
       "home": {
         "teamId": "pelw39b7mo2tig2f",
         "teamName": "Ottawa Senators",
-        "score": 200.95
+        "score": 201.45
       }
     },
     {
@@ -69730,13 +69730,13 @@
           "away": {
             "teamId": "jbmeb32tmo2tig2e",
             "teamName": "Montréal Canadiens",
-            "score": 168.1,
+            "score": 167.9,
             "gamesPlayed": 58
           },
           "home": {
             "teamId": "pelw39b7mo2tig2f",
             "teamName": "Ottawa Senators",
-            "score": 200.95,
+            "score": 201.45,
             "gamesPlayed": 62
           }
         },
@@ -69758,7 +69758,7 @@
           "away": {
             "teamId": "adfljh3wmo2tig2e",
             "teamName": "Nashville Predators",
-            "score": 167.75,
+            "score": 167.55,
             "gamesPlayed": 63
           },
           "home": {
@@ -69792,7 +69792,7 @@
           "home": {
             "teamId": "b2lquor7mo2tig2e",
             "teamName": "Colorado Avalanche",
-            "score": 198.1,
+            "score": 197.6,
             "gamesPlayed": 65
           }
         },
@@ -69820,7 +69820,7 @@
           "home": {
             "teamId": "uzhvniysmo2tig2e",
             "teamName": "Boston Bruins",
-            "score": 155.05,
+            "score": 155.25,
             "gamesPlayed": 63
           }
         },
@@ -69834,7 +69834,7 @@
           "home": {
             "teamId": "pelw39b7mo2tig2f",
             "teamName": "Ottawa Senators",
-            "score": 200.95,
+            "score": 201.45,
             "gamesPlayed": 62
           }
         },
@@ -69856,7 +69856,7 @@
           "away": {
             "teamId": "jbmeb32tmo2tig2e",
             "teamName": "Montréal Canadiens",
-            "score": 168.1,
+            "score": 167.9,
             "gamesPlayed": 58
           },
           "home": {
@@ -69884,13 +69884,13 @@
           "away": {
             "teamId": "adfljh3wmo2tig2e",
             "teamName": "Nashville Predators",
-            "score": 167.75,
+            "score": 167.55,
             "gamesPlayed": 63
           },
           "home": {
             "teamId": "b2lquor7mo2tig2e",
             "teamName": "Colorado Avalanche",
-            "score": 198.1,
+            "score": 197.6,
             "gamesPlayed": 65
           }
         },
@@ -69918,7 +69918,7 @@
           "home": {
             "teamId": "uzhvniysmo2tig2e",
             "teamName": "Boston Bruins",
-            "score": 155.05,
+            "score": 155.25,
             "gamesPlayed": 63
           }
         },
@@ -69954,7 +69954,7 @@
           "away": {
             "teamId": "pelw39b7mo2tig2f",
             "teamName": "Ottawa Senators",
-            "score": 200.95,
+            "score": 201.45,
             "gamesPlayed": 62
           },
           "home": {
@@ -69982,13 +69982,13 @@
           "away": {
             "teamId": "jbmeb32tmo2tig2e",
             "teamName": "Montréal Canadiens",
-            "score": 168.1,
+            "score": 167.9,
             "gamesPlayed": 58
           },
           "home": {
             "teamId": "b2lquor7mo2tig2e",
             "teamName": "Colorado Avalanche",
-            "score": 198.1,
+            "score": 197.6,
             "gamesPlayed": 65
           }
         },
@@ -70010,13 +70010,13 @@
           "away": {
             "teamId": "adfljh3wmo2tig2e",
             "teamName": "Nashville Predators",
-            "score": 167.75,
+            "score": 167.55,
             "gamesPlayed": 63
           },
           "home": {
             "teamId": "uzhvniysmo2tig2e",
             "teamName": "Boston Bruins",
-            "score": 155.05,
+            "score": 155.25,
             "gamesPlayed": 63
           }
         },
@@ -73848,20 +73848,20 @@
       "teamName": "Colorado Avalanche",
       "rank": 1,
       "points": "33-3-0",
-      "totalPointsFor": 6709.35,
+      "totalPointsFor": 6707.85,
       "winPercentage": 0.917,
       "gamesBack": 0.0,
-      "totalPointsAgainst": 5521.2
+      "totalPointsAgainst": 5520.8
     },
     {
       "teamId": "pelw39b7mo2tig2f",
       "teamName": "Ottawa Senators",
       "rank": 2,
       "points": "28-8-0",
-      "totalPointsFor": 6714.9,
+      "totalPointsFor": 6716.4,
       "winPercentage": 0.778,
       "gamesBack": 5.0,
-      "totalPointsAgainst": 5606.75
+      "totalPointsAgainst": 5606.55
     },
     {
       "teamId": "kplo9zwcmo2tig2f",
@@ -73878,7 +73878,7 @@
       "teamName": "Montréal Canadiens",
       "rank": 4,
       "points": "26-10-0",
-      "totalPointsFor": 6251.7,
+      "totalPointsFor": 6251.1,
       "winPercentage": 0.722,
       "gamesBack": 7.0,
       "totalPointsAgainst": 5771.45
@@ -73921,17 +73921,17 @@
       "totalPointsFor": 5859.0,
       "winPercentage": 0.5,
       "gamesBack": 15.0,
-      "totalPointsAgainst": 5694.25
+      "totalPointsAgainst": 5693.95
     },
     {
       "teamId": "adfljh3wmo2tig2e",
       "teamName": "Nashville Predators",
       "rank": 9,
       "points": "16-20-0",
-      "totalPointsFor": 5756.85,
+      "totalPointsFor": 5756.25,
       "winPercentage": 0.444,
       "gamesBack": 17.0,
-      "totalPointsAgainst": 5728.5
+      "totalPointsAgainst": 5728.2
     },
     {
       "teamId": "1bn2dvarmo2tig2f",
@@ -73951,7 +73951,7 @@
       "totalPointsFor": 5479.35,
       "winPercentage": 0.306,
       "gamesBack": 22.0,
-      "totalPointsAgainst": 5970.35
+      "totalPointsAgainst": 5970.85
     },
     {
       "teamId": "bvm8qt4omo2tig2f",
@@ -73971,17 +73971,17 @@
       "totalPointsFor": 4789.5,
       "winPercentage": 0.306,
       "gamesBack": 22.0,
-      "totalPointsAgainst": 5576.4
+      "totalPointsAgainst": 5576.6
     },
     {
       "teamId": "uzhvniysmo2tig2e",
       "teamName": "Boston Bruins",
       "rank": 14,
       "points": "10-26-0",
-      "totalPointsFor": 4945.8,
+      "totalPointsFor": 4946.4,
       "winPercentage": 0.278,
       "gamesBack": 23.0,
-      "totalPointsAgainst": 5612.9
+      "totalPointsAgainst": 5612.7
     },
     {
       "teamId": "p7f42l5emo2tig2e",
@@ -73991,7 +73991,7 @@
       "totalPointsFor": 4752.3,
       "winPercentage": 0.25,
       "gamesBack": 24.0,
-      "totalPointsAgainst": 5762.05
+      "totalPointsAgainst": 5762.15
     },
     {
       "teamId": "3fyp69fcmo2tig2f",
