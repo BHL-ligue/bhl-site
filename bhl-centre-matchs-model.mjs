@@ -169,3 +169,12 @@ export function parseFranchiseRecord(payload,opponent){
  if(![wins,losses,games].every(v=>Number.isInteger(v)&&v>=0)||wins+losses>games)return null;
  return {wins,losses,games,ties:games-wins-losses};
 }
+
+// Use only a confirmed NHL ID; a missing club must not prevent a portrait.
+export function portraitSources(identity,season,projectedClub){
+ const id=Number(identity?.nhlId),year=Number(season);
+ if(identity?.status!=='confirmed'||!Number.isSafeInteger(id)||id<=0||!Number.isInteger(year)||year<2000)return null;
+ const clubs=[...new Set([projectedClub,identity.nhlTeam].map(v=>String(v||'').toUpperCase()).filter(v=>/^[A-Z]{2,3}$/.test(v)&&v!=='NHL'))];
+ const url=(y,team)=>'https://assets.nhle.com/mugs/nhl/'+y+String(y+1)+'/'+team+'/'+id+'.png';
+ return {id,primary:clubs.map(c=>url(year,c)),fallback:[...new Set([year,year-1,year-2].flatMap(y=>[...clubs.map(c=>url(y,c)),url(y,'NHL')]))]};
+}

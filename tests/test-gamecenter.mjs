@@ -85,3 +85,10 @@ assert.deepEqual(rivalryStats([]).currentStreak,{side:null,count:0});
 assert.equal(rivalryStats([]).avgDiff,null);
 assert.equal(rivalryStats(sampleRival.slice().reverse()).recent[0].period,3);
 console.log('Historical rivalry statistics passed');
+
+const {portraitSources}=await import('../bhl-centre-matchs-model.mjs');
+const barron={status:'confirmed',nhlId:8480289,nhlTeam:null};
+assert.equal(portraitSources(barron,2026,'WPG').primary[0],'https://assets.nhle.com/mugs/nhl/20262027/WPG/8480289.png');
+assert.ok(portraitSources(barron,2026).fallback.includes('https://assets.nhle.com/mugs/nhl/20252026/NHL/8480289.png'));
+assert.equal(portraitSources({...barron,status:'unresolved'},2026,'WPG'),null);
+console.log('Portrait fallback tests passed');

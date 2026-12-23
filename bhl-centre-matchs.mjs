@@ -1,5 +1,5 @@
 import {projectionFor} from './bhl-gamecenter-projections.mjs?v=1';
-import {finite,gameKey,periodList,matchGroups,statusFor,currentRows,historicalRows,historicalMeetings,closestMeetings,meetingRecord,rivalryStats,franchiseKey,franchiseAliases,parseFranchiseRecord,scoreSeries,chartSeries,lineupColumns,lineupValue,fpPerGame} from './bhl-centre-matchs-model.mjs?v=9';
+import {finite,gameKey,periodList,matchGroups,statusFor,currentRows,historicalRows,historicalMeetings,closestMeetings,meetingRecord,rivalryStats,franchiseKey,franchiseAliases,parseFranchiseRecord,scoreSeries,chartSeries,portraitSources,lineupColumns,lineupValue,fpPerGame} from './bhl-centre-matchs-model.mjs?v=10';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>finite(v)?v.toLocaleString('fr-CA',{maximumFractionDigits:2}):'—';
@@ -36,10 +36,49 @@ const statusClass=s=>s==='En cours'?'live':s==='Terminé'?'final':'upcoming';
 const statusLabel=s=>'<span class="gc-status gc-status-'+statusClass(s)+'"><i aria-hidden="true"></i>'+esc(s)+'</span>';
 const teamHeading=t=>'<div class="gc-team-heading" style="'+style(t.teamName)+'">'+logo(t.teamName)+'<h2>'+esc(t.teamName)+'</h2></div>';
 function playerPhoto(r){
- const identity=identities[r.id],id=Number(identity?.nhlId),nhlTeam=String(identity?.nhlTeam||'').toUpperCase();
  const initials=String(r.name||'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('');
- const photo=identity?.status==='confirmed'&&Number.isInteger(id)&&id>0&&/^[A-Z]{2,3}$/.test(nhlTeam)?'<img class="gc-headshot" alt="" loading="lazy" src="https://assets.nhle.com/mugs/nhl/'+String(snap.season)+String(snap.season+1)+'/'+nhlTeam+'/'+id+'.png">':'';
- return '<div class="gc-star-photo" style="'+style(r.team)+'"><span class="gc-photo-fallback">'+esc(initials)+'</span>'+photo+'<span class="gc-star-logo">'+logo(r.team)+'</span></div>';
+ return '<div class="gc-star-photo" style="'+style(r.team)+'"><span class="gc-photo-fallback">'+esc(initials)+'</span><img class="gc-headshot" data-player-id="'+esc(r.id)+'" alt="" hidden><span class="gc-star-logo">'+logo(r.team)+'</span></div>';
+}
+const portraitCache=new Map();
+async function profilePortrait(id,name,nhlId){
+ if(!portraitCache.has(nhlId)){
+  const lookup=window.BHLPlayerStats?.officialIdentity;
+  if(typeof lookup!=='function')return null;
+  const promise=Promise.resolve().then(()=>lookup(id,name)).then(profile=>{
+   if(Number(profile?.nhlId)!==nhlId)return null;
+   const url=new URL(profile.headshot);
+   return url.protocol==='https:'&&url.hostname==='assets.nhle.com'?url.href:null;
+  }).catch(()=>null);
+  portraitCache.set(nhlId,promise);
+  promise.then(url=>{if(!url)portraitCache.delete(nhlId)});
+ }
+ return portraitCache.get(nhlId);
+}
+function loadStarPhotos(stars){
+ const currentClubs=new Map(projections?.season===snap.season&&projections?.period===snap.scoringPeriod?Object.values(projections.teams||{}).flatMap(t=>(t.players||[]).map(p=>[p.id,p.nhlTeam])):[]);
+ const byId=new Map(stars.map(r=>[String(r.id),r]));
+ for(const img of $('gc-content').querySelectorAll('.gc-headshot')){
+  const r=byId.get(img.dataset.playerId);if(!r)continue;
+  const sources=portraitSources(identities[r.id],snap.season,currentClubs.get(r.id));if(!sources)continue;
+  const tried=new Set(),queue=[...sources.primary];let profileTried=false;
+  const next=async()=>{
+   if(!img.isConnected)return;
+   let url=queue.shift();
+   while(url&&tried.has(url))url=queue.shift();
+   if(!url&&!profileTried){
+    profileTried=true;
+    const official=await profilePortrait(r.id,r.name,sources.id);
+    if(!img.isConnected)return;
+    queue.push(...(official?[official]:[]),...sources.fallback);
+    return next();
+   }
+   if(!url){img.hidden=true;return}
+   tried.add(url);img.src=url;
+  };
+  img.onload=()=>{if(img.isConnected)img.hidden=false};
+  img.onerror=()=>{img.hidden=true;void next()};
+  void next();
+ }
 }
 const fmtDate=v=>Number.isFinite(Date.parse(v))?new Date(v).toLocaleDateString('fr-CA',{month:'short',day:'numeric',timeZone:'America/Toronto'}):'';
 const fmtTime=v=>new Date(v).toLocaleString('fr-CA',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'America/Toronto'});
@@ -313,6 +352,7 @@ async function renderDetail(){
    const forecast=p===snap.scoringPeriod?projectionFor(snap,m,projections):null;
    const stars=d.rows.flatMap((rows,i)=>rows.filter(r=>finite(r.fpts)).map(r=>({...r,team:[m.away,m.home][i].teamName}))).sort((a,b)=>b.fpts-a.fpts||String(a.name).localeCompare(String(b.name),'fr')).slice(0,3);
    $('gc-content').innerHTML=note(d.type,d.production)+(p===snap.scoringPeriod?projectionPanel(forecast,m,d):'')+'<div class="gc-grid"><section class="gc-box gc-trend-box"><h2>Évolution du pointage</h2>'+chart(h,m,p,d.production|| (production?.period===p?production:null),forecast)+'</section><section class="gc-box gc-stars-box"><h2>Trois étoiles provisoires</h2>'+(stars.length?'<ol class="gc-stars">'+stars.map((r,i)=>'<li style="'+style(r.team)+'"><span class="gc-star-rank" aria-label="Étoile '+(i+1)+'">'+(i+1)+'</span>'+playerPhoto(r)+'<div class="gc-star-info"><strong>'+esc(r.name)+'</strong><small>'+esc(short(r.team))+' · '+esc(r.position||'')+'</small></div><div class="gc-star-points"><strong>'+num(r.fpts)+'</strong><small>FPTS</small></div></li>').join('')+'</ol>':'<p class="gc-note">Production individuelle indisponible.</p>')+'</section><section class="gc-box gc-comparison-box"><h2>Comparaison officielle</h2><div class="gc-compare"><strong>'+esc(short(m.away.teamName))+'</strong><span></span><strong>'+esc(short(m.home.teamName))+'</strong></div>'+comparison('FPTS',p>snap.scoringPeriod?null:m.away.score,p>snap.scoringPeriod?null:m.home.score)+comparison('PJ',p>snap.scoringPeriod?null:m.away.gamesPlayed,p>snap.scoringPeriod?null:m.home.gamesPlayed)+'</section>'+past(m,historicalMeetings(periods,m,snap.scoringPeriod,season(),playoffs,archive),archive)+'</div>';
+   loadStarPhotos(stars);
    if($('gc-h2h-summary-record'))franchiseRecord(m).then(r=>{if(request!==token)return;const target=$('gc-h2h-summary-record');if(target)target.innerHTML=r?'<strong>Bilan historique BHL · '+r.games+' matchs</strong> — '+esc(short(m.away.teamName))+' '+r.wins+' V · '+esc(short(m.home.teamName))+' '+r.losses+' V'+(r.ties?' · '+r.ties+' N':'')+'. Pointages individuels incomplets.':'Bilan historique BHL temporairement indisponible.';});
   }
  }catch(e){if(request===token)$('gc-content').innerHTML='<p class="gc-alert">Certaines données ne sont pas disponibles. Réessayez plus tard.</p>'}
@@ -344,7 +384,6 @@ $('gc-games').addEventListener('click',e=>{const b=e.target.closest('[data-game]
 $('gc-content').addEventListener('click',e=>{if(e.target.closest('[data-open-history]')&&selected){tab='history';renderDetail();$('gc-detail').scrollIntoView({block:'start',behavior:'smooth'})}});
 $('gc-content').addEventListener('change',e=>{if(['gc-history-season','gc-history-phase','gc-history-sort'].includes(e.target.id))updateHistoryList()});
 $('gc-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b&&selected){tab=b.dataset.tab;renderDetail()}});
-document.addEventListener('error',e=>{const img=e.target;if(img instanceof HTMLImageElement&&img.classList.contains('gc-headshot'))img.hidden=true},true);
 init();setInterval(()=>init(true),15*60*1000);
 
 
