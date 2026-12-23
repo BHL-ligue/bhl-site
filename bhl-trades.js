@@ -198,7 +198,7 @@ function loadPickIndex(){
  if(!pickIndexLoading)pickIndexLoading=Promise.all([
   import('./bhl-trade-tree-model.mjs?v=20261223-tree4'),load(),
   fetch('bhl-trade-draft-index.json').then(r=>{if(!r.ok)throw Error('Repêchages indisponibles');return r.json()}),
-  fetch('bhl-trade-pick-links.json?v=20261223-tree3').then(r=>{if(!r.ok)throw Error('Rangs indisponibles');return r.json()})
+  fetch('bhl-trade-pick-links.json?v=20261223-2019').then(r=>{if(!r.ok)throw Error('Rangs indisponibles');return r.json()})
  ]).then(([model,trades,drafts,links])=>{
   if(!Array.isArray(drafts.picks)||!drafts.picks.length)throw Error('Archives de repêchage vides');
   const index=model.createTreeIndex(trades,drafts.picks,name=>identity(name)?.[0]||'',links.links||{});
@@ -524,6 +524,7 @@ function mount(el,options={}){if(!el)return;let page=1,perPage=20,data=[],query=
  load().then(t=>{if(!el.isConnected)return;data=t;initStats(el,data,compact,team);const seasons=[...new Set(t.map(x=>x.season).filter(Boolean))].sort().reverse();$('.tr-season').insertAdjacentHTML('beforeend',seasons.map(s=>`<option value="${escape(s)}">${escape(s)}</option>`).join(''));draw()}).catch(e=>{$('.tr-count').textContent='Impossible de charger les transactions : '+e.message});}
 window.BHLTrades={mount,mountPairs,mountMostTraded,load,teams,showPlayerHistory,identity,colorFor};
 })();
+
 
 
 

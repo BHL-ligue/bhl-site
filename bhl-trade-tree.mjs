@@ -4,7 +4,7 @@ const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 const formatDate=s=>s?new Date(s+'T12:00:00').toLocaleDateString('fr-CA',{day:'numeric',month:'short',year:'numeric'}):'Date inconnue';
 export async function mountTree(el,initialId){
  el.innerHTML='<div class="tt-shell"><p>Chargement des archives BHL…</p></div>';
- const [trades,drafts,linkData]=await Promise.all([BHLTrades.load(),fetch('bhl-trade-draft-index.json').then(r=>{if(!r.ok)throw Error('Repêchages indisponibles');return r.json()}).then(d=>d.picks).catch(()=>null),fetch('bhl-trade-pick-links.json?v=20261223-tree3').then(r=>{if(!r.ok)throw Error('Rangs indisponibles');return r.json()}).catch(()=>({links:{}}))]);
+ const [trades,drafts,linkData]=await Promise.all([BHLTrades.load(),fetch('bhl-trade-draft-index.json').then(r=>{if(!r.ok)throw Error('Repêchages indisponibles');return r.json()}).then(d=>d.picks).catch(()=>null),fetch('bhl-trade-pick-links.json?v=20261223-2019').then(r=>{if(!r.ok)throw Error('Rangs indisponibles');return r.json()}).catch(()=>({links:{}}))]);
  const teams=new Map(BHLTrades.teams.map(t=>[t[0],t]));
  const orgFor=name=>BHLTrades.identity(name)?.[0]||'';
  const ix=createTreeIndex(trades,drafts||[],orgFor,linkData.links||{});
@@ -34,7 +34,7 @@ export async function mountTree(el,initialId){
    else if(n.status==='end')follow='<span class="tt-quiet">Aucun autre échange documenté</span>';
    else follow='<span class="tt-quiet">'+esc(labels[n.status]||'')+'</span>';
   }
-  return '<div class="tt-asset '+(is?'tt-pick':'')+'"><div class="tt-asset-name">'+(is?'<span class="tt-pick-icon" aria-hidden="true">R</span>':headshot(m.asset,m.position))+'<strong>'+esc(is?pickName(m):m.asset)+'</strong>'+(m.position?'<span class="tt-pos">'+esc(m.position)+'</span>':'')+'</div>'+(d?'<div class="tt-selected">'+headshot(d.name,d.position)+'<div><span>CHOIX DEVENU</span><b>'+esc(d.name)+'</b><small>'+esc(d.overall)+'e au total · '+esc(d.team)+'</small>'+(d.reconstructed?'<small class="tt-evidence">Rang reconstitué · '+esc(d.evidence.support)+'/'+esc(d.evidence.rounds)+' rondes concordantes</small>':'')+(d.manual?'<small>2019 : ronde '+esc(d.fantraxRound)+' Fantrax = ronde '+esc(d.round)+' des archives.</small>':'')+'</div></div>':is?'<small class="tt-quiet">Sélection non confirmée</small>':'')+follow+'</div>';
+  return '<div class="tt-asset '+(is?'tt-pick':'')+'"><div class="tt-asset-name">'+(is?'<span class="tt-pick-icon" aria-hidden="true">R</span>':headshot(m.asset,m.position))+'<strong>'+esc(is?pickName(m):m.asset)+'</strong>'+(m.position?'<span class="tt-pos">'+esc(m.position)+'</span>':'')+'</div>'+(d?'<div class="tt-selected">'+headshot(d.name,d.position)+'<div><span>CHOIX DEVENU</span><b>'+esc(d.name)+'</b><small>'+esc(d.overall)+'e au total · '+esc(d.team)+'</small>'+(d.reconstructed?'<small class="tt-evidence">Rang reconstitué · '+(d.evidence.method==='2019-lottery-champion'?'loterie 2019 et détenteurs Fantrax':esc(d.evidence.support)+'/'+esc(d.evidence.rounds)+' rondes concordantes')+'</small>':'')+(d.manual?'<small>2019 : ronde '+esc(d.fantraxRound)+' Fantrax = ronde '+esc(d.round)+' des archives.</small>':'')+'</div></div>':is?'<small class="tt-quiet">Sélection non confirmée</small>':'')+follow+'</div>';
  };
  el.innerHTML='<div class="tt-shell"><header class="tt-heading"><h2>Arbres de transactions</h2><p>Suivez ce qu’une franchise a reçu, les échanges suivants et les joueurs choisis au repêchage.</p></header><div class="tt-controls"><label>Rechercher un échange<input type="search" placeholder="Joueur, équipe, numéro…"></label><label>Transaction de départ<select class="tt-select"></select></label><label>Profondeur<select class="tt-depth"><option value="4">4 étapes</option><option value="7">7 étapes</option><option value="12">12 étapes</option></select></label></div><div class="tt-perspectives" aria-label="Franchise suivie"></div><div class="tt-content"></div></div>';
  const select=el.querySelector('.tt-select'),search=el.querySelector('input'),perspectives=el.querySelector('.tt-perspectives'),content=el.querySelector('.tt-content');
@@ -184,4 +184,5 @@ export async function mountTree(el,initialId){
  function open(id){const reset=view!=='tree';view='tree';if(lookup.has(String(id))){chosen=lookup.get(String(id));search.value='';options()}else if(reset){draw()}}
  options();return {open};
 }
+
 
