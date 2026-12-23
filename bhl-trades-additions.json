@@ -1,0 +1,1012 @@
+{
+  "source": "Fantrax Transaction History – Trade CSV fourni le 23 décembre 2026",
+  "baseLastId": 393,
+  "count": 19,
+  "groupingDecisions": {
+    "2026-07-20T15:55:00": "split",
+    "2026-09-18T06:55:00": "split",
+    "2026-09-18T21:57:00": "split"
+  },
+  "trades": [
+    {
+      "id": "394",
+      "date": "2026-04-26",
+      "dateText": "Sun Apr 26, 2026, 5:53PM",
+      "season": "2026-27",
+      "period": 1,
+      "moves": [
+        {
+          "asset": "Carter Verhaeghe",
+          "position": "LW",
+          "from": "Atlanta Thrashers",
+          "to": "Florida Panthers",
+          "fromOrg": "ATLANTA",
+          "toOrg": "FLORIDA",
+          "nhlTeam": "FLA",
+          "fantraxObjectCount": 1
+        },
+        {
+          "asset": "2026 Draft Pick, Round 12 Pick 10",
+          "position": "",
+          "from": "Atlanta Thrashers",
+          "to": "Florida Panthers",
+          "fromOrg": "ATLANTA",
+          "toOrg": "FLORIDA",
+          "nhlTeam": "",
+          "fantraxObjectCount": 1
+        },
+        {
+          "asset": "2026 Draft Pick, Round 7 Pick 2",
+          "position": "",
+          "from": "Florida Panthers",
+          "to": "Atlanta Thrashers",
+          "fromOrg": "FLORIDA",
+          "toOrg": "ATLANTA",
+          "nhlTeam": "",
+          "fantraxObjectCount": 1
+        }
+      ],
+      "source": "Fantrax CSV"
+    },
+    {
+      "id": "395",
+      "date": "2026-07-02",
+      "dateText": "Thu Jul 2, 2026, 5:52PM",
+      "season": "2026-27",
+      "period": 1,
+      "moves": [
+        {
+          "asset": "2026 Draft Pick, Round 3 Pick 1",
+          "position": "",
+          "from": "Boston Bruins",
+          "to": "Hartford Whalers",
+          "fromOrg": "CLEVELAND",
+          "toOrg": "HARTFORD",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Steven Stamkos",
+          "position": "C,LW,RW",
+          "from": "Hartford Whalers",
+          "to": "Boston Bruins",
+          "fromOrg": "HARTFORD",
+          "toOrg": "CLEVELAND",
+          "nhlTeam": "NSH",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Travis Sanheim",
+          "position": "D",
+          "from": "Hartford Whalers",
+          "to": "Boston Bruins",
+          "fromOrg": "HARTFORD",
+          "toOrg": "CLEVELAND",
+          "nhlTeam": "PHI",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2026 Draft Pick, Round 8 Pick 1",
+          "position": "",
+          "from": "Hartford Whalers",
+          "to": "Boston Bruins",
+          "fromOrg": "HARTFORD",
+          "toOrg": "CLEVELAND",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        }
+      ],
+      "source": "Fantrax CSV"
+    },
+    {
+      "id": "396",
+      "date": "2026-07-06",
+      "dateText": "Mon Jul 6, 2026, 8:40PM",
+      "season": "2026-27",
+      "period": 1,
+      "moves": [
+        {
+          "asset": "2026 Draft Pick, Round 6 Pick 1",
+          "position": "",
+          "from": "Boston Bruins",
+          "to": "Colorado Avalanche",
+          "fromOrg": "CLEVELAND",
+          "toOrg": "COLORADO",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Ryan Nugent-Hopkins",
+          "position": "C,LW",
+          "from": "Colorado Avalanche",
+          "to": "Boston Bruins",
+          "fromOrg": "COLORADO",
+          "toOrg": "CLEVELAND",
+          "nhlTeam": "EDM",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2026 Draft Pick, Round 10 Pick 15",
+          "position": "",
+          "from": "Colorado Avalanche",
+          "to": "Boston Bruins",
+          "fromOrg": "COLORADO",
+          "toOrg": "CLEVELAND",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        }
+      ],
+      "source": "Fantrax CSV"
+    },
+    {
+      "id": "397",
+      "date": "2026-07-20",
+      "dateText": "Mon Jul 20, 2026, 3:55PM",
+      "season": "2026-27",
+      "period": 1,
+      "moves": [
+        {
+          "asset": "Vincent Trocheck",
+          "position": "C,RW",
+          "from": "Anaheim Mighty Ducks",
+          "to": "Colorado Avalanche",
+          "fromOrg": "ANAHEIM",
+          "toOrg": "COLORADO",
+          "nhlTeam": "UTA",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Ryan Ufko",
+          "position": "D",
+          "from": "Anaheim Mighty Ducks",
+          "to": "Colorado Avalanche",
+          "fromOrg": "ANAHEIM",
+          "toOrg": "COLORADO",
+          "nhlTeam": "NSH",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2026 Draft Pick, Round 4 Pick 9",
+          "position": "",
+          "from": "Anaheim Mighty Ducks",
+          "to": "Colorado Avalanche",
+          "fromOrg": "ANAHEIM",
+          "toOrg": "COLORADO",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2026 Draft Pick, Round 2 Pick 9",
+          "position": "",
+          "from": "Anaheim Mighty Ducks",
+          "to": "Colorado Avalanche",
+          "fromOrg": "ANAHEIM",
+          "toOrg": "COLORADO",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Mathew Barzal",
+          "position": "C,RW",
+          "from": "Colorado Avalanche",
+          "to": "Anaheim Mighty Ducks",
+          "fromOrg": "COLORADO",
+          "toOrg": "ANAHEIM",
+          "nhlTeam": "NYI",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Pavel Zacha",
+          "position": "C,LW",
+          "from": "Colorado Avalanche",
+          "to": "Anaheim Mighty Ducks",
+          "fromOrg": "COLORADO",
+          "toOrg": "ANAHEIM",
+          "nhlTeam": "BOS",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Noah Ostlund",
+          "position": "C",
+          "from": "Colorado Avalanche",
+          "to": "Anaheim Mighty Ducks",
+          "fromOrg": "COLORADO",
+          "toOrg": "ANAHEIM",
+          "nhlTeam": "BUF",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Erik Karlsson",
+          "position": "D",
+          "from": "Colorado Avalanche",
+          "to": "Anaheim Mighty Ducks",
+          "fromOrg": "COLORADO",
+          "toOrg": "ANAHEIM",
+          "nhlTeam": "PIT",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2026 Draft Pick, Round 8 Pick 15",
+          "position": "",
+          "from": "Colorado Avalanche",
+          "to": "Anaheim Mighty Ducks",
+          "fromOrg": "COLORADO",
+          "toOrg": "ANAHEIM",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2026 Draft Pick, Round 10 Pick 1",
+          "position": "",
+          "from": "Colorado Avalanche",
+          "to": "Anaheim Mighty Ducks",
+          "fromOrg": "COLORADO",
+          "toOrg": "ANAHEIM",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        }
+      ],
+      "source": "Fantrax CSV"
+    },
+    {
+      "id": "398",
+      "date": "2026-07-20",
+      "dateText": "Mon Jul 20, 2026, 3:55PM",
+      "season": "2026-27",
+      "period": 1,
+      "moves": [
+        {
+          "asset": "2026 Draft Pick, Round 5 Pick 9",
+          "position": "",
+          "from": "Anaheim Mighty Ducks",
+          "to": "Detroit Red Wings",
+          "fromOrg": "ANAHEIM",
+          "toOrg": "DETROIT",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Valeri Nichushkin",
+          "position": "LW,RW",
+          "from": "Detroit Red Wings",
+          "to": "Anaheim Mighty Ducks",
+          "fromOrg": "DETROIT",
+          "toOrg": "ANAHEIM",
+          "nhlTeam": "CBJ",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2026 Draft Pick, Round 9 Pick 13",
+          "position": "",
+          "from": "Detroit Red Wings",
+          "to": "Anaheim Mighty Ducks",
+          "fromOrg": "DETROIT",
+          "toOrg": "ANAHEIM",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        }
+      ],
+      "source": "Fantrax CSV"
+    },
+    {
+      "id": "399",
+      "date": "2026-07-23",
+      "dateText": "Thu Jul 23, 2026, 6:55PM",
+      "season": "2026-27",
+      "period": 1,
+      "moves": [
+        {
+          "asset": "2026 Draft Pick, Round 11 Pick 13",
+          "position": "",
+          "from": "Detroit Red Wings",
+          "to": "New York Rangers",
+          "fromOrg": "DETROIT",
+          "toOrg": "NEWYORK",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Cole Eiserman",
+          "position": "LW",
+          "from": "New York Rangers",
+          "to": "Detroit Red Wings",
+          "fromOrg": "NEWYORK",
+          "toOrg": "DETROIT",
+          "nhlTeam": "NYI",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2026 Draft Pick, Round 13 Pick 11",
+          "position": "",
+          "from": "New York Rangers",
+          "to": "Detroit Red Wings",
+          "fromOrg": "NEWYORK",
+          "toOrg": "DETROIT",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        }
+      ],
+      "source": "Fantrax CSV"
+    },
+    {
+      "id": "400",
+      "date": "2026-07-25",
+      "dateText": "Sat Jul 25, 2026, 10:06AM",
+      "season": "2026-27",
+      "period": 1,
+      "moves": [
+        {
+          "asset": "Dmitri Simashev",
+          "position": "D",
+          "from": "Boston Bruins",
+          "to": "Minnesota North Stars",
+          "fromOrg": "CLEVELAND",
+          "toOrg": "MINNESOTA",
+          "nhlTeam": "UTA",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2026 Draft Pick, Round 10 Pick 15",
+          "position": "",
+          "from": "Boston Bruins",
+          "to": "Minnesota North Stars",
+          "fromOrg": "CLEVELAND",
+          "toOrg": "MINNESOTA",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2026 Draft Pick, Round 9 Pick 5",
+          "position": "",
+          "from": "Minnesota North Stars",
+          "to": "Boston Bruins",
+          "fromOrg": "MINNESOTA",
+          "toOrg": "CLEVELAND",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        }
+      ],
+      "source": "Fantrax CSV"
+    },
+    {
+      "id": "401",
+      "date": "2026-08-24",
+      "dateText": "Mon Aug 24, 2026, 5:53AM",
+      "season": "2026-27",
+      "period": 1,
+      "moves": [
+        {
+          "asset": "2026 Draft Pick, Round 2 Pick 14",
+          "position": "",
+          "from": "California Golden Seals",
+          "to": "Hartford Whalers",
+          "fromOrg": "CALIFORNIE",
+          "toOrg": "HARTFORD",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Tony DeAngelo",
+          "position": "D",
+          "from": "Hartford Whalers",
+          "to": "California Golden Seals",
+          "fromOrg": "HARTFORD",
+          "toOrg": "CALIFORNIE",
+          "nhlTeam": "NYI",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Brad Marchand",
+          "position": "LW,RW",
+          "from": "Hartford Whalers",
+          "to": "California Golden Seals",
+          "fromOrg": "HARTFORD",
+          "toOrg": "CALIFORNIE",
+          "nhlTeam": "FLA",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Boone Jenner",
+          "position": "C,LW",
+          "from": "Hartford Whalers",
+          "to": "California Golden Seals",
+          "fromOrg": "HARTFORD",
+          "toOrg": "CALIFORNIE",
+          "nhlTeam": "WSH",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2026 Draft Pick, Round 9 Pick 14",
+          "position": "",
+          "from": "Hartford Whalers",
+          "to": "California Golden Seals",
+          "fromOrg": "HARTFORD",
+          "toOrg": "CALIFORNIE",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        }
+      ],
+      "source": "Fantrax CSV"
+    },
+    {
+      "id": "402",
+      "date": "2026-08-24",
+      "dateText": "Mon Aug 24, 2026, 5:35PM",
+      "season": "2026-27",
+      "period": 1,
+      "moves": [
+        {
+          "asset": "2026 Draft Pick, Round 8 Pick 4",
+          "position": "",
+          "from": "Nashville Predators",
+          "to": "Québec Nordiques",
+          "fromOrg": "NASHVILLE",
+          "toOrg": "QUÉBEC",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Jordan Spence",
+          "position": "D",
+          "from": "Québec Nordiques",
+          "to": "Nashville Predators",
+          "fromOrg": "QUÉBEC",
+          "toOrg": "NASHVILLE",
+          "nhlTeam": "OTT",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2026 Draft Pick, Round 9 Pick 12",
+          "position": "",
+          "from": "Québec Nordiques",
+          "to": "Nashville Predators",
+          "fromOrg": "QUÉBEC",
+          "toOrg": "NASHVILLE",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        }
+      ],
+      "source": "Fantrax CSV"
+    },
+    {
+      "id": "403",
+      "date": "2026-09-04",
+      "dateText": "Fri Sep 4, 2026, 12:26PM",
+      "season": "2026-27",
+      "period": 1,
+      "moves": [
+        {
+          "asset": "2026 Draft Pick, Round 13 Pick 9",
+          "position": "",
+          "from": "Detroit Red Wings",
+          "to": "Québec Nordiques",
+          "fromOrg": "DETROIT",
+          "toOrg": "QUÉBEC",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Justin Carbonneau",
+          "position": "RW",
+          "from": "Québec Nordiques",
+          "to": "Detroit Red Wings",
+          "fromOrg": "QUÉBEC",
+          "toOrg": "DETROIT",
+          "nhlTeam": "STL",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2026 Draft Pick, Round 14 Pick 12",
+          "position": "",
+          "from": "Québec Nordiques",
+          "to": "Detroit Red Wings",
+          "fromOrg": "QUÉBEC",
+          "toOrg": "DETROIT",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        }
+      ],
+      "source": "Fantrax CSV"
+    },
+    {
+      "id": "404",
+      "date": "2026-09-06",
+      "dateText": "Sun Sep 6, 2026, 5:33AM",
+      "season": "2026-27",
+      "period": 1,
+      "moves": [
+        {
+          "asset": "2026 Draft Pick, Round 3 Pick 6",
+          "position": "",
+          "from": "California Golden Seals",
+          "to": "Québec Nordiques",
+          "fromOrg": "CALIFORNIE",
+          "toOrg": "QUÉBEC",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Matt Duchene",
+          "position": "C,RW",
+          "from": "Québec Nordiques",
+          "to": "California Golden Seals",
+          "fromOrg": "QUÉBEC",
+          "toOrg": "CALIFORNIE",
+          "nhlTeam": "DAL",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Patrick Kane",
+          "position": "RW",
+          "from": "Québec Nordiques",
+          "to": "California Golden Seals",
+          "fromOrg": "QUÉBEC",
+          "toOrg": "CALIFORNIE",
+          "nhlTeam": "CHI",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2026 Draft Pick, Round 10 Pick 7",
+          "position": "",
+          "from": "Québec Nordiques",
+          "to": "California Golden Seals",
+          "fromOrg": "QUÉBEC",
+          "toOrg": "CALIFORNIE",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        }
+      ],
+      "source": "Fantrax CSV"
+    },
+    {
+      "id": "405",
+      "date": "2026-09-17",
+      "dateText": "Thu Sep 17, 2026, 10:08AM",
+      "season": "2026-27",
+      "period": 1,
+      "moves": [
+        {
+          "asset": "Mattias Samuelsson",
+          "position": "D",
+          "from": "Colorado Avalanche",
+          "to": "Nashville Predators",
+          "fromOrg": "COLORADO",
+          "toOrg": "NASHVILLE",
+          "nhlTeam": "BUF",
+          "fantraxObjectCount": 1
+        },
+        {
+          "asset": "2026 Draft Pick, Round 13 Pick 15",
+          "position": "",
+          "from": "Colorado Avalanche",
+          "to": "Nashville Predators",
+          "fromOrg": "COLORADO",
+          "toOrg": "NASHVILLE",
+          "nhlTeam": "",
+          "fantraxObjectCount": 1
+        },
+        {
+          "asset": "2026 Draft Pick, Round 9 Pick 12",
+          "position": "",
+          "from": "Nashville Predators",
+          "to": "Colorado Avalanche",
+          "fromOrg": "NASHVILLE",
+          "toOrg": "COLORADO",
+          "nhlTeam": "",
+          "fantraxObjectCount": 1
+        }
+      ],
+      "source": "Fantrax CSV"
+    },
+    {
+      "id": "406",
+      "date": "2026-09-18",
+      "dateText": "Fri Sep 18, 2026, 6:55AM",
+      "season": "2026-27",
+      "period": 1,
+      "moves": [
+        {
+          "asset": "2026 Draft Pick, Round 8 Pick 2",
+          "position": "",
+          "from": "Florida Panthers",
+          "to": "Montréal Canadiens",
+          "fromOrg": "FLORIDA",
+          "toOrg": "MONTREAL",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Ville Koivunen",
+          "position": "LW",
+          "from": "Montréal Canadiens",
+          "to": "Florida Panthers",
+          "fromOrg": "MONTREAL",
+          "toOrg": "FLORIDA",
+          "nhlTeam": "PIT",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2026 Draft Pick, Round 9 Pick 8",
+          "position": "",
+          "from": "Montréal Canadiens",
+          "to": "Florida Panthers",
+          "fromOrg": "MONTREAL",
+          "toOrg": "FLORIDA",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        }
+      ],
+      "source": "Fantrax CSV"
+    },
+    {
+      "id": "407",
+      "date": "2026-09-18",
+      "dateText": "Fri Sep 18, 2026, 6:55AM",
+      "season": "2026-27",
+      "period": 1,
+      "moves": [
+        {
+          "asset": "2026 Draft Pick, Round 9 Pick 2",
+          "position": "",
+          "from": "Florida Panthers",
+          "to": "Ottawa Senators",
+          "fromOrg": "FLORIDA",
+          "toOrg": "OTTAWA",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Sam Malinski",
+          "position": "D",
+          "from": "Ottawa Senators",
+          "to": "Florida Panthers",
+          "fromOrg": "OTTAWA",
+          "toOrg": "FLORIDA",
+          "nhlTeam": "COL",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2026 Draft Pick, Round 12 Pick 16",
+          "position": "",
+          "from": "Ottawa Senators",
+          "to": "Florida Panthers",
+          "fromOrg": "OTTAWA",
+          "toOrg": "FLORIDA",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        }
+      ],
+      "source": "Fantrax CSV"
+    },
+    {
+      "id": "408",
+      "date": "2026-09-18",
+      "dateText": "Fri Sep 18, 2026, 9:57PM",
+      "season": "2026-27",
+      "period": 1,
+      "moves": [
+        {
+          "asset": "2026 Draft Pick, Round 9 Pick 8",
+          "position": "",
+          "from": "Florida Panthers",
+          "to": "Minnesota North Stars",
+          "fromOrg": "FLORIDA",
+          "toOrg": "MINNESOTA",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Nick Lardis",
+          "position": "RW",
+          "from": "Minnesota North Stars",
+          "to": "Florida Panthers",
+          "fromOrg": "MINNESOTA",
+          "toOrg": "FLORIDA",
+          "nhlTeam": "CHI",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2026 Draft Pick, Round 10 Pick 5",
+          "position": "",
+          "from": "Minnesota North Stars",
+          "to": "Florida Panthers",
+          "fromOrg": "MINNESOTA",
+          "toOrg": "FLORIDA",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        }
+      ],
+      "source": "Fantrax CSV"
+    },
+    {
+      "id": "409",
+      "date": "2026-09-18",
+      "dateText": "Fri Sep 18, 2026, 9:57PM",
+      "season": "2026-27",
+      "period": 1,
+      "moves": [
+        {
+          "asset": "2026 Draft Pick, Round 12 Pick 2",
+          "position": "",
+          "from": "Detroit Red Wings",
+          "to": "Minnesota North Stars",
+          "fromOrg": "DETROIT",
+          "toOrg": "MINNESOTA",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Adam Jiricek",
+          "position": "D",
+          "from": "Minnesota North Stars",
+          "to": "Detroit Red Wings",
+          "fromOrg": "MINNESOTA",
+          "toOrg": "DETROIT",
+          "nhlTeam": "STL",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2026 Draft Pick, Round 13 Pick 5",
+          "position": "",
+          "from": "Minnesota North Stars",
+          "to": "Detroit Red Wings",
+          "fromOrg": "MINNESOTA",
+          "toOrg": "DETROIT",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        }
+      ],
+      "source": "Fantrax CSV"
+    },
+    {
+      "id": "410",
+      "date": "2026-10-08",
+      "dateText": "Thu Oct 8, 2026, 6:07AM",
+      "season": "2026-27",
+      "period": 3,
+      "moves": [
+        {
+          "asset": "Matt Roy",
+          "position": "D",
+          "from": "Detroit Red Wings",
+          "to": "Toronto Maple Leafs",
+          "fromOrg": "DETROIT",
+          "toOrg": "TORONTO",
+          "nhlTeam": "WSH",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2027 Draft Pick, Round 11 (Detroit Red Wings)",
+          "position": "",
+          "from": "Detroit Red Wings",
+          "to": "Toronto Maple Leafs",
+          "fromOrg": "DETROIT",
+          "toOrg": "TORONTO",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Jamie Benn",
+          "position": "LW",
+          "from": "Toronto Maple Leafs",
+          "to": "Detroit Red Wings",
+          "fromOrg": "TORONTO",
+          "toOrg": "DETROIT",
+          "nhlTeam": "DAL",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2027 Draft Pick, Round 13 (Toronto Maple Leafs)",
+          "position": "",
+          "from": "Toronto Maple Leafs",
+          "to": "Detroit Red Wings",
+          "fromOrg": "TORONTO",
+          "toOrg": "DETROIT",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        }
+      ],
+      "source": "Fantrax CSV"
+    },
+    {
+      "id": "411",
+      "date": "2026-10-17",
+      "dateText": "Sat Oct 17, 2026, 7:48PM",
+      "season": "2026-27",
+      "period": 4,
+      "moves": [
+        {
+          "asset": "Steven Stamkos",
+          "position": "C,LW,RW",
+          "from": "Boston Bruins",
+          "to": "Colorado Avalanche",
+          "fromOrg": "CLEVELAND",
+          "toOrg": "COLORADO",
+          "nhlTeam": "NSH",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Pierre-Luc Dubois",
+          "position": "C",
+          "from": "Boston Bruins",
+          "to": "Colorado Avalanche",
+          "fromOrg": "CLEVELAND",
+          "toOrg": "COLORADO",
+          "nhlTeam": "WSH",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2027 Draft Pick, Round 6 (Boston Bruins)",
+          "position": "",
+          "from": "Boston Bruins",
+          "to": "Colorado Avalanche",
+          "fromOrg": "CLEVELAND",
+          "toOrg": "COLORADO",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2027 Draft Pick, Round 8 (Boston Bruins)",
+          "position": "",
+          "from": "Boston Bruins",
+          "to": "Colorado Avalanche",
+          "fromOrg": "CLEVELAND",
+          "toOrg": "COLORADO",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Vincent Trocheck",
+          "position": "C,RW",
+          "from": "Colorado Avalanche",
+          "to": "Boston Bruins",
+          "fromOrg": "COLORADO",
+          "toOrg": "CLEVELAND",
+          "nhlTeam": "UTA",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Trevor Connelly",
+          "position": "LW",
+          "from": "Colorado Avalanche",
+          "to": "Boston Bruins",
+          "fromOrg": "COLORADO",
+          "toOrg": "CLEVELAND",
+          "nhlTeam": "VGK",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2027 Draft Pick, Round 5 (Colorado Avalanche)",
+          "position": "",
+          "from": "Colorado Avalanche",
+          "to": "Boston Bruins",
+          "fromOrg": "COLORADO",
+          "toOrg": "CLEVELAND",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2027 Draft Pick, Round 3 (Colorado Avalanche)",
+          "position": "",
+          "from": "Colorado Avalanche",
+          "to": "Boston Bruins",
+          "fromOrg": "COLORADO",
+          "toOrg": "CLEVELAND",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        }
+      ],
+      "source": "Fantrax CSV"
+    },
+    {
+      "id": "412",
+      "date": "2026-12-13",
+      "dateText": "Sun Dec 13, 2026, 5:32PM",
+      "season": "2026-27",
+      "period": 12,
+      "moves": [
+        {
+          "asset": "Jake Guentzel",
+          "position": "LW,RW",
+          "from": "Atlanta Thrashers",
+          "to": "New York Rangers",
+          "fromOrg": "ATLANTA",
+          "toOrg": "NEWYORK",
+          "nhlTeam": "TBL",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Zach Hyman",
+          "position": "RW",
+          "from": "Atlanta Thrashers",
+          "to": "New York Rangers",
+          "fromOrg": "ATLANTA",
+          "toOrg": "NEWYORK",
+          "nhlTeam": "EDM",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Morgan Rielly",
+          "position": "D",
+          "from": "Atlanta Thrashers",
+          "to": "New York Rangers",
+          "fromOrg": "ATLANTA",
+          "toOrg": "NEWYORK",
+          "nhlTeam": "TOR",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2027 Draft Pick, Round 13 (Atlanta Thrashers)",
+          "position": "",
+          "from": "Atlanta Thrashers",
+          "to": "New York Rangers",
+          "fromOrg": "ATLANTA",
+          "toOrg": "NEWYORK",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2027 Draft Pick, Round 12 (Atlanta Thrashers)",
+          "position": "",
+          "from": "Atlanta Thrashers",
+          "to": "New York Rangers",
+          "fromOrg": "ATLANTA",
+          "toOrg": "NEWYORK",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Ilya Protas",
+          "position": "C,LW",
+          "from": "New York Rangers",
+          "to": "Atlanta Thrashers",
+          "fromOrg": "NEWYORK",
+          "toOrg": "ATLANTA",
+          "nhlTeam": "WSH",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Simon Edvinsson",
+          "position": "D",
+          "from": "New York Rangers",
+          "to": "Atlanta Thrashers",
+          "fromOrg": "NEWYORK",
+          "toOrg": "ATLANTA",
+          "nhlTeam": "DET",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "Michael Misa",
+          "position": "C,LW",
+          "from": "New York Rangers",
+          "to": "Atlanta Thrashers",
+          "fromOrg": "NEWYORK",
+          "toOrg": "ATLANTA",
+          "nhlTeam": "SJS",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2027 Draft Pick, Round 2 (New York Rangers)",
+          "position": "",
+          "from": "New York Rangers",
+          "to": "Atlanta Thrashers",
+          "fromOrg": "NEWYORK",
+          "toOrg": "ATLANTA",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        },
+        {
+          "asset": "2027 Draft Pick, Round 1 (New York Rangers)",
+          "position": "",
+          "from": "New York Rangers",
+          "to": "Atlanta Thrashers",
+          "fromOrg": "NEWYORK",
+          "toOrg": "ATLANTA",
+          "nhlTeam": "",
+          "fantraxObjectCount": 0
+        }
+      ],
+      "source": "Fantrax CSV"
+    }
+  ]
+}

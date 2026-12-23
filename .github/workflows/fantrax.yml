@@ -13,6 +13,7 @@ on:
       - 'bhl-transactions.html'
       - 'bhl-trades.js'
       - 'bhl-trades-data-canonical.json'
+      - 'bhl-trades-additions.json'
       - 'bhl-centre-matchs.html'
       - 'bhl-centre-matchs.mjs'
       - 'bhl-centre-matchs-model.mjs'

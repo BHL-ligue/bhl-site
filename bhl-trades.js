@@ -37,6 +37,9 @@ function historicalLogo(name,id){const h=identity(name),file=h?.[1]||teamById[id
 function toDate(raw){
  const s=String(raw||'').trim();if(!s)return '';
  if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+ // Fantrax exports dates such as "Fri Feb 27, 2026, 5:32AM".
+ const match=s.match(/^(?:[A-Za-z]{3}\s+)?([A-Za-z]{3})\s+(\d{1,2}),?\s+(\d{4})/);
+ if(match){const m=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(match[1].toLowerCase())+1;const day=Number(match[2]),year=Number(match[3]);const d=new Date(Date.UTC(year,m-1,day));if(m&&d.getUTCFullYear()===year&&d.getUTCMonth()===m-1&&d.getUTCDate()===day)return [year,String(m).padStart(2,'0'),String(day).padStart(2,'0')].join('-');}
  const d=new Date(s);if(!Number.isNaN(d.getTime()))return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
  return '';
 }
@@ -74,8 +77,39 @@ function liveTrades(){return new Promise((resolve,reject)=>{
  script.src=TRADES_API_URL+'?callback='+encodeURIComponent(cb)+'&_='+Date.now();
  document.head.appendChild(script);
 })}
-function localTrades(){return fetch('bhl-trades-data-canonical.json').then(r=>{if(!r.ok)throw Error('Fichier local introuvable');return r.json()}).then(d=>d.trades||[])}
-function load(){if(cache)return Promise.resolve(cache);if(!loading)loading=liveTrades().catch(()=>localTrades()).then(d=>(cache=reconcileOrganizations(d),cache)).catch(e=>{loading=null;throw e});return loading;}
+function fetchTradeFile(path){return fetch(path,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Fichier introuvable : '+path);return r.json()}).then(d=>{if(!Array.isArray(d.trades))throw Error('Transactions invalides : '+path);return d.trades})}
+function tradeSignature(t){
+ return JSON.stringify([toDate(t.date)||toDate(t.dateText),t.moves.map(m=>[normalize(m.asset),normalize(m.from),normalize(m.to)].join('|')).sort()]);
+}
+function mergeTrades(...sources){
+ const ids=new Map(),signatures=new Set();
+ for(const source of sources)for(const t of source||[]){
+  if(!t||!Array.isArray(t.moves)||!t.moves.length||!/^\d+$/.test(String(t.id)))continue;
+  const id=String(t.id),signature=tradeSignature(t);
+  if(ids.has(id)){
+   if(tradeSignature(ids.get(id))!==signature)console.warn('Transaction non fusionnée : numéro déjà réservé',id);
+   continue;
+  }
+  if(signatures.has(signature))continue;
+  ids.set(id,{...t,id,date:toDate(t.date)||toDate(t.dateText)});
+  signatures.add(signature);
+ }
+ return [...ids.values()].sort((a,b)=>b.date.localeCompare(a.date)||Number(b.id)-Number(a.id));
+}
+function load(){
+ if(cache)return Promise.resolve(cache);
+ if(!loading)loading=Promise.all([
+  fetchTradeFile('bhl-trades-data-canonical.json').catch(()=>null),
+  fetchTradeFile('bhl-trades-additions.json').catch(e=>{console.warn(e.message);return []}),
+  liveTrades().catch(()=>[])
+ ]).then(([archive,additions,live])=>{
+  if(!archive&&!live.length)throw Error('Historique officiel indisponible');
+  // The manually curated archive and approved append-only imports always win.
+  cache=reconcileOrganizations(mergeTrades(archive||[],additions,live));
+  return cache;
+ }).catch(e=>{loading=null;throw e});
+ return loading;
+}
 
 // Reconstituer les organisations à partir des noms historiques, y compris pour
 // le fichier JSON de secours dont certains identifiants peuvent être périmés.
