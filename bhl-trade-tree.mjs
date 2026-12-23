@@ -1,10 +1,10 @@
-import {createTreeIndex,buildTree,selectionFor,groupFlow,layoutFlow,focusFlow} from './bhl-trade-tree-model.mjs?v=20261223-tree4';
+import {createTreeIndex,buildTree,selectionFor,groupFlow,layoutFlow,focusFlow} from './bhl-trade-tree-model.mjs?v=20261223-history-complete';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const formatDate=s=>s?new Date(s+'T12:00:00').toLocaleDateString('fr-CA',{day:'numeric',month:'short',year:'numeric'}):'Date inconnue';
 export async function mountTree(el,initialId){
  el.innerHTML='<div class="tt-shell"><p>Chargement des archives BHL…</p></div>';
- const [trades,drafts,linkData]=await Promise.all([BHLTrades.load(),fetch('bhl-trade-draft-index.json').then(r=>{if(!r.ok)throw Error('Repêchages indisponibles');return r.json()}).then(d=>d.picks).catch(()=>null),fetch('bhl-trade-pick-links.json?v=20261223-2019').then(r=>{if(!r.ok)throw Error('Rangs indisponibles');return r.json()}).catch(()=>({links:{}}))]);
+ const [trades,drafts,linkData]=await Promise.all([BHLTrades.load(),fetch('bhl-trade-draft-index.json').then(r=>{if(!r.ok)throw Error('Repêchages indisponibles');return r.json()}).then(d=>d.picks).catch(()=>null),fetch('bhl-trade-pick-links.json?v=20261223-history-complete').then(r=>{if(!r.ok)throw Error('Rangs indisponibles');return r.json()}).catch(()=>({links:{}}))]);
  const teams=new Map(BHLTrades.teams.map(t=>[t[0],t]));
  const orgFor=name=>BHLTrades.identity(name)?.[0]||'';
  const ix=createTreeIndex(trades,drafts||[],orgFor,linkData.links||{});
@@ -24,7 +24,9 @@ export async function mountTree(el,initialId){
  const participantLogos=t=>'<span class="tt-match-logos">'+ids(t).map(id=>'<span title="'+esc(actualName(t,id))+'">'+historicLogo(actualName(t,id))+'</span>').join('')+'</span>';
  const labels={end:'Aucun échange ultérieur documenté',gap:'Parcours interrompu : changement de détenteur non documenté',ambiguous:'Ordre des échanges non vérifiable',originUnknown:'Rang exact du choix non documenté',pickUnknown:'Sélection non reliée dans les archives',draftMismatch:'Équipe au repêchage différente : lien non confirmé',unknown:'Actif non identifié avec certitude',limit:'Branche limitée — augmenter la profondeur'};
  const isPick=m=>/draft pick/i.test(m.asset||'');
- const pickName=m=>{const p=m.asset.match(/^\*?(\d{4}) Draft Pick, Round (\d+) (?:Pick (\d+)|\((.+)\))\*?$/i);return p?p[1]+' · '+p[2]+'e ronde'+(p[3]?' · choix '+p[3]: ' · '+p[4]):m.asset};
+ const latestYear=Math.max(0,...(drafts||[]).map(d=>d.year));
+ const futurePick=m=>latestYear>0&&Number(String(m.asset).match(/^\*?(\d{4}) Draft Pick/i)?.[1])>latestYear;
+ const pickName=m=>{const p=m.asset.match(/^\*?(\d{4}) Draft Pick, Round (\d+)( Cond\.)? (?:Pick (\d+)|\((.+)\))\*?$/i);return p?p[1]+' · '+p[2]+'e ronde'+(p[4]?' · choix '+p[4]: ' · '+p[5])+(p[3]?' · conditionnel':''):m.asset};
  const asset=(m,n=null)=>{
   const d=selectionFor(ix,m),is=isPick(m);
   let follow='';
@@ -32,9 +34,9 @@ export async function mountTree(el,initialId){
    if(n.status==='trade'||n.status==='reference')follow='<a class="tt-follow" href="#tt-event-t'+esc(n.trade.id)+'">→ Transaction nº '+esc(n.trade.id)+'</a>';
    else if(n.status==='draft')follow='<a class="tt-follow" href="#tt-event-d'+esc(n.draft.year)+'-'+esc(n.draft.overall)+'">→ Repêchage '+esc(n.draft.year)+'</a>';
    else if(n.status==='end')follow='<span class="tt-quiet">Aucun autre échange documenté</span>';
-   else follow='<span class="tt-quiet">'+esc(labels[n.status]||'')+'</span>';
+   else if(!futurePick(m))follow='<span class="tt-quiet">'+esc(labels[n.status]||'')+'</span>';
   }
-  return '<div class="tt-asset '+(is?'tt-pick':'')+'"><div class="tt-asset-name">'+(is?'<span class="tt-pick-icon" aria-hidden="true">R</span>':headshot(m.asset,m.position))+'<strong>'+esc(is?pickName(m):m.asset)+'</strong>'+(m.position?'<span class="tt-pos">'+esc(m.position)+'</span>':'')+'</div>'+(d?'<div class="tt-selected">'+headshot(d.name,d.position)+'<div><span>CHOIX DEVENU</span><b>'+esc(d.name)+'</b><small>'+esc(d.overall)+'e au total · '+esc(d.team)+'</small>'+(d.reconstructed?'<small class="tt-evidence">Rang reconstitué · '+(d.evidence.method==='2019-lottery-champion'?'loterie 2019 et détenteurs Fantrax':d.evidence.method==='2020-lottery-trade-chain'?'loterie 2020 et chaîne des transactions':d.evidence.method==='2021-playoff-order'?'ordre des séries 2021 et détenteurs Fantrax':d.evidence.method==='2022-playoff-order'?'loterie, séries 2022 et chaîne des transactions':esc(d.evidence.support)+'/'+esc(d.evidence.rounds)+' rondes concordantes')+'</small>':'')+(d.manual?'<small>2019 : ronde '+esc(d.fantraxRound)+' Fantrax = ronde '+esc(d.round)+' des archives.</small>':'')+'</div></div>':is?'<small class="tt-quiet">Sélection non confirmée</small>':'')+follow+'</div>';
+  return '<div class="tt-asset '+(is?'tt-pick':'')+'"><div class="tt-asset-name">'+(is?'<span class="tt-pick-icon" aria-hidden="true">R</span>':headshot(m.asset,m.position))+'<strong>'+esc(is?pickName(m):m.asset)+'</strong>'+(m.position?'<span class="tt-pos">'+esc(m.position)+'</span>':'')+'</div>'+(d?'<div class="tt-selected">'+headshot(d.name,d.position)+'<div><span>CHOIX DEVENU</span><b>'+esc(d.name)+'</b><small>'+esc(d.overall)+'e au total · '+esc(d.team)+'</small>'+(d.reconstructed?'<small class="tt-evidence">Rang reconstitué · '+(d.evidence.method==='2019-lottery-champion'?'loterie 2019 et détenteurs Fantrax':d.evidence.method==='2020-lottery-trade-chain'?'loterie 2020 et chaîne des transactions':d.evidence.method==='2021-playoff-order'?'ordre des séries 2021 et détenteurs Fantrax':d.evidence.method==='2022-playoff-order'?'loterie, séries 2022 et chaîne des transactions':d.evidence.method==='historical-chain'?'archives du repêchage et chaîne des transactions':esc(d.evidence.support)+'/'+esc(d.evidence.rounds)+' rondes concordantes')+'</small>':'')+(d.manual?'<small>2019 : ronde '+esc(d.fantraxRound)+' Fantrax = ronde '+esc(d.round)+' des archives.</small>':'')+'</div></div>':is?'<small class="tt-quiet">'+(futurePick(m)?'Repêchage à venir':'Sélection non confirmée')+'</small>':'')+follow+'</div>';
  };
  el.innerHTML='<div class="tt-shell"><header class="tt-heading"><h2>Arbres de transactions</h2><p>Suivez ce qu’une franchise a reçu, les échanges suivants et les joueurs choisis au repêchage.</p></header><div class="tt-controls"><label>Rechercher un échange<input type="search" placeholder="Joueur, équipe, numéro…"></label><label>Transaction de départ<select class="tt-select"></select></label><label>Profondeur<select class="tt-depth"><option value="4">4 étapes</option><option value="7">7 étapes</option><option value="12">12 étapes</option></select></label></div><div class="tt-perspectives" aria-label="Franchise suivie"></div><div class="tt-content"></div></div>';
  const select=el.querySelector('.tt-select'),search=el.querySelector('input'),perspectives=el.querySelector('.tt-perspectives'),content=el.querySelector('.tt-content');

@@ -5,14 +5,20 @@ export function assetKey(m,orgFor){
  const label=String(m.asset||'').trim();
  const slot=label.match(/^\*?(\d{4}) Draft Pick, Round (\d+) Pick (\d+)\*?$/i);
  if(slot)return 'pick:'+slot.slice(1).map(Number).join(':');
+ const conditional=label.match(/^\*?(\d{4}) Draft Pick, Round (\d+) Cond\. \((.+)\)\*?$/i);
+ if(conditional){const org=orgFor(conditional[3]);return org?'conditional:'+conditional[1]+':'+conditional[2]+':'+org:''}
  const origin=label.match(/^\*?(\d{4}) Draft Pick, Round (\d+) \((.+)\)\*?$/i);
  if(origin){const org=orgFor(origin[3]);return org?'origin:'+origin[1]+':'+origin[2]+':'+org:''}
  if(/draft pick/i.test(label)||!m.position)return '';
  return 'player:'+norm(label)+':'+posGroup(m.position);
 }
+// Fantrax peut enregistrer les transactions dans un ordre différent de leur numéro.
+const tradeMinute=t=>{const m=String(t.dateText||'').match(/\b(\d{1,2}):(\d{2})\s*(AM|PM)\b/i);return m?(Number(m[1])%12+(m[3].toUpperCase()==='PM'?12:0))*60+Number(m[2]):null;};
+const tradeOrder=(a,b)=>a.date.localeCompare(b.date)||(tradeMinute(a)??-1)-(tradeMinute(b)??-1)||Number(a.id)-Number(b.id);
+const sameInstant=(a,b)=>a.date===b.date&&(tradeMinute(a)==null||tradeMinute(b)==null||tradeMinute(a)===tradeMinute(b));
 export function createTreeIndex(trades,drafts,orgFor,links={}){
  const canonical=m=>{const key=assetKey(m,orgFor);const link=links[key];return link ? "pick:"+key.split(":").slice(1,3).join(":")+":"+link.slot : key;};
- const ordered=[...trades].sort((a,b)=>a.date.localeCompare(b.date)||Number(a.id)-Number(b.id));
+ const ordered=[...trades].sort(tradeOrder);
  const order=new Map(ordered.map((t,i)=>[String(t.id),i])), byAsset=new Map();
  for(const t of ordered)for(const m of t.moves){
   const key=canonical(m);if(!key)continue;
@@ -39,10 +45,10 @@ export function buildTree(index,root,org,maxDepth=4,maxNodes=300){
    return node;
   }
   if(!next&&draft&&!draft.date&&index.orgFor(draft.team)===org){node.status='draft';node.draft=draft;return node;}
-  if(!next){node.status=key.startsWith('origin:')?'originUnknown':key.startsWith('pick:')?'pickUnknown':'end';return node;}
+  if(!next){node.status=(key.startsWith('origin:')||key.startsWith('conditional:'))?'originUnknown':key.startsWith('pick:')?'pickUnknown':'end';return node;}
   if(next.m.fromOrg!==org){node.status='gap';return node;}
   // Distinct exchanges recorded in the same instant cannot establish a custody order.
-  if((next.t.dateText&&next.t.dateText===t.dateText)||later.some(e=>e!==next&&e.t.id!==next.t.id&&e.t.dateText&&e.t.dateText===next.t.dateText)){
+  if(sameInstant(next.t,t)||later.some(e=>e!==next&&e.t.id!==next.t.id&&sameInstant(e.t,next.t))){
    node.status='ambiguous';return node;
   }
   node.trade=next.t;
@@ -82,7 +88,7 @@ export function groupFlow(graph,root){
   }
  }
  walk(graph.roots,'root');
- return [...events.values()].sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.type==='trade'&&b.type==='trade'?Number(a.trade.id)-Number(b.trade.id):0));
+ return [...events.values()].sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.type==='trade'&&b.type==='trade'?tradeOrder(a.trade,b.trade):0));
 }
 
 
