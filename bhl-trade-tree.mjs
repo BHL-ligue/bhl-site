@@ -13,7 +13,7 @@ export async function mountTree(el,initialId){
  const ids=t=>[...new Set(t.moves.flatMap(m=>[m.fromOrg,m.toOrg]).filter(Boolean))];
  const tradeTitle=t=>'Nº '+t.id+' · '+ids(t).map(teamName).join(' / ')+' · '+formatDate(t.date);
  const lookup=new Map(trades.map(t=>[String(t.id),t]));
- let chosen=lookup.get(String(initialId))||trades[0],org='',depth=4,view=matchMedia('(max-width: 700px)').matches?'list':'tree',observer=null;
+ let chosen=lookup.get(String(initialId))||trades[0],org='',depth=4,view='tree',observer=null;
  const portraitDirectory=fetch('data/nhl-player-directory.json').then(r=>r.ok?r.json():null).then(d=>{const map=new Map();for(const [id,p] of Object.entries(d?.players||{})){const key=norm(p.name).replace(/[^a-z0-9]/g,'');(map.get(key)||map.set(key,[]).get(key)).push({...p,id});}return map;}).catch(()=>new Map());
  const headshot=(name,position)=>'<span class="tt-portrait" data-photo-name="'+esc(name)+'" data-photo-position="'+esc(position||'')+'"><span>'+esc(name.split(/\s+/).map(n=>n[0]).filter(Boolean).slice(0,2).join(''))+'</span></span>';
  function hydratePhotos(){const targets=[...content.querySelectorAll('[data-photo-name]')];portraitDirectory.then(map=>{for(const box of targets){if(!box.isConnected)continue;const key=norm(box.dataset.photoName).replace(/[^a-z0-9]/g,'');const group=p=>p==='G'?'G':p==='D'?'D':'F';const matches=(map.get(key)||[]).filter(p=>group(p.position)===group(box.dataset.photoPosition));if(matches.length!==1||!matches[0].team||!/^\d+$/.test(matches[0].id))continue;const p=matches[0],img=new Image();img.alt='';img.loading='lazy';img.decoding='async';img.onload=()=>box.classList.add('tt-photo-loaded');img.onerror=()=>img.remove();img.src='https://assets.nhle.com/mugs/nhl/20262027/'+encodeURIComponent(p.team)+'/'+p.id+'.png';box.append(img);}});}
@@ -88,7 +88,7 @@ export async function mountTree(el,initialId){
   const clubs=ids(chosen);if(!clubs.includes(org))org=clubs[0];
   perspectives.innerHTML=clubs.map(id=>'<button type="button" data-org="'+esc(id)+'" aria-pressed="'+(id===org)+'">'+historicLogo(actualName(chosen,id))+esc(actualName(chosen,id))+'</button>').join('');
   const graph=buildTree(ix,chosen,org,depth),events=groupFlow(graph,chosen),layout=layoutFlow(events);
-  const widest=Math.max(1,...layout.rows.map(r=>r.length)),canGraph=events.length<=60&&widest<=12;
+  const widest=Math.max(1,...layout.rows.map(r=>r.length)),canGraph=events.length<=120&&widest<=24;
   const graphical=view==='tree'&&canGraph;
   const toggle='<div class="tt-view-toggle" role="group" aria-label="Présentation"><button type="button" data-view="tree" aria-pressed="'+graphical+'" '+(!canGraph?'disabled':'')+'>Arbre visuel</button><button type="button" data-view="list" aria-pressed="'+(!graphical)+'">Liste détaillée</button></div>';
   const header='<div class="tt-graph-toolbar"><div><h3>Parcours des actifs reçus</h3><span>'+graph.transactions+' échange(s) ultérieur(s) · '+events.filter(e=>e.type==='draft').length+' sélection(s)</span></div>'+toggle+'</div>';
@@ -181,7 +181,7 @@ export async function mountTree(el,initialId){
  el.querySelector('.tt-depth').onchange=e=>{depth=Number(e.target.value);draw()};
  perspectives.onclick=e=>{const b=e.target.closest('[data-org]');if(b){org=b.dataset.org;draw()}};
  content.onclick=e=>{const v=e.target.closest('[data-view]');if(v){view=v.dataset.view;draw();return;}const b=e.target.closest('[data-jump]');if(b){open(b.dataset.jump);el.scrollIntoView({block:'start',behavior:'smooth'})}};
- function open(id){if(lookup.has(String(id))){chosen=lookup.get(String(id));search.value='';options()}}
+ function open(id){const reset=view!=='tree';view='tree';if(lookup.has(String(id))){chosen=lookup.get(String(id));search.value='';options()}else if(reset){draw()}}
  options();return {open};
 }
 

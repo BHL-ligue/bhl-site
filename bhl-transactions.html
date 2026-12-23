@@ -11,8 +11,8 @@ function switchTradeTab(name,id){
  [[tabHistory,historyPanel,'history'],[tabMost,mostPanel,'most'],[treeTab,treePanel,'tree']].forEach(([tab,panel,key])=>{tab.setAttribute('aria-selected',String(name===key));panel.hidden=name!==key});
  if(name==='most')loadMostTraded();
  if(name==='tree'){
-  if(treeInstance){if(id)treeInstance.open(id);return}
-  if(!treeLoading)treeLoading=import('./bhl-trade-tree.mjs?v=20261223-tree4').then(m=>m.mountTree(treePanel,id)).then(i=>{treeInstance=i;return i}).catch(e=>{treePanel.textContent='Impossible de charger les arbres : '+e.message;treeLoading=null});
+  if(treeInstance){treeInstance.open(id);return}
+  if(!treeLoading)treeLoading=import('./bhl-trade-tree.mjs?v=20261223-tree5').then(m=>m.mountTree(treePanel,id)).then(i=>{treeInstance=i;return i}).catch(e=>{treePanel.textContent='Impossible de charger les arbres : '+e.message;treeLoading=null});
   else if(id)treeLoading.then(i=>i?.open(id));
  }
 }
