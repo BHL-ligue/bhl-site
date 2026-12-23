@@ -167,6 +167,31 @@ function card(t,withTree=false){
   return `<section class="tr-side" style="--tr-side-color:#bfc4ca"><div class="tr-side-title" style="background:#bfc4ca!important;color:#20252b!important"><div class="tr-side-name">${historicalLogo(historicName,id)}<span>${escape(historicName)}</span></div><span class="tr-received">REÇOIT</span></div><div class="tr-side-body">${received.length?`<ul>${received.map(m=>`<li>${m.position?`<img class="tr-trade-thumb" hidden data-trade-portrait="${escape(m.asset)}" alt=""><button type="button" class="tr-player-link" data-player="${escape(m.asset)}" aria-label="Voir les transactions de ${escape(m.asset)}">${escape(m.asset)}</button>`:`<strong>${escape(m.asset)}</strong>`}${m.position?` <small>(${escape(m.position)})</small>`:''}<span class="tr-from">de ${escape(m.from)}</span></li>`).join('')}</ul>`:'<p class="tr-empty">Aucun élément reçu indiqué</p>'}</div></section>`
  }).join('')}</div></article>`
 }
+
+// Cartes de la page Historique : présentation distincte des fiches d'équipe.
+function modernAsset(m){
+ const from=escape(m.from);
+ if(m.position){
+  const initials=String(m.asset).trim().split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  return `<li class="tm-asset tm-player"><span class="tm-avatar" aria-hidden="true"><span>${escape(initials)}</span><img class="tr-trade-thumb" hidden data-trade-portrait="${escape(m.asset)}" alt=""></span><span class="tm-asset-info"><button type="button" class="tr-player-link" data-player="${escape(m.asset)}" aria-label="Voir le profil de ${escape(m.asset)}">${escape(m.asset)}</button><span class="tm-source">de ${from}</span></span><span class="tm-pos">${escape(m.position.replace(/\s*,\s*/g,' / '))}</span></li>`;
+ }
+ const pick=String(m.asset).match(/^\*?(\d{4}) Draft Pick, Round (\d+)( Cond\.)?(?: Pick (\d+)| \(([^)]+)\))$/i);
+ if(!pick)return `<li class="tm-asset tm-pick"><span class="tm-pick-symbol" aria-hidden="true">—</span><span class="tm-asset-info"><strong>${escape(m.asset)}</strong><span class="tm-source">de ${from}</span></span></li>`;
+ const [,year,round,conditional,slot,origin]=pick;
+ const heading=`${year} · ${round}${round==='1'?'re':'e'} ronde${slot?' · choix '+slot:''}`;
+ const sameOrigin=origin&&normalize(origin)===normalize(m.from);
+ const detail=origin?(sameOrigin?`Choix original de ${escape(origin)}`:`Choix original : ${escape(origin)} · de ${from}`):`de ${from}`;
+ return `<li class="tm-asset tm-pick" title="${escape(m.asset)}"><span class="tm-pick-symbol" aria-hidden="true">R${escape(round)}</span><span class="tm-asset-info"><strong>${escape(heading)}</strong><span class="tm-source">${detail}</span></span>${conditional?'<span class="tm-condition">Conditionnel</span>':''}</li>`;
+}
+function modernCard(t){
+ const ids=participants(t);
+ return `<article class="tr-card tm-card"><header class="tm-head"><div class="tm-meta"><h3>Transaction <span>nº ${escape(t.id)}</span></h3><span class="tm-date">${escape(date(t))} · ${escape(t.season||'')}</span></div><div class="tm-head-actions">${ids.length>2?`<span class="tm-multi">Échange à ${ids.length} équipes</span>`:''}<button type="button" class="tt-open tm-open" data-tree-id="${escape(t.id)}">Voir l’arbre <span aria-hidden="true">›</span></button></div></header><div class="tm-columns tm-columns-${ids.length}">${ids.map(id=>{
+  const received=t.moves.filter(m=>m.toOrg===id);
+  const historicName=received[0]?.to||t.moves.find(m=>m.fromOrg===id)?.from||teamName(id);
+  const players=received.filter(m=>m.position),picks=received.filter(m=>!m.position);
+  return `<section class="tm-team" style="--tm-color:${colorFor(historicName,id)}" aria-label="${escape(historicName)} reçoit"><div class="tm-team-head"><div class="tm-team-name">${historicalLogo(historicName,id)}<strong>${escape(historicName)}</strong></div><span class="tm-receives">Reçoit <b>${received.length}</b></span></div><div class="tm-team-body">${received.length?`<ul>${players.map(modernAsset).join('')}${picks.map(modernAsset).join('')}</ul>`:'<p class="tr-empty">Aucun élément reçu indiqué</p>'}</div></section>`;
+ }).join('')}</div></article>`;
+}
 // Chaque numero de transaction compte une seule fois pour chaque paire
 // d'organisations participantes. Un echange a trois clubs compte pour les trois paires.
 function pairStats(trades){
@@ -415,9 +440,10 @@ function mount(el,options={}){if(!el)return;let page=1,perPage=20,data=[],query=
    wait();
   }
  });
- const $=s=>el.querySelector(s);function draw(){let list=data.filter(t=>(!season||t.season===season)&&(!team||participants(t).includes(team))&&(!query||[t.id,t.season,...t.moves.flatMap(m=>[m.asset,m.from,m.to,m.position])].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(query)));const max=Math.max(1,Math.ceil(list.length/perPage));page=Math.min(page,max);$('.tr-count').textContent=`${list.length} transaction${list.length>1?'s':''}${team?' pour cette organisation':''}`;$('.tr-results').innerHTML=list.slice((page-1)*perPage,page*perPage).map(t=>card(t,!!options.tree)).join('')||'<div class="tr-noresults">Aucune transaction trouvée.</div>';trPortraitFill($('.tr-results'));$('.tr-pages').innerHTML=max>1?`<button type="button" data-dir="-1" ${page===1?'disabled':''}>Précédent</button><span>Page ${page} sur ${max}</span><button type="button" data-dir="1" ${page===max?'disabled':''}>Suivant</button>`:'';$('.tr-pages').querySelectorAll('button').forEach(b=>b.onclick=()=>{page+=Number(b.dataset.dir);draw();el.scrollIntoView({block:'start',behavior:'smooth'})})}
+ const $=s=>el.querySelector(s);function draw(){let list=data.filter(t=>(!season||t.season===season)&&(!team||participants(t).includes(team))&&(!query||[t.id,t.season,...t.moves.flatMap(m=>[m.asset,m.from,m.to,m.position])].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(query)));const max=Math.max(1,Math.ceil(list.length/perPage));page=Math.min(page,max);$('.tr-count').textContent=`${list.length} transaction${list.length>1?'s':''}${team?' pour cette organisation':''}`;$('.tr-results').innerHTML=list.slice((page-1)*perPage,page*perPage).map(t=>options.tree?modernCard(t):card(t,false)).join('')||'<div class="tr-noresults">Aucune transaction trouvée.</div>';trPortraitFill($('.tr-results'));$('.tr-pages').innerHTML=max>1?`<button type="button" data-dir="-1" ${page===1?'disabled':''}>Précédent</button><span>Page ${page} sur ${max}</span><button type="button" data-dir="1" ${page===max?'disabled':''}>Suivant</button>`:'';$('.tr-pages').querySelectorAll('button').forEach(b=>b.onclick=()=>{page+=Number(b.dataset.dir);draw();el.scrollIntoView({block:'start',behavior:'smooth'})})}
  $('.tr-search').oninput=e=>{query=e.target.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();page=1;draw()};$('.tr-season').onchange=e=>{season=e.target.value;page=1;draw()};if(!compact)$('.tr-team').onchange=e=>{team=e.target.value;page=1;draw()};
  load().then(t=>{if(!el.isConnected)return;data=t;initStats(el,data,compact,team);const seasons=[...new Set(t.map(x=>x.season).filter(Boolean))].sort().reverse();$('.tr-season').insertAdjacentHTML('beforeend',seasons.map(s=>`<option value="${escape(s)}">${escape(s)}</option>`).join(''));draw()}).catch(e=>{$('.tr-count').textContent='Impossible de charger les transactions : '+e.message});}
 window.BHLTrades={mount,mountPairs,load,teams,showPlayerHistory,identity,colorFor};
 })();
+
 
