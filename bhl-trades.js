@@ -45,7 +45,10 @@ function parseTrades(rows){
  for(const r of rows){
   if(!Array.isArray(r))continue;
   const asset=String(r[2]||'').trim(),from=String(r[5]||'').trim(),to=String(r[6]||'').trim();
-  const rawId=String(r[10]||r[1]||'').trim();
+  // La colonne B contient le numéro officiel déjà regroupé manuellement.
+  // La colonne K (Trade #) peut être décalée et fusionner des échanges indépendants.
+  const primaryId=String(r[1]||'').trim();
+  const rawId=/^\d+(?:\.\d+)?$/.test(primaryId)?primaryId:String(r[10]||'').trim();
   if(!asset||!from||!to||!/^\d+(?:\.\d+)?$/.test(rawId))continue;
   const id=String(parseInt(rawId,10)); // 29.1, 29.2 et 29.3 = une transaction
   const dateText=String(r[8]||'').trim(),season=String(r[11]||'').trim();
@@ -71,7 +74,7 @@ function liveTrades(){return new Promise((resolve,reject)=>{
  script.src=TRADES_API_URL+'?callback='+encodeURIComponent(cb)+'&_='+Date.now();
  document.head.appendChild(script);
 })}
-function localTrades(){return fetch('bhl-trades-data.json').then(r=>{if(!r.ok)throw Error('Fichier local introuvable');return r.json()}).then(d=>d.trades||[])}
+function localTrades(){return fetch('bhl-trades-data-canonical.json').then(r=>{if(!r.ok)throw Error('Fichier local introuvable');return r.json()}).then(d=>d.trades||[])}
 function load(){if(cache)return Promise.resolve(cache);if(!loading)loading=liveTrades().catch(()=>localTrades()).then(d=>(cache=reconcileOrganizations(d),cache)).catch(e=>{loading=null;throw e});return loading;}
 
 // Reconstituer les organisations à partir des noms historiques, y compris pour
