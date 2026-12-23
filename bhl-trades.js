@@ -198,7 +198,7 @@ function loadPickIndex(){
  if(!pickIndexLoading)pickIndexLoading=Promise.all([
   import('./bhl-trade-tree-model.mjs?v=20261223-tree4'),load(),
   fetch('bhl-trade-draft-index.json').then(r=>{if(!r.ok)throw Error('Repêchages indisponibles');return r.json()}),
-  fetch('bhl-trade-pick-links.json?v=20261223-2019').then(r=>{if(!r.ok)throw Error('Rangs indisponibles');return r.json()})
+  fetch('bhl-trade-pick-links.json?v=20261223-2020').then(r=>{if(!r.ok)throw Error('Rangs indisponibles');return r.json()})
  ]).then(([model,trades,drafts,links])=>{
   if(!Array.isArray(drafts.picks)||!drafts.picks.length)throw Error('Archives de repêchage vides');
   const index=model.createTreeIndex(trades,drafts.picks,name=>identity(name)?.[0]||'',links.links||{});
