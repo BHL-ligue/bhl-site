@@ -181,7 +181,7 @@ function modernAsset(m){
  const heading=`${year} · ${round}${round==='1'?'re':'e'} ronde${slot?' · choix '+slot:''}`;
  const sameOrigin=origin&&normalize(origin)===normalize(m.from);
  const detail=origin?(sameOrigin?`Choix original de ${escape(origin)}`:`Choix original : ${escape(origin)} · de ${from}`):`de ${from}`;
- return `<li class="tm-asset tm-pick" title="${escape(m.asset)}"><span class="tm-pick-symbol" aria-hidden="true">R${escape(round)}</span><span class="tm-asset-info"><strong>${escape(heading)}</strong><span class="tm-source">${detail}</span></span>${conditional?'<span class="tm-condition">Conditionnel</span>':''}</li>`;
+ return `<li class="tm-asset tm-pick" title="${escape(m.asset)}"><span class="tm-pick-symbol" aria-hidden="true">R${escape(round)}</span><span class="tm-asset-info"><strong>${escape(heading)}</strong><span class="tm-source">${detail}</span><span class="tm-selection" data-pick-asset="${escape(m.asset)}">Sélection en vérification…</span></span>${conditional?'<span class="tm-condition">Conditionnel</span>':''}</li>`;
 }
 function modernCard(t){
  const ids=participants(t);
@@ -189,8 +189,87 @@ function modernCard(t){
   const received=t.moves.filter(m=>m.toOrg===id);
   const historicName=received[0]?.to||t.moves.find(m=>m.fromOrg===id)?.from||teamName(id);
   const players=received.filter(m=>m.position),picks=received.filter(m=>!m.position);
-  return `<section class="tm-team" style="--tm-color:${colorFor(historicName,id)}" aria-label="${escape(historicName)} reçoit"><div class="tm-team-head"><div class="tm-team-name">${historicalLogo(historicName,id)}<strong>${escape(historicName)}</strong></div><span class="tm-receives">Reçoit <b>${received.length}</b></span></div><div class="tm-team-body">${received.length?`<ul>${players.map(modernAsset).join('')}${picks.map(modernAsset).join('')}</ul>`:'<p class="tr-empty">Aucun élément reçu indiqué</p>'}</div></section>`;
+  return `<section class="tm-team" style="--tm-color:${colorFor(historicName,id)}" aria-label="${escape(historicName)} reçoit"><div class="tm-team-head"><div class="tm-team-name">${historicalLogo(historicName,id)}<strong>${escape(historicName)}</strong></div><span class="tm-receives">Reçoit</span></div><div class="tm-team-body">${received.length?`<ul>${players.map(modernAsset).join('')}${picks.map(modernAsset).join('')}</ul>`:'<p class="tr-empty">Aucun élément reçu indiqué</p>'}</div></section>`;
  }).join('')}</div></article>`;
+}
+
+let pickIndexLoading=null;
+function loadPickIndex(){
+ if(!pickIndexLoading)pickIndexLoading=Promise.all([
+  import('./bhl-trade-tree-model.mjs?v=20261223-tree4'),load(),
+  fetch('bhl-trade-draft-index.json').then(r=>{if(!r.ok)throw Error('Repêchages indisponibles');return r.json()}),
+  fetch('bhl-trade-pick-links.json?v=20261223-tree3').then(r=>{if(!r.ok)throw Error('Rangs indisponibles');return r.json()})
+ ]).then(([model,trades,drafts,links])=>{
+  if(!Array.isArray(drafts.picks)||!drafts.picks.length)throw Error('Archives de repêchage vides');
+  const index=model.createTreeIndex(trades,drafts.picks,name=>identity(name)?.[0]||'',links.links||{});
+  const latestYear=Math.max(...drafts.picks.map(d=>d.year));
+  return {model,index,latestYear};
+ }).catch(e=>{pickIndexLoading=null;throw e});
+ return pickIndexLoading;
+}
+function hydrateSelections(root){
+ const boxes=[...root.querySelectorAll('[data-pick-asset]')];if(!boxes.length)return;
+ loadPickIndex().then(({model,index,latestYear})=>{
+  for(const box of boxes){
+   if(!box.isConnected)continue;
+   const asset=box.dataset.pickAsset,year=Number(asset.match(/\d{4}/)?.[0]);
+   const d=model.selectionFor(index,{asset,position:''});
+   if(d){
+    box.classList.add('tm-selection-known');
+    box.innerHTML=`<span class="tm-selection-label">Choix devenu</span><button type="button" class="tr-player-link" data-player="${escape(d.name)}">${escape(d.name)}</button><span class="tm-source">${escape(d.overall)}e au total · ${escape(d.team)}${d.reconstructed?' · rang reconstitué':''}${d.manual?' · ajustement 2019':''}</span>`;
+   }else box.textContent=year>latestYear?'Repêchage à venir':'Sélection non confirmée';
+  }
+ }).catch(()=>boxes.forEach(box=>{if(box.isConnected)box.textContent='Sélection momentanément indisponible'}));
+}
+// Classement par transaction distincte, avec les franchises réellement impliquées.
+function rankMostTraded(data){
+ const players=new Map();
+ for(const t of data)for(const m of t.moves||[]){
+  if(!m.position||!m.asset)continue;
+  const key=normalize(m.asset);
+  const p=players.get(key)||{name:m.asset,position:m.position,ids:new Set(),orgs:new Set()};
+  p.ids.add(String(t.id));for(const id of [m.fromOrg,m.toOrg])if(teamById[id])p.orgs.add(id);
+  players.set(key,p);
+ }
+ const ranked=[...players.values()].map(p=>({...p,count:p.ids.size})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'fr'));
+ return ranked.map((p,i)=>({...p,rank:i&&ranked[i-1].count===p.count?ranked.findIndex(x=>x.count===p.count)+1:i+1}));
+}
+function mountMostTraded(target){
+ target.innerHTML='<p class="mr-loading">Chargement du classement…</p>';
+ return load().then(data=>{
+  const seasons=[...new Set(data.map(t=>t.season).filter(Boolean))].sort().reverse();
+  target.innerHTML=`<header class="mr-head"><div><h2>Joueurs les plus échangés</h2><p>Les joueurs les plus actifs sur le marché des transactions de la BHL.</p></div><div class="mr-total"><strong></strong><span>joueurs échangés</span></div></header><div class="mr-body"><div class="mr-filters"><label>Rechercher un joueur<input type="search" placeholder="Nom du joueur…"></label><label>Saison<select><option value="">Toutes les saisons</option>${seasons.map(s=>`<option value="${escape(s)}">${escape(s)}</option>`).join('')}</select></label></div><div class="mr-top"></div><div class="mr-list-title"><h3>Classement complet</h3><span class="mr-count" aria-live="polite"></span></div><div class="mr-table"><div class="mr-table-head"><span>Rang / Joueur</span><span>Franchises</span><span>Échanges</span><span></span></div><div class="mr-results"></div></div><div class="mr-pages"></div><p class="mr-note">Chaque joueur est compté une fois par transaction. Les franchises représentent les équipes impliquées dans ses échanges et non nécessairement toutes ses équipes en carrière. Les égalités partagent le même rang.</p></div>`;
+  const $=s=>target.querySelector(s),search=$('input'),season=$('select');
+  let ranked=[],page=1,observer=null;
+  const portrait=p=>`<span class="mr-avatar" aria-hidden="true"><span>${escape(p.name.split(/\s+/).map(s=>s[0]).slice(0,2).join('').toUpperCase())}</span><img class="tr-trade-thumb" hidden data-trade-portrait="${escape(p.name)}" data-photo-pos="${escape(p.position)}" alt=""></span>`;
+  const orgs=p=>`<span class="mr-orgs" title="${escape([...p.orgs].map(teamName).join(' · '))}">${[...p.orgs].slice(0,8).map(id=>logo(id)).join('')}${p.orgs.size>8?`<small>+${p.orgs.size-8}</small>`:''}</span>`;
+  const nameButton=p=>`<button class="mr-name" type="button" data-most-profile="${escape(p.name)}">${escape(p.name)}</button>`;
+  function photoFill(){
+   observer?.disconnect();
+   const imgs=target.querySelectorAll('img[data-trade-portrait]:not([src])');
+   if(!('IntersectionObserver' in window)){imgs.forEach(img=>trPortraitImg(img,img.dataset.tradePortrait));return;}
+   // Observe visible avatar containers; images are hidden until loaded.
+   observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){observer.unobserve(e.target);const img=e.target.querySelector('img');if(img)trPortraitImg(img,img.dataset.tradePortrait)}},{rootMargin:'150px'});
+   imgs.forEach(img=>observer.observe(img.parentElement));
+  }
+  function refreshRank(){
+   ranked=rankMostTraded(data.filter(t=>!season.value||t.season===season.value));page=1;
+   $('.mr-total strong').textContent=ranked.length;
+   const top=ranked.slice(0,4);
+   $('.mr-top').innerHTML=top.length?`<div class="mr-feature-grid">${top.map(p=>`<article class="mr-feature ${p.rank===1?'mr-first':''}"><span class="mr-feature-rank">#${p.rank}</span>${portrait(p)}<div class="mr-feature-meta">${nameButton(p)}<span>${p.orgs.size} franchise${p.orgs.size===1?'':'s'}</span></div><div class="mr-feature-count"><strong>${p.count}</strong><span>échange${p.count===1?'':'s'}</span></div></article>`).join('')}</div>`:'';
+   draw();
+  }
+  function draw(){
+   const found=ranked.filter(p=>normalize(p.name).includes(normalize(search.value))),maxPage=Math.max(1,Math.ceil(found.length/25)),max=ranked[0]?.count||1;page=Math.min(page,maxPage);
+   $('.mr-count').textContent=found.length+' joueur'+(found.length===1?'':'s');
+   $('.mr-results').innerHTML=found.slice((page-1)*25,page*25).map(p=>`<div class="mr-row"><div class="mr-person"><span class="mr-rank ${p.rank===1?'mr-rank-first':''}">${p.rank}</span>${portrait(p)}<div class="mr-player-name">${nameButton(p)}<span>${escape(p.position.replace(/\s*,\s*/g,' / '))}</span></div></div><div class="mr-franchises">${orgs(p)}<small>${p.orgs.size} franchise${p.orgs.size===1?'':'s'}</small></div><div class="mr-volume"><strong>${p.count}</strong><span class="mr-volume-bar"><span style="width:${p.count/max*100}%"></span></span></div><button class="mr-path" type="button" data-most-path="${escape(p.name)}">Parcours <span aria-hidden="true">›</span></button></div>`).join('')||'<p class="mr-loading">Aucun joueur trouvé.</p>';
+   $('.mr-pages').innerHTML=maxPage>1?`<button type="button" data-page="-1" ${page===1?'disabled':''}>Précédent</button><span>Page ${page} sur ${maxPage}</span><button type="button" data-page="1" ${page===maxPage?'disabled':''}>Suivant</button>`:'';
+   photoFill();
+  }
+  search.oninput=()=>{page=1;draw()};season.onchange=refreshRank;
+  target.onclick=e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.dataset.page){page+=Number(btn.dataset.page);draw();$('.mr-list-title').scrollIntoView({block:'start',behavior:'smooth'});}else if(btn.dataset.mostPath)showPlayerHistory(target,data,btn.dataset.mostPath);else if(btn.dataset.mostProfile){if(window.BHLPlayerStats?.open)window.BHLPlayerStats.open(null,btn.dataset.mostProfile,btn);else showPlayerHistory(target,data,btn.dataset.mostProfile);}};
+  refreshRank();
+ }).catch(e=>{target.textContent='Impossible de charger le classement : '+e.message;throw e});
 }
 // Chaque numero de transaction compte une seule fois pour chaque paire
 // d'organisations participantes. Un echange a trois clubs compte pour les trois paires.
@@ -440,10 +519,11 @@ function mount(el,options={}){if(!el)return;let page=1,perPage=20,data=[],query=
    wait();
   }
  });
- const $=s=>el.querySelector(s);function draw(){let list=data.filter(t=>(!season||t.season===season)&&(!team||participants(t).includes(team))&&(!query||[t.id,t.season,...t.moves.flatMap(m=>[m.asset,m.from,m.to,m.position])].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(query)));const max=Math.max(1,Math.ceil(list.length/perPage));page=Math.min(page,max);$('.tr-count').textContent=`${list.length} transaction${list.length>1?'s':''}${team?' pour cette organisation':''}`;$('.tr-results').innerHTML=list.slice((page-1)*perPage,page*perPage).map(t=>options.tree?modernCard(t):card(t,false)).join('')||'<div class="tr-noresults">Aucune transaction trouvée.</div>';trPortraitFill($('.tr-results'));$('.tr-pages').innerHTML=max>1?`<button type="button" data-dir="-1" ${page===1?'disabled':''}>Précédent</button><span>Page ${page} sur ${max}</span><button type="button" data-dir="1" ${page===max?'disabled':''}>Suivant</button>`:'';$('.tr-pages').querySelectorAll('button').forEach(b=>b.onclick=()=>{page+=Number(b.dataset.dir);draw();el.scrollIntoView({block:'start',behavior:'smooth'})})}
+ const $=s=>el.querySelector(s);function draw(){let list=data.filter(t=>(!season||t.season===season)&&(!team||participants(t).includes(team))&&(!query||[t.id,t.season,...t.moves.flatMap(m=>[m.asset,m.from,m.to,m.position])].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(query)));const max=Math.max(1,Math.ceil(list.length/perPage));page=Math.min(page,max);$('.tr-count').textContent=`${list.length} transaction${list.length>1?'s':''}${team?' pour cette organisation':''}`;$('.tr-results').innerHTML=list.slice((page-1)*perPage,page*perPage).map(t=>options.tree?modernCard(t):card(t,false)).join('')||'<div class="tr-noresults">Aucune transaction trouvée.</div>';trPortraitFill($('.tr-results'));if(options.tree)hydrateSelections($('.tr-results'));$('.tr-pages').innerHTML=max>1?`<button type="button" data-dir="-1" ${page===1?'disabled':''}>Précédent</button><span>Page ${page} sur ${max}</span><button type="button" data-dir="1" ${page===max?'disabled':''}>Suivant</button>`:'';$('.tr-pages').querySelectorAll('button').forEach(b=>b.onclick=()=>{page+=Number(b.dataset.dir);draw();el.scrollIntoView({block:'start',behavior:'smooth'})})}
  $('.tr-search').oninput=e=>{query=e.target.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();page=1;draw()};$('.tr-season').onchange=e=>{season=e.target.value;page=1;draw()};if(!compact)$('.tr-team').onchange=e=>{team=e.target.value;page=1;draw()};
  load().then(t=>{if(!el.isConnected)return;data=t;initStats(el,data,compact,team);const seasons=[...new Set(t.map(x=>x.season).filter(Boolean))].sort().reverse();$('.tr-season').insertAdjacentHTML('beforeend',seasons.map(s=>`<option value="${escape(s)}">${escape(s)}</option>`).join(''));draw()}).catch(e=>{$('.tr-count').textContent='Impossible de charger les transactions : '+e.message});}
-window.BHLTrades={mount,mountPairs,load,teams,showPlayerHistory,identity,colorFor};
+window.BHLTrades={mount,mountPairs,mountMostTraded,load,teams,showPlayerHistory,identity,colorFor};
 })();
+
 
 
