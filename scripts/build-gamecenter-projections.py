@@ -52,6 +52,34 @@ def rate_for(h,year,position,league_mean):
     if len(points)<20:rate=(len(points)*rate+(20-len(points))*league_mean)/20
     sample=points[-60:];return float(rate),sample,'standard' if len(points)>=20 and len(season) else 'historique limité',len(season),len(points)
 
+def availability(box, schedule, final_ids):
+    """Use actual boxscore appearances independently of scoring/PBP coverage."""
+    box=box[box.game_id.isin(final_ids)].copy()
+    box=box[box.toi.notna() & ~box.toi.isin(['00:00','0:00'])].copy()
+    box['goalie']=box.position.isna()
+    counts=box.groupby(['team_abbrev','game_id']).goalie.agg(['size','sum'])
+    # An incomplete team box must never count as a missed appearance.
+    verified=counts[(counts['size']-counts['sum']>=16)&(counts['sum']>=1)].index
+    appearances={}
+    for (club,gid),rows in box.groupby(['team_abbrev','game_id']):
+        if (club,gid) in verified:
+            appearances.setdefault(club,{})[gid]=(set(rows.player_id),set(rows.loc[rows.starter.eq(True),'player_id']))
+    recent={}
+    for club,by_game in appearances.items():
+        ordered=schedule[schedule.game_id.isin(by_game)].sort_values('at').tail(10).game_id
+        recent[club]=[by_game[gid] for gid in ordered]
+    return recent
+
+def participation(recent,nid,pos):
+    if not recent:return None,'participation inconnue'
+    if pos=='G':
+        return sum(nid in starts for _,starts in recent)/len(recent),'départs récents'
+    if nid in recent[-1][0]:
+        # A documented return resets the absence penalty immediately.
+        return 1.0,('retour au jeu' if len(recent)>1 and nid not in recent[-2][0] else 'présumé en jeu')
+    window=recent[-5:]
+    return sum(nid in played for played,_ in window)/len(window),'participation incertaine'
+
 def main(cache, now):
     snap=json.loads((ROOT/'data/fantrax.json').read_text()); identities=json.loads((ROOT/'data/player-identity-map.json').read_text())['players']
     year=int(snap['season'])+1; period=int(snap['scoringPeriod'])
@@ -77,10 +105,11 @@ def main(cache, now):
     unresolved=schedule[schedule.game_date.between(begin.isoformat(),end.isoformat()) & ~schedule.game_state.isin(['OFF','FINAL','FUT','PRE'])]
     # Past scheduled games without a final status are ambiguous; no projections for affected teams.
     unresolved=pd.concat([unresolved,schedule[schedule.game_date.between(begin.isoformat(),end.isoformat())&schedule.game_state.isin(['FUT','PRE'])&(schedule['at']<=now)]])
-    club_games={};club_past={}
+    club_games={}
+    rawbox=pd.read_parquet(fetch(cache,f'box{year}',BASE+f'nhl_player_boxscores/player_box_{year}.parquet'),columns=['game_id','team_abbrev','player_id','position','toi','starter'])
+    club_past=availability(rawbox,schedule,final_ids)
     for club in set(schedule.home_team_abbr)|set(schedule.away_team_abbr):
         club_games[club]=future[(future.home_team_abbr==club)|(future.away_team_abbr==club)].sort_values('at')
-        club_past[club]=schedule[(schedule.home_team_abbr==club)|(schedule.away_team_abbr==club)].loc[lambda s:s.game_id.isin(covered)].sort_values('at').tail(10).game_id.tolist()
     by={int(i):v for i,v in games.groupby('player_id')};empty=games.iloc[:0]
     position_map={'LW':'L','RW':'R','C':'C','D':'D'}
     priors={pos:float((games.loc[games.position==p,'base']+(.05*games.loc[games.position==p,'fow'] if pos=='C' else 0)).mean()) for pos,p in position_map.items()};priors['G']=float(games.loc[games.goalie,'base'].mean())
@@ -95,14 +124,12 @@ def main(cache, now):
             rate,samples,quality,sg,hg=rate_for(h,year,pos,priors[pos]);
             # Unknown NHL affiliation is not the same as no scheduled games.
             if not club or not nid:rows.append({'id':fid,'position':pos,'rate':None,'games':None,'expectedGames':None,'remaining':None,'quality':'identité ou club non confirmé','dates':[]});continue
-            recent=club_past[club]; subset=h[h.game_id.isin(recent)&(h.team_abbrev==club)];
-            if pos=='G': played=int(subset.starter.eq(True).sum()); prob=played/len(recent) if recent else None
-            else:prob=len(subset)/len(recent) if recent else None
-            # Recent team participation approximates availability; no confirmed lineup/injury feed.
+            prob,availability_status=participation(club_past.get(club,[]),nid,pos)
+            # Expected availability is not a confirmation of future NHL lineup or health.
             if prob is None:rows.append({'id':fid,'position':pos,'rate':round(rate,3),'games':None,'expectedGames':None,'remaining':None,'quality':'participation inconnue','dates':[]});continue
             sched=club_games[club];dates=[{'at':r['at'].isoformat(),'opponent':r.away_team_abbr if r.home_team_abbr==club else r.home_team_abbr} for _,r in sched.iterrows()]
             blocked=bool(((unresolved.home_team_abbr==club)|(unresolved.away_team_abbr==club)).any())
-            row={'id':fid,'position':pos,'nhlTeam':club,'rate':round(rate,3),'games':len(sched),'expectedGames':round(len(sched)*prob,3),'probability':round(prob,3),'remaining':round(rate*len(sched)*prob,3),'quality':quality,'seasonGP':sg,'historyGP':hg,'dates':dates,'inProgress':blocked};rows.append(row)
+            row={'id':fid,'position':pos,'nhlTeam':club,'rate':round(rate,3),'games':len(sched),'expectedGames':round(len(sched)*prob,3),'probability':round(prob,3),'availability':availability_status,'remaining':round(rate*len(sched)*prob,3),'quality':quality,'seasonGP':sg,'historyGP':hg,'dates':dates,'inProgress':blocked};rows.append(row)
             residual=samples-samples.mean();player_rows[fid]=(tid,row,rate,residual)
             for _,game in sched.iterrows():
                 vals=rate+rng.choice(residual,size=N,replace=True)
@@ -124,7 +151,7 @@ def main(cache, now):
         first,second=sorted([a,b]);diff=draws[first]-draws[second]; bins,counts=np.unique(np.rint(diff*2).astype(int),return_counts=True)
         matchups[key]={'first':first,'histogram':[[int(k),int(v)] for k,v in zip(bins,counts)]}
     # Display only while the roster and schedule snapshot are current; no past projection edits.
-    result={'schemaVersion':1,'season':year-1,'period':period,'generatedAt':now.isoformat(),'periodEnd':dt.datetime.combine(end+dt.timedelta(days=1),dt.time.min,TZ).isoformat(),'rosterUpdatedAt':snap['updatedAt'],'historyThrough':past.game_date.max(),'missingGameReports':len(missing),'validUntil':min([now+dt.timedelta(hours=3)]+[r.to_pydatetime() for r in future['at']]).isoformat(),'samples':N,'teams':result_teams,'matchups':matchups,'source':'NHL archived boxscore, play-by-play and schedule (SportsDataverse); Fantrax starter roster'}
+    result={'schemaVersion':1,'availabilityVersion':2,'season':year-1,'period':period,'generatedAt':now.isoformat(),'periodEnd':dt.datetime.combine(end+dt.timedelta(days=1),dt.time.min,TZ).isoformat(),'rosterUpdatedAt':snap['updatedAt'],'historyThrough':past.game_date.max(),'missingGameReports':len(missing),'validUntil':min([now+dt.timedelta(hours=3)]+[r.to_pydatetime() for r in future['at']]).isoformat(),'samples':N,'teams':result_teams,'matchups':matchups,'source':'NHL archived boxscore, play-by-play and schedule (SportsDataverse); Fantrax starter roster'}
     target=ROOT/'data/gamecenter/projections.json'; temp=target.with_suffix('.tmp');temp.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'),allow_nan=False)+'\n');temp.replace(target)
     print('Projection',period,'players',sum(len(r) for r in teams.values()),'complete teams',sum(t['complete'] for t in result_teams.values()),'matchups',len(matchups),'history through',result['historyThrough'],'missing',len(missing))
 
