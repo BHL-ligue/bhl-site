@@ -59,7 +59,7 @@ async function bhlLookupOfficialId(player,id){
 }
 let bhlOfficialSnapshotRequest;
 function bhlOfficialSnapshot(){
- return bhlOfficialSnapshotRequest||(bhlOfficialSnapshotRequest=fetch('data/nhl-profile-stats.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Instantané LNH indisponible');return r.json()}).catch(()=>{bhlOfficialSnapshotRequest=null;return null}));
+ return bhlOfficialSnapshotRequest||(bhlOfficialSnapshotRequest=Promise.all(['data/nhl-profile-stats.json','data/nhl-history/20262027.json'].map(path=>fetch(path,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null))).then(([official,game])=>{if(!game?.completeSchedule||!game.historyThrough||game.historyThrough<String(official?.updatedAt||'').slice(0,10))return official||null;const players={...(official?.players||{})};for(const [id,record] of Object.entries(game.players||{})){const old=players[id];if(record.stats?.FPts===null||Number(record.stats?.GP)<Number(old?.stats?.GP||0))continue;const same=old&&Number(record.stats?.GP)===Number(old.stats?.GP)&&['G','A','SOG','W','GA','SV'].every(k=>record.stats[k]===old.stats[k]||record.stats[k]==null||old.stats[k]==null);const usage={...(record.usage||{})};if(same)for(const k of ['TOI','TOIPP','TOIPK'])if(!usage[k]||usage[k]==='N/D')usage[k]=old.usage?.[k]||'N/D';players[id]={...record,usage}}return {...game,players}}).catch(()=>{bhlOfficialSnapshotRequest=null;return null}));
 }
 async function bhlCurrentOfficialStats(player,id){
  const nhlId=await bhlLookupOfficialId(player,id);
@@ -321,16 +321,17 @@ function careerSnapshotMatches(record,row,goalie){
 async function careerCachedRow(id,row,goalie,single){
  const year=String(row.season),v=careerBaseValues(row,goalie);
  const usage={TOI:bhlTimeString(row.avgToi),TOIPP:'N/D',TOIPK:'N/D'};
- if(!single||goalie&&careerScore(v)!==null)return {v,usage,fpts:careerScore(v)};
+ if(goalie&&careerScore(v)!==null)return {v,usage,fpts:careerScore(v)};
  const candidates=await careerSeason(year);
- const snapshot=candidates.map(x=>x.players?.[String(id)]).find(x=>careerSnapshotMatches(x,row,goalie));
+ const team=nhlSeasonTeamCode(row),aliases={UTA:['UTA','ARI'],ARI:['ARI','PHX'],PHX:['PHX','ARI'],SJS:['SJS','SJ'],NJD:['NJD','NJ'],TBL:['TBL','TB'],LAK:['LAK','LA'],CBJ:['CBJ','CLB']};
+ const snapshot=candidates.flatMap(x=>[...(aliases[team]||[team]).map(code=>x.stints?.[String(id)]?.[code]),...(single?[x.players?.[String(id)]]:[])]).find(x=>careerSnapshotMatches(x,row,goalie));
  if(snapshot){
   careerMergeMissing(v,snapshot.stats);
   for(const k of Object.keys(usage))if(snapshot.usage?.[k]&&snapshot.usage[k]!=='N/D')usage[k]=snapshot.usage[k];
  }
  // Earlier published advanced history contains full-season totals, not team splits.
  // Do not combine a current-season snapshot from a different date with live GP.
- if(!goalie&&year<'20262027'&&(Object.values(v).some(x=>x===null)||Object.values(usage).includes('N/D'))){
+ if(single&&!goalie&&year<'20262027'&&(Object.values(v).some(x=>x===null)||Object.values(usage).includes('N/D'))){
   const cache=await careerAdvanced();
   const a=cache?.players?.[String(id)]?.[year+':2'];
   if(a){
