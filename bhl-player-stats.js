@@ -324,6 +324,32 @@ async function careerCachedRow(id,row,goalie,single){
  if(goalie&&careerScore(v)!==null)return {v,usage,fpts:careerScore(v)};
  const candidates=await careerSeason(year);
  const team=nhlSeasonTeamCode(row),aliases={UTA:['UTA','ARI'],ARI:['ARI','PHX'],PHX:['PHX','ARI'],SJS:['SJS','SJ'],NJD:['NJD','NJ'],TBL:['TBL','TB'],LAK:['LAK','LA'],CBJ:['CBJ','CLB']};
+ // The game archive is a coherent record: never discard all detailed stats
+ // because a separate landing report differs by a corrected shot or a newer game.
+ // For completed seasons require the exact club AND game count; for the current
+ // season display the archive's own GP and date rather than combine snapshots.
+ const canonical=candidates.filter(x=>x.schemaVersion===2&&x.completeSchedule&&x.historyThrough).flatMap(x=>{
+  const stints=x.stints?.[String(id)]||{};
+  const codes=aliases[team]||[team];
+  const records=codes.map(code=>stints[code]).filter(Boolean);
+  if(!team&&single&&Object.keys(stints).length===1)records.push(Object.values(stints)[0]);
+  return records.map(record=>({record,through:x.historyThrough}));
+ }).find(({record})=>!!record.goalie===goalie&&Number(record.stats?.GP)>0&&
+  (year==='20262027'||Number(record.stats.GP)===Number(row.gamesPlayed))&&careerScore(Object.fromEntries(Object.keys(v).map(k=>[k,historicalNumber(record.stats,[k])])))!==null);
+ if(canonical){
+  const record=canonical.record,gp=Number(record.stats.GP);
+  const actual=Object.fromEntries(Object.keys(v).map(k=>[k,historicalNumber(record.stats,[k])]));
+  const same=careerSnapshotMatches(record,row,goalie);
+  if(!same)for(const k of Object.keys(usage))usage[k]='N/D';
+  for(const k of Object.keys(usage))if(record.usage?.[k]&&record.usage[k]!=='N/D')usage[k]=record.usage[k];
+  // Historical advanced TOI reports may supplement usage only for the same
+  // full-season GP, never replace the scoring categories of this snapshot.
+  if(single&&!goalie&&year<'20262027'&&same&&Object.values(usage).includes('N/D')){
+   const a=(await careerAdvanced())?.players?.[String(id)]?.[year+':2'];
+   if(a)for(const [key,field] of [['TOI','avgToi'],['TOIPP','ppToi'],['TOIPK','pkToi']])if(usage[key]==='N/D')usage[key]=bhlTimeString(a[field]);
+  }
+  return {v:actual,usage,fpts:careerScore(actual),gp,through:canonical.through,archive:true,matchingLanding:same};
+ }
  const snapshot=candidates.flatMap(x=>[...(aliases[team]||[team]).map(code=>x.stints?.[String(id)]?.[code]),...(single?[x.players?.[String(id)]]:[])]).find(x=>careerSnapshotMatches(x,row,goalie));
  if(snapshot){
   careerMergeMissing(v,snapshot.stats);
@@ -377,13 +403,17 @@ async function historicNhl(name,target,fantraxId){
   tableEl.append(body);wrap.append(tableEl);target.replaceChildren(wrap);
   const note=document.createElement('p');note.className='bhl-player-source';note.textContent='Source : relevés officiels LNH enregistrés et rapports par équipe. FP/G et FPTS sont recalculés selon le barème BHL; les saisons réparties entre plusieurs clubs ne réutilisent jamais les totaux combinés. N/D indique une statistique absente ou non vérifiable.';target.append(note);
   let cursor=0;
+  const archiveDates=new Set();
   async function worker(){
    while(cursor<seasons.length){
     const i=cursor++,row=rows[i],season=seasons[i],gp=Number(season.gamesPlayed);
     const single=seasons.filter(x=>x.season===season.season).length===1;
-    const paint=({v,fpts,usage})=>{
+    const paint=({v,fpts,usage,gp:recordGp,through,archive})=>{
      if(!row.isConnected)return;
-     row.cells[2].textContent=fpts!==null&&gp>0?fmt(Math.round(fpts/gp*100)/100):'N/D';
+     const shownGp=recordGp??gp;
+     row.cells[4].textContent=fmt(shownGp);
+     if(archive&&through){row.title='Statistiques des matchs LNH jusqu’au '+through;if(String(season.season)==='20262027')archiveDates.add(through)}
+     row.cells[2].textContent=fpts!==null&&shownGp>0?fmt(Math.round(fpts/shownGp*100)/100):'N/D';
      row.cells[3].textContent=fpts!==null?fmt(Math.round(fpts*100)/100):'N/D';
      keys.forEach((key,j)=>row.cells[5+j+(goalie?0:(j>=2?1:0))].textContent=v[key]===null?'N/D':fmt(v[key]));
      if(v.G!==null&&v.A!==null)row.cells[goalie?11:7].textContent=fmt(v.G+v.A);
@@ -402,7 +432,7 @@ async function historicNhl(name,target,fantraxId){
       const live=await historicalFantasy(id,String(season.season),goalie,true,filter,gp).catch(()=>null);
       if(live){careerMergeMissing(result.v,live.v);result.fpts=careerScore(result.v);paint(result)}
      }
-     if(!goalie&&Object.values(result.usage).includes('N/D')){
+     if(!goalie&&Object.values(result.usage).includes('N/D')&&(!result.archive||result.matchingLanding)){
       const usage=await bhlSeasonUsage(id,String(season.season),filter,false,gp);
       for(const key of Object.keys(result.usage))if(result.usage[key]==='N/D')result.usage[key]=usage[key];
       paint(result);
@@ -412,6 +442,7 @@ async function historicNhl(name,target,fantraxId){
    }
   }
   await Promise.all(Array.from({length:Math.min(3,seasons.length)},worker));
+  if(archiveDates.size)note.textContent+=' Saison en cours : statistiques des matchs LNH arrêtées au '+[...archiveDates].sort().join(', ')+'.';
  }catch(e){if(target.isConnected)target.textContent='Impossible de charger les statistiques historiques : '+e.message}
 }
 function tradeHistory(name,target){
