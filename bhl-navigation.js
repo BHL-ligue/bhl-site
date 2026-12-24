@@ -10,7 +10,7 @@ function ensurePlayerProfile(){
  if(!document.querySelector('script[src^="bhl-trades.js"]')){
   const trades=document.createElement('script');trades.src='bhl-trades.js?v=global3';document.head.append(trades);
  }
- if(needsProfile){const script=document.createElement('script');script.src='bhl-player-stats.js?v=official-profiles2';document.head.append(script)}
+ if(needsProfile){const script=document.createElement('script');script.src='bhl-player-stats.js?v=history-20261223';document.head.append(script)}
  if(!document.querySelector('script[src^="bhl-player-links.js"]')){const links=document.createElement('script');links.src='bhl-player-links.js?v=20261104';document.head.append(links)}
 }
 function ensureTableVisuals(){

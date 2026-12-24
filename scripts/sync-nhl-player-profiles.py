@@ -94,10 +94,10 @@ def build_identities():
  write("data/historical-player-identities.json",{"source":"Official NHL exact-name search and player landing; archived BHL Fantrax IDs","updatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"players":result})
  write("data/player-profile-audit.json",{"updatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"addedIdentities":len(result),"confirmed":sum(p.get("status")=="confirmed" for p in result.values()),"unresolved":audit})
  print("Historical profile identities:",len(result),"unresolved:",len(audit),flush=True)
-def report(group,kind):
+def report(group,kind,season=SEASON):
  rows=[];start=0
  while True:
-  query=urllib.parse.urlencode({"cayenneExp":f"seasonId={SEASON} and gameTypeId=2","isAggregate":"true","isGame":"false","start":start,"limit":100,"sort":json.dumps([{"property":"playerId","direction":"ASC"}])})
+  query=urllib.parse.urlencode({"cayenneExp":f"seasonId={season} and gameTypeId=2","isAggregate":"true","isGame":"false","start":start,"limit":100,"sort":json.dumps([{"property":"playerId","direction":"ASC"}])})
   data=get(f"https://api.nhle.com/stats/rest/en/{group}/{kind}?{query}")
   batch=data.get("data",[]);rows.extend(batch);start+=len(batch)
   if not batch or start>=int(data.get("total",start)):break
@@ -124,11 +124,11 @@ def average(row,gp,*keys):
  seconds=round(value/gp);return f"{seconds//60}:{seconds%60:02d}"
 def fantasy(values,weights):
  return round(sum(values[k]*w for k,w in weights.items()),4) if all(values.get(k) is not None for k in weights) else None
-def build_stats():
+def build_stats(season=SEASON, output="data/nhl-profile-stats.json"):
  reports={}
  tasks=[("skater",k) for k in ("summary","realtime","faceoffwins","timeonice","powerplay","penaltykill")]+[("goalie","summary"),("goalie","scoring")]
  def fetch(task):
-  try:return task,report(*task),None
+  try:return task,report(*task,season=season),None
   except (OSError,ValueError,RuntimeError) as error:return task,None,str(error)
  errors={}
  with cf.ThreadPoolExecutor(max_workers=4) as pool:
@@ -160,7 +160,7 @@ def build_stats():
    if values[k] is None and ("goalie","scoring") in reports and pid not in reports["goalie","scoring"]:values[k]=0
   fpts=fantasy(values,GOALIE_WEIGHTS)
   players[pid]={"name":s.get("goalieFullName") or s.get("playerName"),"goalie":True,"nhlTeam":s.get("teamAbbrevs") or s.get("teamAbbrev") or "","stats":{**values,"GP":int(gp),"FPts":fpts,"FP/G":round(fpts/gp,4) if fpts is not None else None},"missing":[k for k,v in values.items() if v is None],"usage":{"TOI":"N/D","TOIPP":"N/D","TOIPK":"N/D"}}
- write("data/nhl-profile-stats.json",{"season":SEASON,"gameType":2,"updatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"source":"Official NHL REST season reports; BHL scoring weights; no Fantrax totals","players":players,"reportErrors":errors})
+ write(output,{"season":season,"gameType":2,"updatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"source":"Official NHL REST season reports; BHL scoring weights; no Fantrax totals","players":players,"reportErrors":errors})
  print("Official season profiles:",len(players),"partial:",sum(bool(p["missing"]) for p in players.values()),flush=True)
 if __name__=="__main__":
  build_stats()
