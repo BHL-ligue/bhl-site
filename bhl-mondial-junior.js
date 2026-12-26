@@ -39,7 +39,7 @@ const playerKey=p=>norm(p.name).replace(/[^a-z0-9]/g,'')+'|'+p.birthYear;
 const cumulative=()=>{const m=new Map();for(const p of allAppearances()){const k=playerKey(p);if(!m.has(k))m.set(k,{...p,gp:0,points:0,appearances:0});const r=m.get(k);r.gp+=p.gp;r.points+=p.points;r.appearances++;}return [...m.values()].sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name,'fr'));};
 const baseRender=render;
 let restoredInitialState=false;
-render=function(){if(!restoredInitialState){restoredInitialState=true;const params=new URLSearchParams(location.hash.slice(1));const y=Number(params.get('edition'));if(y===2027||DATA.editions.some(e=>e.year===y)){year=y;$('#year').value=y;}const section=params.get('section');if(['standings','teams','players','history','records','rules','sources','draft','bracket'].includes(section))tab=section;const id=params.get('equipe');if(id&&edition().teams.some(t=>t.id===id)){selectedTeam=id;tab='teams';}}const draftButton=$('[data-tab="draft"]');if(draftButton)draftButton.hidden=year!==2027;const bracketButton=$('[data-tab="bracket"]');if(bracketButton)bracketButton.hidden=year!==2027;if(year!==2027&&(tab==='draft'||tab==='bracket'))tab='teams';if(year===2027){renderUpcoming();syncPublicHash();return;}$('#podium').hidden=false;document.querySelectorAll('[data-tab]').forEach(b=>{if(b.dataset.tab==='standings')b.textContent='Classement';if(b.dataset.tab==='players')b.textContent='Pointeurs';});baseRender();updateEditionTabs();const e=edition();
+render=function(){if(!restoredInitialState){restoredInitialState=true;const params=new URLSearchParams(location.hash.slice(1));const y=Number(params.get('edition'));if(y===2027||DATA.editions.some(e=>e.year===y)){year=y;$('#year').value=y;}const section=params.get('section');if(['standings','teams','players','history','records','rules','sources','draft','bracket','live-standings','schedule'].includes(section))tab=section;const id=params.get('equipe');if(id&&edition().teams.some(t=>t.id===id)){selectedTeam=id;tab='teams';}}const draftButton=$('[data-tab="draft"]');if(draftButton)draftButton.hidden=year!==2027;const bracketButton=$('[data-tab="bracket"]');if(bracketButton)bracketButton.hidden=year!==2027;if(year!==2027&&(tab==='draft'||tab==='bracket'||tab==='live-standings'||tab==='schedule'))tab='teams';if(year===2027){renderUpcoming();syncPublicHash();return;}$('#podium').hidden=false;document.querySelectorAll('[data-tab]').forEach(b=>{if(b.dataset.tab==='standings')b.textContent='Classement';if(b.dataset.tab==='players')b.textContent='Pointeurs';});baseRender();updateEditionTabs();const e=edition();
  $('#status').textContent=`Édition ${year} · ${e.teams.length} équipes · ${e.teams.reduce((n,t)=>n+t.players.length,0)} joueurs`;
  document.querySelectorAll('.podium-card h2').forEach((h,i)=>{h.innerHTML=`<button data-team="${e.teams[i].id}">${esc(e.teams[i].name)}</button>`;});
  let summary=$('#edition-summary');if(!summary){summary=document.createElement('section');summary.id='edition-summary';summary.className='summary-grid';summary.setAttribute('aria-label','Faits saillants de l’édition');$('#podium').after(summary);}
@@ -58,7 +58,7 @@ showPlayer=function(name){if(year===2027){showUpcomingPlayer(name);return;}const
 };
 $('#player-dialog').addEventListener('click',e=>{if(e.target===$('#player-dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
 const initialParams=new URLSearchParams(location.hash.slice(1));
-if(DATA){const initialYear=Number(initialParams.get('edition'));if(initialYear===2027||DATA.editions.some(e=>e.year===initialYear)){year=initialYear;$('#year').value=year;}const initialTab=initialParams.get('section');if(['standings','teams','players','history','records','rules','sources','draft','bracket'].includes(initialTab))tab=initialTab;const initialTeam=initialParams.get('equipe');if(initialTeam&&edition().teams.some(t=>t.id===initialTeam)){selectedTeam=initialTeam;tab='teams';}render();}
+if(DATA){const initialYear=Number(initialParams.get('edition'));if(initialYear===2027||DATA.editions.some(e=>e.year===initialYear)){year=initialYear;$('#year').value=year;}const initialTab=initialParams.get('section');if(['standings','teams','players','history','records','rules','sources','draft','bracket','live-standings','schedule'].includes(initialTab))tab=initialTab;const initialTeam=initialParams.get('equipe');if(initialTeam&&edition().teams.some(t=>t.id===initialTeam)){selectedTeam=initialTeam;tab='teams';}render();}
 
 
 function setupEditionTabs(){
@@ -73,6 +73,7 @@ function setupEditionTabs(){
  });
 }
 function updateEditionTabs(){
+ document.querySelectorAll('[data-tab="live-standings"],[data-tab="schedule"]').forEach(b=>{b.hidden=year!==2027;b.style.display=year!==2027?'none':''});
  document.querySelectorAll('[data-tab="teams"]').forEach(b=>{b.hidden=year===2027;b.style.display=year===2027?'none':''});
  document.querySelectorAll('[data-edition]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.edition)===year)));
 }
@@ -123,7 +124,7 @@ function renderUpcoming(){
   b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-pressed',String(b.dataset.tab===tab));
  });
  const c=$('#content');
- if(tab==='bracket'){if(!c.querySelector('#bracket-frame'))c.innerHTML='<iframe id="bracket-frame" title="Bracket Maker WJC 2027" src="bhl-wjc-bracket.html?v=format-labels-20261215" style="width:100%;height:85vh;border:0;border-radius:12px"></iframe>'; }else if(tab==='draft'){renderPublicDraft();
+ if(tab==='live-standings'){renderLiveStandings(c,teams);}else if(tab==='schedule'){renderTournamentSchedule(c);}else if(tab==='bracket'){if(!c.querySelector('#bracket-frame'))c.innerHTML='<iframe id="bracket-frame" title="Bracket Maker WJC 2027" src="bhl-wjc-bracket.html?v=format-labels-20261215" style="width:100%;height:85vh;border:0;border-radius:12px"></iframe>'; }else if(tab==='draft'){renderPublicDraft();
  }else if(tab==='teams'&&selectedTeam){
   const t=teams.find(t=>t.id===selectedTeam);
   if(!t){selectedTeam=null;renderUpcoming();return;}
@@ -208,4 +209,28 @@ function drawPublicDraftList(){
  const get=cols[draftSort]?.[1]||cols[0][1];rows.sort((a,b)=>{let x=get(a),y=get(b);return x==null?y==null?0:1:y==null?-1:String(x).localeCompare(String(y),'fr',{numeric:true})*draftDir});
  el.innerHTML='<div class="public-draft-count"><strong>'+rows.length+' joueurs disponibles</strong><small>STATISTIQUES EN CLUB · 2026-2027</small></div><div class="public-draft-scroll"><table><thead><tr><th colspan="5" class="identity">IDENTITÉ</th><th colspan="2" class="nhl">LNH</th><th colspan="'+(cols.length-7)+'" class="stats">STATISTIQUES 2026-2027</th></tr><tr>'+cols.map(([l],i)=>'<th class="'+(i<5?'identity':i<7?'nhl':'stats')+'"><button data-draft-sort="'+i+'">'+l+(draftSort===i?(draftDir===1?' ↑':' ↓'):'')+'</button></th>').join('')+'</tr></thead><tbody>'+rows.map(p=>'<tr>'+cols.map(([l,get],i)=>'<td>'+ (i===0?((flags[norm(p.country||'')]?'<img width="22" src="https://flagcdn.com/w80/'+flags[norm(p.country||'')]+'.png" alt=""> ':'')+(epUrl(p)?'<a href="'+esc(epUrl(p))+'" target="_blank" rel="noopener noreferrer">'+esc(p.name)+'</a>':esc(p.name))):esc(get(p)??'—'))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  el.querySelectorAll('[data-draft-sort]').forEach(b=>b.onclick=()=>{let i=Number(b.dataset.draftSort);draftDir=i===draftSort?-draftDir:1;draftSort=i;drawPublicDraftList()});
+}
+
+function renderLiveStandings(c,teams){
+ const rows=teams.map(t=>({t,stats:t.players.map(p=>p.tournamentStats).filter(Boolean)}));
+ const ready=rows.length>0&&rows.every(r=>r.t.players.length>0&&r.stats.length===r.t.players.length&&r.stats.every(p=>Number.isFinite(p.poolPoints)&&Number.isFinite(p.gp)));
+ if(ready)rows.sort((a,b)=>b.stats.reduce((n,p)=>n+p.poolPoints,0)-a.stats.reduce((n,p)=>n+p.poolPoints,0));
+ let last=null,rank=0;
+ c.innerHTML=head('Classement · 2027',ready?'Points cumulés du tournoi':'En attente des statistiques officielles du tournoi')+table([['Rang'],['Équipe','team-col'],['PJ cumulés'],['Points']],rows.map((r,i)=>{const pts=r.stats.reduce((n,p)=>n+p.poolPoints,0);if(pts!==last)rank=i+1;last=pts;return '<tr><td class="rank">'+(ready?rank:'—')+'</td><td class="team-col">'+logo(r.t)+' '+esc(r.t.name)+'</td><td>'+(ready?r.stats.reduce((n,p)=>n+p.gp,0):'—')+'</td><td class="pts">'+(ready?pts:'—')+'</td></tr>';}))+'<p class="note">Barème BHL : 1 point par point offensif, 2 par victoire de gardien, 3 par blanchissage. '+(ready?'':'Les statistiques en club ne sont pas utilisées.')+'</p>';
+}
+function renderTournamentSchedule(c){
+ const days=[
+ ['2026-12-26','12:00 CZE NOR B;14:30 SWE FIN A;17:00 CAN SUI B;19:30 USA GER A'],
+ ['2026-12-27','12:00 LAT CZE B;14:30 SVK SWE A;17:00 SUI NOR B;19:30 GER FIN A'],
+ ['2026-12-28','14:30 SVK USA A;17:00 CAN LAT B'],
+ ['2026-12-29','12:00 SUI CZE B;14:30 FIN USA A;17:00 NOR CAN B;19:30 SWE GER A'],
+ ['2026-12-30','13:00 NOR LAT B;16:30 GER SVK A'],
+ ['2026-12-31','12:00 LAT SUI B;14:30 FIN SVK A;17:00 CZE CAN B;19:30 USA SWE A'],
+ ['2027-01-02','10:00 A5 B5 R;12:00 TBD TBD Q;14:30 TBD TBD Q;17:00 TBD TBD Q;19:30 TBD TBD Q'],
+ ['2027-01-04','15:30 TBD TBD D;19:30 TBD TBD D'],
+ ['2027-01-05','15:30 TBD TBD M;19:30 TBD TBD F']];
+ const countries={CZE:['Tchéquie','cz'],NOR:['Norvège','no'],SWE:['Suède','se'],FIN:['Finlande','fi'],CAN:['Canada','ca'],SUI:['Suisse','ch'],USA:['États-Unis','us'],GER:['Allemagne','de'],LAT:['Lettonie','lv'],SVK:['Slovaquie','sk']};
+ const country=k=>countries[k]?'<img width="24" style="vertical-align:middle;margin-right:6px" src="https://flagcdn.com/w80/'+countries[k][1]+'.png" alt="">'+countries[k][0]:k==='TBD'?'À déterminer':k;
+ const phase={A:'Groupe A',B:'Groupe B',R:'Relégation',Q:'Quart de finale',D:'Demi-finale',M:'Bronze',F:'Finale'};
+ c.innerHTML=head('Horaire · 2027','29 matchs · Heure du Québec (HE)')+days.map(([day,games])=>'<h3 class="subhead">'+new Date(day+'T12:00:00Z').toLocaleDateString('fr-CA',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+'</h3>'+table([['Heure'],['Équipe'],['Adversaire'],['Phase']],games.split(';').map(g=>{const [time,a,b,p]=g.split(' ');const dt=new Date(day+'T'+time+':00-06:00');return '<tr><td>'+dt.toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit',timeZone:'America/Toronto'})+'</td><td>'+country(a)+'</td><td>'+country(b)+'</td><td>'+phase[p]+'</td></tr>';}))).join('')+'<p class="note"><a href="https://www.iihf.com/tournaments/2027/iihf-world-junior-championship-2027/games" target="_blank" rel="noopener">Horaire officiel et résultats IIHF ↗</a> · Les adversaires des séries seront confirmés par l’IIHF.</p>';
 }
