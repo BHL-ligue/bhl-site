@@ -2,7 +2,7 @@
   "leagueId": "32q8rjpomo2tig1z",
   "leagueName": "BHL Béliveau Hockey League",
   "season": 2026,
-  "updatedAt": "2026-12-28T08:06:55.628365+00:00",
+  "updatedAt": "2026-12-28T19:00:30.198689+00:00",
   "currentOwnership": {
     "02un4": {
       "teamId": "adfljh3wmo2tig2e",
@@ -1052,6 +1052,10 @@
       "teamId": "l9ssazuemo2tig2e",
       "teamName": "New York Rangers"
     },
+    "03ofm": {
+      "teamId": "l9ssazuemo2tig2e",
+      "teamName": "New York Rangers"
+    },
     "0579x": {
       "teamId": "l9ssazuemo2tig2e",
       "teamName": "New York Rangers"
@@ -1097,10 +1101,6 @@
       "teamName": "New York Rangers"
     },
     "04a9v": {
-      "teamId": "l9ssazuemo2tig2e",
-      "teamName": "New York Rangers"
-    },
-    "03nfr": {
       "teamId": "l9ssazuemo2tig2e",
       "teamName": "New York Rangers"
     },
@@ -1172,6 +1172,10 @@
       "teamId": "69yb2d10mo2tig2e",
       "teamName": "Québec Nordiques"
     },
+    "06spv": {
+      "teamId": "69yb2d10mo2tig2e",
+      "teamName": "Québec Nordiques"
+    },
     "02nom": {
       "teamId": "69yb2d10mo2tig2e",
       "teamName": "Québec Nordiques"
@@ -1233,10 +1237,6 @@
       "teamName": "Québec Nordiques"
     },
     "01sio": {
-      "teamId": "69yb2d10mo2tig2e",
-      "teamName": "Québec Nordiques"
-    },
-    "05xct": {
       "teamId": "69yb2d10mo2tig2e",
       "teamName": "Québec Nordiques"
     },
@@ -2474,7 +2474,7 @@
           "eligiblePositions": [
             "D"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "03yg3",
@@ -2520,7 +2520,7 @@
           "eligiblePositions": [
             "D"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "0457b",
@@ -3379,7 +3379,7 @@
           "eligiblePositions": [
             "D"
           ],
-          "status": "RESERVE"
+          "status": "INJURED_RESERVE"
         },
         {
           "id": "03mn8",
@@ -3406,7 +3406,7 @@
           "eligiblePositions": [
             "G"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "06pyk",
@@ -3507,7 +3507,7 @@
           "eligiblePositions": [
             "G"
           ],
-          "status": "INJURED_RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "05af9",
@@ -4535,6 +4535,16 @@
           "status": "MINORS"
         },
         {
+          "id": "03ofm",
+          "name": "Pius Suter",
+          "position": "C",
+          "eligiblePositions": [
+            "LW",
+            "C"
+          ],
+          "status": "RESERVE"
+        },
+        {
           "id": "0579x",
           "name": "Adam Fantilli",
           "position": "C",
@@ -4646,17 +4656,6 @@
           "status": "ACTIVE"
         },
         {
-          "id": "03nfr",
-          "name": "Evan Rodrigues",
-          "position": "RW",
-          "eligiblePositions": [
-            "LW",
-            "RW",
-            "C"
-          ],
-          "status": "RESERVE"
-        },
-        {
           "id": "06pyz",
           "name": "Bill Zonnon",
           "position": "LW",
@@ -4754,7 +4753,7 @@
           "eligiblePositions": [
             "LW"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "075kn",
@@ -4782,7 +4781,7 @@
             "LW",
             "C"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "071wj",
@@ -4819,6 +4818,15 @@
             "C"
           ],
           "status": "ACTIVE"
+        },
+        {
+          "id": "06spv",
+          "name": "Eddie Genborg",
+          "position": "LW",
+          "eligiblePositions": [
+            "LW"
+          ],
+          "status": "RESERVE"
         },
         {
           "id": "02nom",
@@ -4947,7 +4955,7 @@
           "eligiblePositions": [
             "C"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "06bdr",
@@ -4970,15 +4978,6 @@
           "status": "ACTIVE"
         },
         {
-          "id": "05xct",
-          "name": "Jet Greaves",
-          "position": "G",
-          "eligiblePositions": [
-            "G"
-          ],
-          "status": "RESERVE"
-        },
-        {
           "id": "05y3a",
           "name": "Leo Carlsson",
           "position": "C",
@@ -4990,12 +4989,12 @@
         {
           "id": "02dq6",
           "name": "Jean-Gabriel Pageau",
-          "position": "RW",
+          "position": "C",
           "eligiblePositions": [
             "RW",
             "C"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "06hj9",
@@ -5389,7 +5388,7 @@
           "eligiblePositions": [
             "D"
           ],
-          "status": "RESERVE"
+          "status": "INJURED_RESERVE"
         },
         {
           "id": "051uw",
@@ -5398,7 +5397,7 @@
           "eligiblePositions": [
             "RW"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "02nok",
@@ -5431,7 +5430,7 @@
         {
           "id": "05r1b",
           "name": "Rutger McGroarty",
-          "position": "RW",
+          "position": "LW",
           "eligiblePositions": [
             "LW",
             "RW"
@@ -5507,12 +5506,12 @@
         {
           "id": "061im",
           "name": "Michael Misa",
-          "position": "LW",
+          "position": "C",
           "eligiblePositions": [
             "LW",
             "C"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "042vx",
@@ -5531,7 +5530,7 @@
             "RW",
             "C"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "03w5s",
@@ -5605,7 +5604,7 @@
           "eligiblePositions": [
             "RW"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "06s4g",
@@ -5959,7 +5958,7 @@
           "eligiblePositions": [
             "D"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "04yi4",
@@ -6052,7 +6051,7 @@
           "eligiblePositions": [
             "D"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "0644c",
@@ -6165,7 +6164,7 @@
           "eligiblePositions": [
             "D"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "04apb",
@@ -6210,7 +6209,7 @@
           "eligiblePositions": [
             "D"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "05gvq",
@@ -33181,6 +33180,12 @@
     },
     "03ee9": {
       "name": "Kyle Jenkins",
+      "eligiblePositions": [
+        "D"
+      ]
+    },
+    "07b0g": {
+      "name": "Hayden Hennen",
       "eligiblePositions": [
         "D"
       ]
@@ -62894,8 +62899,7 @@
         "round": 10,
         "pick": 155,
         "playerId": "03nfr",
-        "teamId": "l9ssazuemo2tig2e",
-        "playerName": "Evan Rodrigues"
+        "teamId": "l9ssazuemo2tig2e"
       },
       {
         "round": 10,
@@ -63064,8 +63068,7 @@
         "round": 12,
         "pick": 181,
         "playerId": "05xct",
-        "teamId": "1bn2dvarmo2tig2f",
-        "playerName": "Jet Greaves"
+        "teamId": "1bn2dvarmo2tig2f"
       },
       {
         "round": 12,
