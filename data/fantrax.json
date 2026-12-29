@@ -2,7 +2,7 @@
   "leagueId": "32q8rjpomo2tig1z",
   "leagueName": "BHL Béliveau Hockey League",
   "season": 2026,
-  "updatedAt": "2026-12-29T09:41:53.669333+00:00",
+  "updatedAt": "2026-12-29T17:33:25.352808+00:00",
   "currentOwnership": {
     "02un4": {
       "teamId": "adfljh3wmo2tig2e",
@@ -3270,7 +3270,7 @@
             "LW",
             "RW"
           ],
-          "status": "ACTIVE"
+          "status": "RESERVE"
         },
         {
           "id": "05rjy",
@@ -3461,7 +3461,7 @@
           "eligiblePositions": [
             "LW"
           ],
-          "status": "RESERVE"
+          "status": "ACTIVE"
         },
         {
           "id": "05ltl",
@@ -65634,7 +65634,7 @@
       "home": {
         "teamId": "jbmeb32tmo2tig2e",
         "teamName": "Montréal Canadiens",
-        "score": 120.7
+        "score": 121.0
       }
     },
     {
@@ -65673,7 +65673,7 @@
       "home": {
         "teamId": "4fmu58uhmo2tig2f",
         "teamName": "Toronto Maple Leafs",
-        "score": 91.6
+        "score": 91.9
       }
     },
     {
@@ -65694,7 +65694,7 @@
       "away": {
         "teamId": "1bn2dvarmo2tig2f",
         "teamName": "Minnesota North Stars",
-        "score": 87.9
+        "score": 88.1
       },
       "home": {
         "teamId": "kplo9zwcmo2tig2f",
@@ -65707,7 +65707,7 @@
       "away": {
         "teamId": "b2lquor7mo2tig2e",
         "teamName": "Colorado Avalanche",
-        "score": 98.35
+        "score": 98.05
       },
       "home": {
         "teamId": "mmvzhj4amo2tig2e",
@@ -65751,7 +65751,7 @@
       "home": {
         "teamId": "jbmeb32tmo2tig2e",
         "teamName": "Montréal Canadiens",
-        "score": 120.7
+        "score": 121.0
       }
     },
     {
@@ -65785,12 +65785,12 @@
       "away": {
         "teamId": "1bn2dvarmo2tig2f",
         "teamName": "Minnesota North Stars",
-        "score": 87.9
+        "score": 88.1
       },
       "home": {
         "teamId": "4fmu58uhmo2tig2f",
         "teamName": "Toronto Maple Leafs",
-        "score": 91.6
+        "score": 91.9
       }
     },
     {
@@ -65798,7 +65798,7 @@
       "away": {
         "teamId": "b2lquor7mo2tig2e",
         "teamName": "Colorado Avalanche",
-        "score": 98.35
+        "score": 98.05
       },
       "home": {
         "teamId": "p7f42l5emo2tig2e",
@@ -65868,7 +65868,7 @@
       "home": {
         "teamId": "jbmeb32tmo2tig2e",
         "teamName": "Montréal Canadiens",
-        "score": 120.7
+        "score": 121.0
       }
     },
     {
@@ -65876,7 +65876,7 @@
       "away": {
         "teamId": "1bn2dvarmo2tig2f",
         "teamName": "Minnesota North Stars",
-        "score": 87.9
+        "score": 88.1
       },
       "home": {
         "teamId": "bvm8qt4omo2tig2f",
@@ -65889,7 +65889,7 @@
       "away": {
         "teamId": "b2lquor7mo2tig2e",
         "teamName": "Colorado Avalanche",
-        "score": 98.35
+        "score": 98.05
       },
       "home": {
         "teamId": "pelw39b7mo2tig2f",
@@ -65907,7 +65907,7 @@
       "home": {
         "teamId": "4fmu58uhmo2tig2f",
         "teamName": "Toronto Maple Leafs",
-        "score": 91.6
+        "score": 91.9
       }
     },
     {
@@ -70070,7 +70070,7 @@
           "home": {
             "teamId": "4fmu58uhmo2tig2f",
             "teamName": "Toronto Maple Leafs",
-            "score": 91.6,
+            "score": 91.9,
             "gamesPlayed": 39
           }
         },
@@ -70078,7 +70078,7 @@
           "away": {
             "teamId": "b2lquor7mo2tig2e",
             "teamName": "Colorado Avalanche",
-            "score": 98.35,
+            "score": 98.05,
             "gamesPlayed": 38
           },
           "home": {
@@ -70092,7 +70092,7 @@
           "away": {
             "teamId": "1bn2dvarmo2tig2f",
             "teamName": "Minnesota North Stars",
-            "score": 87.9,
+            "score": 88.1,
             "gamesPlayed": 41
           },
           "home": {
@@ -70112,7 +70112,7 @@
           "home": {
             "teamId": "jbmeb32tmo2tig2e",
             "teamName": "Montréal Canadiens",
-            "score": 120.7,
+            "score": 121.0,
             "gamesPlayed": 46
           }
         },
@@ -70176,7 +70176,7 @@
           "away": {
             "teamId": "b2lquor7mo2tig2e",
             "teamName": "Colorado Avalanche",
-            "score": 98.35,
+            "score": 98.05,
             "gamesPlayed": 38
           },
           "home": {
@@ -70190,13 +70190,13 @@
           "away": {
             "teamId": "1bn2dvarmo2tig2f",
             "teamName": "Minnesota North Stars",
-            "score": 87.9,
+            "score": 88.1,
             "gamesPlayed": 41
           },
           "home": {
             "teamId": "4fmu58uhmo2tig2f",
             "teamName": "Toronto Maple Leafs",
-            "score": 91.6,
+            "score": 91.9,
             "gamesPlayed": 39
           }
         },
@@ -70238,7 +70238,7 @@
           "home": {
             "teamId": "jbmeb32tmo2tig2e",
             "teamName": "Montréal Canadiens",
-            "score": 120.7,
+            "score": 121.0,
             "gamesPlayed": 46
           }
         },
@@ -70274,7 +70274,7 @@
           "away": {
             "teamId": "b2lquor7mo2tig2e",
             "teamName": "Colorado Avalanche",
-            "score": 98.35,
+            "score": 98.05,
             "gamesPlayed": 38
           },
           "home": {
@@ -70288,7 +70288,7 @@
           "away": {
             "teamId": "1bn2dvarmo2tig2f",
             "teamName": "Minnesota North Stars",
-            "score": 87.9,
+            "score": 88.1,
             "gamesPlayed": 41
           },
           "home": {
@@ -70322,7 +70322,7 @@
           "home": {
             "teamId": "4fmu58uhmo2tig2f",
             "teamName": "Toronto Maple Leafs",
-            "score": 91.6,
+            "score": 91.9,
             "gamesPlayed": 39
           }
         },
@@ -70364,7 +70364,7 @@
           "home": {
             "teamId": "jbmeb32tmo2tig2e",
             "teamName": "Montréal Canadiens",
-            "score": 120.7,
+            "score": 121.0,
             "gamesPlayed": 46
           }
         },
@@ -73839,7 +73839,7 @@
       "teamName": "Colorado Avalanche",
       "rank": 1,
       "points": "34-5-0",
-      "totalPointsFor": 6940.2,
+      "totalPointsFor": 6939.3,
       "winPercentage": 0.872,
       "gamesBack": 0.0,
       "totalPointsAgainst": 5756.3
@@ -73852,7 +73852,7 @@
       "totalPointsFor": 6991.05,
       "winPercentage": 0.795,
       "gamesBack": 3.0,
-      "totalPointsAgainst": 5830.45
+      "totalPointsAgainst": 5830.15
     },
     {
       "teamId": "kplo9zwcmo2tig2f",
@@ -73862,14 +73862,14 @@
       "totalPointsFor": 6653.25,
       "winPercentage": 0.744,
       "gamesBack": 5.0,
-      "totalPointsAgainst": 5777.35
+      "totalPointsAgainst": 5777.85
     },
     {
       "teamId": "jbmeb32tmo2tig2e",
       "teamName": "Montréal Canadiens",
       "rank": 4,
       "points": "29-10-0",
-      "totalPointsFor": 6481.65,
+      "totalPointsFor": 6482.55,
       "winPercentage": 0.744,
       "gamesBack": 5.0,
       "totalPointsAgainst": 5982.2
@@ -73892,7 +73892,7 @@
       "totalPointsFor": 6084.9,
       "winPercentage": 0.538,
       "gamesBack": 13.0,
-      "totalPointsAgainst": 5912.6
+      "totalPointsAgainst": 5912.9
     },
     {
       "teamId": "l9ssazuemo2tig2e",
@@ -73909,10 +73909,10 @@
       "teamName": "Toronto Maple Leafs",
       "rank": 8,
       "points": "21-18-0",
-      "totalPointsFor": 5786.85,
+      "totalPointsFor": 5787.75,
       "winPercentage": 0.538,
       "gamesBack": 13.0,
-      "totalPointsAgainst": 5862.45
+      "totalPointsAgainst": 5862.65
     },
     {
       "teamId": "adfljh3wmo2tig2e",
@@ -73929,10 +73929,10 @@
       "teamName": "Minnesota North Stars",
       "rank": 10,
       "points": "16-23-0",
-      "totalPointsFor": 5433.45,
+      "totalPointsFor": 5434.05,
       "winPercentage": 0.41,
       "gamesBack": 18.0,
-      "totalPointsAgainst": 5852.85
+      "totalPointsAgainst": 5853.15
     },
     {
       "teamId": "mmvzhj4amo2tig2e",
@@ -73942,7 +73942,7 @@
       "totalPointsFor": 5715.9,
       "winPercentage": 0.359,
       "gamesBack": 20.0,
-      "totalPointsAgainst": 6174.95
+      "totalPointsAgainst": 6174.65
     },
     {
       "teamId": "bvm8qt4omo2tig2f",
@@ -73952,7 +73952,7 @@
       "totalPointsFor": 5744.55,
       "winPercentage": 0.333,
       "gamesBack": 21.0,
-      "totalPointsAgainst": 5953.85
+      "totalPointsAgainst": 5954.05
     },
     {
       "teamId": "uzhvniysmo2tig2e",
@@ -73962,7 +73962,7 @@
       "totalPointsFor": 5166.3,
       "winPercentage": 0.282,
       "gamesBack": 23.0,
-      "totalPointsAgainst": 5852.45
+      "totalPointsAgainst": 5852.75
     },
     {
       "teamId": "gqpb7szpmo2tig2e",
@@ -73972,7 +73972,7 @@
       "totalPointsFor": 4999.05,
       "winPercentage": 0.282,
       "gamesBack": 23.0,
-      "totalPointsAgainst": 5839.9
+      "totalPointsAgainst": 5840.2
     },
     {
       "teamId": "p7f42l5emo2tig2e",
@@ -73982,7 +73982,7 @@
       "totalPointsFor": 4941.75,
       "winPercentage": 0.231,
       "gamesBack": 25.0,
-      "totalPointsAgainst": 6014.05
+      "totalPointsAgainst": 6013.75
     },
     {
       "teamId": "3fyp69fcmo2tig2f",
@@ -73992,7 +73992,7 @@
       "totalPointsFor": 5104.65,
       "winPercentage": 0.205,
       "gamesBack": 26.0,
-      "totalPointsAgainst": 5854.45
+      "totalPointsAgainst": 5854.75
     }
   ],
   "matchups": [
