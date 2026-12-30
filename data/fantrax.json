@@ -2,7 +2,7 @@
   "leagueId": "32q8rjpomo2tig1z",
   "leagueName": "BHL Béliveau Hockey League",
   "season": 2026,
-  "updatedAt": "2026-12-30T10:51:37.819758+00:00",
+  "updatedAt": "2026-12-30T18:17:55.888360+00:00",
   "currentOwnership": {
     "02un4": {
       "teamId": "adfljh3wmo2tig2e",
@@ -3005,6 +3005,7 @@
           "name": "Anton Frondell",
           "position": "C",
           "eligiblePositions": [
+            "RW",
             "C"
           ],
           "status": "RESERVE"
@@ -21837,6 +21838,7 @@
     "06jhd": {
       "name": "Anton Frondell",
       "eligiblePositions": [
+        "RW",
         "C"
       ]
     },
@@ -70417,7 +70419,7 @@
           "home": {
             "teamId": "uzhvniysmo2tig2e",
             "teamName": "Boston Bruins",
-            "score": 53.9,
+            "score": 54.2,
             "gamesPlayed": 20
           }
         },
@@ -70425,7 +70427,7 @@
           "away": {
             "teamId": "kplo9zwcmo2tig2f",
             "teamName": "Hartford Whalers",
-            "score": 83.15,
+            "score": 83.35,
             "gamesPlayed": 24
           },
           "home": {
@@ -70459,7 +70461,7 @@
           "home": {
             "teamId": "l9ssazuemo2tig2e",
             "teamName": "New York Rangers",
-            "score": 44.5,
+            "score": 44.7,
             "gamesPlayed": 21
           }
         },
@@ -70481,13 +70483,13 @@
           "away": {
             "teamId": "bvm8qt4omo2tig2f",
             "teamName": "Anaheim Mighty Ducks",
-            "score": 56.55,
+            "score": 57.25,
             "gamesPlayed": 19
           },
           "home": {
             "teamId": "adfljh3wmo2tig2e",
             "teamName": "Nashville Predators",
-            "score": 64.65,
+            "score": 64.75,
             "gamesPlayed": 18
           }
         },
@@ -70515,7 +70517,7 @@
           "home": {
             "teamId": "uzhvniysmo2tig2e",
             "teamName": "Boston Bruins",
-            "score": 53.9,
+            "score": 54.2,
             "gamesPlayed": 20
           }
         },
@@ -70551,13 +70553,13 @@
           "away": {
             "teamId": "kplo9zwcmo2tig2f",
             "teamName": "Hartford Whalers",
-            "score": 83.15,
+            "score": 83.35,
             "gamesPlayed": 24
           },
           "home": {
             "teamId": "l9ssazuemo2tig2e",
             "teamName": "New York Rangers",
-            "score": 44.5,
+            "score": 44.7,
             "gamesPlayed": 21
           }
         },
@@ -70585,7 +70587,7 @@
           "home": {
             "teamId": "adfljh3wmo2tig2e",
             "teamName": "Nashville Predators",
-            "score": 64.65,
+            "score": 64.75,
             "gamesPlayed": 18
           }
         },
@@ -70607,7 +70609,7 @@
           "away": {
             "teamId": "bvm8qt4omo2tig2f",
             "teamName": "Anaheim Mighty Ducks",
-            "score": 56.55,
+            "score": 57.25,
             "gamesPlayed": 19
           },
           "home": {
@@ -70635,7 +70637,7 @@
           "away": {
             "teamId": "uzhvniysmo2tig2e",
             "teamName": "Boston Bruins",
-            "score": 53.9,
+            "score": 54.2,
             "gamesPlayed": 20
           },
           "home": {
@@ -70655,7 +70657,7 @@
           "home": {
             "teamId": "l9ssazuemo2tig2e",
             "teamName": "New York Rangers",
-            "score": 44.5,
+            "score": 44.7,
             "gamesPlayed": 21
           }
         },
@@ -70677,13 +70679,13 @@
           "away": {
             "teamId": "kplo9zwcmo2tig2f",
             "teamName": "Hartford Whalers",
-            "score": 83.15,
+            "score": 83.35,
             "gamesPlayed": 24
           },
           "home": {
             "teamId": "adfljh3wmo2tig2e",
             "teamName": "Nashville Predators",
-            "score": 64.65,
+            "score": 64.75,
             "gamesPlayed": 18
           }
         },
@@ -70725,7 +70727,7 @@
           "home": {
             "teamId": "bvm8qt4omo2tig2f",
             "teamName": "Anaheim Mighty Ducks",
-            "score": 56.55,
+            "score": 57.25,
             "gamesPlayed": 19
           }
         }
@@ -73846,7 +73848,7 @@
       "totalPointsFor": 7033.35,
       "winPercentage": 0.872,
       "gamesBack": 0.0,
-      "totalPointsAgainst": 5844.65
+      "totalPointsAgainst": 5844.95
     },
     {
       "teamId": "pelw39b7mo2tig2f",
@@ -73856,17 +73858,17 @@
       "totalPointsFor": 7080.0,
       "winPercentage": 0.795,
       "gamesBack": 3.0,
-      "totalPointsAgainst": 5944.4
+      "totalPointsAgainst": 5945.1
     },
     {
       "teamId": "kplo9zwcmo2tig2f",
       "teamName": "Hartford Whalers",
       "rank": 3,
       "points": "29-10-0",
-      "totalPointsFor": 6799.5,
+      "totalPointsFor": 6800.1,
       "winPercentage": 0.744,
       "gamesBack": 5.0,
-      "totalPointsAgainst": 5876.5
+      "totalPointsAgainst": 5876.8
     },
     {
       "teamId": "jbmeb32tmo2tig2e",
@@ -73876,7 +73878,7 @@
       "totalPointsFor": 6622.8,
       "winPercentage": 0.744,
       "gamesBack": 5.0,
-      "totalPointsAgainst": 6124.6
+      "totalPointsAgainst": 6125.3
     },
     {
       "teamId": "fdy3gp6lmo2tig2e",
@@ -73903,10 +73905,10 @@
       "teamName": "New York Rangers",
       "rank": 7,
       "points": "21-18-0",
-      "totalPointsFor": 6157.35,
+      "totalPointsFor": 6157.95,
       "winPercentage": 0.538,
       "gamesBack": 13.0,
-      "totalPointsAgainst": 6079.8
+      "totalPointsAgainst": 6080.0
     },
     {
       "teamId": "4fmu58uhmo2tig2f",
@@ -73916,17 +73918,17 @@
       "totalPointsFor": 5959.35,
       "winPercentage": 0.538,
       "gamesBack": 13.0,
-      "totalPointsAgainst": 5978.6
+      "totalPointsAgainst": 5978.9
     },
     {
       "teamId": "adfljh3wmo2tig2e",
       "teamName": "Nashville Predators",
       "rank": 9,
       "points": "19-20-0",
-      "totalPointsFor": 6142.65,
+      "totalPointsFor": 6142.95,
       "winPercentage": 0.487,
       "gamesBack": 15.0,
-      "totalPointsAgainst": 6102.9
+      "totalPointsAgainst": 6103.8
     },
     {
       "teamId": "1bn2dvarmo2tig2f",
@@ -73936,7 +73938,7 @@
       "totalPointsFor": 5502.15,
       "winPercentage": 0.41,
       "gamesBack": 18.0,
-      "totalPointsAgainst": 5944.95
+      "totalPointsAgainst": 5945.15
     },
     {
       "teamId": "mmvzhj4amo2tig2e",
@@ -73946,24 +73948,24 @@
       "totalPointsFor": 5824.8,
       "winPercentage": 0.359,
       "gamesBack": 20.0,
-      "totalPointsAgainst": 6269.15
+      "totalPointsAgainst": 6269.45
     },
     {
       "teamId": "bvm8qt4omo2tig2f",
       "teamName": "Anaheim Mighty Ducks",
       "rank": 12,
       "points": "13-26-0",
-      "totalPointsFor": 5867.7,
+      "totalPointsFor": 5869.8,
       "winPercentage": 0.333,
       "gamesBack": 21.0,
-      "totalPointsAgainst": 6073.6
+      "totalPointsAgainst": 6073.7
     },
     {
       "teamId": "uzhvniysmo2tig2e",
       "teamName": "Boston Bruins",
       "rank": 13,
       "points": "11-28-0",
-      "totalPointsFor": 5293.35,
+      "totalPointsFor": 5294.25,
       "winPercentage": 0.282,
       "gamesBack": 23.0,
       "totalPointsAgainst": 5937.35
@@ -73976,7 +73978,7 @@
       "totalPointsFor": 5087.4,
       "winPercentage": 0.282,
       "gamesBack": 23.0,
-      "totalPointsAgainst": 5947.95
+      "totalPointsAgainst": 5948.15
     },
     {
       "teamId": "p7f42l5emo2tig2e",
@@ -73996,7 +73998,7 @@
       "totalPointsFor": 5155.5,
       "winPercentage": 0.205,
       "gamesBack": 26.0,
-      "totalPointsAgainst": 5964.0
+      "totalPointsAgainst": 5964.3
     }
   ],
   "matchups": [
@@ -74024,7 +74026,7 @@
       "home": {
         "teamId": "uzhvniysmo2tig2e",
         "teamName": "Boston Bruins",
-        "score": 53.9,
+        "score": 54.2,
         "gamesPlayed": 20
       }
     },
@@ -74032,7 +74034,7 @@
       "away": {
         "teamId": "kplo9zwcmo2tig2f",
         "teamName": "Hartford Whalers",
-        "score": 83.15,
+        "score": 83.35,
         "gamesPlayed": 24
       },
       "home": {
@@ -74066,7 +74068,7 @@
       "home": {
         "teamId": "l9ssazuemo2tig2e",
         "teamName": "New York Rangers",
-        "score": 44.5,
+        "score": 44.7,
         "gamesPlayed": 21
       }
     },
@@ -74088,13 +74090,13 @@
       "away": {
         "teamId": "bvm8qt4omo2tig2f",
         "teamName": "Anaheim Mighty Ducks",
-        "score": 56.55,
+        "score": 57.25,
         "gamesPlayed": 19
       },
       "home": {
         "teamId": "adfljh3wmo2tig2e",
         "teamName": "Nashville Predators",
-        "score": 64.65,
+        "score": 64.75,
         "gamesPlayed": 18
       }
     },
@@ -74122,7 +74124,7 @@
       "home": {
         "teamId": "uzhvniysmo2tig2e",
         "teamName": "Boston Bruins",
-        "score": 53.9,
+        "score": 54.2,
         "gamesPlayed": 20
       }
     },
@@ -74158,13 +74160,13 @@
       "away": {
         "teamId": "kplo9zwcmo2tig2f",
         "teamName": "Hartford Whalers",
-        "score": 83.15,
+        "score": 83.35,
         "gamesPlayed": 24
       },
       "home": {
         "teamId": "l9ssazuemo2tig2e",
         "teamName": "New York Rangers",
-        "score": 44.5,
+        "score": 44.7,
         "gamesPlayed": 21
       }
     },
@@ -74192,7 +74194,7 @@
       "home": {
         "teamId": "adfljh3wmo2tig2e",
         "teamName": "Nashville Predators",
-        "score": 64.65,
+        "score": 64.75,
         "gamesPlayed": 18
       }
     },
@@ -74214,7 +74216,7 @@
       "away": {
         "teamId": "bvm8qt4omo2tig2f",
         "teamName": "Anaheim Mighty Ducks",
-        "score": 56.55,
+        "score": 57.25,
         "gamesPlayed": 19
       },
       "home": {
@@ -74242,7 +74244,7 @@
       "away": {
         "teamId": "uzhvniysmo2tig2e",
         "teamName": "Boston Bruins",
-        "score": 53.9,
+        "score": 54.2,
         "gamesPlayed": 20
       },
       "home": {
@@ -74262,7 +74264,7 @@
       "home": {
         "teamId": "l9ssazuemo2tig2e",
         "teamName": "New York Rangers",
-        "score": 44.5,
+        "score": 44.7,
         "gamesPlayed": 21
       }
     },
@@ -74284,13 +74286,13 @@
       "away": {
         "teamId": "kplo9zwcmo2tig2f",
         "teamName": "Hartford Whalers",
-        "score": 83.15,
+        "score": 83.35,
         "gamesPlayed": 24
       },
       "home": {
         "teamId": "adfljh3wmo2tig2e",
         "teamName": "Nashville Predators",
-        "score": 64.65,
+        "score": 64.75,
         "gamesPlayed": 18
       }
     },
@@ -74332,7 +74334,7 @@
       "home": {
         "teamId": "bvm8qt4omo2tig2f",
         "teamName": "Anaheim Mighty Ducks",
-        "score": 56.55,
+        "score": 57.25,
         "gamesPlayed": 19
       }
     }
